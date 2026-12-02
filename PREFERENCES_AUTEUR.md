@@ -281,3 +281,7 @@ Huit idées où Nox joue encore l'enfant (jalousie du nouveau téléphone, doudo
 Après le scan des Shorts qui sur-performent (analyse privée dans `lancement/`), l'auteur veut des épisodes sur les deux sujets chauds : GTA 6 et Black Friday. Il a fait écrire les six idées proposées (287 à 292), centrées sur les projets délirants de Tobi : stream, week-end, business plan, grille-pains, formation à -90 %, fausses économies. Il demande encore de nouvelles idées.
 
 Contradiction signalée : il avait refusé les GTA 181 à 190 (18/11) et le Black Friday 209 (20/11). Ce n'est pas le sujet qu'il refusait, mais l'angle « Nox enfant ». Le 292 (fausses économies) reste proche du 209 : il l'a gardé quand même. « GTA 6 » et « Black Friday » sont dans les titres pour la recherche, malgré la règle de la charte sur les marques.
+
+## Ton (2 décembre 2026)
+
+L'auteur demande des épisodes « toujours plus créatifs, originaux », avec de l'humour et du sarcasme. Il préfère qu'on les écrive directement plutôt que de proposer des idées avant (contraire de la règle du 18 novembre).

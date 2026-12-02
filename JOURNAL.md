@@ -436,6 +436,7 @@ Avant le 4 novembre 2026 soir, plusieurs sujets ont pu être groupés dans un m�
 - 26 novembre 2026 : scan des Shorts qui sur-performent dans la niche (12 chaînes, analyse privée dans `lancement/`). Aucun outlier sur notre chaîne ; sujets chauds : GTA 6 et Black Friday. Les épisodes 181 à 190 et 209 avaient été refusés, de nouvelles idées sont proposées.
 - 26 novembre 2026 : épisodes 287 à 292 (GTA 6 : stream, week-end, business plan ; Black Friday : grille-pains, formation à -90 %, fausses économies). Cadrage sans problème.
 - 2 décembre 2026 : épisodes 293 à 299 (cours séchés, TobiGPT, faire rire Nox, Wi-Fi revendu, rentier avec 12 €, fiches vendues, les 4 types d'étudiants). Cadrage sans problème.
+- 2 décembre 2026 : épisodes 300 à 306, plus sarcastiques (sarcasme à 100 %, Tobi Plus, agence de rupture, record du monde, coach de vie, étude de marché, augmentation demandée à sa mère). Cadrage sans problème.
 
 ## À faire
 
