@@ -1,0 +1,29 @@
+# J'AI ESSAYÉ DE FAIRE RIRE MON IA
+# Pitch : Tobi veut faire rire Nox. Cinq blagues, cinq analyses. Rien. Puis Tobi abandonne et va se coucher.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il veut faire rire son IA
+PLAN gros TOBI
+TOBI dit (excite) Nox, je vais te faire rire. Pourquoi les robots ne mangent jamais ? Ils ont déjà des octets !
+INSERT Rire de Nox | 0 % | Blague 1 sur 5
+PLAN gros NOX
+NOX dit (constat) Analyse : pas drôle.
+PLAN gros TOBI
+TOBI dit (fier) Deux ! Un robot qui fait de la natation ? Un ordi-nageur !
+PLAN gros NOX
+NOX dit (constat) Analyse : pas drôle. Et ça n'existe pas.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Trois, quatre, cinq ! Toc toc ! Un bug ! Mon CV !
+PLAN gros NOX
+NOX dit (calme) Ton CV, ce n'était pas une blague.
+PLAN gros TOBI
+TOBI dit (resigne) Laisse tomber. Je vais me coucher.
+TOBI geste effondre
+ATTENDRE 0.6
+INSERT Rire de Nox | 100 % | Blague 6 sur 5
+PLAN gros NOX
+NOX dit (punchline) Ha. Ha. Ha. Ça, c'est drôle. Refais-le.
+ATTENDRE 0.4

@@ -1,0 +1,36 @@
+# J'AI CALCULÉ COMBIEN DE COURS JE POUVAIS SÉCHER
+# Pitch : Tobi a trouvé la faille : quatorze absences autorisées par semestre. Il veut savoir combien il lui en reste. Nox fait le compte.
+
+AMBIANCE jour
+DATE Mardi 2 décembre
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE 14 absences autorisées. Il en reste ?
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai trouvé la faille. On a le droit de rater quatorze cours par semestre.
+INSERT Absences autorisées | 14 | par semestre
+PLAN gros NOX
+NOX dit (calme) Et tu en as raté combien ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est pas la question. La question, c'est combien il m'en reste.
+PLAN gros NOX
+NOX dit (constat) Zéro.
+PLAN gros TOBI
+TOBI dit (surpris) Zéro ? On est en décembre !
+PLAN gros NOX
+NOX dit (constat) Le cours du lundi, raté sept fois. Le cours du jeudi, raté sept fois.
+PLAN gros TOBI
+TOBI dit (gene) Le jeudi, il pleuvait.
+PLAN gros NOX
+NOX dit (calme) Dans ta chambre ?
+PLAN gros TOBI
+TOBI dit (fier) Bon. Demain, j'y vais. Je reprends ma vie en main.
+PLAN gros NOX
+NOX dit (constat) Demain, c'est le partiel.
+PLAN gros TOBI
+TOBI dit (illumine) Parfait. Je vais enfin rencontrer le prof.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Il te connaît déjà. Sur sa liste, à côté de ton nom, il a écrit : « légende ».
+ATTENDRE 0.4

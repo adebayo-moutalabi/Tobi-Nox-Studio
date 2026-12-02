@@ -1,0 +1,36 @@
+# J'AI VOULU DEVENIR RENTIER AVEC 12 €
+# Pitch : Tobi place douze euros à trois pour cent. Les intérêts composés vont le rendre millionnaire. Nox calcule quand.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Rentier avec 12 €
+PLAN gros TOBI
+TOBI dit (fier) Nox. Aujourd'hui, je deviens rentier. J'ai placé douze euros.
+INSERT Placement de Tobi | 12 € | à 3 % par an
+PLAN gros NOX
+NOX dit (constat) Douze euros.
+PLAN gros TOBI
+TOBI dit (illumine) Les intérêts composés, Nox. L'argent qui fait de l'argent.
+PLAN gros NOX
+NOX dit (calme) Dans un an, tu auras douze euros trente-six.
+PLAN gros TOBI
+TOBI dit (gene) C'est un début. Et dans dix ans ?
+PLAN gros NOX
+NOX dit (constat) Seize euros.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Bon. Je suis millionnaire quand ?
+INSERT Millionnaire | dans 384 ans | en 2410
+PLAN gros NOX
+NOX dit (constat) Dans trois cent quatre-vingt-quatre ans.
+PLAN gros TOBI
+TOBI dit (fier) Parfait. Je serai riche.
+PLAN gros NOX
+NOX dit (calme) Toi, non. Ton squelette, oui.
+PLAN gros TOBI
+TOBI dit (resigne) Bon. Je reprends mes douze euros.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Frais de retrait : quinze euros.
+ATTENDRE 0.4

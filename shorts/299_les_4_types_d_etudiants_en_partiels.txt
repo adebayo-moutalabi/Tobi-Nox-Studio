@@ -1,0 +1,32 @@
+# LES 4 TYPES D'ÉTUDIANTS EN PARTIELS
+# Pitch : Nox présente les quatre types d'étudiants en partiels. Tobi commente chaque type. Il ne se reconnaît dans aucun.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Les 4 types d'étudiants en partiels
+PLAN gros NOX
+NOX dit (calme) Les quatre types d'étudiants en partiels. Type un : il surligne tout le cours.
+INSERT Type 1 | 412 pages | surlignées en jaune
+PLAN gros TOBI
+TOBI dit (fier) Moi, je sélectionne. Je surligne l'essentiel.
+PLAN gros NOX
+NOX dit (constat) Tu as surligné la couverture.
+NOX dit (calme) Type deux : il fait un planning au lieu de réviser.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Pas moi. Mon planning est presque fini.
+PLAN gros NOX
+NOX dit (constat) Tu as acheté quatre stylos de couleur pour le finir.
+NOX dit (calme) Type trois : il découvre la matière le jour du partiel.
+PLAN gros TOBI
+TOBI dit (surpris) Ça existe vraiment, des gens comme ça ?
+PLAN gros NOX
+NOX dit (constat) Hier, tu m'as demandé si l'économétrie, c'était un sport.
+NOX dit (calme) Type quatre : il pense qu'il n'est aucun des trois.
+PLAN gros TOBI
+TOBI dit (fier) Voilà ! Moi, c'est le quatre.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Tu es les quatre. C'est un record de la résidence.
+ATTENDRE 0.4

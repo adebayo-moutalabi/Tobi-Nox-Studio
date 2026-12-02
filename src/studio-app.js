@@ -291,6 +291,13 @@ import A289 from '../shorts/289_j_ai_fait_un_business_plan_pour_devenir_pro_de_g
 import A290 from '../shorts/290_black_friday_j_ai_achete_40_grille_pains.txt';
 import A291 from '../shorts/291_black_friday_j_ai_mis_ma_formation_a_moins_90.txt';
 import A292 from '../shorts/292_black_friday_j_ai_economise_1200_euros.txt';
+import A293 from '../shorts/293_j_ai_calcule_combien_de_cours_je_pouvais_secher.txt';
+import A294 from '../shorts/294_j_ai_lance_ma_propre_ia_tobigpt.txt';
+import A295 from '../shorts/295_j_ai_essaye_de_faire_rire_mon_ia.txt';
+import A296 from '../shorts/296_j_ai_revendu_mon_wi_fi_a_toute_la_residence.txt';
+import A297 from '../shorts/297_j_ai_voulu_devenir_rentier_avec_12_euros.txt';
+import A298 from '../shorts/298_j_ai_vendu_mes_fiches_de_revision_avant_de_les_ecrire.txt';
+import A299 from '../shorts/299_les_4_types_d_etudiants_en_partiels.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -490,6 +497,13 @@ startViewer({
     "290. Black Friday : j'ai acheté 40 grille-pains pour les revendre": A290,
     "291. Black Friday : j'ai mis ma formation à -90 %": A291,
     "292. Black Friday : j'ai économisé 1 200 €": A292,
+    "293. J'ai calculé combien de cours je pouvais sécher": A293,
+    "294. J'ai lancé ma propre IA : TobiGPT": A294,
+    "295. J'ai essayé de faire rire mon IA": A295,
+    "296. J'ai revendu mon Wi-Fi à toute la résidence": A296,
+    "297. J'ai voulu devenir rentier avec 12 €": A297,
+    "298. J'ai vendu mes fiches de révision avant de les écrire": A298,
+    "299. Les 4 types d'étudiants en partiels": A299,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

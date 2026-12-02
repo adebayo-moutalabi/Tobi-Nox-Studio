@@ -1,0 +1,35 @@
+# J'AI VENDU MES FICHES DE RÉVISION AVANT DE LES ÉCRIRE
+# Pitch : Trente-sept étudiants achètent les fiches de Tobi, cinq euros chacune. Il ne les a pas encore écrites. Les notes tombent après le partiel.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il vend des fiches qu'il n'a pas écrites
+PLAN gros TOBI
+TOBI dit (excite) Nox ! J'ai vendu mes fiches de révision. Trente-sept acheteurs, cinq euros chacun !
+INSERT Fiches de Tobi | 185 € | 37 acheteurs
+PLAN gros NOX
+NOX dit (constat) Tu as écrit des fiches ?
+PLAN gros TOBI
+TOBI dit (fier) Pas encore. Je vends d'abord, j'écris après. C'est le modèle des start-up.
+PLAN gros NOX
+NOX dit (calme) Le partiel est dans deux jours.
+PLAN gros TOBI
+TOBI dit (gene) Justement. Ils les auront demain. Toutes fraîches.
+TEMPS Trois jours plus tard | Fiches livrées | 37
+PLAN gros TOBI
+TOBI dit (illumine) Les notes sont tombées ! Mes clients ont tous eu quatorze !
+INSERT Résultats | 14/20 | moyenne des acheteurs
+PLAN gros NOX
+NOX dit (constat) Et toi ?
+PLAN gros TOBI
+TOBI dit (gene) Six.
+PLAN gros NOX
+NOX dit (calme) Tu as révisé avec tes fiches ?
+PLAN gros TOBI
+TOBI dit (fier) Évidemment. Les meilleures fiches du marché.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Tes clients ont laissé un avis : « Fiches nulles. Du coup, on a lu le cours. Merci. »
+ATTENDRE 0.4

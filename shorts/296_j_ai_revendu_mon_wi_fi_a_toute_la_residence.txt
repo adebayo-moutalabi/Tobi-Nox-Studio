@@ -1,0 +1,34 @@
+# J'AI REVENDU MON WI-FI À TOUTE LA RÉSIDENCE
+# Pitch : Tobi revend son Wi-Fi à douze voisins, quarante euros chacun. Quatre cent quatre-vingts euros par mois. Il a juste un téléchargement à lancer.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il revend son Wi-Fi à 12 voisins
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai revendu mon Wi-Fi à toute la résidence. Douze voisins, quarante euros chacun.
+INSERT Wi-Fi de Tobi | 480 € | par mois
+PLAN gros NOX
+NOX dit (constat) Ta box, c'est l'offre à quinze euros.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Et alors ? Le Wi-Fi, c'est comme l'amour. Ça se partage.
+PLAN gros NOX
+NOX dit (calme) Le voisin du 12 regarde des films en 4K. Celui du 14 joue en ligne. Celui du 16 mine des cryptos.
+PLAN gros TOBI
+TOBI dit (fier) Des clients premium. Bon, je lance mon téléchargement de GTA 6.
+TEMPS Une heure plus tard | Téléchargement | 0,2 %
+PLAN gros TOBI
+TOBI dit (surpris) Zéro virgule deux pour cent ?
+PLAN gros NOX
+NOX dit (constat) Temps restant : quarante et un jours.
+PLAN gros TOBI
+TOBI dit (panique) Je coupe tout le monde !
+PLAN gros NOX
+NOX dit (calme) Impossible. Ils ont payé jusqu'en juin.
+PLAN gros TOBI
+TOBI dit (resigne) Alors je fais comment ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Le voisin du 14 te loue sa 4G. Quarante euros par mois.
+ATTENDRE 0.4

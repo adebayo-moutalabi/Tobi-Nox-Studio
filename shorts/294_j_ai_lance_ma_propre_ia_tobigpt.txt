@@ -1,0 +1,32 @@
+# J'AI LANCÉ MA PROPRE IA : TOBIGPT
+# Pitch : Tobi lance sa propre IA, TobiGPT : cent pour cent de bonnes réponses. Nox lui pose trois questions.
+
+AMBIANCE jour
+DIRECT TOBI marche bureau
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il lance sa propre IA
+PLAN gros TOBI
+TOBI dit (excite) Nox, je lance ma propre IA. TobiGPT. Cent pour cent de bonnes réponses !
+INSERT TobiGPT | 100 % | de bonnes réponses
+PLAN gros NOX
+NOX dit (constat) Qui a écrit le test ?
+PLAN gros TOBI
+TOBI dit (gene) Moi. Mais j'ai été très dur avec moi-même.
+PLAN gros NOX
+NOX dit (calme) Demande-lui quand tu révises ton partiel.
+INSERT TobiGPT | Demain. | Réponse 1
+PLAN gros NOX
+NOX dit (constat) Et quand tu ranges ta chambre ?
+INSERT TobiGPT | Demain. | Réponse 2
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Il est constant. C'est une qualité.
+PLAN gros NOX
+NOX dit (calme) Dernière question. Qu'est-ce qu'il fait, lui, aujourd'hui ?
+INSERT TobiGPT | Rien. | Je commence demain.
+PLAN gros TOBI
+TOBI dit (illumine) Tu vois ? Il a un planning !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Félicitations. Tu as créé une IA à ton image. Elle ne sert à rien.
+ATTENDRE 0.4
