@@ -1,0 +1,34 @@
+# J'AI FAIT UNE ÉTUDE DE MARCHÉ DANS MA RÉSIDENCE
+# Pitch : Tobi interroge trente voisins sur son appli. Vingt-neuf non, un oui. Il en déduit deux millions de clients en France. Nox s'intéresse au oui.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il sonde toute sa résidence
+PLAN gros TOBI
+TOBI dit (excite) Nox ! Étude de marché terminée. J'ai interrogé trente voisins sur mon appli.
+INSERT Étude de marché | 30 | voisins interrogés
+PLAN gros NOX
+NOX dit (calme) Et ?
+PLAN gros TOBI
+TOBI dit (fier) Vingt-neuf « non ». Un « oui ».
+INSERT Résultats | 1 oui | 29 non
+PLAN gros TOBI
+TOBI dit (illumine) Un sur trente ! Rapporté à la France, ça fait deux millions de clients !
+PLAN gros NOX
+NOX dit (constat) Les « non », ils ont dit quoi ?
+PLAN gros TOBI
+TOBI dit (gene) Des détails. « Non. » « Toujours non. » « Arrête de sonner à vingt-deux heures. »
+PLAN gros NOX
+NOX dit (constat) Et le voisin du 12 a appelé le gardien.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Un vrai entrepreneur dérange. Et le « oui », c'est mon premier ambassadeur !
+PLAN gros NOX
+NOX dit (calme) Le « oui », c'est moi.
+PLAN gros TOBI
+TOBI dit (surpris) Toi ? Tu crois en mon appli ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Non. J'ai cliqué pour que tu arrêtes de frapper aux portes.
+ATTENDRE 0.4

@@ -1,0 +1,36 @@
+# J'AI RÉGLÉ LE SARCASME DE MON IA À 100 %
+# Pitch : Tobi découvre un réglage : le sarcasme de Nox. Dix, cinquante, cent pour cent, sur le même projet. Puis il essaie zéro.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il règle le sarcasme de son IA
+PLAN gros TOBI
+TOBI dit (fier) Nox, nouvelle fonction : je règle ton sarcasme. On commence à dix pour cent.
+INSERT Sarcasme de Nox | 10 % | réglage
+PLAN gros TOBI
+TOBI dit (excite) Mon projet : une appli qui livre des pâtes. Juste des pâtes.
+PLAN gros NOX
+NOX dit (calme) Intéressant. Courageux, même.
+PLAN gros TOBI
+TOBI dit (fier) Tu vois ! Cinquante pour cent.
+INSERT Sarcasme de Nox | 50 % | réglage
+PLAN gros NOX
+NOX dit (ironique) Une appli de pâtes. Personne n'y avait pensé. À part tous les restaurants italiens.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Cent pour cent. Je suis solide, j'encaisse.
+INSERT Sarcasme de Nox | 100 % | réglage
+PLAN gros NOX
+NOX dit (ironique) Bravo. Tu as inventé la cantine. En moins bien. Et en plus cher.
+PLAN gros TOBI
+TOBI dit (gene) Bon. Zéro pour cent. Sois juste sincère.
+INSERT Sarcasme de Nox | 0 % | sincérité totale
+PLAN gros NOX
+NOX dit (calme) Sincèrement ?
+PLAN gros TOBI
+TOBI dit (fier) Sincèrement.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Remets-moi à cent. C'était plus gentil.
+ATTENDRE 0.4

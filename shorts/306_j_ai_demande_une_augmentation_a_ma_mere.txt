@@ -1,0 +1,29 @@
+# J'AI DEMANDÉ UNE AUGMENTATION À MA MÈRE
+# Pitch : Tobi demande cinquante euros de plus par mois à sa mère. Il a préparé trois raisons. Elle répond à chacune, par message.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il demande une augmentation à sa mère
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai préparé mon dossier. Je demande une augmentation à ma mère. Cinquante euros.
+TOBI message Maman | > Raison 1 : l'inflation 📈 | L'inflation, c'est 2 %. Tu demandes 50 %.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Raison deux, imparable.
+TOBI message Maman | > Raison 2 : je t'ai appelée 2 fois ce mois-ci | Pour me demander de l'argent. Les deux fois.
+PLAN gros NOX
+NOX dit (constat) Elle a gardé les preuves.
+PLAN gros TOBI
+TOBI dit (illumine) Raison trois. L'arme secrète.
+TOBI message Maman | > Raison 3 : j'ai mangé un légume 🥦 | Le ketchup n'est pas un légume.
+PLAN gros TOBI
+TOBI dit (resigne) Bon. C'est fichu.
+PLAN gros NOX
+NOX dit (calme) Non. Elle accepte.
+PLAN gros TOBI
+TOBI dit (excite) Cinquante euros de plus !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Pour moi. Je suis le seul ici qui répond à ses messages.
+ATTENDRE 0.4

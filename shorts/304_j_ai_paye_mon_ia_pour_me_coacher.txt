@@ -1,0 +1,31 @@
+# J'AI PAYÉ MON IA POUR ME COACHER
+# Pitch : Tobi engage Nox comme coach de vie, cinquante euros la séance. Trois objectifs ambitieux. Nox a une méthode : les chiffres.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il paie son IA pour le coacher
+PLAN gros TOBI
+TOBI dit (excite) Nox, je t'engage comme coach de vie. Cinquante euros la séance.
+INSERT Coaching de vie | 50 € | la séance
+PLAN gros NOX
+NOX dit (calme) Très bien. Objectif numéro un ?
+PLAN gros TOBI
+TOBI dit (fier) Être millionnaire avant trente ans.
+PLAN gros NOX
+NOX dit (constat) Il faudrait gagner cent quarante euros par heure. À partir de maintenant. Même en dormant.
+PLAN gros TOBI
+TOBI dit (gene) Objectif deux : me lever à cinq heures.
+PLAN gros NOX
+NOX dit (constat) Tu te couches à quatre.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Objectif trois : devenir la meilleure version de moi-même.
+PLAN gros NOX
+NOX dit (calme) On a cherché. Il n'y a pas de sauvegarde.
+PLAN gros TOBI
+TOBI dit (resigne) Bon. C'est quoi, ton premier conseil ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Arrête de payer des coachs. Cinquante euros, s'il te plaît.
+ATTENDRE 0.4

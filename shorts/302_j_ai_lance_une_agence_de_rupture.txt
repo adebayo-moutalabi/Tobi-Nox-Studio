@@ -1,0 +1,34 @@
+# J'AI LANCÉ UNE AGENCE DE RUPTURE
+# Pitch : Tobi rompt à la place des gens, quinze euros la rupture. Vingt-trois clients en une soirée. Puis un vingt-quatrième client se présente.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il rompt pour les autres. 15 €.
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai lancé mon agence. Je romps à la place des gens. Quinze euros la rupture.
+INSERT Tobi Rupture | 15 € | la rupture
+PLAN gros NOX
+NOX dit (constat) Tu n'as jamais été en couple.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Justement. Je suis neutre. Comme la Suisse.
+TEMPS Trois heures plus tard | Clients | 23
+PLAN gros TOBI
+TOBI dit (illumine) Vingt-trois clients ! Trois cent quarante-cinq euros ! L'amour, c'est rentable !
+PLAN gros NOX
+NOX dit (calme) Tu leur écris quoi, à chaque fois ?
+PLAN gros TOBI
+TOBI dit (fier) Toujours pareil. « Ce n'est pas toi, c'est moi. »
+PLAN gros NOX
+NOX dit (constat) Huit couples se sont remis ensemble. Pour se moquer de toi.
+PLAN gros TOBI
+TOBI dit (gene) Ça fait des clients fidèles.
+PLAN gros NOX
+NOX dit (calme) Client vingt-quatre. Il veut rompre, lui aussi.
+PLAN gros TOBI
+TOBI dit (excite) Super ! Avec qui ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Avec toi. C'est ta banque.
+ATTENDRE 0.4

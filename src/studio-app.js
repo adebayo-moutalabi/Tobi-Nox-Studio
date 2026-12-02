@@ -298,6 +298,13 @@ import A296 from '../shorts/296_j_ai_revendu_mon_wi_fi_a_toute_la_residence.txt'
 import A297 from '../shorts/297_j_ai_voulu_devenir_rentier_avec_12_euros.txt';
 import A298 from '../shorts/298_j_ai_vendu_mes_fiches_de_revision_avant_de_les_ecrire.txt';
 import A299 from '../shorts/299_les_4_types_d_etudiants_en_partiels.txt';
+import A300 from '../shorts/300_j_ai_regle_le_sarcasme_de_mon_ia_a_100.txt';
+import A301 from '../shorts/301_j_ai_vendu_un_abonnement_a_ma_mere.txt';
+import A302 from '../shorts/302_j_ai_lance_une_agence_de_rupture.txt';
+import A303 from '../shorts/303_j_ai_voulu_battre_un_record_du_monde.txt';
+import A304 from '../shorts/304_j_ai_paye_mon_ia_pour_me_coacher.txt';
+import A305 from '../shorts/305_j_ai_fait_une_etude_de_marche_dans_ma_residence.txt';
+import A306 from '../shorts/306_j_ai_demande_une_augmentation_a_ma_mere.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -504,6 +511,13 @@ startViewer({
     "297. J'ai voulu devenir rentier avec 12 €": A297,
     "298. J'ai vendu mes fiches de révision avant de les écrire": A298,
     "299. Les 4 types d'étudiants en partiels": A299,
+    "300. J'ai réglé le sarcasme de mon IA à 100 %": A300,
+    "301. J'ai vendu un abonnement à ma mère": A301,
+    "302. J'ai lancé une agence de rupture": A302,
+    "303. J'ai voulu battre un record du monde": A303,
+    "304. J'ai payé mon IA pour me coacher": A304,
+    "305. J'ai fait une étude de marché dans ma résidence": A305,
+    "306. J'ai demandé une augmentation à ma mère": A306,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

@@ -1,0 +1,31 @@
+# J'AI VENDU UN ABONNEMENT À MA MÈRE
+# Pitch : Tobi lance Tobi Plus : un abonnement pour avoir de ses nouvelles. Trois offres, une seule cliente. Sa mère s'abonne, puis répond avec sa propre offre.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il vend un abonnement à sa mère
+PLAN gros TOBI
+TOBI dit (excite) Nox ! Je lance Tobi Plus. Un abonnement pour avoir de mes nouvelles.
+ECRAN document | Tobi Plus | 3 offres | Basique : 1 SMS, 4,99 € | Premium : 1 appel, 9,99 € | Gold : je viens manger, 19,99 € | Tampon : Exclusif
+PLAN gros NOX
+NOX dit (constat) Ta cible ?
+PLAN gros TOBI
+TOBI dit (fier) Une seule cliente. Mais très fidèle.
+TOBI message Maman | Je prends le Gold ❤️ | > Merci pour votre confiance !
+PLAN gros TOBI
+TOBI dit (illumine) Dix-neuf euros quatre-vingt-dix-neuf par mois ! Ma première cliente Gold !
+PLAN gros NOX
+NOX dit (calme) Elle a ajouté un message.
+TOBI message Maman | Moi aussi je lance mon offre. | Maman Plus : linge lavé, Tupperware, et je ne dis rien à ton père. | 30 € par mois.
+PLAN gros TOBI
+TOBI dit (gene) Trente euros ?
+PLAN gros NOX
+NOX dit (constat) Tu gagnes vingt euros. Tu en payes trente. Ton entreprise perd dix euros par mois.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Je vais négocier. C'est ça, le business.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Elle a prévu. Option négociation : cinq euros de plus.
+ATTENDRE 0.4

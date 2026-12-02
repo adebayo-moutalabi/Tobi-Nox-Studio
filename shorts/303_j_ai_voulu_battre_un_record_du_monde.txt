@@ -1,0 +1,35 @@
+# J'AI VOULU BATTRE UN RECORD DU MONDE
+# Pitch : Tobi vise le record du monde de pompes en une minute : cent cinquante-deux. Son record personnel : deux. Nox lance le chrono, puis lui trouve un autre record.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il vise un record du monde
+PLAN gros TOBI
+TOBI dit (fier) Nox, aujourd'hui, je bats un record du monde. Le plus de pompes en une minute.
+INSERT Record du monde | 152 | pompes en une minute
+PLAN gros NOX
+NOX dit (constat) Ton record personnel, c'est deux.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) J'étais pas échauffé. Lance le chrono !
+TOBI geste pompes
+ECRAN scan | Analyse de Nox | Pompes ; 2 | Sieste au sol ; 58 s | Record du monde ; jamais
+PLAN gros NOX
+NOX dit (constat) Deux pompes. Et cinquante-huit secondes de sieste.
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (gene) Bon. Un record plus facile, alors.
+PLAN gros NOX
+NOX dit (calme) Inutile. Tu en as déjà un.
+PLAN gros TOBI
+TOBI dit (illumine) Un record du monde ? Moi ?
+INSERT Record de la résidence | 14 | snoozes avant 8 h
+PLAN gros NOX
+NOX dit (constat) De la résidence. Quatorze snoozes en une matinée.
+PLAN gros TOBI
+TOBI dit (fier) Quatorze. Ça s'appelle la persévérance.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Le réveil a demandé à changer de chambre.
+ATTENDRE 0.4
