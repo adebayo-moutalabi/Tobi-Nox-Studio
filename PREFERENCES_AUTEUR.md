@@ -285,3 +285,4 @@ Contradiction signalée : il avait refusé les GTA 181 à 190 (18/11) et le Blac
 ## Ton (2 décembre 2026)
 
 L'auteur demande des épisodes « toujours plus créatifs, originaux », avec de l'humour et du sarcasme. Il préfère qu'on les écrive directement plutôt que de proposer des idées avant (contraire de la règle du 18 novembre).
+nLe même jour, il redemande des épisodes « originaux et très drôles » : on continue à écrire directement.
