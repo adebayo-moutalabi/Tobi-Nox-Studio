@@ -1,0 +1,35 @@
+# J'AI FAIT UN DÎNER GASTRONOMIQUE À 3 €
+# Pitch : Tobi invite Inès à un dîner gastronomique. Budget : trois euros, trois plats, tous à base de pâtes. Elle reste deux heures et laisse un pourboire.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Un dîner gastronomique à 3 €
+PLAN gros TOBI
+TOBI dit (fier) Nox, ce soir, dîner gastronomique pour Inès. Budget : trois euros.
+INSERT Restaurant Chez Tobi | 3 € | trois plats
+PLAN gros NOX
+NOX dit (constat) Trois euros. Trois plats.
+PLAN gros TOBI
+TOBI dit (excite) Entrée : pâtes. Plat : pâtes déstructurées. Dessert : pâtes au sucre.
+PLAN gros NOX
+NOX dit (calme) Déstructurées ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Pas cuites. C'est la tendance.
+PLAN gros NOX
+NOX dit (constat) Et l'ambiance ?
+PLAN gros TOBI
+TOBI dit (fier) Une bougie. Enfin, mon téléphone à trois pour cent.
+TEMPS Après le dîner | Assiettes finies | 0
+PLAN gros TOBI
+TOBI dit (illumine) Elle est restée deux heures ! Elle a adoré !
+PLAN gros NOX
+NOX dit (calme) Elle attendait la fin de la pluie.
+PLAN gros TOBI
+TOBI dit (gene) Elle a quand même laissé un mot. Et cinq euros.
+TOBI dit (excite) Un pourboire ! Je suis un grand chef !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Le mot dit : « Pour que tu manges vraiment. »
+ATTENDRE 0.4

@@ -1,0 +1,34 @@
+# J'AI CRÉÉ LE SYNDICAT DES GRASSES MATINÉES
+# Pitch : Tobi crée un syndicat contre les cours de huit heures. Un membre. Grève générale le lendemain. Le prof soutient le mouvement, pour une raison précise.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il fait grève contre les cours de 8 h
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai créé un syndicat. Le Syndicat des grasses matinées. On veut supprimer les cours de huit heures.
+INSERT Syndicat des grasses matinées | 1 | membre
+PLAN gros NOX
+NOX dit (constat) Un membre.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Un membre très motivé. Demain, grève générale !
+PLAN gros NOX
+NOX dit (calme) Tu ne vas jamais au cours de huit heures.
+PLAN gros TOBI
+TOBI dit (gene) Alors je fais grève plus fort. Je ne me lève pas du tout.
+TEMPS Le lendemain | Grévistes | 1
+PLAN gros TOBI
+TOBI dit (illumine) Grève réussie ! Le prof a remarqué mon absence ?
+PLAN gros NOX
+NOX dit (constat) Il a envoyé un mail à toute la promo.
+PLAN gros TOBI
+TOBI dit (excite) Il cède ! On a gagné !
+PLAN gros NOX
+NOX dit (calme) Il soutient ta grève.
+PLAN gros TOBI
+TOBI dit (fier) Évidemment. Mes revendications sont justes.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Il te demande de la faire toute l'année. Le cours n'a jamais été aussi calme.
+ATTENDRE 0.4

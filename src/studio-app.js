@@ -305,6 +305,13 @@ import A303 from '../shorts/303_j_ai_voulu_battre_un_record_du_monde.txt';
 import A304 from '../shorts/304_j_ai_paye_mon_ia_pour_me_coacher.txt';
 import A305 from '../shorts/305_j_ai_fait_une_etude_de_marche_dans_ma_residence.txt';
 import A306 from '../shorts/306_j_ai_demande_une_augmentation_a_ma_mere.txt';
+import A307 from '../shorts/307_j_ai_paye_un_sosie_pour_aller_en_cours.txt';
+import A308 from '../shorts/308_j_ai_voulu_vivre_une_semaine_sans_telephone.txt';
+import A309 from '../shorts/309_j_ai_fait_un_cv_de_14_pages.txt';
+import A310 from '../shorts/310_j_ai_transforme_ma_chambre_en_escape_game.txt';
+import A311 from '../shorts/311_j_ai_mis_mon_lit_sur_airbnb.txt';
+import A312 from '../shorts/312_j_ai_fait_un_diner_gastronomique_a_3_euros.txt';
+import A313 from '../shorts/313_j_ai_cree_le_syndicat_des_grasses_matinees.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -518,6 +525,13 @@ startViewer({
     "304. J'ai payé mon IA pour me coacher": A304,
     "305. J'ai fait une étude de marché dans ma résidence": A305,
     "306. J'ai demandé une augmentation à ma mère": A306,
+    "307. J'ai payé un sosie pour aller en cours à ma place": A307,
+    "308. J'ai voulu vivre une semaine sans téléphone": A308,
+    "309. J'ai fait un CV de 14 pages": A309,
+    "310. J'ai transformé ma chambre en escape game": A310,
+    "311. J'ai mis mon lit sur Airbnb": A311,
+    "312. J'ai fait un dîner gastronomique à 3 € pour mon crush": A312,
+    "313. J'ai créé le syndicat des grasses matinées": A313,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

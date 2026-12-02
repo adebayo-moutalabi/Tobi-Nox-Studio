@@ -1,0 +1,35 @@
+# J'AI PAYÉ UN SOSIE POUR ALLER EN COURS À MA PLACE
+# Pitch : Tobi paie un sosie vingt euros par cours. Cent pour cent de présence, puis dix-sept au partiel. Sa mère est très fière. Du sosie.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Un sosie va en cours à sa place
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai trouvé un sosie. Il va en cours à ma place. Vingt euros le cours.
+INSERT Sosie de Tobi | 20 € | le cours
+PLAN gros NOX
+NOX dit (constat) Il ne te ressemble pas. Il est blond. Et il mesure deux mètres.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) J'ai dit au prof que j'avais changé de shampoing.
+TEMPS Un mois plus tard | Présence | 100 %
+PLAN gros TOBI
+TOBI dit (illumine) Cent pour cent de présence ! Je suis l'étudiant modèle !
+PLAN gros NOX
+NOX dit (calme) Il a aussi passé le partiel.
+INSERT Partiel de « Tobi » | 17/20 | major de promo
+PLAN gros TOBI
+TOBI dit (excite) Dix-sept ! Je suis major ! Ma mère va être tellement fière !
+PLAN gros NOX
+NOX dit (constat) Elle l'est. Elle l'a invité à Noël.
+PLAN gros TOBI
+TOBI dit (surpris) Lui ? Et moi ?
+PLAN gros NOX
+NOX dit (calme) Elle a demandé qui tu étais.
+PLAN gros TOBI
+TOBI dit (gene) Je vais lui expliquer. Je suis son fils.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Trop tard. Elle l'a adopté. Il range sa chambre, lui.
+ATTENDRE 0.4

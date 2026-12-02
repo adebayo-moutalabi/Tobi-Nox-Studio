@@ -1,0 +1,34 @@
+# J'AI TRANSFORMÉ MA CHAMBRE EN ESCAPE GAME
+# Pitch : Tobi transforme ses neuf mètres carrés en escape game, douze euros l'entrée. Le premier client sort en douze secondes. Le deuxième a une meilleure idée.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Sa chambre devient un escape game
+PLAN gros TOBI
+TOBI dit (excite) Nox ! J'ai transformé ma chambre en escape game. Douze euros l'entrée !
+INSERT Escape Tobi | 12 € | 60 minutes pour sortir
+PLAN gros NOX
+NOX dit (constat) Ta chambre fait neuf mètres carrés. Avec une seule porte.
+PLAN gros TOBI
+TOBI dit (fier) Justement. Personne ne pense à la porte.
+TEMPS Le premier client | Chrono | 12 s
+PLAN gros TOBI
+TOBI dit (illumine) Douze secondes ! Il a adoré ! Il est parti en courant !
+PLAN gros NOX
+NOX dit (calme) Il a ouvert ton placard.
+PLAN gros TOBI
+TOBI dit (gene) C'était l'énigme numéro un. Le linge de la semaine.
+PLAN gros NOX
+NOX dit (constat) Du mois.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est de l'immersion. Le prochain va adorer.
+PLAN gros NOX
+NOX dit (calme) Le prochain est déjà là.
+PLAN gros TOBI
+TOBI dit (excite) Un deuxième client ! Il entre ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Non. Il a payé douze euros pour ne pas entrer.
+ATTENDRE 0.4

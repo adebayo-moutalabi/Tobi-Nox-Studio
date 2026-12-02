@@ -1,0 +1,35 @@
+# J'AI FAIT UN CV DE 14 PAGES
+# Pitch : Le CV de Tobi fait quatorze pages, pour zéro expérience. Nox traduit chaque ligne. Le recruteur répond vite, et il a adoré.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Son CV : 14 pages, 0 expérience
+PLAN gros TOBI
+TOBI dit (fier) Nox, mon CV est prêt. Quatorze pages. Les recruteurs vont pleurer.
+INSERT CV de Tobi | 14 pages | 0 expérience
+PLAN gros NOX
+NOX dit (constat) Zéro expérience. Sur quatorze pages.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) J'ai reformulé. Écoute : « Expert en gestion du sommeil. »
+PLAN gros NOX
+NOX dit (calme) Tu as snoozé quatorze fois ce matin.
+PLAN gros TOBI
+TOBI dit (fier) « Entrepreneur en série. »
+PLAN gros NOX
+NOX dit (constat) Quarante grille-pains. Toujours sous ton lit.
+PLAN gros TOBI
+TOBI dit (illumine) « Bilingue. »
+PLAN gros NOX
+NOX dit (calme) Tu as regardé une série en anglais. Avec les sous-titres en français.
+PLAN gros TOBI
+TOBI dit (excite) Envoyé ! Et le recruteur a déjà répondu !
+PLAN gros NOX
+NOX dit (constat) Il dit : « On a beaucoup ri. »
+PLAN gros TOBI
+TOBI dit (fier) C'est bon signe. L'humour, en entreprise, c'est important.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Il l'a imprimé pour la fête de Noël. Ils vont jouer à deviner ce qui est vrai.
+ATTENDRE 0.4

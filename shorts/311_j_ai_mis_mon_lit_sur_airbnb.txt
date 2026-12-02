@@ -1,0 +1,33 @@
+# J'AI MIS MON LIT SUR AIRBNB
+# Pitch : Tobi loue son lit trente-cinq euros la nuit, pendant qu'il est en cours. Il ne va jamais en cours. Alors il se cache dans le placard.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il loue son lit 35 € la nuit
+PLAN gros TOBI
+TOBI dit (fier) Nox, je loue mon lit sur Airbnb. Pendant que je suis en cours. Trente-cinq euros la nuit.
+INSERT Chez Tobi | 35 € | la nuit
+PLAN gros NOX
+NOX dit (constat) Les cours, c'est le jour. Et tu n'y vas jamais.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Détail. Je me cacherai.
+TEMPS Le lendemain matin | Voyageurs | 1
+PLAN gros TOBI
+TOBI dit (illumine) Un voyageur ! Trente-cinq euros ! Je suis hôtelier !
+PLAN gros NOX
+NOX dit (calme) Il a laissé un avis.
+PLAN gros TOBI
+TOBI dit (excite) Cinq étoiles ?
+INSERT Avis | 1 étoile | « quelqu'un ronflait dans le placard »
+PLAN gros TOBI
+TOBI dit (gene) J'étais discret. Je respirais à peine.
+PLAN gros NOX
+NOX dit (constat) À trois heures du matin, tu lui as demandé le code du Wi-Fi.
+PLAN gros TOBI
+TOBI dit (fier) Bon. Au moins, j'ai gagné trente-cinq euros.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Moins la taxe de séjour. Airbnb t'a compté comme voyageur. Dans ta propre chambre.
+ATTENDRE 0.4

@@ -1,0 +1,37 @@
+# J'AI VOULU VIVRE UNE SEMAINE SANS TÉLÉPHONE
+# Pitch : Tobi confie son téléphone à Nox pour une semaine. Onze heures d'écran par jour. Il tient quatre minutes, puis veut savoir qui s'inquiète pour lui.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Une semaine sans téléphone
+PLAN gros TOBI
+TOBI dit (excite) Nox, défi : une semaine sans téléphone. Garde-le. Même si je supplie.
+INSERT Temps d'écran de Tobi | 11 h | par jour
+PLAN gros NOX
+NOX dit (constat) Onze heures par jour. Tu dors moins que ça.
+PLAN gros TOBI
+TOBI dit (fier) Fini. Je redécouvre la vraie vie. Les oiseaux. Les gens.
+TEMPS Quatre minutes plus tard | Sans téléphone | 4 min
+PLAN gros TOBI
+TOBI dit (panique) Nox ! Rends-le ! J'ai sûrement deux cents messages !
+PLAN gros NOX
+NOX dit (calme) Tu as dit : même si je supplie.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Je ne supplie pas. Je négocie. Dix euros.
+PLAN gros NOX
+NOX dit (constat) Tu me dois déjà quarante euros.
+PLAN gros TOBI
+TOBI dit (gene) Alors dis-moi juste combien de messages.
+INSERT Nouveaux messages | 0 | en 4 minutes
+PLAN gros TOBI
+TOBI dit (resigne) Zéro ? Personne ne s'inquiète pour moi ?
+PLAN gros NOX
+NOX dit (calme) Si. Une notification.
+PLAN gros TOBI
+TOBI dit (illumine) Je le savais ! Qui ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ton temps d'écran. Il demande si tu es mort.
+ATTENDRE 0.4
