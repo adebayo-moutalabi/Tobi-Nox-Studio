@@ -1,0 +1,35 @@
+# J'AI FAIT UN CALENDRIER DE L'AVENT AVEC 24 KEBABS
+# Pitch : Cette année, Tobi a son calendrier de l'Avent : un kebab par case, vingt-quatre cases. Une semaine plus tard, il a un petit problème d'avance.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Un calendrier de l'Avent en kebabs
+PLAN gros TOBI
+TOBI dit (fier) Nox, cette année, calendrier de l'Avent. Vingt-quatre cases. Un kebab par case.
+INSERT Calendrier de Tobi | 24 kebabs | 1 par jour
+PLAN gros NOX
+NOX dit (constat) Deux cent seize euros. C'est ton budget du mois.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est un investissement spirituel. Et un kebab par jour, c'est raisonnable.
+TEMPS Sept jours plus tard | Cases ouvertes | 24
+PLAN gros TOBI
+TOBI dit (gene) Bon. J'ai pris un peu d'avance.
+PLAN gros GEMINI
+GEMINI dit (excite) Vingt-quatre cases en sept jours ! Record de la résidence !
+PLAN gros CODEX
+CODEX dit (fier) J'ai rempli les cases vides avec des pâtes. Pour tenir jusqu'à Noël.
+PLAN gros TOBI
+TOBI dit (resigne) Des pâtes. Dix-sept jours de pâtes.
+PLAN gros CLAUDE
+CLAUDE dit (calme) Il reste la case vingt-cinq. Ta mère l'a remplie.
+PLAN gros TOBI
+TOBI dit (illumine) Un cadeau ? Je le savais ! Elle m'aime !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Un brocoli. Elle a vu ton relevé bancaire.
+ATTENDRE 0.4

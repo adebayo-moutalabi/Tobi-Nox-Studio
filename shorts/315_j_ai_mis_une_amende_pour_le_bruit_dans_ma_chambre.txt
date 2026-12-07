@@ -1,0 +1,51 @@
+# J'AI MIS UNE AMENDE POUR LE BRUIT DANS MA CHAMBRE
+# Pitch : Tobi en a marre du ventilateur de Nox. Nouvelle règle : après vingt-trois heures, chaque bruit coûte cinq euros. Gemini compte. Gemini compte tout.
+
+AMBIANCE soir
+HEURE 22:55
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE 5 € par bruit après 23 h
+PLAN gros TOBI
+TOBI dit (fier) Nox, nouvelle règle. Après vingt-trois heures, chaque bruit, c'est cinq euros. Ton ventilateur va enfin se taire.
+PLAN gros NOX
+NOX dit (calme) D'accord. Qui compte ?
+PLAN gros TOBI
+TOBI dit (fier) Gemini. C'est impartial.
+PLAN gros GEMINI
+GEMINI dit (excite) J'adore compter !
+HEURE 23:20
+TOBI geste effondre
+PLAN gros GEMINI
+GEMINI dit (excite) Ronflement ! Cinq euros !
+TOBI geste releve
+COMPTEUR Amendes de Tobi : 5 €
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'était pas un ronflement. C'était une respiration profonde.
+HEURE 01:30
+TOBI frigo
+PLAN gros GEMINI
+GEMINI dit (excite) Porte du frigo ! Paquet de chips ! Et « mmh, c'est bon » ! Quinze euros !
+COMPTEUR Amendes de Tobi : 20 €
+PLAN gros TOBI
+TOBI dit (colere) Le « mmh », c'était dans ma tête !
+PLAN gros GEMINI
+GEMINI dit (content) Je l'ai entendu dans ta tête.
+HEURE 03:00
+PLAN gros TOBI
+TOBI dit (colere) Et le ventilateur de Nox, alors ? Il tourne depuis tout à l'heure !
+PLAN gros NOX
+NOX dit (calme) Je suis éteint depuis vingt-deux heures. Ce bruit, c'est ton ventre.
+PLAN gros GEMINI
+GEMINI dit (excite) Ventre ! Cinq euros !
+COMPTEUR Amendes de Tobi : 25 €
+PLAN gros TOBI
+TOBI dit (chuchote) Bon. Je vais me coucher. En silence.
+PLAN gros GEMINI
+GEMINI dit (excite) Chuchotement ! Cinq euros !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Félicitations. Le ventilateur, maintenant, c'est toi.
+ATTENDRE 0.4

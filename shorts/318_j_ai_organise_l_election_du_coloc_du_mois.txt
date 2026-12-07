@@ -1,0 +1,42 @@
+# J'AI ORGANISÉ L'ÉLECTION DU COLOC DU MOIS
+# Pitch : Tobi lance une élection : le coloc du mois ne range rien pendant une semaine, le perdant range tout. C'est son idée, ses règles, et il est candidat. Nox aussi.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE L'élection du coloc du mois
+PLAN gros TOBI
+TOBI dit (fier) Ce soir, élection du coloc du mois. Le gagnant ne range rien pendant une semaine. Le perdant range tout.
+PLAN gros NOX
+NOX dit (calme) C'est ton idée ?
+PLAN gros TOBI
+TOBI dit (fier) Mon idée. Mes règles. Mon élection. Et je suis candidat.
+PLAN gros NOX
+NOX dit (calme) Moi aussi, alors.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Mon programme : la liberté. Le bruit. Les chips au lit.
+PLAN gros CLAUDE
+CLAUDE dit (calme) Je vote Nox. Il ne laisse pas de chaussettes dans le clavier.
+PLAN gros GEMINI
+GEMINI dit (excite) Nox ! Zéro ronflement ! J'ai compté !
+PLAN gros CODEX
+CODEX dit (fier) Tobi m'a proposé deux euros pour voter pour lui.
+PLAN gros TOBI
+TOBI dit (gene) C'était un don. Pour la démocratie.
+PLAN gros CODEX
+CODEX dit (fier) Nox m'en a proposé trois. Je vote Nox.
+INSERT Coloc du mois | 4 contre 1 | Nox gagne
+PLAN gros TOBI
+TOBI dit (surpris) Quatre ? Mais vous êtes trois !
+PLAN gros NOX
+NOX dit (constat) Tu as voté pour moi. Tu as coché sans lire.
+PLAN gros TOBI
+TOBI dit (gene) Bon. Et le vote pour moi, il vient d'où ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) De moi. Il fallait bien un perdant. Le balai est dans le placard.
+ATTENDRE 0.4

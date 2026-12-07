@@ -1,0 +1,39 @@
+# QUELQU'UN MANGE MES CHIPS LA NUIT
+# Pitch : Trois paquets de chips disparus, et personne ne sort de la chambre. Tobi mène l'interrogatoire : Claude, Gemini, Codex. Puis il regarde la caméra.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Qui mange ses chips la nuit ?
+PLAN gros TOBI
+TOBI dit (colere) Qui a mangé mes chips ? Trois paquets ! Et personne ne sort de cette chambre !
+INSERT Chips disparues | 3 paquets | cette semaine
+PLAN gros TOBI
+TOBI dit (fier) Interrogatoire. Claude, où étais-tu cette nuit, à trois heures ?
+PLAN gros CLAUDE
+CLAUDE dit (calme) Ici. Je n'ai pas de bouche, Tobi.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est exactement ce que dirait un coupable.
+PLAN gros GEMINI
+GEMINI dit (excite) Moi, j'ai un alibi ! Je comptais tes ronflements ! Mille deux cents !
+PLAN gros TOBI
+TOBI dit (colere) Codex. Tu es bien silencieux.
+PLAN gros CODEX
+CODEX dit (fier) J'ai vendu tes paquets vides sur Vinted. Deux euros. Mais je n'ai rien mangé.
+PLAN gros TOBI
+TOBI dit (illumine) Nox ! La caméra ! Montre-moi la nuit !
+PC Safari : Caméra de la chambre | 03:12 | Suspect en pyjama devant le placard
+PLAN gros TOBI
+TOBI dit (surpris) Attends… c'est mon pyjama.
+PLAN gros NOX
+NOX dit (calme) C'est toi. Tu es somnambule. Tu as même dit « mmh ».
+PLAN gros TOBI
+TOBI dit (resigne) Bon. Je fais quoi ? Je porte plainte contre moi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Trop tard. Tu as mangé les preuves.
+ATTENDRE 0.4

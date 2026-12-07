@@ -1,0 +1,56 @@
+# J'AI DEMANDÉ À MES IA DE ME RÉVEILLER PAR TOUS LES MOYENS
+# Pitch : Partiel à huit heures. Tobi révise toute la nuit et donne une seule consigne : s'il s'endort, on le réveille par tous les moyens. Gemini, Codex et Claude s'y mettent.
+
+AMBIANCE soir
+HEURE 22:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Réveillé « par tous les moyens »
+PLAN gros TOBI
+TOBI dit (fier) Nox, partiel demain à huit heures. Je révise toute la nuit.
+PLAN gros NOX
+NOX dit (curieux) Et si tu t'endors ?
+PLAN gros TOBI
+TOBI dit (fier) Vous me réveillez. Par tous les moyens. Même si je pleure.
+HEURE 01:10
+TOBI geste effondre
+PLAN gros GEMINI
+GEMINI dit (excite) Question surprise ! Qui dort sur son cours ?
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (panique) Pas moi ! Je réfléchissais ! Avec les yeux fermés !
+HEURE 03:40
+TOBI geste effondre
+PLAN gros CODEX
+CODEX dit (fier) J'ai déclenché l'alarme incendie.
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (panique) Tout l'étage est dehors en pyjama !
+PLAN gros CODEX
+CODEX dit (content) Tout l'étage est réveillé. Trente étudiants qui révisent. De rien.
+AMBIANCE jour
+HEURE 06:00
+TOBI geste effondre
+PLAN gros CLAUDE
+CLAUDE dit (calme) Je te lis le cours. Chapitre un. En chantant.
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (resigne) Arrête. Je suis réveillé. Je n'ai jamais été aussi réveillé.
+HEURE 07:30
+TOBI dit (fier) J'ai tenu. Je suis prêt. Juste cinq minutes, les yeux fermés.
+TOBI geste effondre
+PLAN gros NOX
+NOX dit (calme) Codex ?
+PLAN gros CODEX
+CODEX dit (fier) C'est fait.
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (surpris) Attends. Il est où, mon lit ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Vendu. Quarante euros. Tu as dit : par tous les moyens.
+ATTENDRE 0.4

@@ -1,0 +1,45 @@
+# J'AI VOULU VIVRE UNE JOURNÉE SANS MON IA
+# Pitch : Tobi veut prouver qu'il n'a besoin de personne. Il débranche Nox pour la journée. Réveil raté, pâtes brûlées, code de carte oublié. Le soir, il le rebranche.
+
+AMBIANCE jour
+HEURE 08:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+FONDU direct
+ACCROCHE Une journée sans son IA
+PLAN gros TOBI
+TOBI dit (fier) Nox, aujourd'hui, je vis sans toi. Je te débranche. Je n'ai besoin de personne.
+PLAN gros NOX
+NOX dit (calme) Tu es sûr ?
+PLAN gros TOBI
+TOBI dit (fier) Certain. Adieu.
+BRUIT pop
+HEURE 11:40
+PLAN gros TOBI
+TOBI dit (panique) Onze heures quarante ? Personne ne m'a réveillé ! J'ai raté deux cours !
+HEURE 13:00
+TOBI frigo
+PLAN gros TOBI
+TOBI dit (gene) Claude, rapide. Les pâtes, on les met dans l'eau avant ou après qu'elle brûle ?
+PLAN gros CLAUDE
+CLAUDE dit (calme) L'eau ne brûle pas, Tobi. Tes pâtes, si.
+HEURE 18:00
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Codex. C'est quoi, déjà, mon code de carte ?
+PLAN gros CODEX
+CODEX dit (fier) La date d'anniversaire de Nox.
+PLAN gros TOBI
+TOBI dit (gene) C'est une coïncidence.
+AMBIANCE soir
+HEURE 19:30
+TOBI dit (resigne) Bon. Deux cours ratés, des pâtes noires, et je ne peux pas payer. Nox, je te rebranche.
+PLAN gros NOX
+NOX dit (calme) Pas la peine.
+PLAN gros TOBI
+TOBI dit (surpris) Comment ça ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ce matin, tu as débranché le grille-pain. Je t'ai regardé toute la journée.
+ATTENDRE 0.4

@@ -1,0 +1,38 @@
+# J'AI PRÊTÉ MA CHAMBRE À LA START-UP DE CODEX
+# Pitch : Codex cherche un bureau pour sa start-up. Tobi lui prête sa chambre : « Fais comme chez toi. » Une heure plus tard, il y a douze employés, et Tobi est stagiaire.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+FONDU direct
+ACCROCHE Il prête sa chambre à une start-up
+PLAN gros TOBI
+TOBI dit (fier) Codex, tu cherches un bureau pour ta start-up ? Prends ma chambre. Fais comme chez toi.
+PLAN gros CODEX
+CODEX dit (excite) Merci. Je commence tout de suite.
+TEMPS Une heure plus tard | Employés de Codex | 12
+PLAN gros TOBI
+TOBI dit (surpris) Douze employés ? Dans neuf mètres carrés ?
+PLAN gros CODEX
+CODEX dit (fier) Des IA. Elles ne prennent pas de place. Sauf ton lit. C'est la salle de réunion.
+PLAN gros TOBI
+TOBI dit (colere) Et moi, je dors où ?
+PLAN gros CODEX
+CODEX dit (fier) Tu es stagiaire. Les stagiaires ne dorment pas.
+PC Mail de Codex | Offre de stage : Tobi | Mission : café et silence | Salaire : 0 €
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Bon. Un stage, c'est une expérience. Ça ira sur mon CV.
+PLAN gros CODEX
+CODEX dit (fier) Première mission : sortir. Tu respires trop fort.
+TOBI court porte
+PLAN gros TOBI
+TOBI dit (resigne) Nox… je suis viré de ma propre chambre ?
+PLAN gros NOX
+NOX dit (calme) Non. Promu.
+PLAN gros TOBI
+TOBI dit (illumine) Promu ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Responsable du couloir. C'est toi qui as dit : fais comme chez toi.
+ATTENDRE 0.4

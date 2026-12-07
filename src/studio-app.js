@@ -312,6 +312,13 @@ import A310 from '../shorts/310_j_ai_transforme_ma_chambre_en_escape_game.txt';
 import A311 from '../shorts/311_j_ai_mis_mon_lit_sur_airbnb.txt';
 import A312 from '../shorts/312_j_ai_fait_un_diner_gastronomique_a_3_euros.txt';
 import A313 from '../shorts/313_j_ai_cree_le_syndicat_des_grasses_matinees.txt';
+import A314 from '../shorts/314_j_ai_demande_a_mes_ia_de_me_reveiller_par_tous_les_moyens.txt';
+import A315 from '../shorts/315_j_ai_mis_une_amende_pour_le_bruit_dans_ma_chambre.txt';
+import A316 from '../shorts/316_j_ai_voulu_vivre_une_journee_sans_mon_ia.txt';
+import A317 from '../shorts/317_quelqu_un_mange_mes_chips_la_nuit.txt';
+import A318 from '../shorts/318_j_ai_organise_l_election_du_coloc_du_mois.txt';
+import A319 from '../shorts/319_j_ai_prete_ma_chambre_a_la_start_up_de_codex.txt';
+import A320 from '../shorts/320_j_ai_fait_un_calendrier_de_l_avent_avec_24_kebabs.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -532,6 +539,13 @@ startViewer({
     "311. J'ai mis mon lit sur Airbnb": A311,
     "312. J'ai fait un dîner gastronomique à 3 € pour mon crush": A312,
     "313. J'ai créé le syndicat des grasses matinées": A313,
+    "314. J'ai demandé à mes IA de me réveiller par tous les moyens": A314,
+    "315. J'ai mis une amende de 5 € pour chaque bruit dans ma chambre": A315,
+    "316. J'ai voulu vivre une journée sans mon IA": A316,
+    "317. Quelqu'un mange mes chips la nuit": A317,
+    "318. J'ai organisé l'élection du coloc du mois": A318,
+    "319. J'ai prêté ma chambre à la start-up de Codex": A319,
+    "320. J'ai fait un calendrier de l'Avent avec 24 kebabs": A320,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
