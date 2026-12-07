@@ -287,3 +287,12 @@ Contradiction signalée : il avait refusé les GTA 181 à 190 (18/11) et le Blac
 L'auteur demande des épisodes « toujours plus créatifs, originaux », avec de l'humour et du sarcasme. Il préfère qu'on les écrive directement plutôt que de proposer des idées avant (contraire de la règle du 18 novembre).
 
 Le même jour, il redemande des épisodes « originaux et très drôles » : on continue à écrire directement.
+
+## Pas si drôles (7 décembre 2026)
+
+L'auteur trouve les épisodes 307 à 313 « pas si drôles ». Leur défaut commun : Tobi annonce un projet, Nox le démonte réplique par réplique, puis une chute. C'est un face-à-face statique, toujours le même. Les favoris (62, 146) font autre chose, et c'est le modèle pour 314 à 320 :
+- une vraie situation qui dégénère avec le temps (heures, jours), et des personnages qui bougent ;
+- Claude, Codex et Gemini dans la scène, chacun avec sa façon d'être drôle ;
+- la règle ou la phrase de Tobi qui se retourne contre lui (« même si je supplie », « par tous les moyens », « fais comme chez toi ») ;
+- une révélation finale qu'on n'attendait pas (le grille-pain débranché, le somnambule, le vote de Tobi pour Nox) ;
+- moins de chutes avec la mère.

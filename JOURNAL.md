@@ -438,6 +438,7 @@ Avant le 4 novembre 2026 soir, plusieurs sujets ont pu être groupés dans un m�
 - 2 décembre 2026 : épisodes 293 à 299 (cours séchés, TobiGPT, faire rire Nox, Wi-Fi revendu, rentier avec 12 €, fiches vendues, les 4 types d'étudiants). Cadrage sans problème.
 - 2 décembre 2026 : épisodes 300 à 306, plus sarcastiques (sarcasme à 100 %, Tobi Plus, agence de rupture, record du monde, coach de vie, étude de marché, augmentation demandée à sa mère). Cadrage sans problème.
 - 2 décembre 2026 : épisodes 307 à 313 (sosie qui va en cours, semaine sans téléphone, CV de 14 pages, escape game dans la chambre, lit sur Airbnb, dîner gastronomique à 3 € pour Inès, syndicat des grasses matinées). 29 à 35 s, cadrage sans problème. Écarté : un budget de Noël, trop proche du 201.
+- 7 décembre 2026 : l'auteur trouve 307 à 313 « pas si drôles ». Épisodes 314 à 320 écrits sur le modèle des favoris 62 et 146 : réveil par tous les moyens, amende pour le bruit, journée sans Nox, chips mangées la nuit, élection du coloc du mois, start-up de Codex dans la chambre, calendrier de l'Avent en kebabs. 31 à 43 s. Cadrage corrigé sur 314 et 315 (Tobi se relève après chaque chute).
 
 ## À faire
 
