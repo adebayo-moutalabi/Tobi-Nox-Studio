@@ -296,3 +296,13 @@ L'auteur trouve les épisodes 307 à 313 « pas si drôles ». Leur défaut comm
 - la règle ou la phrase de Tobi qui se retourne contre lui (« même si je supplie », « par tous les moyens », « fais comme chez toi ») ;
 - une révélation finale qu'on n'attendait pas (le grille-pain débranché, le somnambule, le vote de Tobi pour Nox) ;
 - moins de chutes avec la mère.
+
+## Consortium d'auteurs (9 décembre 2026)
+
+L'auteur veut des épisodes inspirés de ce qui se fait de mieux, conçus par un ensemble d'agents IA : Tobi qui arrive avec ses idées farfelues, les punchlines, les ratés. Méthode suivie pour 321 à 328 :
+- 4 auteurs, chacun d'une école de comédie (sitcom américaine, sketch français, Shorts viraux, cartoon absurde) ;
+- 16 scripts ;
+- 2 jurys (un script doctor et un panel d'étudiants) ;
+- on garde les épisodes que les deux jurys placent le plus haut, avec les corrections du script doctor.
+
+Les scripts et les avis sont dans `lancement/consortium-2026-12-09/`, hors GitHub.
