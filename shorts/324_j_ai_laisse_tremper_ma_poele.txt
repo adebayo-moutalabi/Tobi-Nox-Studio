@@ -1,0 +1,45 @@
+# J'AI LAISSÉ TREMPER MA POÊLE
+# Pitch : Tobi laisse tremper sa poêle, parce que « ça se lave tout seul ». Trois semaines plus tard, elle vaut dix mille euros. Et elle tient sa promesse.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Sa poêle trempe depuis 21 jours
+COMPTEUR Poêle qui trempe : jour 1
+PLAN gros TOBI
+TOBI dit (fier) Nox, la poêle, je la laisse tremper. Ça se lave tout seul. Personne n'y touche.
+PLAN gros NOX
+NOX dit (constat) Comme la casserole de la rentrée. Elle a eu des petits.
+TEMPS Trois semaines plus tard | Poêle qui trempe | Jour 21
+PLAN gros GEMINI
+GEMINI dit (excite) Quatorze espèces vivantes dans ta poêle ! Une nouvelle ce matin !
+PLAN gros CLAUDE
+CLAUDE dit (calme) Tobi. L'une d'elles t'a regardé.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Normal. Elle trempe. Ça travaille.
+PLAN gros CODEX
+CODEX dit (fier) Ça travaille, oui. J'ai vendu l'eau. Kombucha artisanal, huit euros le verre.
+INSERT Kombucha de Tobi | 248 € | 31 verres vendus
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (excite) Deux cent quarante-huit euros ! Ma vaisselle sale est rentable !
+BRUIT ding
+PC Mail du labo de biologie | Votre kombucha contient un antibiotique inconnu | Offre : 10 000 € pour la poêle
+PLAN gros TOBI
+TOBI dit (illumine) Dix mille euros ! Nox, sors-la de l'eau !
+PLAN gros NOX
+NOX dit (calme) Plus besoin. Il n'y a plus d'eau.
+PLAN gros TOBI
+TOBI dit (panique) Comment ça ?
+PLAN gros NOX
+NOX dit (constat) Les bactéries ont bu l'eau, mangé la graisse, puis elles se sont mangées entre elles.
+PLAN gros TOBI
+TOBI dit (gene) Et il reste quoi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Une poêle propre. Valeur : zéro. Tu avais raison, elle s'est lavée toute seule.
+ATTENDRE 0.4

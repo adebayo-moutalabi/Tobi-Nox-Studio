@@ -319,6 +319,14 @@ import A317 from '../shorts/317_quelqu_un_mange_mes_chips_la_nuit.txt';
 import A318 from '../shorts/318_j_ai_organise_l_election_du_coloc_du_mois.txt';
 import A319 from '../shorts/319_j_ai_prete_ma_chambre_a_la_start_up_de_codex.txt';
 import A320 from '../shorts/320_j_ai_fait_un_calendrier_de_l_avent_avec_24_kebabs.txt';
+import A321 from '../shorts/321_j_ai_regarde_tout_mon_semestre_en_vitesse_x16.txt';
+import A322 from '../shorts/322_j_ai_mange_gratuit_a_tous_les_pots_de_la_fac.txt';
+import A323 from '../shorts/323_j_ai_tout_paye_en_4_fois.txt';
+import A324 from '../shorts/324_j_ai_laisse_tremper_ma_poele.txt';
+import A325 from '../shorts/325_j_ai_arrete_de_laver_mon_sweat_porte_bonheur.txt';
+import A326 from '../shorts/326_j_ai_decide_de_ranger_quand_ma_chaise_serait_pleine.txt';
+import A327 from '../shorts/327_j_ai_attendu_3_heures_pour_repondre_a_mon_crush.txt';
+import A328 from '../shorts/328_j_ai_calcule_la_note_minimum_pour_valider_mon_annee.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -546,6 +554,14 @@ startViewer({
     "318. J'ai organisé l'élection du coloc du mois": A318,
     "319. J'ai prêté ma chambre à la start-up de Codex": A319,
     "320. J'ai fait un calendrier de l'Avent avec 24 kebabs": A320,
+    "321. J'ai regardé tout mon semestre en vitesse x16": A321,
+    "322. J'ai mangé gratuit à tous les pots de la fac": A322,
+    "323. J'ai tout payé en 4 fois": A323,
+    "324. J'ai laissé tremper ma poêle": A324,
+    "325. J'ai arrêté de laver mon sweat porte-bonheur": A325,
+    "326. J'ai décidé de ranger quand ma chaise serait pleine": A326,
+    "327. J'ai attendu 3 heures pour répondre à mon crush": A327,
+    "328. J'ai calculé la note minimum pour valider mon année": A328,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

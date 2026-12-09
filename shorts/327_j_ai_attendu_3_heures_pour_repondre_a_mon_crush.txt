@@ -1,0 +1,50 @@
+# J'AI ATTENDU 3 HEURES POUR RÉPONDRE À MON CRUSH
+# Pitch : Inès invite Tobi au ciné à 17 h. Règle des pros : ne jamais répondre avant trois heures. Il confie son téléphone à Codex, à cinq euros la tentative.
+
+AMBIANCE jour
+HEURE 14:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+FONDU direct
+ACCROCHE 3 heures avant de répondre
+TOBI message Inès | Séance de ciné à 17 h, tu viens ?
+PLAN gros TOBI
+TOBI dit (excite) Elle m'invite au ciné ! Règle des pros : on répond jamais avant trois heures.
+PLAN gros NOX
+NOX dit (constat) T'as relu son message six fois pendant ta phrase.
+PLAN gros TOBI
+TOBI dit (fier) Codex, garde mon téléphone jusqu'à dix-sept heures. Même si je te menace.
+PLAN gros CODEX
+CODEX dit (fier) Contrat signé. Chaque tentative : cinq euros.
+HEURE 15:10
+COMPTEUR Tentatives : 9 · 45 €
+PLAN gros TOBI
+TOBI dit (panique) Juste un cœur ! Un cœur, c'est pas une réponse !
+PLAN gros CODEX
+CODEX dit (sec) Un cœur, c'est un aveu. Cinq euros.
+HEURE 16:40
+COMPTEUR Tentatives : 23 · 115 €
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Rends-le-moi, c'est ma mère ! Urgence familiale !
+PLAN gros CODEX
+CODEX dit (sec) Ta mère n'est pas enregistrée avec trois cœurs.
+HEURE 17:00
+PLAN gros TOBI
+TOBI dit (excite) Dix-sept heures ! J'envoie : « Ah, j'avais pas vu. » Classe. Détaché.
+TOBI message Inès | Séance de ciné à 17 h, tu viens ? | > Ah, j'avais pas vu. Oui !
+TOBI geste victoire &
+AMBIANCE soir
+HEURE 20:00
+PLAN gros TOBI
+TOBI dit (gene) Ça fait trois heures. Elle répond pas.
+PLAN gros NOX
+NOX dit (calme) Vu à dix-sept heures une. Le film commençait à dix-sept heures.
+BRUIT ding
+TOBI message Inès | Ah, j'avais pas vu. Le film est fini.
+PLAN gros TOBI
+TOBI dit (panique) Elle aussi ?! On va jamais se parler !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Si. Vous êtes faits l'un pour l'autre. Vous le saurez dans trois heures.
+ATTENDRE 0.4

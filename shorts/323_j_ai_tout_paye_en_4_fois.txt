@@ -1,0 +1,42 @@
+# J'AI TOUT PAYÉ EN 4 FOIS
+# Pitch : Tobi découvre le paiement en quatre fois et ne paie plus rien en une fois : tacos, baskets, trottinette. Un mois plus tard, les échéances tombent, alors il les paie, elles aussi, en quatre fois.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Un tacos en 4 fois
+PLAN gros TOBI
+TOBI dit (excite) Nox ! J'ai découvert la magie : le paiement en quatre fois !
+INSERT Tacos | 4 × 2,25 € | payé par Tobi
+PLAN gros NOX
+NOX dit (constat) Tu as payé un tacos en quatre fois. Tu l'as mangé en une.
+PLAN gros TOBI
+TOBI dit (fier) Le Tobi d'aujourd'hui mange. Le Tobi du futur paie. Lui, il est riche.
+PLAN gros NOX
+NOX dit (sec) J'ai vérifié. Il a ton compte en banque.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Alors baskets, trottinette, et un deuxième tacos !
+PLAN gros GEMINI
+GEMINI dit (excite) Onze achats en quatre fois ! Quarante-quatre échéances !
+COMPTEUR Achats en 4 fois : 11
+TEMPS Un mois plus tard | Prélevé ce mois | 316 €
+PLAN gros TOBI
+TOBI dit (panique) Nox ! Pourquoi on me prend trois cent seize euros ?
+PLAN gros NOX
+NOX dit (calme) C'est le Tobi du passé. Il t'envoie la facture.
+PLAN gros TOBI
+TOBI dit (colere) Ce mec est un escroc !
+PLAN gros NOX
+NOX dit (constat) C'est toi. Avec un mois de moins.
+BRUIT ding
+INSERT Offre spéciale | 4 × 79 € | payez vos échéances
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (illumine) Sauvé ! Je paie mes paiements en quatre fois !
+INSERT Dernière échéance | dans 22 ans | tacos inclus
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Le Tobi du futur aura quarante et un ans. Et il paiera encore ton deuxième tacos.
+ATTENDRE 0.4

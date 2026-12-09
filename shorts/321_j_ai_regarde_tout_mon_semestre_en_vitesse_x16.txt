@@ -1,0 +1,54 @@
+# J'AI REGARDÉ TOUT MON SEMESTRE EN VITESSE X16
+# Pitch : Partiel à huit heures, quarante-deux heures de cours en vidéo à rattraper. Tobi demande à Nox d'accélérer sans jamais ralentir, même s'il pleure.
+
+AMBIANCE soir
+HEURE 22:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Un semestre en une nuit
+INSERT Cours à rattraper | 42 h | partiel à 8 h
+COMPTEUR Vitesse : x2
+PLAN gros TOBI
+TOBI dit (fier) Partiel à huit heures. Nox, accélère jusqu'à ce que ça rentre.
+PLAN gros NOX
+NOX dit (constat) En vitesse deux, tu finis demain midi. Pile quatre heures après le partiel.
+PLAN gros TOBI
+TOBI dit (excite) Alors plus vite. Et tu ne ralentis jamais, même si je pleure.
+HEURE 23:30
+COMPTEUR Vitesse : x4
+PLAN gros GEMINI
+GEMINI dit (excite) Trois cents mots par minute ! Ton prof a une voix de hamster !
+PLAN gros TOBI
+TOBI dit (illumine) Je comprends tout ! Plus vite !
+HEURE 01:15
+COMPTEUR Vitesse : x8
+PLAN gros TOBI
+TOBI dit (panique) Attends, il a dit « important » ! Ralentis !
+PLAN gros NOX
+NOX dit (calme) Règle : même si tu pleures. Tu pleures ?
+PLAN gros TOBI
+TOBI dit (triste) Un peu.
+PLAN gros NOX
+NOX dit (sec) Alors vitesse seize.
+COMPTEUR Vitesse : x16
+HEURE 02:00
+PLAN gros CLAUDE
+CLAUDE dit (calme) Depuis dix minutes, c'est un seul bip.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Un bip très dense. J'ai tout capté.
+BRUIT ding
+INSERT Semestre fini | 42 h | regardées en une nuit
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (fier) Fini ! Interroge-moi !
+PLAN gros NOX
+NOX dit (curieux) Facile : le nom du prof ?
+PLAN gros TOBI
+TOBI dit (gene) Aucune idée. Je retiens qu'une phrase. Il la disait tout le temps.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) « Ça, ça tombera pas au partiel. » Quarante et une fois.
+ATTENDRE 0.4

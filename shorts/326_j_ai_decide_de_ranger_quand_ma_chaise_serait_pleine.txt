@@ -1,0 +1,41 @@
+# J'AI DÉCIDÉ DE RANGER QUAND MA CHAISE SERAIT PLEINE
+# Pitch : Nouveau système de Tobi : tout vêtement porté une fois va sur la chaise, et il range le jour où elle est pleine. Douze jours plus tard, Inès veut le voir avec son sweat bleu.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE La chaise à vêtements
+PLAN gros TOBI
+TOBI dit (fier) Nox, nouveau système. Un vêtement porté une fois va sur la chaise. Je range quand elle est pleine.
+PLAN gros NOX
+NOX dit (constat) Félicitations. Ton placard vient de prendre sa retraite.
+PLAN gros GEMINI
+GEMINI dit (excite) Je mesure la pile tous les jours ! Mon premier record en hauteur !
+TEMPS Douze jours plus tard | Pile | 1,40 m
+PLAN gros TOBI
+TOBI dit (illumine) Un mètre quarante ! Et il reste de la place en haut.
+TOBI message Inès | Café dans 10 min ? Mets ton sweat bleu, il te va bien 😊
+PLAN gros TOBI
+TOBI dit (panique) Inès aime mon sweat bleu ! Il est où ?
+PLAN gros GEMINI
+GEMINI dit (content) Couche vingt-huit sur quarante-trois ! Sous le pyjama de la rentrée !
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Je tire d'un coup sec. Comme la nappe au restaurant.
+TOBI geste effondre
+PLAN gros NOX
+NOX dit (calme) La pile n'a pas bougé. Toi, si.
+TOBI geste releve
+PLAN gros TOBI
+TOBI dit (colere) Mais comment elle tient ? Elle est plus lourde que la chaise !
+PLAN gros CODEX
+CODEX dit (fier) Il n'y a plus de chaise. Je l'ai vendue le troisième jour. Douze euros.
+INSERT Chaise vendue | 12 € | le jour 3
+PLAN gros TOBI
+TOBI dit (surpris) Attends… alors la pile tient sur quoi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Sur rien. Elle tient toute seule. Et Codex vient de la vendre. À Inès.
+ATTENDRE 0.4

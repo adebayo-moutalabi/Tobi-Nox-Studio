@@ -1,0 +1,42 @@
+# J'AI MANGÉ GRATUIT À TOUS LES POTS DE LA FAC
+# Pitch : Pour ne plus payer ses repas, Tobi va à tous les pots de la fac, peu importe le sujet, et pose une question à la fin pour avoir l'air passionné. Deux semaines plus tard, le labo de géologie le trouve très passionné.
+
+AMBIANCE soir
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Il squatte tous les buffets
+COMPTEUR Repas payés : 0 €
+PLAN gros TOBI
+TOBI dit (fier) Nox, plan repas gratuit : tous les pots de la fac. Peu importe le sujet.
+PLAN gros NOX
+NOX dit (constat) Peu importe, oui. Hier, c'était la géologie des sols argileux.
+PLAN gros TOBI
+TOBI dit (fier) Et je pose une question à la fin. Comme ça, j'ai l'air passionné.
+PLAN gros NOX
+NOX dit (sec) Tu as demandé s'il restait des mini-quiches.
+TEMPS Deux semaines plus tard | Pots de la fac | 14
+PLAN gros GEMINI
+GEMINI dit (excite) Quatorze pots ! Trois cent douze petits fours ! Record de la fac !
+PLAN gros CODEX
+CODEX dit (fier) Restes revendus à l'étage. Un euro la quiche. Tu es traiteur.
+PLAN gros CLAUDE
+CLAUDE dit (calme) Au pot de départ du doyen, tu as pleuré plus que sa famille.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'était émouvant. Il y avait du saumon.
+BRUIT ding
+PC Mail du labo de géologie | Quatorze conférences, quatorze questions | Votre passion nous touche | Nous vous offrons une thèse
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (illumine) Une thèse ! Docteur Tobi ! C'est payé combien ?
+PLAN gros NOX
+NOX dit (constat) Zéro euro. Pendant cinq ans. Sur les sols argileux.
+PLAN gros TOBI
+TOBI dit (content) Mais à la fin, il y a un pot !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Oui. Le tien. Tu le paies. Et un inconnu demandera s'il reste des mini-quiches.
+ATTENDRE 0.4

@@ -1,0 +1,45 @@
+# J'AI CALCULÉ LA NOTE MINIMUM POUR VALIDER MON ANNÉE
+# Pitch : Tobi a calculé qu'il lui faut seulement 4/20 au dernier partiel. Un point de plus serait du gaspillage. Mais la note qu'il lui faut grimpe à chaque copie rendue.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Il vise juste 4/20
+COMPTEUR Il me faut : 4/20
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai calculé : pour valider l'année, il me faut quatre sur vingt au dernier partiel. Quatre !
+PLAN gros NOX
+NOX dit (constat) Si tu as la moyenne aux trois autres.
+PLAN gros TOBI
+TOBI dit (fier) Large. Moi, je vise le minimum. Un point de plus, c'est du gaspillage.
+BRUIT ding
+INSERT Partiel de stats | 6/20 | rendu au bout de 20 min
+COMPTEUR Il me faut : 11/20
+PLAN gros GEMINI
+GEMINI dit (excite) Six sur vingt ! Dont deux points pour avoir écrit ton nom !
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Onze au dernier ? Large.
+BRUIT ding
+INSERT Partiel de droit | 3/20 | « Hors sujet, mais bien écrit »
+COMPTEUR Il me faut : 17/20
+PLAN gros CLAUDE
+CLAUDE dit (calme) Bonne nouvelle : tu n'as gaspillé aucun point. Aucun.
+PLAN gros TOBI
+TOBI dit (resigne) Dix-sept ? … Large.
+TEMPS La veille du dernier partiel | Il me faut | 23/20
+PLAN gros TOBI
+TOBI dit (panique) Vingt-trois sur vingt ? C'est même pas possible !
+PLAN gros NOX
+NOX dit (sec) Vingt, c'est pour Dieu. Toi, il te faut trois points de plus que Dieu.
+PLAN gros GEMINI
+GEMINI dit (excite) Record ! Personne n'a jamais eu besoin de plus de vingt !
+PLAN gros TOBI
+TOBI dit (illumine) Attends ! Le rattrapage ! Il me faudra combien ?
+COMPTEUR Il me faut : 4/20
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Quatre. Si tu as la moyenne aux trois autres. Large, non ?
+ATTENDRE 0.4

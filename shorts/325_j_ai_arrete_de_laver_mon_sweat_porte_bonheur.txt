@@ -1,0 +1,46 @@
+# J'AI ARRÊTÉ DE LAVER MON SWEAT PORTE-BONHEUR
+# Pitch : Tobi a eu 14 au partiel avec un sweat, alors il ne le lave plus tant que ça marche. Ça marche. Beaucoup trop.
+
+AMBIANCE jour
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Un sweat jamais lavé
+INSERT Partiel 1 | 14/20 | avec le sweat
+PLAN gros TOBI
+TOBI dit (excite) Quatorze ! Avec ce sweat ! Nouvelle règle : je le lave plus tant que ça marche.
+PLAN gros NOX
+NOX dit (constat) T'avais pas pris de douche non plus. On garde aussi ?
+PLAN gros TOBI
+TOBI dit (fier) On change pas une équipe qui gagne.
+PLAN gros GEMINI
+GEMINI dit (excite) Je lance le compteur ! Record de l'étage sans lavage : onze jours !
+TEMPS Neuf jours plus tard | Sans lavage | 9 jours
+INSERT Partiel 2 | 16/20 | avec le sweat
+PLAN gros TOBI
+TOBI dit (illumine) Seize ! Le sweat est magique !
+PLAN gros CLAUDE
+CLAUDE dit (calme) On t'a placé seul. Au fond. Fenêtre ouverte.
+COMPTEUR Sans lavage : 18 jours
+PLAN gros GEMINI
+GEMINI dit (excite) Dix-huit jours ! Record de l'étage pulvérisé !
+INSERT Partiel 3 | 18/20 | avec le sweat
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (excite) Dix-huit ! Je suis un génie !
+PLAN gros NOX
+NOX dit (constat) Toute la promo a eu dix-huit.
+PLAN gros TOBI
+TOBI dit (surpris) Comment ?
+PLAN gros NOX
+NOX dit (calme) Le surveillant a tenu quatre minutes. Après, il a surveillé du couloir.
+BRUIT ding
+INSERT Cagnotte de la promo | 312 € | « pour Tobi »
+PLAN gros TOBI
+TOBI dit (content) Trois cent douze euros ! Ils me remercient !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Non. Ils louent ton sweat pour les prochains partiels. Sans toi dedans.
+ATTENDRE 0.4
