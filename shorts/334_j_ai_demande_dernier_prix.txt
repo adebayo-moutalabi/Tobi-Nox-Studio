@@ -1,0 +1,38 @@
+# J'AI DEMANDÉ « DERNIER PRIX ? »
+# Pitch : Tobi vend son manteau 40 €, un acheteur lui en propose 4 : scandale. Une heure plus tard, il fait exactement pareil pour une console.
+
+AMBIANCE soir
+HEURE 19:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE 4 € pour un manteau à 40 €
+PLAN gros TOBI
+TOBI dit (colere) Nox ! Je vends mon manteau quarante euros. Un mec m'en propose quatre !
+PLAN gros NOX
+NOX dit (constat) Avec un message : « Dernier prix ? Je suis étudiant. »
+PLAN gros TOBI
+TOBI dit (colere) Moi aussi, je suis étudiant ! Aucun respect, ces gens.
+PLAN gros NOX
+NOX dit (curieux) Tu lui réponds quoi ?
+PLAN gros TOBI
+TOBI dit (fier) « Prix ferme. Merci de respecter le travail des vendeurs. »
+HEURE 20:10
+TOBI dit (excite) Nox ! Une console à cent vingt euros ! Propose douze.
+PLAN gros NOX
+NOX dit (sec) Avec quel message ?
+PLAN gros TOBI
+TOBI dit (fier) « Dernier prix ? Je suis étudiant. »
+PLAN gros NOX
+NOX dit (calme) Tu es sûr ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est pas pareil. Moi, je négocie. Lui, il m'insultait.
+BRUIT ding
+PLAN gros NOX
+NOX dit (constat) Le vendeur répond.
+PLAN gros TOBI
+TOBI dit (content) Il accepte ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Il écrit : « Prix ferme. Merci de respecter le travail des vendeurs. » C'est ton acheteur à quatre euros.
+ATTENDRE 0.4

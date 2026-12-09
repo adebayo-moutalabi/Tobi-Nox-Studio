@@ -1,0 +1,37 @@
+# J'AI FAIT SEMBLANT D'AVOIR VU LEUR SÉRIE
+# Pitch : Les amis d'Inès ne parlent que d'une série que Tobi n'a jamais vue. Il demande à Nox de lui résumer six saisons en deux minutes.
+
+AMBIANCE soir
+HEURE 19:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Six saisons en deux minutes
+PLAN gros TOBI
+TOBI dit (panique) Nox, ce soir, les amis d'Inès ne parlent que d'une série. Résume-moi tout. Deux minutes.
+PLAN gros NOX
+NOX dit (calme) Saison un : un homme ment à tout le monde.
+PLAN gros TOBI
+TOBI dit (fier) Facile. Je connais.
+PLAN gros NOX
+NOX dit (calme) Saisons deux à cinq : il ment de plus en plus.
+PLAN gros TOBI
+TOBI dit (curieux) Et la six ?
+PLAN gros NOX
+NOX dit (sec) Tout le monde le découvre. Il finit seul.
+PLAN gros TOBI
+TOBI dit (gene) Ça me parle un peu trop, ton histoire.
+HEURE 23:40
+TOBI dit (fier) Nox ! Énorme succès ! J'ai raconté la fin de la saison six. Ils étaient sous le choc !
+PLAN gros NOX
+NOX dit (curieux) Sous le choc ?
+PLAN gros TOBI
+TOBI dit (fier) Plus personne n'a parlé. Pendant dix minutes.
+PLAN gros NOX
+NOX dit (constat) Petit détail. La série n'a que cinq saisons.
+PLAN gros TOBI
+TOBI dit (surpris) Mais la six ? Le mec qui ment, qui se fait griller, qui finit seul ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ça, ce n'était pas la série. C'était le résumé de ta soirée.
+ATTENDRE 0.4

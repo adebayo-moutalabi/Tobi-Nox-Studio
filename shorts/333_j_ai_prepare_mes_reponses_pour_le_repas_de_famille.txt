@@ -1,0 +1,41 @@
+# J'AI PRÉPARÉ MES RÉPONSES POUR LE REPAS DE FAMILLE
+# Pitch : Avant le repas de famille, Tobi répète ses réponses avec Nox pour ne plus être comparé à son cousin Mehdi, celui qui a monté sa boîte.
+
+AMBIANCE jour
+HEURE 11:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Répétition avant le repas de famille
+INSERT Repas de famille | 12 h 30 | dans 1 h 30
+PLAN gros TOBI
+TOBI dit (panique) Nox, repas de famille. On répète mes réponses.
+PLAN gros NOX
+NOX dit (calme) Question un : « Alors, tu fais quoi dans la vie ? »
+PLAN gros TOBI
+TOBI dit (fier) Je suis entrepreneur.
+PLAN gros NOX
+NOX dit (constat) Tu as revendu une paire de baskets en ligne.
+PLAN gros TOBI
+TOBI dit (fier) Une entreprise de revente de chaussures. Sur internet.
+PLAN gros NOX
+NOX dit (calme) Question deux : « Et les amours ? »
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est compliqué. Elle est très demandée.
+TOBI message Inès | mdr
+PLAN gros NOX
+NOX dit (sec) Inès t'a répondu « mdr ». Il y a trois jours.
+PLAN gros TOBI
+TOBI dit (fier) « Mdr », c'est un sentiment.
+PLAN gros NOX
+NOX dit (constat) Question trois : « Ton cousin Mehdi, lui, il a monté sa boîte. »
+PLAN gros TOBI
+TOBI dit (colere) Mehdi ! Toujours Mehdi ! Il fait quoi, au juste ?
+PLAN gros NOX
+NOX dit (constat) Une boutique de revente en ligne.
+PLAN gros TOBI
+TOBI dit (content) Pareil que moi ! Égalité !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Pas tout à fait. C'est lui qui a acheté tes baskets. Il les a revendues le double.
+ATTENDRE 0.4

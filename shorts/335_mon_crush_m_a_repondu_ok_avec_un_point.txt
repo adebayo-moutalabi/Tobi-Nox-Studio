@@ -1,0 +1,39 @@
+# MON CRUSH M'A RÉPONDU « OK. » AVEC UN POINT
+# Pitch : Inès répond « ok. » avec un point à quatre paragraphes de Tobi. Il ouvre une cellule de crise avec ses trois IA.
+
+AMBIANCE soir
+HEURE 21:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE « ok. » avec un point
+TOBI message Inès | ok.
+PLAN gros TOBI
+TOBI dit (panique) Elle a mis un point. « Ok » avec un point. Cellule de crise !
+PLAN gros GEMINI
+GEMINI dit (excite) Un point final ! Il termine une phrase. Ou une relation.
+PLAN gros CLAUDE
+CLAUDE dit (calme) Un point peut être neutre. Qu'est-ce que tu lui avais écrit ?
+PLAN gros TOBI
+TOBI dit (gene) Un message normal.
+PLAN gros NOX
+NOX dit (constat) Quatre paragraphes. Et à la fin : « Tu veux qu'on se voie, oui ou non ? »
+PLAN gros TOBI
+TOBI dit (panique) On répond quoi à « ok. » ?
+PLAN gros NOX
+NOX dit (calme) Rien. Tu attends.
+PLAN gros CODEX
+CODEX dit (fier) Trop tard. J'ai répondu « ok.. ». Deux points. Elle ne prend pas l'ascendant.
+PLAN gros TOBI
+TOBI dit (surpris) Tu as fait QUOI ?
+BRUIT ding
+TOBI message Inès | pourquoi deux points ?? t'es fâché ??
+PLAN gros TOBI
+TOBI dit (gene) Elle met deux points d'interrogation. C'est grave ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Non. Elle vient juste d'ouvrir sa cellule de crise. Elles sont cinq. Et elles ont un tableau.
+ATTENDRE 0.4

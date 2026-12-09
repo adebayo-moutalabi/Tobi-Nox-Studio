@@ -1,0 +1,35 @@
+# CE QUE 5 PIZZAS M'ONT APPRIS SUR LE LEADERSHIP
+# Pitch : Tobi veut un post LinkedIn sur le leadership. Sa seule expérience : une commande de pizzas à cinq, qui s'est faite sans lui.
+
+AMBIANCE jour
+HEURE 11:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Un post LinkedIn sur une commande de pizzas
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'écris un post LinkedIn. « Ce que cinq pizzas m'ont appris sur le leadership. »
+PLAN gros NOX
+NOX dit (curieux) Qu'est-ce qui s'est passé avec ces pizzas ?
+PLAN gros TOBI
+TOBI dit (fier) Hier, on était cinq. J'ai pris les choses en main : j'ai demandé qui voulait quoi.
+PLAN gros NOX
+NOX dit (calme) Et ensuite ?
+PLAN gros TOBI
+TOBI dit (gene) Ils ont commandé sans moi.
+PLAN gros NOX
+NOX dit (sec) Ah.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Mets quand même « leadership » et « coordination d'équipe ».
+PLAN gros NOX
+NOX dit (calme) Je propose : « J'ai lancé une consultation collective, perdu le contrôle du processus de décision et fini sans pizza. »
+PLAN gros TOBI
+TOBI dit (colere) C'était un problème de communication !
+PLAN gros NOX
+NOX dit (curieux) J'ajoute « gestion de crise » ?
+PLAN gros TOBI
+TOBI dit (curieux) Pourquoi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Parce que tu as perdu une élection. Face à une quatre fromages.
+ATTENDRE 0.4

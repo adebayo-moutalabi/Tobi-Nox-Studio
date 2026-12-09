@@ -327,6 +327,14 @@ import A325 from '../shorts/325_j_ai_arrete_de_laver_mon_sweat_porte_bonheur.txt
 import A326 from '../shorts/326_j_ai_decide_de_ranger_quand_ma_chaise_serait_pleine.txt';
 import A327 from '../shorts/327_j_ai_attendu_3_heures_pour_repondre_a_mon_crush.txt';
 import A328 from '../shorts/328_j_ai_calcule_la_note_minimum_pour_valider_mon_annee.txt';
+import A329 from '../shorts/329_j_ai_resiste_a_3_commandes_pour_economiser.txt';
+import A330 from '../shorts/330_j_ai_prevenu_que_j_arrivais_dans_5_minutes.txt';
+import A331 from '../shorts/331_j_ai_annonce_ma_pause_des_reseaux.txt';
+import A332 from '../shorts/332_ce_que_5_pizzas_m_ont_appris_sur_le_leadership.txt';
+import A333 from '../shorts/333_j_ai_prepare_mes_reponses_pour_le_repas_de_famille.txt';
+import A334 from '../shorts/334_j_ai_demande_dernier_prix.txt';
+import A335 from '../shorts/335_mon_crush_m_a_repondu_ok_avec_un_point.txt';
+import A336 from '../shorts/336_j_ai_fait_semblant_d_avoir_vu_leur_serie.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -562,6 +570,14 @@ startViewer({
     "326. J'ai décidé de ranger quand ma chaise serait pleine": A326,
     "327. J'ai attendu 3 heures pour répondre à mon crush": A327,
     "328. J'ai calculé la note minimum pour valider mon année": A328,
+    "329. J'ai résisté à 3 commandes pour économiser": A329,
+    "330. J'ai prévenu que j'arrivais dans 5 minutes": A330,
+    "331. J'ai annoncé ma pause des réseaux": A331,
+    "332. Ce que 5 pizzas m'ont appris sur le leadership": A332,
+    "333. J'ai préparé mes réponses pour le repas de famille": A333,
+    "334. J'ai demandé « dernier prix ? »": A334,
+    "335. Mon crush m'a répondu « ok. » avec un point": A335,
+    "336. J'ai fait semblant d'avoir vu leur série": A336,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

@@ -1,0 +1,40 @@
+# J'AI RÉSISTÉ À 3 COMMANDES POUR ÉCONOMISER
+# Pitch : Tobi met dix euros de côté chaque fois qu'il résiste à une commande de repas. Trois victoires plus tard, il fête ses économies.
+
+AMBIANCE soir
+HEURE 19:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Chaque commande refusée rapporte 10 €
+COMPTEUR Économies : 0 €
+PLAN gros TOBI
+TOBI dit (fier) Nox, nouvelle règle. Chaque commande que je refuse, je mets dix euros de côté.
+PLAN gros NOX
+NOX dit (curieux) Et tu en as refusé combien ?
+PLAN gros TOBI
+TOBI dit (fier) Une. Là, maintenant. Regarde-moi fermer l'appli.
+COMPTEUR Économies : 10 €
+HEURE 20:15
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Deuxième refus. Et c'était dur, il y avait une promo.
+COMPTEUR Économies : 20 €
+HEURE 21:30
+PLAN gros TOBI
+TOBI dit (fier) Troisième ! Je suis une machine.
+COMPTEUR Économies : 30 €
+PLAN gros NOX
+NOX dit (calme) Trente euros en une soirée. Je suis impressionné.
+PLAN gros TOBI
+TOBI dit (content) Moi aussi. Alors je me fais plaisir. Je l'ai mérité.
+BRUIT ding
+INSERT Commande validée | 30 € | menu XL, livraison 21 h 50
+COMPTEUR Économies : 0 €
+PLAN gros NOX
+NOX dit (constat) Tu as refusé trois repas pour t'en payer un seul.
+PLAN gros TOBI
+TOBI dit (fier) Exactement. La discipline.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ce n'est pas de l'épargne, Tobi. C'est un régime.
+ATTENDRE 0.4

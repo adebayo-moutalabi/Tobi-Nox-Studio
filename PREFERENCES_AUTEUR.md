@@ -306,3 +306,23 @@ L'auteur veut des épisodes inspirés de ce qui se fait de mieux, conçus par un
 - on garde les épisodes que les deux jurys placent le plus haut, avec les corrections du script doctor.
 
 Les scripts et les avis sont dans `lancement/consortium-2026-12-09/`, hors GitHub.
+
+## Humour réel (9 décembre 2026)
+
+L'auteur a partagé des exemples de scripts et ses réponses à un questionnaire sur son humour. Règles qui en sortent :
+- **Sujets de la vie réelle,** qui font réagir tout de suite : hypocrisie, amour et messages mal compris, réseaux sociaux, argent, travail, famille, tendances (seconde main, IA, challenges), petites humiliations.
+- **Chaque épisode contient une observation drôle sur les comportements humains,** pour que quelqu'un qui ne connaît pas l'IA rie quand même. Pas de simples conversations sur l'IA.
+- **Ce qui le fait rire :** l'absurde, le sarcasme et les punchlines cinglantes, les situations gênantes, les parodies, les jeux de mots et doubles sens, les contradictions et la mauvaise foi.
+- **Ce qui ne le fait pas rire :** l'humour noir, les gags visuels et les réactions exagérées, les blagues forcées, les chutes prévisibles.
+- **Trois types de vidéos :** le débat (deux positions défendables, pour les commentaires), le miroir (le spectateur se reconnaît, pour les partages), la surprise (chute inattendue mais logique après coup, pour la rétention).
+- **Durée visée :** 30 à 35 s.
+- **But :** quelqu'un tombe sur une vidéo sans connaître la chaîne, rit, l'envoie à un ami, commente, et en regarde cinq autres. Mieux vaut quelques mécaniques très efficaces que beaucoup de scripts moyens.
+- Ses références précises sont gardées en privé dans `lancement/`, hors GitHub.
+
+Points signalés :
+- Les trois exemples reprennent des sujets déjà faits : CV (111, 309), plan pour devenir riche (130, publié ; 25 et 67), l'IA qui passe l'entretien à sa place (273 ; 51, 140). Seule la mécanique de l'exemple « pizzas » a été reprise, sous forme de post LinkedIn (332).
+- L'exemple A met la question à l'écran à la fin ; l'audit du 22 novembre a choisi la question en commentaire épinglé. On garde le commentaire épinglé.
+- L'exemple C fait dire à Nox « Je préfère être transparent » : c'est la formule « Je préfère être honnête » refusée pour Claude. Évitée.
+- « Pas de simples conversations sur l'IA » : Claude, Codex et Gemini restent possibles, mais au service d'une situation humaine.
+- Famille : la mère reste rare dans les chutes (règle du 7 décembre).
+- Rythme du dialogue : pas de réponse. On fait un mélange : une vraie conversation qui dérape, avec des réparties rapides.

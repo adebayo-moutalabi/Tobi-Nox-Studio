@@ -1,0 +1,38 @@
+# J'AI PRÉVENU QUE J'ARRIVAIS DANS 5 MINUTES
+# Pitch : Anniversaire de Léo à 20 h. Tobi, encore en caleçon, écrit qu'il arrive dans cinq minutes : pour lui, prévenir, c'est déjà être à l'heure.
+
+AMBIANCE soir
+HEURE 19:40
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE « J'arrive dans 5 minutes »
+INSERT Anniversaire de Léo | 20 h | au restaurant, à 40 minutes
+PLAN gros TOBI
+TOBI dit (fier) Nox, écris au groupe : « J'arrive dans cinq minutes. »
+PLAN gros NOX
+NOX dit (constat) Tu es en caleçon. Et le restaurant est à quarante minutes.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) « J'arrive », c'est une intention. Pas une position GPS.
+HEURE 20:10
+TOBI dit (fier) Maintenant, mets : « Je suis en bas. »
+PLAN gros NOX
+NOX dit (sec) En bas de ton lit, oui.
+PLAN gros TOBI
+TOBI dit (calme) De toute façon, tout le monde sait que cinq minutes, ça veut dire quinze.
+PLAN gros NOX
+NOX dit (curieux) Alors pourquoi tu n'écris pas quinze ?
+PLAN gros TOBI
+TOBI dit (surpris) Ils vont croire que c'est quarante-cinq !
+BRUIT ding
+PLAN gros NOX
+NOX dit (constat) Léo répond.
+PLAN gros TOBI
+TOBI dit (content) Il dit quoi ? Pas de souci ?
+INSERT Léo | 1 message | « Tobi... c'était hier. »
+PLAN gros TOBI
+TOBI dit (gene) Bon. Mais j'avais prévenu.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Oui. Tu n'es pas en retard de trente minutes. Tu es en avance de trois cent soixante-quatre jours.
+ATTENDRE 0.4

@@ -1,0 +1,37 @@
+# J'AI ANNONCÉ MA PAUSE DES RÉSEAUX
+# Pitch : Tobi annonce une pause d'un mois des réseaux sociaux. Une heure plus tard, il a posté quatre fois pour le dire.
+
+AMBIANCE jour
+HEURE 14:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Une pause des réseaux, en direct
+PLAN gros TOBI
+TOBI dit (fier) Nox, c'est décidé. Je fais une pause des réseaux. Un mois.
+PLAN gros NOX
+NOX dit (calme) Très bien. Tu poses ton téléphone ?
+PLAN gros TOBI
+TOBI dit (fier) Après. D'abord, je préviens tout le monde.
+INSERT Story de Tobi | 14 h 02 | « Je fais une pause. Prenez soin de vous. »
+HEURE 14:20
+PLAN gros TOBI
+TOBI dit (curieux) Combien de personnes l'ont vue ?
+PLAN gros NOX
+NOX dit (constat) Onze. Dont ta mère, deux fois.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Personne ne réagit ? Je remets une story. Plus triste.
+HEURE 15:00
+COMPTEUR Stories sur ta pause : 4
+PLAN gros NOX
+NOX dit (sec) Tu as quitté les réseaux il y a une heure. Depuis, tu as posté quatre fois pour dire que tu les avais quittés.
+PLAN gros TOBI
+TOBI dit (gene) C'est pour que personne ne s'inquiète.
+PLAN gros NOX
+NOX dit (calme) Rassure-toi. Personne ne s'inquiète.
+PLAN gros TOBI
+TOBI dit (surpris) Comment ça, personne ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ton compte n'a perdu aucun abonné. Personne n'avait remarqué que tu étais là.
+ATTENDRE 0.4
