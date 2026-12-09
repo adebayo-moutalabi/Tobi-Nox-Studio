@@ -387,6 +387,10 @@ h1 { font-size: clamp(30px, 2.7vw, 42px); }
             <input type="password" id="wrKey" placeholder="Clé API Claude (facultative)" autocomplete="off" spellcheck="false" aria-label="Clé API de l'IA">
             <p class="sub">Elle permet d'analyser tes brouillons ici. Sans clé, le Studio copie la consigne pour l'IA de ton choix.</p>
           </div></details>
+          <details><summary>Sauvegarde</summary><div>
+            <div class="pubTools"><button type="button" class="file" id="saveAll">Sauvegarder tout</button><label class="file">Restaurer<input type="file" id="restoreAll" accept="application/json"></label></div>
+            <p class="sub" id="saveNow" aria-live="polite">Favoris, suivi des publications, épisodes modifiés, réglages et voix déjà générées, dans un seul fichier. À faire avant de changer d'adresse ou d'appareil. Les clés API et les gestes n'y sont pas.</p>
+          </div></details>
         </div>
       </div>
       <div id="ep" hidden>

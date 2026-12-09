@@ -17,6 +17,7 @@ import { createLook } from './look.js';
 import { playSfx } from './sound.js';
 import { gestures } from './mocap.js';
 import { unlockGestures, syncGestures, forgetGestures } from './gestes-prives.js';
+import { mountSauvegarde } from './sauvegarde.js';
 
 const TAU_ALARM = Math.PI * 4; // deux éclats par seconde
 const readTime = (s, max) => Math.min(max, 1.2 + 0.18 * (s.match(/\S+/g) || []).length); // temps de lecture d'un écran
@@ -996,6 +997,7 @@ export function mountStory(v, stories) {
     try { await unlockGestures(el('gestesPass').value); location.reload(); } catch (err) { el('gestesPass').value = ''; ui.line(`Gestes non ouverts : ${err.message}`); }
   });
   el('gestesOff').addEventListener('click', () => { forgetGestures(); location.reload(); });
+  mountSauvegarde({ el, save, say: (t) => { el('saveNow').textContent = t; } });
   if (!gestures.bundled) syncGestures().then((changed) => { if (changed) location.reload(); }).catch(() => {}); // hors ligne : on garde la copie de l'appareil
   let musicFile = null, warned = false;
   el('storyMusicFile').addEventListener('change', async (e) => {

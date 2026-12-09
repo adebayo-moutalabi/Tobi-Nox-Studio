@@ -107,6 +107,10 @@ Les gestes les plus humains de Tobi viennent de Mixamo. La FAQ d'Adobe autorise 
 
 Le mot de passe n'est ni enregistré ni envoyé. La clé qui en découle reste dans le navigateur déverrouillé (`src/gestes-prives.js`). **Retirer mes gestes de cet appareil** efface cette clé et la copie.
 
+### Sauvegarde complète
+
+Le navigateur range les données du Studio par adresse de site. Si l'adresse change (comme le passage de github.io à adebayomoutalabi.fr le 9 décembre 2026), le Studio repart vide. **Réglages → Sauvegarde → Sauvegarder tout** met dans un seul fichier les favoris, le suivi des publications, les épisodes modifiés, les réglages, les choix de voix et les répliques ElevenLabs déjà générées (`src/sauvegarde.js`). **Restaurer** ajoute ce fichier sans rien effacer. Les clés API et les gestes privés n'y vont jamais.
+
 **Pour mettre à jour les gestes :**
 
 1. Recréer `src/mocap-mixamo.json`.
