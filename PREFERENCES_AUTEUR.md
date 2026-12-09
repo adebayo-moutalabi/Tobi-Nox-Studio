@@ -326,3 +326,5 @@ Points signalés :
 - « Pas de simples conversations sur l'IA » : Claude, Codex et Gemini restent possibles, mais au service d'une situation humaine.
 - Famille : la mère reste rare dans les chutes (règle du 7 décembre).
 - Rythme du dialogue : pas de réponse. On fait un mélange : une vraie conversation qui dérape, avec des réparties rapides.
+
+Le même jour, il demande d'autres épisodes en laissant le choix libre, « sans te fier à ce que tu sais déjà » : sujets neufs du quotidien (337 à 344), en gardant les règles fixes (confidentialité, personnages, durée).
