@@ -1,0 +1,37 @@
+# JE SUIS ALLÉ FAIRE LES COURSES LE VENTRE VIDE
+# Pitch : Tobi part acheter les basiques sans avoir mangé : pâtes, riz, lait. Nox lit le ticket de caisse.
+
+AMBIANCE jour
+HEURE 12:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Les courses, le ventre vide
+PLAN gros TOBI
+TOBI dit (fier) Nox, je vais faire les courses. Juste les basiques. Pâtes, riz, lait.
+PLAN gros NOX
+NOX dit (curieux) Tu as mangé ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Pas besoin. J'ai une liste. Je suis un professionnel.
+HEURE 13:10
+COMPTEUR Ticket : 47,80 €
+PLAN gros NOX
+NOX dit (constat) Je lis le ticket. Trois paquets de chips. Un poulet rôti entier.
+PLAN gros TOBI
+TOBI dit (fier) Des protéines.
+PLAN gros NOX
+NOX dit (sec) Mangé dans le bus. Ensuite : un gâteau d'anniversaire.
+PLAN gros TOBI
+TOBI dit (gene) Il était à moitié prix pour les anniversaires. Alors j'ai dit que c'était le mien.
+PLAN gros NOX
+NOX dit (calme) Et un livre : « Mieux manger, sans craquer ».
+PLAN gros TOBI
+TOBI dit (fier) Ça, c'est pour l'avenir.
+PLAN gros NOX
+NOX dit (curieux) Et les pâtes ? Le riz ? Le lait ?
+PLAN gros TOBI
+TOBI dit (surpris) Il y avait une liste ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) La caissière t'a reconnu. Elle a dit : « Encore ? C'est votre troisième anniversaire ce mois-ci. »
+ATTENDRE 0.4

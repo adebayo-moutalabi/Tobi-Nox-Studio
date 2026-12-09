@@ -1,0 +1,37 @@
+# J'AI COMPARÉ 4 CÂBLES À 6 € PENDANT 2 HEURES
+# Pitch : Pour un câble de chargeur à six euros, Tobi exige un comparatif complet de ses trois IA. Deux heures d'analyse.
+
+AMBIANCE soir
+HEURE 20:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+DIRECT CODEX apparait milieu
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Deux heures pour un câble à 6 €
+PLAN gros TOBI
+TOBI dit (fier) Il me faut un câble de chargeur. Six euros. On ne se trompe pas : comparatif complet.
+PLAN gros GEMINI
+GEMINI dit (excite) Quatre câbles, deux mille trois cents avis ! Le bleu a une étoile de plus !
+PLAN gros CLAUDE
+CLAUDE dit (calme) Le bleu a aussi cet avis : « Il a pris feu. Mais il est joli. »
+PLAN gros TOBI
+TOBI dit (curieux) Joli, c'est un plus.
+HEURE 22:00
+COMPTEUR Analyse : 2 h
+PLAN gros NOX
+NOX dit (constat) Deux heures pour six euros. Hier, tu as pris un abonnement à la salle à quarante euros par mois. En attendant le bus.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) La salle, c'est la santé. Un câble, c'est un engagement.
+PLAN gros CODEX
+CODEX dit (fier) J'ai tranché. J'ai acheté les quatre. On compare en vrai.
+BRUIT ding
+INSERT Colis livré | 4 câbles | 24 €
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (content) Enfin ! Lequel rentre le mieux ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Aucun. Ton téléphone a sept ans. Deux heures d'analyse, et personne n'a regardé la prise.
+ATTENDRE 0.4

@@ -1,0 +1,38 @@
+# J'AI RÉPONDU « VOUS AUSSI » AU SERVEUR
+# Pitch : À trois heures du matin, Tobi repense au serveur à qui il a répondu « vous aussi » après « bon appétit », il y a quatre ans. Il décide de réparer.
+
+AMBIANCE soir
+HEURE 03:12
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE « Bon appétit. » « Vous aussi. »
+PLAN gros TOBI
+TOBI dit (triste) Nox. Tu dors ?
+PLAN gros NOX
+NOX dit (calme) Je ne dors jamais. Toi, par contre, tu devrais.
+PLAN gros TOBI
+TOBI dit (gene) Je repense au serveur. Il m'a dit « bon appétit ».
+PLAN gros NOX
+NOX dit (curieux) Et ?
+PLAN gros TOBI
+TOBI dit (gene) J'ai répondu « vous aussi ».
+PLAN gros NOX
+NOX dit (constat) C'était il y a quatre ans.
+PLAN gros TOBI
+TOBI dit (panique) Il s'en souvient, c'est sûr. Il en parle encore à ses collègues.
+PLAN gros NOX
+NOX dit (sec) Il ne se souvient même pas de toi. Dors.
+PLAN gros TOBI
+TOBI dit (fier) Non. Je répare. Je dirai juste « merci ».
+AMBIANCE jour
+HEURE 13:15
+TOBI dit (fier) Nox, c'est fait. J'y suis allé. Il m'a apporté mon plat.
+PLAN gros NOX
+NOX dit (curieux) Et il a dit ?
+PLAN gros TOBI
+TOBI dit (content) « Bon appétit. » Et moi, très calme : « Merci, vous aussi. »
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Bonne nouvelle. Cette fois, il s'en souviendra.
+ATTENDRE 0.4

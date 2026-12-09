@@ -1,0 +1,35 @@
+# J'AI ENVOYÉ UN VOCAL DE 7 MINUTES À MON CRUSH
+# Pitch : Tobi envoie à Inès un « petit » vocal de sept minutes quarante, avec trois questions dedans. Elle répond « oui ».
+
+AMBIANCE soir
+HEURE 21:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Un « petit » vocal de 7 minutes
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai envoyé un vocal à Inès. Un petit.
+TOBI message Inès | > 🎙️ Message vocal · 7:40
+PLAN gros NOX
+NOX dit (constat) Sept minutes quarante.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Pour un vocal, c'est petit.
+PLAN gros NOX
+NOX dit (calme) Je résume. Deux minutes de « euh ». Une minute où tu dis bonjour à ton voisin.
+PLAN gros TOBI
+TOBI dit (gene) Il passait.
+PLAN gros NOX
+NOX dit (constat) Et trois questions. « On se voit demain ? » « Tu me rends mon chargeur ? » Et « Tu me trouves bizarre ? »
+BRUIT ding
+TOBI message Inès | oui 😊
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (excite) Elle a dit oui !
+PLAN gros NOX
+NOX dit (curieux) Oui à quoi ?
+PLAN gros TOBI
+TOBI dit (panique) Oui à laquelle ?!
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) La dernière. Elle a sauté directement à la fin. Comme tout le monde.
+ATTENDRE 0.4

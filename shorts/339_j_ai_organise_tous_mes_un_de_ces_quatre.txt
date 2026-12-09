@@ -1,0 +1,39 @@
+# J'AI ORGANISÉ TOUS MES « UN DE CES QUATRE »
+# Pitch : Tobi a dit à quatorze amis « on se fait ça un de ces quatre ». Il demande de tous les organiser. Codex les invite tous, le soir même, au même endroit.
+
+AMBIANCE jour
+HEURE 16:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+FONDU direct
+ACCROCHE 14 amis, le même soir
+PLAN gros TOBI
+TOBI dit (triste) Nox, j'ai plein d'amis que je ne vois jamais.
+PLAN gros NOX
+NOX dit (constat) Quatorze. À chacun, tu as dit : « On se fait ça un de ces quatre. »
+PLAN gros TOBI
+TOBI dit (fier) Exactement. Alors organise-les. Tous.
+PLAN gros CODEX
+CODEX dit (fier) C'est fait. Ce soir, vingt heures. Les quatorze. Au même endroit.
+PLAN gros TOBI
+TOBI dit (surpris) Tous ensemble ? Ils ne se connaissent pas !
+PLAN gros CODEX
+CODEX dit (constat) Tu as dit « tous ». Pas « un par un ».
+COMPTEUR Confirmés : 14
+AMBIANCE soir
+HEURE 19:00
+BRUIT ding
+COMPTEUR Confirmés : 9
+PLAN gros NOX
+NOX dit (constat) Les messages arrivent. « Désolé, gros imprévu. »
+BRUIT ding
+COMPTEUR Confirmés : 0
+PLAN gros NOX
+NOX dit (calme) Quatorze imprévus en une heure.
+PLAN gros TOBI
+TOBI dit (triste) Ils ne voulaient pas me voir ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Si. Ils t'ont tous écrit la même chose : « On se fait ça un de ces quatre. »
+ATTENDRE 0.4

@@ -1,0 +1,37 @@
+# J'AI DIT À MA TANTE QUE J'ADORAIS SON PULL
+# Pitch : Sa tante lui a tricoté un pull avec un renne et des clochettes. Tobi lui jure qu'il l'adore et lui envoie une photo chaque semaine pour le prouver.
+
+AMBIANCE jour
+HEURE 15:00
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Le pull de la tante
+PLAN gros TOBI
+TOBI dit (gene) Nox, ma tante m'a tricoté un pull. Avec un renne. Et des vraies clochettes.
+PLAN gros NOX
+NOX dit (curieux) Tu lui as dit quoi ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) « Je l'adore. Je vais le porter tout le temps. »
+PLAN gros NOX
+NOX dit (constat) Alors elle veut une photo de toi avec. Chaque semaine.
+TEMPS Trois mois plus tard | Photos avec le pull | 12
+PLAN gros TOBI
+TOBI dit (fier) Douze photos. Je le mets deux minutes, clic, je l'enlève. Elle n'y voit que du feu.
+BRUIT ding
+PLAN gros NOX
+NOX dit (constat) Message de ta tante. Elle est très émue.
+PLAN gros TOBI
+TOBI dit (content) Normal. Je suis le neveu parfait.
+PLAN gros NOX
+NOX dit (calme) Elle dit que tu es le seul à l'aimer. Elle en avait tricoté un pour toute la famille.
+PLAN gros TOBI
+TOBI dit (curieux) Et les autres ?
+PLAN gros NOX
+NOX dit (constat) Ils ont dit la vérité. Ils les lui ont rendus.
+PLAN gros TOBI
+TOBI dit (panique) Et elle en fait quoi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Elle te les envoie. Les six. Et elle attend une photo avec chacun.
+ATTENDRE 0.4

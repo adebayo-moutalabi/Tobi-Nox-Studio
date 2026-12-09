@@ -1,0 +1,36 @@
+# J'AI FAIT LA CRITIQUE GASTRONOMIQUE DE MON KEBAB
+# Pitch : Tobi lance sa chaîne de critique gastronomique avec un kebab à six euros, décrit avec des mots de grand chef.
+
+AMBIANCE soir
+HEURE 20:30
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Un kebab à 6 €, critiqué comme un grand restaurant
+PLAN gros TOBI
+TOBI dit (fier) Nox, filme-moi. Je lance ma chaîne de critique gastronomique.
+PLAN gros NOX
+NOX dit (curieux) Tu critiques quoi ?
+PLAN gros TOBI
+TOBI dit (fier) Un kebab à six euros. Mais avec des mots de chef.
+INSERT La critique de Tobi | 4 étoiles | « Le Comptoir du Kebab »
+PLAN gros TOBI
+TOBI dit (fier) Le pain pita est croustillant. Une belle mâche. Presque un dialogue.
+PLAN gros NOX
+NOX dit (sec) C'est du pain.
+PLAN gros TOBI
+TOBI dit (fier) La sauce blanche a une note de fond. Une mélancolie.
+PLAN gros NOX
+NOX dit (constat) Elle a surtout une note de mayonnaise.
+PLAN gros TOBI
+TOBI dit (fier) Quatre étoiles. Le chef a une âme.
+HEURE 23:00
+COMPTEUR Vues : 31
+PLAN gros TOBI
+TOBI dit (excite) Un commentaire ! C'est le patron du kebab !
+PLAN gros NOX
+NOX dit (curieux) Il est content ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Il écrit : « Merci pour les quatre étoiles. C'était un panini. »
+ATTENDRE 0.4

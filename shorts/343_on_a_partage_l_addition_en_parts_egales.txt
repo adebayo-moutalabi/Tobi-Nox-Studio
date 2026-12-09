@@ -1,0 +1,37 @@
+# ON A PARTAGÉ L'ADDITION EN PARTS ÉGALES
+# Pitch : Au restaurant, ses amis veulent partager l'addition en parts égales. Tobi n'a commandé qu'une salade : il exige que chacun paie ce qu'il a mangé.
+
+AMBIANCE soir
+HEURE 22:30
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE 168 € à six, ou chacun sa part ?
+INSERT Addition | 168 € | 6 personnes, 28 € chacun
+PLAN gros TOBI
+TOBI dit (colere) Nox ! Ils veulent partager en parts égales. Moi, j'ai pris une salade et de l'eau !
+PLAN gros NOX
+NOX dit (calme) C'est vrai. Tu as commandé une salade.
+PLAN gros TOBI
+TOBI dit (fier) Alors chacun paie ce qu'il a mangé. Au centime près. Calcule.
+PLAN gros NOX
+NOX dit (curieux) Ce qu'il a mangé ? Tu es sûr ?
+PLAN gros TOBI
+TOBI dit (fier) Certain. La justice, c'est les chiffres.
+PLAN gros NOX
+NOX dit (constat) Ta salade : neuf euros.
+PLAN gros TOBI
+TOBI dit (content) Voilà !
+PLAN gros NOX
+NOX dit (constat) Les frites de Léa, « juste pour goûter ». Le dessert de Sami, « une cuillère ». Trois corbeilles de pain.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Le pain, c'est gratuit.
+PLAN gros NOX
+NOX dit (sec) Pas la quatrième. Et la moitié de la pizza de Yanis.
+COMPTEUR Part de Tobi : 41 €
+PLAN gros TOBI
+TOBI dit (panique) Quarante et un euros ?!
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Tu as commandé une salade, Tobi. Mais tu as dîné chez cinq personnes.
+ATTENDRE 0.4

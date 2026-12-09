@@ -335,6 +335,14 @@ import A333 from '../shorts/333_j_ai_prepare_mes_reponses_pour_le_repas_de_famil
 import A334 from '../shorts/334_j_ai_demande_dernier_prix.txt';
 import A335 from '../shorts/335_mon_crush_m_a_repondu_ok_avec_un_point.txt';
 import A336 from '../shorts/336_j_ai_fait_semblant_d_avoir_vu_leur_serie.txt';
+import A337 from '../shorts/337_j_ai_repondu_vous_aussi_au_serveur.txt';
+import A338 from '../shorts/338_j_ai_envoye_un_vocal_de_7_minutes_a_mon_crush.txt';
+import A339 from '../shorts/339_j_ai_organise_tous_mes_un_de_ces_quatre.txt';
+import A340 from '../shorts/340_je_suis_alle_faire_les_courses_le_ventre_vide.txt';
+import A341 from '../shorts/341_j_ai_compare_4_cables_a_6_euros_pendant_2_heures.txt';
+import A342 from '../shorts/342_j_ai_fait_la_critique_gastronomique_de_mon_kebab.txt';
+import A343 from '../shorts/343_on_a_partage_l_addition_en_parts_egales.txt';
+import A344 from '../shorts/344_j_ai_dit_a_ma_tante_que_j_adorais_son_pull.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -578,6 +586,14 @@ startViewer({
     "334. J'ai demandé « dernier prix ? »": A334,
     "335. Mon crush m'a répondu « ok. » avec un point": A335,
     "336. J'ai fait semblant d'avoir vu leur série": A336,
+    "337. J'ai répondu « vous aussi » au serveur": A337,
+    "338. J'ai envoyé un vocal de 7 minutes à mon crush": A338,
+    "339. J'ai organisé tous mes « on se fait ça un de ces quatre »": A339,
+    "340. Je suis allé faire les courses le ventre vide": A340,
+    "341. J'ai comparé 4 câbles à 6 € pendant 2 heures": A341,
+    "342. J'ai fait la critique gastronomique de mon kebab": A342,
+    "343. On a partagé l'addition en parts égales": A343,
+    "344. J'ai dit à ma tante que j'adorais son pull": A344,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
