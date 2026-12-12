@@ -1,0 +1,171 @@
+---
+name: tobi-nox-episodes
+description: Écrit, vérifie et importe de nouveaux épisodes de la mini-sitcom 3D Tobi et Nox (YouTube Shorts), selon la direction de décembre 2026 — trois pistes (recadrage, duo complice, effet papillon), une observation sur les gens par épisode, chute courte et logique, titres feed et recherche, question épinglée — dans le format de lot que tools/importer-lot.mjs met directement dans le Studio. Use when the author asks for new episodes, scripts, ideas, a batch, titles or YouTube texts for Tobi et Nox, says « génère des épisodes », « nouveaux scripts », « un lot », or wants to brief another agent.
+---
+
+# Écrire des épisodes Tobi et Nox
+
+Ce skill transforme une demande (« donne-moi des épisodes ») en un lot prêt à jouer dans le Studio : scripts, titres, textes YouTube. Il résume la direction validée par l'auteur le 12 décembre 2026. Ses retours plus récents, dans `PREFERENCES_AUTEUR.md`, passent avant.
+
+## 1. Avant d'écrire
+
+1. Lire la fin de `PREFERENCES_AUTEUR.md` (les dernières sections changent souvent les règles).
+2. Lister ce qui existe : `node tools/importer-lot.mjs --titres`. Un sujet déjà fait n'est repris que si l'angle et la chute sont vraiment neufs, et on le dit à l'auteur.
+3. Choisir le mélange du lot : les trois pistes (section 3) et les trois types (section 4), sans deux épisodes du même sujet côte à côte.
+4. Écrire directement les épisodes : l'auteur préfère des scripts à une liste d'idées.
+
+## 2. L'ADN de la série
+
+- **Le moteur :** Tobi se raconte une grande vision. Nox le ramène au réel. Tobi trouve une façon encore plus absurde de continuer.
+- **Une observation sur les gens dans chaque épisode,** pour que quelqu'un qui ne connaît ni l'IA ni la chaîne rie quand même. L'IA et la tech sont un décor et un accélérateur, jamais le sujet d'un tutoriel.
+- **La vie réelle d'un étudiant :** argent, fin de mois, partiels, stage, CROUS, amour par messages, famille, réseaux, seconde main, petites humiliations, hypocrisie.
+- **Ce qui fait rire l'auteur :** l'absurde logique, le sarcasme, la gêne, la parodie, les jeux de mots et doubles sens, la mauvaise foi.
+- **Ce qu'il refuse :** l'humour noir, les gags visuels et les grimaces, les blagues forcées, les chutes prévisibles, les simples conversations sur l'IA, le format « Nox enfant, Tobi parent ».
+- **Une seule logique simple par épisode,** poussée jusqu'au bout. Si l'histoire ne se raconte pas en une phrase, elle est trop compliquée.
+
+## 3. Les trois pistes (qui gagne à la fin)
+
+Elles cohabitent. Pour trois vidéos par semaine : une de chaque.
+
+| Piste | Principe | Fin typique |
+|---|---|---|
+| **V1 · Recadrage** | Tobi s'invente une vision ou une excuse, Nox le démonte au réel. | Nox casse la dernière illusion d'un mot. |
+| **V2 · Duo complice** | Nox commence sceptique, puis embarque avec Tobi face au monde extérieur (recruteur, CROUS, budget, prof). | L'absurde finit par marcher, ou un coup de génie involontaire. Modèles validés : le CV trop honnête qui décroche un entretien, les pâtes vendues 4 € « artisanales ». |
+| **V3 · Effet papillon** | Un micro-problème banal, une solution « simple » (souvent une IA), une réaction en chaîne disproportionnée. | Tobi et Nox constatent les dégâts avec calme. |
+
+Mélange possible dans un épisode : V1 au début (Nox freine), puis V2 (une contrainte extérieure les oblige à s'allier).
+
+**Ressorts validés :** jargon pro ou LinkedIn traduit en vraie vie ; quiproquo de message (mauvaise conversation, mauvais groupe) ; les IA qui commentent Tobi comme un documentaire ; la micro-victoire pathétique fêtée comme une levée de fonds.
+
+## 4. Les trois types (ce qu'on attend du public)
+
+- **Débat :** deux positions défendables. La question épinglée relance le débat. But : commentaires.
+- **Miroir :** le spectateur se reconnaît tout de suite. But : partages (« c'est toi »).
+- **Surprise :** une chute inattendue mais logique après coup. But : revisionnages.
+
+## 5. La structure en 4 temps (30 à 35 s)
+
+| Temps | Ce qui se passe |
+|---|---|
+| **0–3 s · Accroche** | Aucune exposition, pas de bonjour. Tobi lance une décision, un problème ou une action déjà en cours. La première réplique est courte. |
+| **3–15 s · Ping-pong** | Questions très courtes de Nox ou d'un Aîné, qui font apparaître les failles. Tobi ne recule jamais : « oui, mais », et il aggrave. |
+| **15–25 s · Escalade** | Des détails précis et chiffrés (« il me reste 12 € », « 42 onglets »), un écran qui montre la réalité, une relance toutes les 8 à 12 s. |
+| **25–35 s · Chute** | Elle casse une seule attente posée au début. Le mot drôle est le dernier mot. Rien après. Elle rappelle si possible une phrase ou un chiffre du début. |
+
+**Écrire la chute à l'envers :** noter ce que la première réplique fait supposer au spectateur, casser une seule de ces suppositions, la plus simple à comprendre, puis remonter pour que tout y mène.
+
+**Chiffres :** 12 à 16 répliques, 80 à 115 mots, une seule `TEMPS` au plus, 50 s au maximum. Un rire toutes les 8 à 10 s. Répliques de 12 mots au plus.
+
+## 6. Les personnages et qui parle
+
+- **Tobi** (L3, boursier, chambre CROUS) : vif, enthousiaste, de mauvaise foi, jamais bête. Il croit à ce qu'il dit.
+- **Nox** (son IA, petit robot de 45 cm) : posé, sec, loyal. Il pique sans humilier. **6 mots au plus au milieu de l'épisode**, jusqu'à 12 sur la chute si un détail concret la rend plus drôle. Il a le plus souvent la dernière réplique.
+- **Les Aînés,** un ou deux par épisode, présents dans la chambre (pas dans l'écran du PC) :
+  - **Claude**, le grand frère posé, trop réfléchi dans l'urgence ;
+  - **Codex**, qui agit avant la fin de la phrase (« C'est fait. ») et va trop loin ;
+  - **Gemini**, qui a tout lu et donne des chiffres avec trop d'assurance.
+
+  Les trois ensemble restent un événement. Pas de formule rituelle : jamais « Je préfère être honnête », et le « Fun fact » de Gemini seulement quand l'épisode s'y prête.
+- **Seuls TOBI, NOX, CLAUDE, CODEX et GEMINI parlent.** Inès (son crush, sans romance du côté de Nox), la mère, un prof, un recruteur ou le CROUS s'expriment par messages, mails, appels ou écrans.
+- **La mère reste rare,** surtout dans les chutes.
+- **Interdits :** Centi et Karim.
+- **Phrases de la série,** une vidéo sur trois au plus : « Nox. Aie la vision. », « J'appelle ta mère. », « Tobi. Non. », « C'est un investissement. ».
+
+## 7. Ce que le Studio sait montrer
+
+Le corps du script n'a besoin que de ces lignes. Les gros plans, les placements et l'en-tête sont ajoutés par l'outil d'import.
+
+| Besoin | Ligne |
+|---|---|
+| Réplique | `TOBI dit (ton) texte`. Tons : neutre, calme, curieux, fier, content, excite, illumine, ironique, sec, constat, punchline, gene, mauvaisefoi, resigne, triste, colere, surpris, panique, chuchote |
+| Message reçu ou envoyé | `TOBI message Inès \| message reçu \| > message envoyé` (aussi Maman, Prof, Famille, Cousin, un prénom…) |
+| Appel | `TOBI appelle` … `TOBI raccroche`, ou `ECRAN appel \| \| Maman ; Appel entrant` |
+| Écran du PC | `PC Mail de X \| ligne \| ligne`, `PC Safari : Titre \| …`, `PC Banque \| Solde : 12 €`, `PC Word : CV.docx \| …`, `PC Agenda \| …`, `PC Excel \| Nom : valeur`, `PC Stats \| Libellé \| Chiffre`, puis une ligne `PC` seule pour le montrer en plein cadre |
+| Écran d'application | `ECRAN banque \| Compte \| 4,17 € \| Kebab ; -7,50 €`, `ECRAN vinted`, `ECRAN tiktok`, `ECRAN document`, `ECRAN rencontre`, `ECRAN scan`, `ECRAN interphone` |
+| Chiffre plein écran | `INSERT Titre \| GROS CHIFFRE \| légende` |
+| Compteur qui monte | `COMPTEUR Libellé : valeur` |
+| Heure, jour, saut dans le temps | `HEURE 23:47`, `AMBIANCE soir\|jour` avant une heure de l'autre moitié de la journée, `TEMPS Trois jours plus tard \| Jour 4 \| 20 €` (une seule fois) |
+| Son | `BRUIT ding\|pop\|bip\|sonnerie\|alarme\|marteau` |
+| Effets (2 au plus) | `EFFET punch_in` avant la chute, `EFFET shake`, `EFFET whip_cut`, `REGARD camera` (une fois au plus) |
+| Lumière | `LUMIERE alarme\|froide\|normale`, `LAMPE eteinte`, `VOLET ferme` |
+| Gestes de Tobi | `TOBI geste victoire &`, `TOBI geste effondre` (toujours suivi de `TOBI geste releve` avant qu'il reparle), `TOBI geste pompes` |
+| Actions | `TOBI frigo`, `TOBI court porte`, `TOBI sortie`, `NOX panne` / `NOX repare` |
+
+**Ce que le Studio ne sait pas encore faire :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC, des accessoires nouveaux. Dans ce cas, écrire autour (message, mail, écran) ou noter le besoin dans le champ `besoins`, pour décider avec l'auteur s'il faut l'ajouter au Studio.
+
+**Interdits de date :** aucun mois ni jour de la semaine dans le dialogue sans `date:`. Rien d'affiché ne contredit l'heure.
+
+## 8. Le format du lot
+
+Un seul fichier texte, un bloc par épisode. Le numéro après `=== ÉPISODE` est facultatif : vide, l'outil prend le prochain libre.
+
+```text
+=== ÉPISODE
+titre: Quand l'IA écrit ton CV sans mentir 📄
+recherche: Faire son CV avec l'IA pour un stage
+slug: quand_l_ia_ecrit_ton_cv_sans_mentir
+pitch: Tobi demande à Claude un CV 100 % honnête pour troller une offre de stage absurde.
+accroche: Un CV 100 % honnête
+question: Tu enverrais un CV 100 % honnête ?
+direction: V2 · Surprise
+ambiance: soir 21:00
+ia: CLAUDE
+tableau: STAGE DE RÊVE | J-1
+besoins: aucun
+---
+TOBI dit (colere) « Stage non payé, cinq ans d'expérience. » Ils rigolent ?
+PC Safari : Offre de stage | Non rémunéré | 5 ans d'expérience exigés
+PC
+NOX dit (calme) Ferme l'onglet.
+…
+EFFET punch_in
+NOX dit (punchline) Ils répondent : « Enfin un candidat honnête. »
+```
+
+| Champ | Rôle |
+|---|---|
+| `titre` | Titre publié, pensé pour le feed : une situation qu'on reconnaît, 60 caractères au plus, un emoji à la fin. Honnête, sans « Mon IA m'a vu… » forcé. |
+| `recherche` | Ce que les gens tapent sur YouTube. Il ouvre la description. |
+| `slug` | Nom de fichier en minuscules, sans accents, mots séparés par `_`. |
+| `pitch` | L'histoire en une phrase, sans dévoiler la chute (affichée dans le Studio, puis dans la description). |
+| `accroche` | 3 à 6 mots affichés pendant les 3 premières secondes. |
+| `question` | La question épinglée en commentaire (pas dans la vidéo). |
+| `direction` | Piste et type, pour le suivi. |
+| `ambiance` | `jour` ou `soir`, puis l'heure de départ si l'histoire en dit une. |
+| `ia` | 0 à 2 Aînés : `CLAUDE`, `CODEX`, `GEMINI`. |
+| `tableau` | Facultatif : le texte du tableau de la chambre, lignes séparées par `\|`. |
+| `decor` | Facultatif : `laverie`, `kebab`, `bu`, `amphi`, `couloir`, `dehors` (pas de PC ni de frigo hors de la chambre). |
+| `date` | Facultatif : `Mardi` ou `Mardi 9 juin`, seulement si le dialogue dit un jour. |
+| `besoins` | Ce qu'il faudrait ajouter au Studio, ou `aucun`. |
+
+Les hashtags, la description complète et les textes TikTok et Instagram sont générés par le Studio (espace Publications) à partir de ces champs.
+
+## 9. Originalité
+
+- Chaque lot couvre au moins cinq sujets différents et les trois pistes.
+- Avant de garder une idée, vérifier la liste des titres. L'outil d'import affiche aussi les trois épisodes les plus proches : s'il en trouve un, changer d'angle ou le signaler.
+- Pas deux chutes du même mécanisme dans un lot : révélation par message, chiffre final, retournement de règle, boucle sur la première phrase, etc.
+- Varier qui ouvre, où ça se passe (chambre, laverie, BU, couloir), et l'heure.
+- Une idée venue d'un autre créateur sert seulement d'inspiration de mécanique, jamais de sujet ou de gag repris. Aucun nom de chaîne de référence dans le dépôt : elles sont gardées en privé dans `lancement/`.
+
+## 10. Produire
+
+1. Écrire le lot dans un fichier hors du dépôt, ou dans `lancement/` (privé).
+2. Vérifier sans écrire : `node tools/importer-lot.mjs lot.txt --essai`.
+3. Importer : `node tools/importer-lot.mjs lot.txt`.
+4. `node build.mjs`, `node tools/controle-episodes.mjs A B`, `node tools/audit-temps.mjs`.
+5. Lancer l'audit de cadrage dans le Studio : `eval(await (await fetch('/tools/audit-cadrage.js')).text()); await auditCadrage(['N.'])`. `{}` veut dire que tout va bien. Pour une réplique où Tobi est « caché », raccourcir la réplique ; s'il est « hors du cadre » après `effondre`, ajouter `TOBI geste releve`.
+6. Une ligne dans `JOURNAL.md`, un commit par lot, puis `git branch -f fable-v2 main && git push origin main fable-v2`.
+7. Répondre à l'auteur en français simple, avec un tableau : numéro, titre, piste, chute. Signaler les épisodes à ne pas publier côte à côte et ce qui n'a pas été vérifié en images.
+
+## 11. Vérifier un script avant de le garder
+
+- [ ] On comprend la situation en 3 secondes, sans contexte.
+- [ ] Une seule logique, racontable en une phrase.
+- [ ] Une observation sur les gens, compréhensible sans connaître l'IA.
+- [ ] La chute casse une seule attente, le mot drôle est le dernier mot, rien après.
+- [ ] Nox fait 6 mots au plus au milieu, 12 au plus sur la chute.
+- [ ] 12 à 16 répliques, 80 à 115 mots, une seule `TEMPS` au plus.
+- [ ] Seuls les cinq personnages parlent, et la mère n'est pas dans la chute (sauf exception assumée).
+- [ ] Pas de mois ni de jour sans `date:`, et l'ambiance va avec l'heure.
+- [ ] Le titre est honnête, l'accroche courte, la question ouvre un débat.

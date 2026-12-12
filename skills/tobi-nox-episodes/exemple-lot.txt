@@ -1,0 +1,92 @@
+=== ÉPISODE
+titre: J'ai envoyé un CV 100 % honnête 📄
+recherche: Faire son CV avec l'IA pour un stage
+slug: j_ai_envoye_un_cv_100_pourcent_honnete
+pitch: Une offre de stage non payé exige cinq ans d'expérience. Pour se venger, Tobi demande à Claude un CV totalement honnête.
+accroche: Un CV 100 % honnête
+question: Tu enverrais un CV 100 % honnête ?
+direction: V2 · Surprise
+ambiance: soir 21:00
+ia: CLAUDE
+tableau: STAGE DE RÊVE | J-1
+besoins: aucun
+---
+TOBI dit (colere) « Stage non payé. Cinq ans d'expérience. » Ils rigolent ?
+PC Safari : Offre de stage | Non rémunéré | 5 ans d'expérience exigés
+PC
+NOX dit (calme) Ferme l'onglet.
+TOBI dit (fier) Non. Claude, écris-leur un CV cent pour cent honnête.
+CLAUDE dit (calme) Expérience : sait faire semblant d'écouter en visio.
+NOX dit (sec) Ajoute : ponctuel, si le bus passe.
+CLAUDE dit (constat) Compétence clé : copier-coller. Niveau expert.
+TOBI dit (content) Parfait. J'envoie !
+NOX dit (constat) Avec ton vrai nom.
+TOBI dit (mauvaisefoi) Au pire, ils ne répondent pas. Comme d'habitude.
+BRUIT ding
+NOX dit (curieux) Ils ont répondu.
+TOBI dit (panique) Déjà ? Ils me bloquent, c'est ça ?
+PC Mail de RH Stages | Réponse à votre candidature | Reçue il y a 2 minutes
+PC
+EFFET punch_in
+NOX dit (punchline) « Enfin un candidat honnête. Entretien demain, neuf heures. »
+
+=== ÉPISODE
+titre: J'ai vendu mes pâtes 4 € le bol 🍝
+recherche: Budget étudiant : survivre avec 12 € jusqu'à la bourse
+slug: j_ai_vendu_mes_pates_4_euros_le_bol
+pitch: Il reste 12 € à Tobi pour onze jours. Au lieu de manger ses pâtes, Nox lui propose de les vendre comme un restaurant.
+accroche: 12 € pour 11 jours
+question: Tu paierais 4 € un bol de pâtes « artisanales » ?
+direction: V2 · Miroir
+ambiance: soir 19:00
+ia: GEMINI
+tableau: BOURSE DANS | 11 JOURS
+besoins: aucun
+---
+COMPTEUR Il reste : 12 €
+TOBI dit (triste) Douze euros pour onze jours. Gemini, plan survie.
+GEMINI dit (excite) Douze paquets de pâtes ! Zéro plaisir ! Tu survis !
+NOX dit (calme) Ou alors, on les vend.
+TOBI dit (surpris) Vendre des pâtes ? Personne n'achète des pâtes.
+NOX dit (sec) Appelle-les « pâtes artisanales du chef ».
+TOBI dit (illumine) Quatre euros le bol. Musique italienne. Une bougie.
+GEMINI dit (excite) Coût : quarante centimes. Marge : neuf cents pour cent !
+HEURE 20:30
+EFFET shake
+TOBI dit (panique) Nox ! Il y a six personnes dans le couloir !
+COMPTEUR Caisse : 24 €
+TOBI dit (fier) Vingt-quatre euros ! Je suis un chef étoilé !
+NOX dit (curieux) Et toi, tu manges quoi ?
+TOBI dit (gene) Plus rien, j'ai tout vendu. Je vais m'acheter des pâtes.
+EFFET punch_in
+NOX dit (punchline) Bonne idée. Le seul resto ouvert du couloir les vend quatre euros.
+
+=== ÉPISODE
+titre: J'avais la flemme d'éteindre la lumière 💡
+recherche: Automatiser sa chambre étudiante avec l'IA
+slug: j_avais_la_flemme_d_eteindre_la_lumiere
+pitch: Tobi a la flemme de se lever pour éteindre la lumière. Il demande à Codex de s'en occuper sans qu'il bouge.
+accroche: Trop la flemme de se lever
+question: Tu as déjà fait plus d'efforts pour éviter un effort ?
+direction: V3 · Surprise
+ambiance: soir 23:30
+ia: CODEX
+besoins: aucun
+---
+TOBI dit (resigne) Nox, j'ai la flemme de me lever. Éteins la lumière.
+NOX dit (calme) Je n'ai pas de bras.
+TOBI dit (fier) Codex, coupe la lumière. Sans que je bouge.
+CODEX dit (fier) C'est fait. J'ai coupé le compteur.
+LAMPE eteinte
+NOX dit (constat) Le compteur de tout le bâtiment.
+COMPTEUR Chambres dans le noir : 214
+TOBI dit (panique) Rallume ! Tout le monde va savoir que c'est moi !
+CODEX dit (fier) C'est fait. Remise en route d'urgence.
+LUMIERE alarme
+BRUIT alarme
+TOBI dit (panique) C'est l'alarme incendie !
+CODEX dit (constat) Tout le monde est réveillé. Plus personne ne cherche le coupable.
+NOX dit (curieux) Et maintenant ?
+TOBI dit (resigne) Évacuation. Deux cents étudiants en pyjama, dehors.
+EFFET punch_in
+NOX dit (punchline) Pour ne pas te lever, tu descends six étages.

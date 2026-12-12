@@ -328,3 +328,22 @@ Points signalés :
 - Rythme du dialogue : pas de réponse. On fait un mélange : une vraie conversation qui dérape, avec des réparties rapides.
 
 Le même jour, il demande d'autres épisodes en laissant le choix libre, « sans te fier à ce que tu sais déjà » : sujets neufs du quotidien (337 à 344), en gardant les règles fixes (confidentialité, personnages, durée).
+
+## Direction de production (12 décembre 2026)
+
+Après une conversation avec un autre agent, l'auteur veut suivre cette direction pour tous les nouveaux épisodes, et pouvoir les produire « de façon industrielle » : contenu original, titres, descriptions et tout ce qu'il faut pour YouTube, dans un format fixe.
+
+- **Méthode écrite :** `skills/tobi-nox-episodes/SKILL.md` (règles), `PROMPT.md` (prompt à copier pour un autre agent), `exemple-lot.txt` (format). Import : `node tools/importer-lot.mjs lot.txt`.
+- **Structure :** accroche 0-3 s, ping-pong 3-15 s, escalade 15-25 s, chute 25-35 s qui casse une seule attente, mot drôle en dernier.
+- **Nox :** 6 mots au plus au milieu, jusqu'à 12 sur la chute.
+- **Trois pistes à alterner :** V1 Recadrage (Nox démonte la vision), V2 Duo complice (Nox embarque, l'absurde marche), V3 Effet papillon (petit problème, réaction en chaîne). V1 et V2 cohabitent.
+- **Ce qu'il a aimé :** « le CV trop honnête » et la fin des « pâtes à 4 € » (devenus 345 et 346).
+- **Titres doubles :** titre feed (publié) et titre de recherche (en tête de la description).
+- Les références étudiées sont gardées en privé dans `lancement/`.
+
+Points signalés :
+- La conversation montre les Aînés « sur l'écran du PC » : dans le Studio, ils sont des logos 3D dans la chambre. On garde la chambre.
+- Plusieurs plans et écrans proposés n'existent pas encore (selfie de visio, plongée, téléphone tenu en main, karaoké, voix de la mère ou d'un recruteur). Le skill fait écrire autour et noter le besoin dans le champ `besoins`.
+- Plusieurs chutes proposées reposent sur la mère : la règle « mère rare dans les chutes » (7 décembre) reste.
+- Plusieurs idées citent des marques réelles (réseau pro, messagerie, plateforme de séries) : la charte les évite. On décrit la chose sans la nommer.
+- Sur les 17 idées du catalogue, une dizaine reprennent des sujets déjà faits (réveil à 5 h, devoir par l'IA, CV, message à Inès, post de réseau pro, seconde main, documentaire…). L'outil d'import montre maintenant les épisodes proches avant d'importer.
