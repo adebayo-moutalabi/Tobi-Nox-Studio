@@ -1,0 +1,51 @@
+# QUAND TON IA RÉPOND À TON CRUSH À TA PLACE
+# Pitch : Inès écrit « T'es libre demain ? » et Tobi bloque depuis vingt minutes. Nox répond à sa place depuis l'ordinateur.
+# Direction : V2 · Miroir
+# Recherche : Quoi répondre à son crush par message
+# Plan 1 : Cadre : chambre, le soir. Tobi allongé sur son lit, paralysé devant son téléphone. Nox au bureau, devant le PC. Claude sur le bureau.
+# Plan 2 : Plan 1 (lit) : le message d'Inès, Tobi n'ose pas répondre.
+# Plan 3 : Plan 2 (bureau) : Claude analyse froidement.
+# Plan 4 : Mouvement : Tobi se redresse et s'assoit au bord du lit.
+# Plan 5 : Plan 3 (bureau) : Nox a déjà répondu, depuis l'ordinateur.
+# Plan 6 : Mouvement : Tobi se lève et court au bureau, paniqué.
+# Plan 7 : Plan 4 (téléphone) : la réponse de Nox, puis celle d'Inès.
+# Plan 8 : Plan 5 (Tobi) : il sourit quand même. Chute de Tobi.
+
+AMBIANCE soir
+HEURE 20:30
+DIRECT TOBI dort
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT CLAUDE apparait rebord
+FONDU direct
+ACCROCHE Vingt minutes pour répondre
+TOBI message Inès | T'es libre demain ?
+PLAN lit
+TOBI dit (panique) Inès m'a écrit « T'es libre demain ? ». Vingt minutes que je bloque !
+PLAN gros CLAUDE
+CLAUDE dit (calme) Analyse : elle veut peut-être simplement emprunter tes notes.
+TOBI assis
+PLAN gros TOBI
+TOBI dit (colere) Brise pas mon rêve, Claude ! Je mets « peut-être, à voir » ?
+PLAN gros NOX
+NOX dit (calme) Trop tard. J'ai répondu depuis l'ordi.
+TOBI leve
+TOBI court bureau
+PLAN gros TOBI
+TOBI dit (panique) Quoi ?! Nox, dis-moi que t'as pas écrit un truc gênant !
+TOBI message Inès | T'es libre demain ? | > Oui, seize heures au café ?
+PLAN gros NOX
+NOX dit (calme) J'ai juste mis : « Oui, seize heures au café ? »
+PLAN gros TOBI
+TOBI dit (panique) Mais c'est beaucoup trop direct ! Elle va jamais répondre !
+PLAN gros NOX
+NOX dit (sec) Regarde l'écran. Elle tape déjà.
+PLAN gros TOBI
+TOBI dit (excite) Elle a répondu ! Lis, toi. Moi, j'ose pas.
+TOBI message Inès | > Oui, seize heures au café ? | Parfait ! Prends ton ordi, j'ai besoin d'aide pour mon exposé.
+PLAN gros NOX
+NOX dit (constat) « Prends ton ordi, j'ai besoin d'aide pour mon exposé. »
+EFFET punch_in
+PLAN gros TOBI
+TOBI dit (content) C'est pas un date… mais c'est un début !
+ATTENDRE 0.4

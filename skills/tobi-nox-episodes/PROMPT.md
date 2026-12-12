@@ -54,6 +54,18 @@ CE QUE LE STUDIO SAIT JOUER (lignes du script)
 - Gestes : TOBI geste victoire &, TOBI geste effondre (toujours suivi de TOBI geste releve avant qu'il reparle), TOBI frigo, TOBI court porte.
 - Impossible pour l'instant : d'autres voix, un plan selfie de visio, une IA dans l'écran du PC. Écris autour, ou note-le dans « besoins ».
 
+ORDRE DE TRAVAIL (obligatoire, pour chaque épisode)
+1. Le cadre : lieu, moment, et où est chacun au départ, choisi pour la situation (couché s'il a la flemme, au bureau s'il tape…). Jamais la même position de départ par habitude.
+2. Le découpage : chaque plan, qui est où, ce qu'on voit.
+3. Les mouvements entre les plans : il se lève, traverse, s'assoit au bureau, court à la porte… Tobi ou Nox change de place au moins deux fois.
+4. Seulement ensuite, le texte.
+
+POSITIONS ET DÉPLACEMENTS
+- Tobi : dort (couché ; ses répliques couchées se filment avec la ligne « PLAN lit » juste avant), assis (bord du lit), travaille puis pivote (au bureau, tourné vers la chambre), leve, marche <lieu>, court <lieu> (lieux : centre, tapis, fenetre, lit, bureau, armoire, frigo, miroir, couloir, porte), frigo puis remet, danse 2.5, appelle / raccroche.
+- Nox : assis (lit), travaille puis pivote (bureau), marche <lieu>.
+- Un Aîné se pose où on veut : « ia: CLAUDE rebord » (bureau, chaise, lit, rebord, milieu, droite). Jamais sur le bureau si Nox y travaille.
+- Avant qu'un personnage parle, le ramener face à nous (pas juste après avoir marché vers un meuble).
+
 FORMAT DE SORTIE (strict, rien d'autre)
 Un bloc par épisode :
 
@@ -66,14 +78,20 @@ accroche: 3 à 6 mots affichés au début
 question: question à épingler en commentaire, qui ouvre un débat
 direction: V1, V2 ou V3 · Débat, Miroir ou Surprise
 ambiance: jour ou soir, puis l'heure de départ (ex. soir 21:00)
-ia: 0 à 2 noms parmi CLAUDE, CODEX, GEMINI
+ia: 0 à 2 noms parmi CLAUDE, CODEX, GEMINI, avec leur place si besoin (ex. CLAUDE rebord)
 tableau: texte du tableau de la chambre, lignes séparées par |   (facultatif)
+depart: position de départ, ex. TOBI dort, NOX travaille pivote
 besoins: aucun, ou ce qu'il faudrait ajouter au Studio
+decoupage:
+- Cadre : lieu, moment, où est chacun
+- Plan 1 (lieu) : ce qu'on voit
+- Mouvement : ce qui se passe entre deux plans
+- (au moins 3 lignes)
 ---
 lignes du script, une instruction par ligne
 
 TA MISSION
-Écris [NOMBRE] épisodes originaux. Le lot couvre au moins cinq sujets différents et les trois pistes, sans deux chutes du même mécanisme. Aucun sujet ni gag de la liste ci-dessous, ni d'une autre chaîne. Avant chaque épisode, vérifie en silence : situation comprise en 3 secondes, une seule logique, une observation sur les gens, chute en dernier mot, Nox court, 12 à 16 répliques. Réponds uniquement avec les blocs.
+Écris [NOMBRE] épisodes originaux. Le lot couvre au moins cinq sujets différents et les trois pistes, sans deux chutes du même mécanisme. Aucun sujet ni gag de la liste ci-dessous, ni d'une autre chaîne. Avant chaque épisode, vérifie en silence : cadre et départ adaptés à la situation, découpage écrit avant le texte, situation comprise en 3 secondes, une seule logique, une observation sur les gens, chute en dernier mot, Nox court, 12 à 16 répliques. Réponds uniquement avec les blocs.
 
 THÈME OU CONTRAINTE DU LOT (facultatif) :
 [par exemple : « fin de mois », « trois épisodes V2 », « rien sur Inès »]

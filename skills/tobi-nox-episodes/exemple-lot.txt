@@ -1,92 +1,134 @@
 === ÉPISODE
-titre: J'ai envoyé un CV 100 % honnête 📄
+titre: L'IA qui refait ton CV (trop honnêtement) 📄
 recherche: Faire son CV avec l'IA pour un stage
-slug: j_ai_envoye_un_cv_100_pourcent_honnete
-pitch: Une offre de stage non payé exige cinq ans d'expérience. Pour se venger, Tobi demande à Claude un CV totalement honnête.
+slug: l_ia_qui_refait_ton_cv_trop_honnetement
+pitch: Une offre de stage non payé exige cinq ans d'expérience. Par provocation, Tobi demande à Claude un CV totalement honnête.
 accroche: Un CV 100 % honnête
 question: Tu enverrais un CV 100 % honnête ?
 direction: V2 · Surprise
 ambiance: soir 21:00
-ia: CLAUDE
-tableau: STAGE DE RÊVE | J-1
+ia: CLAUDE rebord
+tableau: STAGE DE RÊVE | Candidature | ce soir
+depart: TOBI assis, NOX travaille pivote
 besoins: aucun
+decoupage:
+- Cadre : chambre, le soir. Tobi assis au bord du lit, téléphone en main. Nox au bureau, devant le PC, tourné vers la chambre.
+- Plan 1 (lit) : Tobi lit l'offre sur son téléphone, énervé. L'offre s'affiche en plein écran.
+- Plan 2 (bureau) : Nox, calme, lui dit de laisser tomber.
+- Mouvement : Tobi se lève, traverse la chambre et s'assoit au bureau à côté de Nox. Claude est posé sur le bureau.
+- Plan 3 (écran) : le CV s'écrit en direct dans le traitement de texte.
+- Plan 4 (bureau) : Tobi se tourne vers la chambre, fier, il envoie.
+- Mouvement : ding. Tobi se relève d'un coup. Nox lit le mail : chute.
 ---
-TOBI dit (colere) « Stage non payé. Cinq ans d'expérience. » Ils rigolent ?
-PC Safari : Offre de stage | Non rémunéré | 5 ans d'expérience exigés
+INSERT Offre de stage | 0 € | 5 ans d'expérience exigés
+TOBI dit (colere) Regarde : « Stage non payé, cinq ans d'expérience exigés. »
+NOX dit (calme) Ferme l'appli.
+TOBI leve
+TOBI travaille
+TOBI pivote
+TOBI dit (fier) Non ! Claude, écris-leur un CV cent pour cent honnête.
+PC Word : CV_honnete.docx | Expérience : sait faire semblant d'écouter en visio
 PC
-NOX dit (calme) Ferme l'onglet.
-TOBI dit (fier) Non. Claude, écris-leur un CV cent pour cent honnête.
 CLAUDE dit (calme) Expérience : sait faire semblant d'écouter en visio.
-NOX dit (sec) Ajoute : ponctuel, si le bus passe.
-CLAUDE dit (constat) Compétence clé : copier-coller. Niveau expert.
-TOBI dit (content) Parfait. J'envoie !
-NOX dit (constat) Avec ton vrai nom.
-TOBI dit (mauvaisefoi) Au pire, ils ne répondent pas. Comme d'habitude.
+NOX dit (content) Ajoute « ponctuel quand le bus passe ».
+CLAUDE dit (calme) C'est noté. Compétence clé : Ctrl+C, Ctrl+V. Niveau avancé.
+TOBI dit (excite) Parfait ! Allez, j'envoie cette merveille !
+NOX dit (constat) Tu viens de signer avec ton vrai nom.
+TOBI dit (mauvaisefoi) Oups. Au pire, ils répondent jamais. Comme d'habitude.
 BRUIT ding
-NOX dit (curieux) Ils ont répondu.
-TOBI dit (panique) Déjà ? Ils me bloquent, c'est ça ?
+TOBI leve
+NOX dit (curieux) Ils viennent de répondre. En deux minutes.
 PC Mail de RH Stages | Réponse à votre candidature | Reçue il y a 2 minutes
 PC
 EFFET punch_in
 NOX dit (punchline) « Enfin un candidat honnête. Entretien demain, neuf heures. »
 
+
 === ÉPISODE
-titre: J'ai vendu mes pâtes 4 € le bol 🍝
+titre: Manger avec 12 € jusqu'à la bourse 🍝
 recherche: Budget étudiant : survivre avec 12 € jusqu'à la bourse
-slug: j_ai_vendu_mes_pates_4_euros_le_bol
-pitch: Il reste 12 € à Tobi pour onze jours. Au lieu de manger ses pâtes, Nox lui propose de les vendre comme un restaurant.
+slug: manger_avec_12_euros_jusqu_a_la_bourse
+pitch: Il reste 12 € à Tobi pour onze jours. Au lieu de les manger, Nox propose de vendre ses pâtes comme un restaurant.
 accroche: 12 € pour 11 jours
 question: Tu paierais 4 € un bol de pâtes « artisanales » ?
 direction: V2 · Miroir
 ambiance: soir 19:00
 ia: GEMINI
 tableau: BOURSE DANS | 11 JOURS
+depart: TOBI marche frigo, NOX assis
 besoins: aucun
+decoupage:
+- Cadre : chambre, début de soirée. Tobi devant le mini-frigo. Nox assis au bord du lit. Gemini sur le rebord à droite.
+- Plan 1 (frigo) : Tobi ouvre le frigo, prend la seule chose qui reste, la remet.
+- Mouvement : il referme et revient au milieu de la chambre, face à nous, dépité.
+- Plan 2 (lit) : Nox, assis, lance l'idée de vendre.
+- Plan 3 (tableau) : le tableau devient le menu « Pâtes du chef ».
+- Mouvement : on frappe (secousse). Tobi court à la porte et regarde dehors.
+- Plan 4 (porte) : six clients. Tobi revient vers Nox, paniqué.
+- Plan 5 (Nox) : chute, puis les volets se ferment.
 ---
-COMPTEUR Il reste : 12 €
-TOBI dit (triste) Douze euros pour onze jours. Gemini, plan survie.
-GEMINI dit (excite) Douze paquets de pâtes ! Zéro plaisir ! Tu survis !
-NOX dit (calme) Ou alors, on les vend.
-TOBI dit (surpris) Vendre des pâtes ? Personne n'achète des pâtes.
-NOX dit (sec) Appelle-les « pâtes artisanales du chef ».
-TOBI dit (illumine) Quatre euros le bol. Musique italienne. Une bougie.
-GEMINI dit (excite) Coût : quarante centimes. Marge : neuf cents pour cent !
-HEURE 20:30
+TOBI frigo
+TOBI remet
+TOBI marche centre
+TOBI dit (triste) Douze euros pour onze jours. Gemini, on est en mode survie.
+GEMINI dit (constat) Budget validé : douze paquets de pâtes, zéro plaisir.
+NOX dit (calme) Ou sinon, on les vend.
+TOBI dit (surpris) Vendre des pâtes ? Personne va acheter ça !
+NOX dit (sec) Appelle ça « pâtes artisanales du chef ». Quatre euros le bol.
+TOBI dit (excite) T'es un génie ! Je mets de la musique italienne !
+TABLEAU PÂTES DU CHEF | Artisanales | 4 € le bol
+PLAN tableau
+ATTENDRE 1.2
+GEMINI dit (excite) Quarante centimes le bol. Marge : neuf cents pour cent !
 EFFET shake
-TOBI dit (panique) Nox ! Il y a six personnes dans le couloir !
-COMPTEUR Caisse : 24 €
-TOBI dit (fier) Vingt-quatre euros ! Je suis un chef étoilé !
-NOX dit (curieux) Et toi, tu manges quoi ?
-TOBI dit (gene) Plus rien, j'ai tout vendu. Je vais m'acheter des pâtes.
+TOBI court porte
+TOBI dit (surpris) Attends… pourquoi y a six personnes devant ma porte ?
+TOBI marche centre
+TOBI dit (panique) On a déjà plus de casseroles, Nox ! On fait quoi ?!
 EFFET punch_in
-NOX dit (punchline) Bonne idée. Le seul resto ouvert du couloir les vend quatre euros.
+NOX dit (punchline) Dis-leur qu'on est complets jusqu'à la prochaine bourse.
+VOLET ferme
+
 
 === ÉPISODE
 titre: J'avais la flemme d'éteindre la lumière 💡
 recherche: Automatiser sa chambre étudiante avec l'IA
 slug: j_avais_la_flemme_d_eteindre_la_lumiere
-pitch: Tobi a la flemme de se lever pour éteindre la lumière. Il demande à Codex de s'en occuper sans qu'il bouge.
+pitch: Tobi est couché et a la flemme de se lever pour éteindre la lumière. Il demande à Codex de s'en occuper sans qu'il bouge.
 accroche: Trop la flemme de se lever
 question: Tu as déjà fait plus d'efforts pour éviter un effort ?
 direction: V3 · Surprise
 ambiance: soir 23:30
 ia: CODEX
+depart: TOBI dort, NOX travaille pivote
 besoins: aucun
+decoupage:
+- Cadre : chambre, tard le soir. Tobi couché dans son lit. Nox au bureau. Codex au milieu de la chambre.
+- Plan 1 (lit) : Tobi, allongé, demande sans bouger.
+- Plan 2 (bureau) : Nox rappelle qu'il n'a pas de bras.
+- Mouvement : Codex coupe le compteur, tout devient noir. On parle dans le noir.
+- Mouvement : la lumière revient en rouge avec l'alarme. Tobi se lève d'un bond.
+- Plan 3 (chambre) : Tobi court vers la porte pour l'évacuation.
+- Plan 4 (bureau) : Nox, resté seul, conclut.
 ---
+PLAN lit
 TOBI dit (resigne) Nox, j'ai la flemme de me lever. Éteins la lumière.
 NOX dit (calme) Je n'ai pas de bras.
+PLAN lit
 TOBI dit (fier) Codex, coupe la lumière. Sans que je bouge.
 CODEX dit (fier) C'est fait. J'ai coupé le compteur.
-LAMPE eteinte
+FONDU noir
 NOX dit (constat) Le compteur de tout le bâtiment.
-COMPTEUR Chambres dans le noir : 214
+PLAN lit
 TOBI dit (panique) Rallume ! Tout le monde va savoir que c'est moi !
 CODEX dit (fier) C'est fait. Remise en route d'urgence.
+FONDU ouvert
 LUMIERE alarme
 BRUIT alarme
+TOBI leve
 TOBI dit (panique) C'est l'alarme incendie !
 CODEX dit (constat) Tout le monde est réveillé. Plus personne ne cherche le coupable.
-NOX dit (curieux) Et maintenant ?
+TOBI court porte
 TOBI dit (resigne) Évacuation. Deux cents étudiants en pyjama, dehors.
 EFFET punch_in
 NOX dit (punchline) Pour ne pas te lever, tu descends six étages.

@@ -1,0 +1,57 @@
+# QUAND TU DEMANDES À UNE IA DE NÉGOCIER TON LOYER
+# Pitch : Pour ne pas payer le loyer, Codex déclare la chambre de Tobi comme incubateur de start-up. Le directeur du CROUS veut visiter.
+# Direction : V2 · Surprise
+# Recherche : Payer moins de loyer en résidence CROUS
+# Plan 1 : Cadre : chambre, la journée. Tobi assis au bureau, tourné vers la chambre. Nox assis au bord du lit. Codex au milieu.
+# Plan 2 : Plan 1 (bureau) : Tobi annonce son plan, sûr de lui.
+# Plan 3 : Plan 2 (écran) : le faux site « TOBI LABS ».
+# Plan 4 : Plan 3 (plein écran) : « Visite dans 1 minute ».
+# Plan 5 : Mouvement : Tobi se lève d'un coup, panique, va vers le lit pour cacher ce qui traîne.
+# Plan 6 : Plan 4 (tableau) : Nox fait passer le tableau en « stratégie ».
+# Plan 7 : Mouvement : on frappe (secousse). Tobi va à la porte.
+# Plan 8 : Plan 5 (interphone) : le directeur se présente.
+# Plan 9 : Plan 6 (Nox) : chute.
+
+AMBIANCE jour
+DATE Mercredi
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+TABLEAU LOYER | À payer | avant vendredi
+FONDU direct
+ACCROCHE Zéro euro de loyer
+PLAN gros TOBI
+TOBI dit (fier) Nox, j'ai trouvé comment payer zéro euro de loyer ce mois-ci.
+PLAN gros NOX
+NOX dit (curieux) Tu rends les clés ?
+PLAN gros TOBI
+TOBI dit (fier) Mieux ! Codex a déclaré ma chambre « incubateur de start-up ».
+PC Safari : crous-aides.fr | TOBI LABS | Incubateur de start-up | Aide au loyer : 100 %
+PLAN pc
+ATTENDRE 1.8
+PLAN gros CODEX
+CODEX dit (excite) Dossier validé ! Le directeur du CROUS veut visiter les locaux !
+INSERT Visite des locaux | DANS 1 MIN | Directeur du CROUS
+TOBI leve
+PLAN gros TOBI
+TOBI dit (panique) Quoi ?! Il va voir que c'est juste un lit et un mini-frigo !
+PLAN gros NOX
+NOX dit (sec) Mets le tableau en mode « stratégie ». Vite.
+TABLEAU TOBI LABS | Stratégie 2030 | Levée de fonds : en cours
+PLAN tableau
+ATTENDRE 1.2
+TOBI marche lit
+PLAN gros TOBI
+TOBI dit (panique) Et mes chaussettes par terre, j'en fais quoi ?
+PLAN gros NOX
+NOX dit (calme) Dis que c'est du « prototypage textile ».
+EFFET shake
+TOBI marche porte
+ECRAN interphone | | VISITE DU CROUS | Directeur : « Je viens visiter le pôle d'innovation. »
+PLAN gros TOBI
+TOBI dit (chuchote) Nox, j'ai peur… On a l'air crédibles, là ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Cache le mini-frigo. On est une licorne, maintenant.
+ATTENDRE 0.4

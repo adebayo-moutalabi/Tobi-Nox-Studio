@@ -7,6 +7,16 @@ description: Écrit, vérifie et importe de nouveaux épisodes de la mini-sitcom
 
 Ce skill transforme une demande (« donne-moi des épisodes ») en un lot prêt à jouer dans le Studio : scripts, titres, textes YouTube. Il résume la direction validée par l'auteur le 12 décembre 2026. Ses retours plus récents, dans `PREFERENCES_AUTEUR.md`, passent avant.
 
+## 0. L'ordre de travail (règle de l'auteur, 12 décembre 2026)
+
+Toujours dans cet ordre, jamais le texte en premier :
+
+1. **Le cadre** : le lieu, le moment, et où est chacun au départ, choisi pour la situation. Quelqu'un qui a la flemme de se lever est couché. Quelqu'un qui tape est assis au bureau. Pas de Tobi debout sur le tapis et de Nox assis sur le lit par défaut.
+2. **Le découpage** : la liste des plans, et pour chacun qui est où et ce qu'on voit.
+3. **Les mouvements entre les plans** : ce qui se passe d'un plan à l'autre (il se lève, traverse la chambre, s'assoit au bureau, court à la porte, revient vers Nox). Chaque épisode fait changer de place Tobi ou Nox au moins deux fois.
+4. **Le texte** : ce qui est dit, posé sur ce découpage.
+5. **La génération** : import dans le Studio, contrôles, puis planche d'images (section 10) regardée à l'œil.
+
 ## 1. Avant d'écrire
 
 1. Lire la fin de `PREFERENCES_AUTEUR.md` (les dernières sections changent souvent les règles).
@@ -91,6 +101,22 @@ Le corps du script n'a besoin que de ces lignes. Les gros plans, les placements 
 | Gestes de Tobi | `TOBI geste victoire &`, `TOBI geste effondre` (toujours suivi de `TOBI geste releve` avant qu'il reparle), `TOBI geste pompes` |
 | Actions | `TOBI frigo`, `TOBI court porte`, `TOBI sortie`, `NOX panne` / `NOX repare` |
 
+**Positions et déplacements (pour le cadre et le découpage) :**
+
+| Tobi | Ce que ça donne |
+|---|---|
+| `dort` | couché dans le lit (ses répliques couchées se filment avec `PLAN lit`, sinon le gros plan cadre ses pieds) |
+| `assis` | assis au bord du lit |
+| `travaille`, puis `pivote` | assis au bureau devant le PC, puis tourné vers la chambre pour parler |
+| `leve` | se lève de là où il est |
+| `marche <lieu>`, `court <lieu>` | centre, tapis, fenetre, lit, bureau, armoire, frigo, miroir, couloir, porte |
+| `frigo` puis `remet` | ouvre le frigo et prend quelque chose, puis le remet (sinon il le garde en main) |
+| `danse 2.5`, `appelle` / `raccroche`, `message` | danse, téléphone à l'oreille, lit ses messages |
+
+Nox : `assis` (lit), `travaille` puis `pivote` (bureau), `marche <lieu>`, `suit tobi` / `seul`. Les Aînés : `ia: CLAUDE rebord` choisit où il se pose (bureau, chaise, lit, rebord, milieu, droite). Ne pas poser un Aîné sur le bureau si Nox y travaille.
+
+Pièges vus en images : un personnage qui marche vers un meuble lui tourne le dos (le ramener vers le centre avant qu'il parle) ; un objet pris dans le frigo reste dans sa main tout l'épisode.
+
 **Ce que le Studio ne sait pas encore faire :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC, des accessoires nouveaux. Dans ce cas, écrire autour (message, mail, écran) ou noter le besoin dans le champ `besoins`, pour décider avec l'auteur s'il faut l'ajouter au Studio.
 
 **Interdits de date :** aucun mois ni jour de la semaine dans le dialogue sans `date:`. Rien d'affiché ne contredit l'heure.
@@ -109,9 +135,16 @@ accroche: Un CV 100 % honnête
 question: Tu enverrais un CV 100 % honnête ?
 direction: V2 · Surprise
 ambiance: soir 21:00
-ia: CLAUDE
+ia: CLAUDE rebord
 tableau: STAGE DE RÊVE | J-1
+depart: TOBI assis, NOX travaille pivote
 besoins: aucun
+decoupage:
+- Cadre : chambre, le soir. Tobi assis au bord du lit, téléphone en main. Nox au bureau.
+- Plan 1 (lit) : Tobi lit l'offre, énervé.
+- Mouvement : Tobi se lève, traverse la chambre et s'assoit au bureau.
+- Plan 2 (écran) : le CV s'écrit en direct.
+- Mouvement : ding, Tobi se relève d'un coup. Chute de Nox.
 ---
 TOBI dit (colere) « Stage non payé, cinq ans d'expérience. » Ils rigolent ?
 PC Safari : Offre de stage | Non rémunéré | 5 ans d'expérience exigés
@@ -132,7 +165,9 @@ NOX dit (punchline) Ils répondent : « Enfin un candidat honnête. »
 | `question` | La question épinglée en commentaire (pas dans la vidéo). |
 | `direction` | Piste et type, pour le suivi. |
 | `ambiance` | `jour` ou `soir`, puis l'heure de départ si l'histoire en dit une. |
-| `ia` | 0 à 2 Aînés : `CLAUDE`, `CODEX`, `GEMINI`. |
+| `depart` | Obligatoire : la position de départ choisie pour la situation, ex. `TOBI dort, NOX travaille pivote`. |
+| `decoupage` | Obligatoire : le cadre, puis une ligne `-` par plan et par mouvement entre deux plans (au moins 3). Recopié en tête du fichier de l'épisode. |
+| `ia` | 0 à 2 Aînés : `CLAUDE`, `CODEX`, `GEMINI`, avec leur place si besoin : `CLAUDE rebord`. |
 | `tableau` | Facultatif : le texte du tableau de la chambre, lignes séparées par `\|`. |
 | `decor` | Facultatif : `laverie`, `kebab`, `bu`, `amphi`, `couloir`, `dehors` (pas de PC ni de frigo hors de la chambre). |
 | `date` | Facultatif : `Mardi` ou `Mardi 9 juin`, seulement si le dialogue dit un jour. |
@@ -154,12 +189,15 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 2. Vérifier sans écrire : `node tools/importer-lot.mjs lot.txt --essai`.
 3. Importer : `node tools/importer-lot.mjs lot.txt`.
 4. `node build.mjs`, `node tools/controle-episodes.mjs A B`, `node tools/audit-temps.mjs`.
-5. Lancer l'audit de cadrage dans le Studio : `eval(await (await fetch('/tools/audit-cadrage.js')).text()); await auditCadrage(['N.'])`. `{}` veut dire que tout va bien. Pour une réplique où Tobi est « caché », raccourcir la réplique ; s'il est « hors du cadre » après `effondre`, ajouter `TOBI geste releve`.
-6. Une ligne dans `JOURNAL.md`, un commit par lot, puis `git branch -f fable-v2 main && git push origin main fable-v2`.
-7. Répondre à l'auteur en français simple, avec un tableau : numéro, titre, piste, chute. Signaler les épisodes à ne pas publier côte à côte et ce qui n'a pas été vérifié en images.
+5. Regarder la planche d'images de chaque épisode : `eval(await (await fetch('/tools/planche-images.js')).text()); await plancheImages('N.')`. Vérifier que chacun est là où le découpage le dit, de face quand il parle, sans objet qui n'a rien à faire là.
+6. Lancer l'audit de cadrage dans le Studio : `eval(await (await fetch('/tools/audit-cadrage.js')).text()); await auditCadrage(['N.'])`. `{}` veut dire que tout va bien. Pour une réplique où Tobi est « caché », raccourcir la réplique ; s'il est « hors du cadre » après `effondre`, ajouter `TOBI geste releve`.
+7. Une ligne dans `JOURNAL.md`, un commit par lot, puis `git branch -f fable-v2 main && git push origin main fable-v2`.
+8. Répondre à l'auteur en français simple, avec un tableau : numéro, titre, piste, chute. Signaler les épisodes à ne pas publier côte à côte et ce qui n'a pas été vérifié en images.
 
 ## 11. Vérifier un script avant de le garder
 
+- [ ] Le cadre et la position de départ vont avec la situation (couché, au bureau, à la porte…).
+- [ ] Le découpage est écrit avant le texte, avec les mouvements entre les plans.
 - [ ] On comprend la situation en 3 secondes, sans contexte.
 - [ ] Une seule logique, racontable en une phrase.
 - [ ] Une observation sur les gens, compréhensible sans connaître l'IA.

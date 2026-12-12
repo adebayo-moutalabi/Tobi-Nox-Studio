@@ -1,0 +1,57 @@
+# L'IA QUI REFAIT TON CV (TROP HONNÊTEMENT)
+# Pitch : Une offre de stage non payé exige cinq ans d'expérience. Par provocation, Tobi demande à Claude un CV totalement honnête.
+# Direction : V2 · Surprise
+# Recherche : Faire son CV avec l'IA pour un stage
+# Plan 1 : Cadre : chambre, le soir. Tobi assis au bord du lit, téléphone en main. Nox au bureau, devant le PC, tourné vers la chambre.
+# Plan 2 : Plan 1 (lit) : Tobi lit l'offre sur son téléphone, énervé. L'offre s'affiche en plein écran.
+# Plan 3 : Plan 2 (bureau) : Nox, calme, lui dit de laisser tomber.
+# Plan 4 : Mouvement : Tobi se lève, traverse la chambre et s'assoit au bureau à côté de Nox. Claude est posé sur le bureau.
+# Plan 5 : Plan 3 (écran) : le CV s'écrit en direct dans le traitement de texte.
+# Plan 6 : Plan 4 (bureau) : Tobi se tourne vers la chambre, fier, il envoie.
+# Plan 7 : Mouvement : ding. Tobi se relève d'un coup. Nox lit le mail : chute.
+
+AMBIANCE soir
+HEURE 21:00
+DIRECT TOBI assis
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT CLAUDE apparait rebord
+TABLEAU STAGE DE RÊVE | Candidature | ce soir
+FONDU direct
+ACCROCHE Un CV 100 % honnête
+INSERT Offre de stage | 0 € | 5 ans d'expérience exigés
+PLAN gros TOBI
+TOBI dit (colere) Regarde : « Stage non payé, cinq ans d'expérience exigés. »
+PLAN gros NOX
+NOX dit (calme) Ferme l'appli.
+TOBI leve
+TOBI travaille
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (fier) Non ! Claude, écris-leur un CV cent pour cent honnête.
+PC Word : CV_honnete.docx | Expérience : sait faire semblant d'écouter en visio
+PLAN pc
+ATTENDRE 1.8
+PLAN gros CLAUDE
+CLAUDE dit (calme) Expérience : sait faire semblant d'écouter en visio.
+PLAN gros NOX
+NOX dit (content) Ajoute « ponctuel quand le bus passe ».
+PLAN gros CLAUDE
+CLAUDE dit (calme) C'est noté. Compétence clé : Ctrl+C, Ctrl+V. Niveau avancé.
+PLAN gros TOBI
+TOBI dit (excite) Parfait ! Allez, j'envoie cette merveille !
+PLAN gros NOX
+NOX dit (constat) Tu viens de signer avec ton vrai nom.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Oups. Au pire, ils répondent jamais. Comme d'habitude.
+BRUIT ding
+TOBI leve
+PLAN gros NOX
+NOX dit (curieux) Ils viennent de répondre. En deux minutes.
+PC Mail de RH Stages | Réponse à votre candidature | Reçue il y a 2 minutes
+PLAN pc
+ATTENDRE 1.8
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) « Enfin un candidat honnête. Entretien demain, neuf heures. »
+ATTENDRE 0.4

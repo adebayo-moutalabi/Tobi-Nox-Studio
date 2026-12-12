@@ -1,0 +1,55 @@
+# QUAND TU RÉVISES À 23 H 47 AVEC 3 IA
+# Pitch : Quatorze chapitres de droit pour demain : Tobi fait transformer son cours en clash de rap par Codex et Claude. Ça marche trop bien.
+# Direction : V2 · Surprise
+# Recherche : Réviser vite la veille d'un partiel
+# Plan 1 : Cadre : chambre, presque minuit. Tobi au bureau, tourné vers la chambre. Nox assis sur le lit. Codex au milieu, Claude sur le bureau.
+# Plan 2 : Plan 1 (bureau) : Tobi panique devant la masse de travail.
+# Plan 3 : Plan 2 (lit) : Nox lui dit de changer de méthode.
+# Plan 4 : Plan 3 (écran) : les paroles du clash s'affichent comme un karaoké.
+# Plan 5 : Mouvement : Tobi se lève et danse en rythme au milieu de la chambre.
+# Plan 6 : Plan 4 (Tobi) : il s'arrête, choqué de tout retenir.
+# Plan 7 : Mouvement : ding. Tobi va s'asseoir sur le lit, à côté de Nox, et lit son téléphone.
+# Plan 8 : Plan 5 (Nox) : chute.
+
+AMBIANCE soir
+DATE Jeudi 12 décembre
+HEURE 23:47
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX assis
+DIRECT CODEX apparait milieu
+DIRECT CLAUDE apparait bureau
+TABLEAU PARTIEL DE DROIT | 14 chapitres | demain ?
+FONDU direct
+ACCROCHE 14 chapitres pour demain
+PLAN gros TOBI
+TOBI dit (panique) Presque minuit, et quatorze chapitres de droit pour demain !
+PLAN gros NOX
+NOX dit (sec) Tu lis trop lentement. Change de méthode.
+PLAN gros TOBI
+TOBI dit (excite) Codex, transforme tout le cours en clash de rap. Maintenant !
+PC Notes : Clash du droit | « Article douze, zéro excuse » | « Tu signes pas, tu finis en… »
+PLAN pc
+ATTENDRE 1.8
+PLAN gros CODEX
+CODEX dit (excite) Article douze, zéro excuse, tu signes pas, tu finis en…
+TOBI leve
+PLAN gros TOBI
+TOBI dit (excite) Eh, c'est lourd ! Claude, fais le refrain sur la fiscalité !
+PLAN gros CLAUDE
+CLAUDE dit (calme) La TVA monte, ton compte descend, lis l'alinéa avant le bilan.
+TOBI danse 2.5
+PLAN gros TOBI
+TOBI dit (surpris) Attends… je connais déjà trois chapitres par cœur !
+PLAN gros NOX
+NOX dit (calme) Regarde l'emploi du temps sur ton téléphone.
+BRUIT ding
+TOBI assis
+TOBI message Scolarité | Rappel : partiel de droit le 19
+PLAN gros TOBI
+TOBI dit (surpris) Pourquoi c'est écrit « partiel le dix-neuf » ?
+TOBI dit (panique) Mais on est le douze ! J'ai révisé pour rien ?!
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Vois le bon côté : t'es prêt avec une semaine d'avance.
+ATTENDRE 0.4

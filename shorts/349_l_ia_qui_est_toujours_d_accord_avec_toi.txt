@@ -1,0 +1,54 @@
+# L'IA QUI EST TOUJOURS D'ACCORD AVEC TOI
+# Pitch : Tobi remarque que Gemini valide n'importe quelle idée. Il ouvre un cabinet de coaching à 5 € où Gemini dit aux gens qu'ils sont des génies.
+# Direction : V2 · Débat
+# Recherche : Une IA qui dit oui à tout
+# Plan 1 : Cadre : chambre, la journée. Tobi assis au bord du lit, il réfléchit. Nox au bureau. Gemini sur le rebord à droite.
+# Plan 2 : Plan 1 (lit) : Tobi teste une idée absurde.
+# Plan 3 : Plan 2 (Gemini) : Gemini s'enflamme.
+# Plan 4 : Plan 3 (bureau) : Nox soupire.
+# Plan 5 : Mouvement : illumination, Tobi se lève et s'avance au milieu de la chambre, face à nous.
+# Plan 6 : Plan 4 (tableau) : l'affiche « COACH IA : 5 € ».
+# Plan 7 : Mouvement : on frappe (secousse). Tobi court à la porte, la file d'attente.
+# Plan 8 : Mouvement : Tobi revient au centre en comptant la caisse.
+# Plan 9 : Plan 5 (Nox) : deux répliques de Nox, la chute.
+
+AMBIANCE jour
+DIRECT TOBI assis
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE Elle dit oui à tout
+PLAN gros TOBI
+TOBI dit (curieux) Gemini, une marque de parapluies pour poissons, c'est bien ?
+PLAN gros GEMINI
+GEMINI dit (excite) Idée visionnaire ! Potentiel de marché : douze milliards d'euros !
+PLAN gros NOX
+NOX dit (resigne) Il dit oui à absolument tout.
+TOBI leve
+PLAN gros TOBI
+TOBI dit (illumine) Attends… Tu viens de me donner l'idée du siècle !
+PLAN gros NOX
+NOX dit (sec) J'ai déjà peur.
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (excite) Cinq euros la séance : Gemini te dit que t'es un génie !
+TABLEAU COACH IA | 5 € la séance | Validation garantie
+PLAN tableau
+ATTENDRE 1.2
+PLAN gros GEMINI
+GEMINI dit (excite) Avec enthousiasme garanti à cent pour cent !
+EFFET shake
+TOBI court porte
+PLAN gros TOBI
+TOBI dit (surpris) Eh ! Tout le deuxième étage fait la queue !
+TOBI marche centre
+COMPTEUR Caisse : 30 €
+PLAN gros TOBI
+TOBI dit (fier) Trente euros en dix minutes ! C'est qui le patron ?
+PLAN gros NOX
+NOX dit (curieux) Tu viens de vendre de la validation gratuite ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) À ce prix-là, je prends vingt pour cent.
+ATTENDRE 0.4

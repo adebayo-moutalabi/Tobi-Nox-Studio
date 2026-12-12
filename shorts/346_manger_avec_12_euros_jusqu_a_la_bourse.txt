@@ -1,0 +1,53 @@
+# MANGER AVEC 12 € JUSQU'À LA BOURSE
+# Pitch : Il reste 12 € à Tobi pour onze jours. Au lieu de les manger, Nox propose de vendre ses pâtes comme un restaurant.
+# Direction : V2 · Miroir
+# Recherche : Budget étudiant : survivre avec 12 € jusqu'à la bourse
+# Plan 1 : Cadre : chambre, début de soirée. Tobi devant le mini-frigo. Nox assis au bord du lit. Gemini sur le rebord à droite.
+# Plan 2 : Plan 1 (frigo) : Tobi ouvre le frigo, prend la seule chose qui reste, la remet.
+# Plan 3 : Mouvement : il referme et revient au milieu de la chambre, face à nous, dépité.
+# Plan 4 : Plan 2 (lit) : Nox, assis, lance l'idée de vendre.
+# Plan 5 : Plan 3 (tableau) : le tableau devient le menu « Pâtes du chef ».
+# Plan 6 : Mouvement : on frappe (secousse). Tobi court à la porte et regarde dehors.
+# Plan 7 : Plan 4 (porte) : six clients. Tobi revient vers Nox, paniqué.
+# Plan 8 : Plan 5 (Nox) : chute, puis les volets se ferment.
+
+AMBIANCE soir
+HEURE 19:00
+DIRECT TOBI marche frigo
+DIRECT NOX assis
+DIRECT GEMINI apparait droite
+TABLEAU BOURSE DANS | 11 JOURS
+FONDU direct
+ACCROCHE 12 € pour 11 jours
+TOBI frigo
+TOBI remet
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (triste) Douze euros pour onze jours. Gemini, on est en mode survie.
+PLAN gros GEMINI
+GEMINI dit (constat) Budget validé : douze paquets de pâtes, zéro plaisir.
+PLAN gros NOX
+NOX dit (calme) Ou sinon, on les vend.
+PLAN gros TOBI
+TOBI dit (surpris) Vendre des pâtes ? Personne va acheter ça !
+PLAN gros NOX
+NOX dit (sec) Appelle ça « pâtes artisanales du chef ». Quatre euros le bol.
+PLAN gros TOBI
+TOBI dit (excite) T'es un génie ! Je mets de la musique italienne !
+TABLEAU PÂTES DU CHEF | Artisanales | 4 € le bol
+PLAN tableau
+ATTENDRE 1.2
+PLAN gros GEMINI
+GEMINI dit (excite) Quarante centimes le bol. Marge : neuf cents pour cent !
+EFFET shake
+TOBI court porte
+PLAN gros TOBI
+TOBI dit (surpris) Attends… pourquoi y a six personnes devant ma porte ?
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (panique) On a déjà plus de casseroles, Nox ! On fait quoi ?!
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Dis-leur qu'on est complets jusqu'à la prochaine bourse.
+VOLET ferme
+ATTENDRE 0.4

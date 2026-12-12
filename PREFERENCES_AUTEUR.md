@@ -347,3 +347,18 @@ Points signalés :
 - Plusieurs chutes proposées reposent sur la mère : la règle « mère rare dans les chutes » (7 décembre) reste.
 - Plusieurs idées citent des marques réelles (réseau pro, messagerie, plateforme de séries) : la charte les évite. On décrit la chose sans la nommer.
 - Sur les 17 idées du catalogue, une dizaine reprennent des sujets déjà faits (réveil à 5 h, devoir par l'IA, CV, message à Inès, post de réseau pro, seconde main, documentaire…). L'outil d'import montre maintenant les épisodes proches avant d'importer.
+
+## Mise en scène d'abord (12 décembre 2026, plus tard)
+
+L'auteur n'est pas convaincu par le premier lot : dans « la flemme d'éteindre la lumière », Tobi était debout alors qu'il aurait dû être couché, et les sketchs s'éloignaient de ses tableaux de départ.
+
+- **Ordre de travail imposé :** le cadre (lieu, moment, position de départ adaptée à la situation), puis le découpage plan par plan, puis les mouvements entre les plans, puis seulement le texte, puis la génération.
+- **Varier les positions :** Tobi et Nox ne commencent pas toujours au même endroit (constat : Tobi debout sur le tapis dans 281 épisodes, Nox assis sur le lit dans 305). Ils se lèvent, vont au bureau, au lit, à la porte pendant l'épisode.
+- **Vérifier chaque détail selon la situation**, en regardant de vraies images, pas seulement les contrôles automatiques.
+- **Rester fidèle à ses tableaux** quand il en fournit : ses répliques sont gardées, seules les contraintes du Studio les changent (voix de la mère et du directeur affichées à l'écran, phrases de plus de 12 mots raccourcies, marque de visio retirée).
+
+Points signalés :
+- Il demandait si le problème venait de l'absence de Node.js, FFmpeg ou HyperFrames : non, la position venait d'un réglage par défaut de l'outil d'import, pas du moteur de rendu.
+- Ses épisodes 3 (« 3 IA ») et 5 (« relu par 3 IA ») n'ont que deux IA plus Nox : titres ajustés pour rester honnêtes.
+- Le 348 (loyer) touche le même sujet que le 207, mais par un autre angle (fausse start-up et visite du directeur).
+- Ses chutes données à Tobi (351, 353) sont gardées, même si la règle habituelle donne la chute à Nox.

@@ -1,0 +1,55 @@
+# QUAND TU CODES UN SITE EN 5 MINUTES AVEC L'IA
+# Pitch : Codex met en ligne le site de Tobi sans images ni texte : il ne reste qu'un bouton « Payer 50 € ». Quelqu'un clique.
+# Direction : V2 · Surprise
+# Recherche : Créer un site internet avec l'IA rapidement
+# Plan 1 : Cadre : chambre, le soir. Tobi rentre par la porte, survolté. Nox au bureau. Codex au milieu.
+# Plan 2 : Plan 1 (porte) : Tobi lance le grand lancement en entrant.
+# Plan 3 : Mouvement : il marche jusqu'au bureau et s'assoit devant le PC.
+# Plan 4 : Plan 2 (écran) : page blanche, un seul bouton « Payer 50 € ».
+# Plan 5 : Plan 3 (Tobi) : panique, il veut tout couper.
+# Plan 6 : Plan 4 (plein écran) : 50 € arrivent sur le compte.
+# Plan 7 : Plan 5 (écran) : l'avis cinq étoiles.
+# Plan 8 : Mouvement : Tobi se tourne vers la chambre, solennel. Chute de Tobi.
+
+AMBIANCE soir
+HEURE 21:30
+DIRECT TOBI marche porte
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT CODEX apparait milieu
+FONDU direct
+ACCROCHE Le grand lancement
+PLAN gros TOBI
+TOBI dit (excite) Codex, mets mon site en ligne ! C'est le grand lancement !
+TOBI marche bureau
+TOBI travaille
+PLAN gros CODEX
+CODEX dit (fier) C'est en ligne ! Par contre, j'ai supprimé les images et le texte.
+PC Safari : tobi-shop.fr | PAYER 50 €
+PLAN pc
+ATTENDRE 1.8
+PLAN gros TOBI
+TOBI dit (panique) Quoi ?! Mais y a littéralement rien sur la page !
+PLAN gros NOX
+NOX dit (constat) Sauf un bouton « Payer cinquante euros ».
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (panique) Coupe tout, Codex ! Si quelqu'un voit ça, je suis fini !
+PLAN gros CODEX
+CODEX dit (excite) Trop tard ! Quelqu'un vient de cliquer sur le bouton !
+BRUIT ding
+ECRAN banque | Compte courant | 54,17 € | tobi-shop.fr ; +50,00 €
+PLAN gros TOBI
+TOBI dit (surpris) Attends… quelqu'un m'a vraiment envoyé cinquante euros pour rien ?
+PLAN gros NOX
+NOX dit (constat) Il a même laissé cinq étoiles.
+PLAN gros TOBI
+TOBI dit (curieux) Mais il a acheté quoi, au juste ?!
+PC Safari : Avis clients | ★★★★★ | « Design minimaliste incroyable. Concept pur. »
+PLAN pc
+ATTENDRE 1.8
+PLAN gros NOX
+NOX dit (constat) « Design minimaliste incroyable. Concept pur. »
+PLAN gros TOBI
+TOBI dit (fier) Codex… touche plus à rien. On est des artistes.
+ATTENDRE 0.4

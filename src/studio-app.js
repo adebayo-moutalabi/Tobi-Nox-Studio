@@ -343,9 +343,15 @@ import A341 from '../shorts/341_j_ai_compare_4_cables_a_6_euros_pendant_2_heures
 import A342 from '../shorts/342_j_ai_fait_la_critique_gastronomique_de_mon_kebab.txt';
 import A343 from '../shorts/343_on_a_partage_l_addition_en_parts_egales.txt';
 import A344 from '../shorts/344_j_ai_dit_a_ma_tante_que_j_adorais_son_pull.txt';
-import A345 from '../shorts/345_j_ai_envoye_un_cv_100_pourcent_honnete.txt';
-import A346 from '../shorts/346_j_ai_vendu_mes_pates_4_euros_le_bol.txt';
+import A345 from '../shorts/345_l_ia_qui_refait_ton_cv_trop_honnetement.txt';
+import A346 from '../shorts/346_manger_avec_12_euros_jusqu_a_la_bourse.txt';
 import A347 from '../shorts/347_j_avais_la_flemme_d_eteindre_la_lumiere.txt';
+import A348 from '../shorts/348_quand_tu_demandes_a_une_ia_de_negocier_ton_loyer.txt';
+import A349 from '../shorts/349_l_ia_qui_est_toujours_d_accord_avec_toi.txt';
+import A350 from '../shorts/350_quand_tu_revises_a_23h47_avec_3_ia.txt';
+import A351 from '../shorts/351_quand_ton_ia_repond_a_ton_crush_a_ta_place.txt';
+import A352 from '../shorts/352_quand_ta_mere_visite_ta_chambre_crous_en_visio.txt';
+import A353 from '../shorts/353_quand_tu_codes_un_site_en_5_minutes_avec_l_ia.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -597,9 +603,15 @@ startViewer({
     "342. J'ai fait la critique gastronomique de mon kebab": A342,
     "343. On a partagé l'addition en parts égales": A343,
     "344. J'ai dit à ma tante que j'adorais son pull": A344,
-    "345. J'ai envoyé un CV 100 % honnête": A345,
-    "346. J'ai vendu mes pâtes 4 € le bol": A346,
+    "345. L'IA qui refait ton CV (trop honnêtement)": A345,
+    "346. Manger avec 12 € jusqu'à la bourse": A346,
     "347. J'avais la flemme d'éteindre la lumière": A347,
+    "348. Quand tu demandes à une IA de négocier ton loyer": A348,
+    "349. L'IA qui est toujours d'accord avec toi": A349,
+    "350. Quand tu révises à 23 h 47 avec 3 IA": A350,
+    "351. Quand ton IA répond à ton crush à ta place": A351,
+    "352. Quand ta mère visite ta chambre CROUS en visio": A352,
+    "353. Quand tu codes un site en 5 minutes avec l'IA": A353,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

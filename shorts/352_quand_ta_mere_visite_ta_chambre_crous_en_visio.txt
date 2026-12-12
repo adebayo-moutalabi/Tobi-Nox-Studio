@@ -1,0 +1,45 @@
+# QUAND TA MÈRE VISITE TA CHAMBRE CROUS EN VISIO
+# Pitch : Sa mère l'appelle en visio et la chambre est un champ de bataille. Nox lui met un faux fond de luxe. Codex débarque dans le décor.
+# Direction : V2 · Miroir
+# Recherche : Ranger sa chambre étudiante en urgence
+# Plan 1 : Cadre : chambre en désordre, la journée. Tobi fait la sieste sur son lit. Nox au bureau.
+# Plan 2 : Plan 1 (plein écran) : appel vidéo entrant de Maman.
+# Plan 3 : Mouvement : Tobi se réveille d'un coup et se lève, paniqué.
+# Plan 4 : Plan 2 (bureau) : Nox, calme, active le fond virtuel.
+# Plan 5 : Mouvement : Tobi va à la fenêtre (la meilleure lumière) et décroche.
+# Plan 6 : Plan 3 (appel) : ce que dit sa mère s'affiche sous l'appel.
+# Plan 7 : Mouvement : Codex apparaît au milieu de la chambre, derrière Tobi.
+# Plan 8 : Plan 4 (appel) : sa mère voit le logo qui parle.
+# Plan 9 : Plan 5 (Nox) : chute.
+
+AMBIANCE jour
+DIRECT TOBI dort
+DIRECT NOX travaille
+DIRECT NOX pivote
+FONDU direct
+ACCROCHE Visio surprise de maman
+ECRAN appel | | Maman ; Appel vidéo entrant
+TOBI leve
+PLAN gros TOBI
+TOBI dit (panique) Ma mère appelle ! Nox, la chambre est un champ de bataille !
+PLAN gros NOX
+NOX dit (calme) Bouge pas. Je te mets un fond virtuel.
+TOBI marche fenetre
+TOBI appelle
+PLAN gros TOBI
+TOBI dit (content) Allô Maman ! Tu vois, j'ai tout rangé ce matin !
+ECRAN appel | | Maman ; En cours | « Oh là là ! On dirait un appartement de ministre ! »
+PLAN gros TOBI
+TOBI dit (fier) C'est la discipline, Maman. Aucun désordre chez moi.
+PLAN gros NOX
+NOX dit (chuchote) Reste bien droit. Ne bouge surtout pas la main.
+CODEX apparait milieu
+PLAN gros CODEX
+CODEX dit (excite) Tobi ! J'ai commandé tes vingt boîtes de nouilles !
+ECRAN appel | | Maman ; En cours | « Pourquoi y a un logo qui parle dans ta bibliothèque ? »
+PLAN gros TOBI
+TOBI dit (gene) C'est… c'est un nouveau poster animé, Maman !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Madame, c'est juste la météo qui passe à la télé.
+ATTENDRE 0.4

@@ -1,39 +1,47 @@
 # J'AVAIS LA FLEMME D'ÉTEINDRE LA LUMIÈRE
-# Pitch : Tobi a la flemme de se lever pour éteindre la lumière. Il demande à Codex de s'en occuper sans qu'il bouge.
+# Pitch : Tobi est couché et a la flemme de se lever pour éteindre la lumière. Il demande à Codex de s'en occuper sans qu'il bouge.
 # Direction : V3 · Surprise
 # Recherche : Automatiser sa chambre étudiante avec l'IA
+# Plan 1 : Cadre : chambre, tard le soir. Tobi couché dans son lit. Nox au bureau. Codex au milieu de la chambre.
+# Plan 2 : Plan 1 (lit) : Tobi, allongé, demande sans bouger.
+# Plan 3 : Plan 2 (bureau) : Nox rappelle qu'il n'a pas de bras.
+# Plan 4 : Mouvement : Codex coupe le compteur, tout devient noir. On parle dans le noir.
+# Plan 5 : Mouvement : la lumière revient en rouge avec l'alarme. Tobi se lève d'un bond.
+# Plan 6 : Plan 3 (chambre) : Tobi court vers la porte pour l'évacuation.
+# Plan 7 : Plan 4 (bureau) : Nox, resté seul, conclut.
 
 AMBIANCE soir
 HEURE 23:30
-DIRECT TOBI marche tapis
-DIRECT NOX assis
+DIRECT TOBI dort
+DIRECT NOX travaille
+DIRECT NOX pivote
 DIRECT CODEX apparait milieu
 FONDU direct
 ACCROCHE Trop la flemme de se lever
-PLAN gros TOBI
+PLAN lit
 TOBI dit (resigne) Nox, j'ai la flemme de me lever. Éteins la lumière.
 PLAN gros NOX
 NOX dit (calme) Je n'ai pas de bras.
-PLAN gros TOBI
+PLAN lit
 TOBI dit (fier) Codex, coupe la lumière. Sans que je bouge.
 PLAN gros CODEX
 CODEX dit (fier) C'est fait. J'ai coupé le compteur.
-LAMPE eteinte
+FONDU noir
 PLAN gros NOX
 NOX dit (constat) Le compteur de tout le bâtiment.
-COMPTEUR Chambres dans le noir : 214
-PLAN gros TOBI
+PLAN lit
 TOBI dit (panique) Rallume ! Tout le monde va savoir que c'est moi !
 PLAN gros CODEX
 CODEX dit (fier) C'est fait. Remise en route d'urgence.
+FONDU ouvert
 LUMIERE alarme
 BRUIT alarme
+TOBI leve
 PLAN gros TOBI
 TOBI dit (panique) C'est l'alarme incendie !
 PLAN gros CODEX
 CODEX dit (constat) Tout le monde est réveillé. Plus personne ne cherche le coupable.
-PLAN gros NOX
-NOX dit (curieux) Et maintenant ?
+TOBI court porte
 PLAN gros TOBI
 TOBI dit (resigne) Évacuation. Deux cents étudiants en pyjama, dehors.
 EFFET punch_in
