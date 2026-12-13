@@ -9,6 +9,10 @@ Lancé après la génération et **avant** de livrer à l'auteur, sur chaque ép
    Dans le Studio : `eval(await (await fetch('/tools/planche-images.js')).text()); await plancheImages('N.', 150, 0.5)`, puis `montrePlanche(debut, fin, 5)` pour regarder chaque morceau en grand.
 3. La planche par réplique : `await plancheImages('N.')`.
 
+Pour que le sous-agent voie les images, les enregistrer en fichiers JPG (planches de 15 vignettes) puis lui donner leurs chemins. La pellicule saute les actions `DIRECT`, comme l'export vidéo : ce qu'elle montre est ce que le spectateur verra.
+
+Deux passages : le premier liste tout, Claude corrige, le second ne cherche que ce qui reste bloquant.
+
 ## Prompt
 
 > Tu vérifies un épisode de la sitcom 3D Tobi et Nox avant sa sortie. Tu as le script, le découpage voulu et des images de l'épisode joué. Cherche tout ce qu'un spectateur verrait de travers. Pour chaque anomalie : la ligne ou le temps, ce qu'on voit, pourquoi c'est un problème, et une correction possible. Classe-les en « bloquant » ou « à améliorer ». Ne dis rien de ce qui va bien.

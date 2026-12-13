@@ -121,6 +121,10 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 
 **Ajouts du 13 décembre 2026 :** `BRUIT toc` (on frappe à la porte), `FOULE 5` (une file d'étudiants dans le couloir de l'étage, la porte s'ouvre ; `FOULE 0` les fait partir), `PLAN file` (la file vue par-dessus l'épaule de Tobi, à la porte), `PLAN tableau` cadre tout le tableau et cache qui passe devant. Les déplacements sont suivis par la caméra et un long trajet est coupé au montage.
 
+**Ajouts du lot 354-363 :** `PLAN hublot` (laverie : le hublot de la machine arrêtée, un sweat rose oublié dedans ; Tobi est retiré du plan), `FOULE 1 extincteur` (un agent de sécurité incendie, gilet jaune, extincteur en main), `PLAN agent` (la porte ouverte vue depuis la chambre, Tobi écarté : faire `TOBI marche frigo` avant). La BU a une affiche « CHUT » au lieu d'une fenêtre de nuit. Un trajet de Nox (qui marche quatre fois moins vite que Tobi) est coupé au montage dès qu'il dépasse 1,3 s. Pour un déplacement qui ne raconte rien, préférer `DIRECT NOX marche <lieu>` : il se fait hors champ.
+
+**Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
+
 **Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.
 
 **Interdits de date :** aucun mois ni jour de la semaine dans le dialogue sans `date:`. Rien d'affiché ne contredit l'heure.
