@@ -28,7 +28,8 @@ const save = async (file, text) => { // Windows bloque parfois le fichier un cou
   }
 };
 const VERSION = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-const template = readFileSync('src/page.html', 'utf8');
+const sans3d = readFileSync('src/sans-3d.js', 'utf8'); // message clair si le navigateur n'a pas la 3D
+const template = readFileSync('src/page.html', 'utf8').replace('/*SANS3D*/', () => sans3d);
 for (const p of PAGES) {
   const r = await build({ entryPoints: [p.entry], bundle: true, format: 'esm', write: false, minify: true, target: 'es2020', loader: { '.txt': 'text', '.md': 'text' }, plugins: p.mixamo ? [] : [withoutMixamo] });
   const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
@@ -43,7 +44,7 @@ for (const p of PAGES) {
 // La page des jeux a son propre gabarit : elle n'a besoin ni du Studio ni des épisodes.
 {
   const r = await build({ entryPoints: ['src/jeux-app.js'], bundle: true, format: 'esm', write: false, minify: true, target: 'es2020', plugins: [withoutMixamo] });
-  const page = readFileSync('src/jeux.html', 'utf8').replace('/*BUNDLE*/', () => r.outputFiles[0].text.replace(/<\/script/g, '<\/script'));
+  const page = readFileSync('src/jeux.html', 'utf8').replace('/*SANS3D*/', () => sans3d).replace('/*BUNDLE*/', () => r.outputFiles[0].text.replace(/<\/script/g, '<\/script'));
   await save('jeux.html', page);
   console.log('jeux.html', (page.length / 1024).toFixed(0) + ' Ko');
 }
