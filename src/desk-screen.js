@@ -356,17 +356,22 @@ export function createBoard() {
   let canvas, ctx, tex;
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.32), new THREE.MeshBasicMaterial({ color: '#f7f6f1' }));
   plane.name = 'ecriture'; group.add(plane);
-  let lines = ['Examen vendredi !', '- Réviser chapitres 3 et 4', '- Fiches de maths', '- Rendre le rapport', '- Dormir un peu...'];
+  let lines = ['Objectifs', '- Réviser chapitres 3 et 4', '- Fiches de maths', '- Rendre le rapport', '- Dormir un peu...']; // sans jour de la semaine : le tableau se lit à l'image
   function draw() {
     if (!ctx) return;
     const W = canvas.width, H = canvas.height;
     ctx.fillStyle = '#f8f7f2'; ctx.fillRect(0, 0, W, H);
-    ctx.textBaseline = 'top'; ctx.fillStyle = '#c9352c';
-    ctx.font = '700 86px Caveat, "Segoe Print", "Comic Sans MS", cursive';
-    ctx.fillText(lines[0] || '', 44, 30);
-    ctx.strokeStyle = '#c9352c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(44, 124); ctx.lineTo(W - 120, 120); ctx.stroke();
-    ctx.fillStyle = '#23252b'; ctx.font = '600 70px Caveat, "Segoe Print", "Comic Sans MS", cursive';
-    lines.slice(1).forEach((l, i) => ctx.fillText(l, 50, 146 + i * 86));
+    // Lisible sur un téléphone : l'écriture prend toute la place disponible, en traits épais et foncés.
+    const fit = (text, size, weight) => { let k = size; do { ctx.font = `${weight} ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 4; } while (k > 40 && ctx.measureText(text).width > W - 90); return k + 4; };
+    const rest = lines.slice(1), big = rest.length <= 3;
+    ctx.textBaseline = 'top'; ctx.fillStyle = '#c4271d';
+    const h1 = fit(lines[0] || '', big ? 124 : 96, 700);
+    ctx.fillText(lines[0] || '', 44, 26);
+    const top = 26 + h1 + 14;
+    ctx.strokeStyle = '#c4271d'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(44, top - 6); ctx.lineTo(W - 90, top - 10); ctx.stroke();
+    const step = Math.min(big ? 150 : 96, (H - top - 30) / Math.max(1, rest.length));
+    ctx.fillStyle = '#121318';
+    rest.forEach((l, i) => { fit(l, Math.round(step * 0.82), 700); ctx.fillText(l, 50, top + 14 + i * step); });
     tex.needsUpdate = true;
   }
   if (hasDom) {

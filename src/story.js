@@ -2,6 +2,7 @@
 // Une ligne = une instruction. Terminer par « & » pour lancer la suivante sans attendre.
 import * as THREE from 'three';
 import { createDecors } from './lieux.js';
+import { createFoule } from './figurants.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { mount, putDown } from './scenes.js';
 import { exportVideo, save, tick } from './exporter.js';
@@ -43,12 +44,13 @@ const PLANS = {
   frigo: [[-0.35, 1.95, 1.3], [0.9, 0.6, 1.2], 62],
   sortie: [[-0.1, 1.55, 0.95], [0.05, 1.1, 3], 46],
   porte: [[0, 1.5, -0.9], [0, 1.0, 3], 44],
+  file: [[0.36, 1.5, 1.75], [-0.08, 1.2, 4.4], 58], // depuis l'entrée, par-dessus l'épaule de Tobi : la file du couloir (FOULE)
   miroir: [[0.72, 1.7, -0.4], [-0.7, 1.15, -1.5], 54],
   dessus: [[-4.2, 6.6, 6.6], [0, 0.6, 0.3], 26],
   clavier: [[0.66, 1.2, -1.5], [1.0, 0.8, -1.02], 42],
   pc: [[0.42, 1.0, -1.05], [1.06, 0.86, -1.05], 46],
   ecran: [[0.8, 1.02, -0.66], [1.1, 0.92, -1.05], 44],
-  tableau: [[0.34, 1.32, -1.06], [0.42, 1.08, -1.84], 38],
+  tableau: [[0.42, 1.2, -0.9], [0.42, 1.07, -1.84], 42], // tout le tableau dans la largeur du format vertical, le texte lisible
 };
 const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -360,6 +362,28 @@ export function createPlayer(v, ui) {
     }
     cut('large');
   }
+  // Un déplacement : la caméra suit celui qui bouge (jamais de plan vide sur la porte ou sur quelqu'un d'autre).
+  // Un long trajet est raccourci comme au montage : on le voit partir, puis on coupe sur son arrivée.
+  async function trajet(a, dest, run, free) {
+    const walk = v.walkTo(a, dest, run).then(() => { if (track === a) track = null; });
+    if (free && !auto) return walk;
+    follow(a);
+    if (v.pos(a).distanceTo(dest) < 1.4) return walk;
+    let done = false; walk.then(() => { done = true; });
+    await Promise.race([walk, v.wait(0.8)]);
+    if (!done && a.goal) {
+      const rest = a.pathRest || [], end = (rest.length ? rest[rest.length - 1] : a.goal).clone().setY(0);
+      const prev = (rest.length >= 2 ? rest[rest.length - 2] : rest.length ? a.goal : v.pos(a)).clone().setY(0);
+      const seg = end.clone().sub(prev), len = seg.length();
+      if (end.distanceTo(v.pos(a)) > 0.8 && len > 0.05) {
+        const dir = seg.normalize(), pre = end.clone().addScaledVector(dir, -Math.min(0.45, len));
+        a.pathRest = null; a.goal = end; a.pathYaw = null;
+        a.hero.root.position.set(pre.x, a.hero.root.position.y, pre.z); a.hero.root.rotation.y = Math.atan2(dir.x, dir.z);
+        follow(a); // nouvel angle : c'est une coupe, pas un saut
+      }
+    }
+    return walk;
+  }
   const ANCHORS = [[0.1, 1.75, 2.7], [0.6, 1.95, -1.7], [-0.35, 1.9, -1.7], [0.2, 1.8, 1.35], [-0.35, 1.8, 0.75]].map((p) => new THREE.Vector3(...p));
   function follow(a) {
     const H = eyes(a);
@@ -370,8 +394,10 @@ export function createPlayer(v, ui) {
   // Alarme (rouge qui clignote) et lumière froide de salle d'examen
   const alarm = new THREE.PointLight('#ff2a2a', 0, 7, 1.2); alarm.position.set(0, 2.3, 0.2); alarm.visible = false; v.scene.add(alarm);
   const cold = new THREE.PointLight('#a9c8ff', 1.4, 8, 1.1); cold.position.set(0, 2.35, -0.2); cold.visible = false; v.scene.add(cold);
+  const foule = createFoule(v.scene);
   v.onFrame = (dt) => {
     ui.tick?.(dt);
+    foule.update(dt);
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -423,7 +449,7 @@ export function createPlayer(v, ui) {
     place(actor('tobi'), [0, 0.2]); place(actor('nox'), [0.3, 0.5]);
     actor('tobi').hero.root.visible = true; actor('nox').hero.root.visible = true;
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
-    alarm.visible = false; cold.visible = false;
+    alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
     for (const a of v.actors) { if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
@@ -487,6 +513,10 @@ export function createPlayer(v, ui) {
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
         }
+        if (k === 'tableau') { // personne entre la caméra et le tableau : on lit tout le texte
+          hiddenForShot = v.actors.filter((x) => x.hero.root.visible && Math.abs(v.pos(x).x - 0.42) < 0.55 && v.pos(x).z < -0.75);
+          for (const x of hiddenForShot) x.hero.root.visible = false;
+        }
         return undefined;
       }
       case 'decor': // DECOR laverie | kebab | bu | amphi | couloir | dehors | chambre
@@ -546,6 +576,12 @@ export function createPlayer(v, ui) {
         room.lock.set({ date: dateText() }); return undefined;
       }
       case 'bruit': sfx(plain(c.args[0] || 'pop')); return undefined;
+      case 'foule': { // FOULE 5 : une file d'étudiants dans le couloir, porte ouverte (FOULE 0 la fait partir)
+        const n = Math.max(0, Math.min(8, parseInt(c.args[0] ?? '5', 10) || 0));
+        foule.set(n);
+        if (n) return v.swing(room.entryDoor, -1.5, 0.6);
+        return v.swing(room.entryDoor, 0, 0.6);
+      }
       case 'ecran': { // ECRAN vinted | Titre | ligne | ligne…  (vinted, appel, document, tiktok, scan, banque, interphone, rencontre)
         const [kind = '', title = '', ...rows] = c.text.split('|').map((x) => x.trim());
         const k = plain(kind);
@@ -660,8 +696,7 @@ export function createPlayer(v, ui) {
         const l = LIEUX[plain(c.args[0] || 'tapis')];
         place(a, LIEUX.couloir); a.hero.root.visible = true; a.look = null;
         for (const b of v.actors) if (b !== a && b.hero.root.visible) b.look = a;
-        if (auto) follow(a);
-        await v.walkTo(a, new THREE.Vector3(l[0], 0, l[1])); if (track === a) track = null;
+        await trajet(a, new THREE.Vector3(l[0], 0, l[1]), false, c.free);
         return undefined;
       }
       case 'marche': case 'court': {
@@ -671,8 +706,7 @@ export function createPlayer(v, ui) {
         await toGround(a); // perché sur un meuble : il descend d'abord, il ne marche pas dans le vide
         a.look = null;
         for (const b of v.actors) if (b !== a && b.hero.root.visible) b.look = a; // les autres le suivent des yeux
-        if (auto) follow(a);
-        return v.walkTo(a, new THREE.Vector3(l[0], 0, l[1]), c.verb === 'court').then(() => { if (track === a) track = null; });
+        return trajet(a, new THREE.Vector3(l[0], 0, l[1]), c.verb === 'court', c.free);
       }
       case 'regarde': {
         const b = actor(plain(c.args[0] || ''));
@@ -698,8 +732,8 @@ export function createPlayer(v, ui) {
         return undefined;
       }
       case 'pivote': return v.turn(a, plain(c.args[0] || 'chambre') !== 'bureau');
-      case 'travaille': a.look = null; if (auto) follow(a); await v.acts.desk(a); track = null; return undefined;
-      case 'assis': a.look = null; if (auto) follow(a); await v.acts.edge(a); track = null; if (auto) talkShot(a); return undefined;
+      case 'travaille': a.look = null; if (auto || !c.free) follow(a); await v.acts.desk(a); track = null; return undefined;
+      case 'assis': a.look = null; if (auto || !c.free) follow(a); await v.acts.edge(a); track = null; if (auto) talkShot(a); return undefined;
       case 'dort': return v.acts.sleep(a);
       case 'frigo': a.look = null; if (auto) { track = null; cut('frigo'); } return v.acts.fridge(a);
       case 'remet': a.look = null; if (auto) { track = null; cut('frigo'); } return v.acts.fridgeBack(a);

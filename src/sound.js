@@ -38,6 +38,7 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'marteau') { tone(ctx, dest, t, 140, 0.12, 0.9, 'triangle', 80); burst(ctx, dest, t, 0.04, 0.5, 'lowpass', 900); tone(ctx, dest, t + 0.28, 140, 0.12, 0.9, 'triangle', 80); burst(ctx, dest, t + 0.28, 0.04, 0.5, 'lowpass', 900); }
   if (type === 'alarme') for (let i = 0; i < 4; i++) { tone(ctx, dest, t + i * 0.25, i % 2 ? 660 : 880, 0.2, 0.35, 'square'); }
   if (type === 'sonnerie') for (let i = 0; i < 2; i++) { tone(ctx, dest, t + i * 0.45, 1046, 0.16, 0.4); tone(ctx, dest, t + i * 0.45 + 0.17, 1318, 0.16, 0.4); }
+  if (type === 'toc') for (let i = 0; i < 3; i++) { tone(ctx, dest, t + i * 0.17, 180, 0.22, 0.12, 'triangle', 110); burst(ctx, dest, t + i * 0.17, 0.08, 0.07, 'lowpass', 1400); } // on frappe à la porte
   if (type === 'whoosh') burst(ctx, dest, t, 0.09, 0.24, 'bandpass', 500, 1.2, 2600);
 }
 

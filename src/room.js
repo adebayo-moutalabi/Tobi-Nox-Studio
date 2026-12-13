@@ -66,7 +66,12 @@ function buildShell(w) {
   wall(w, [1.4, -1.9], [1.4, 1.6], 0, H, col, main);
   wall(w, [0.5, 1.6], [1.4, 1.6], 0, H, col, main);
   wall(w, [0.5, 1.6], [0.5, 3], 0, 2.12, col, cor);
-  wall(w, [-0.6, 3], [0.5, 3], 0, 2.12, col, cor);
+  // Mur de la porte d'entrée, percé : porte ouverte, on voit le couloir de l'étage
+  wall(w, [-0.6, 3], [-0.53, 3], 0, 2.12, col, cor); wall(w, [0.43, 3], [0.5, 3], 0, 2.12, col, cor); wall(w, [-0.53, 3], [0.43, 3], 2.08, 2.12, col, cor);
+  const hall = V(0, 1, 4.1), hc = '#e6e0d5';
+  floorQ(w, -2.4, 2.4, 3, 5.2, '#a9a196'); floorQ(w, -2.4, 2.4, 3, 5.2, '#f3ecdf', 2.4, true);
+  wall(w, [-2.4, 5.2], [2.4, 5.2], 0, 2.4, hc, hall); wall(w, [-2.4, 3], [-2.4, 5.2], 0, 2.4, hc, hall); wall(w, [2.4, 3], [2.4, 5.2], 0, 2.4, hc, hall);
+  wall(w, [-2.4, 3], [-0.53, 3], 0, 2.4, hc, hall); wall(w, [0.43, 3], [2.4, 3], 0, 2.4, hc, hall); wall(w, [-0.53, 3], [0.43, 3], 2.08, 2.4, hc, hall);
   wall(w, [-0.6, 1.6], [0.5, 1.6], 2.12, H, C.wallSoft, main);
   // Interrupteurs et prises, plaqués sur les murs
   for (const x of [-0.72, -0.85]) wall(w, [x - 0.04, 0.944], [x + 0.04, 0.944], 1.06, 1.14, C.white, main, [0, 0, 0, 0]);
@@ -77,6 +82,9 @@ function buildShell(w) {
   surface(w, V(-0.76, 2.2, -2.05), V(1.52, 0, 0), V(0, 0, 0.15), 0, 0, '#f0eadd', V(0, -1, 0), [0, 0, 0, 0]);
 }
 function buildStatic(p) {
+  // Couloir de l'étage : portes des voisins et plinthes
+  for (const x of [-1.5, 1.3]) { box(p, [x, 1.02, 5.18], [0.82, 2.04, 0.03], C.door, { vary: 0.01 }); box(p, [x - 0.3, 1.02, 5.16], [0.03, 0.02, 0.12], C.metal); box(p, [x, 1.75, 5.165], [0.16, 0.07, 0.01], C.dark); }
+  box(p, [0, 0.04, 5.19], [4.8, 0.08, 0.02], C.white);
   // Plinthes
   ZONE = 'sol';
   for (const [c, s] of [[[-1.39, 0.04, -0.5], [0.02, 0.08, 2.8]], [[-0.59, 0.04, 2], [0.02, 0.08, 2]], [[0.49, 0.04, 2.3], [0.02, 0.08, 1.4]], [[0, 0.04, -1.89], [2.8, 0.08, 0.02]]]) box(p, c, s, C.white);
@@ -381,7 +389,7 @@ export function createRoom({ Reflector } = {}) {
   const sillBag = createProp('bag', { straps: false }); sillBag.position.set(-0.42, 1.1, -1.76); group.add(sillBag);
 
   // Ordinateur et tableau, vivants
-  const laptop = createLaptop(); laptop.group.position.set(0.98, 0.745, -1.05); laptop.group.rotation.y = -Math.PI / 2; group.add(laptop.group);
+  const laptop = createLaptop(); laptop.group.position.set(0.94, 0.745, -1.05); laptop.group.rotation.y = -Math.PI / 2; group.add(laptop.group);
   const board = createBoard(); board.group.position.set(0.42, 1.08, -1.84); board.group.rotation.x = -0.08; group.add(board.group);
 
   // Second ordinateur : écran verrouillé, avec l'heure et le jour de l'histoire
@@ -404,6 +412,7 @@ export function createRoom({ Reflector } = {}) {
 
   // Applique
   const lamp = new THREE.PointLight('#ffb070', 0, 3, 1.6); lamp.position.set(-0.95, 1.4, 0.75); group.add(lamp);
+  const neon = new THREE.PointLight('#fff4e2', 2.2, 2.3, 1.4); neon.position.set(0, 2.25, 4.1); group.add(neon); // couloir : il n'éclaire pas la chambre
 
   const rect = [[-0.42, 0.72, -1.6, 1.58], [-0.42, 0.42, 1.58, 2.8]];
   const room = {
