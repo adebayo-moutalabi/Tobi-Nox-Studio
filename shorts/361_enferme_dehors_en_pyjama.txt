@@ -1,0 +1,52 @@
+# ENFERMÉ DEHORS EN PYJAMA, 45 € POUR OUVRIR
+# Pitch : La porte a claqué, les clés sont dedans. Le gardien demande 45 € et deux heures. Tobi cherche une autre solution.
+# Direction : V1 · Surprise
+# Recherche : Enfermé dehors résidence étudiante clés à l'intérieur
+# Plan 1 : Cadre : le couloir de la résidence, 22 h. Tobi devant sa porte, la 212. Nox à côté de lui : il était sorti pour vérifier que Tobi descend vraiment la poubelle.
+# Plan 2 : Plan 1 (gros plans) : la porte a claqué, le prix du gardien.
+# Plan 3 : Mouvement : Tobi va à sa porte et tente la carte étudiante.
+# Plan 4 : Mouvement : il abandonne et va s'asseoir sur le banc.
+# Plan 5 : Plan 2 (téléphone) : le second message du gardien. Chute de Nox.
+
+AMBIANCE soir
+DECOR couloir
+HEURE 22:00
+DIRECT TOBI marche centre
+DIRECT NOX marche gauche
+FONDU direct
+ACCROCHE La porte a claqué
+PLAN large
+TOBI dit (panique) Nox. La porte a claqué. Les clés sont dedans.
+PLAN gros NOX
+NOX dit (constat) Tu as pris la poubelle ?
+PLAN gros TOBI
+TOBI dit (colere) Pas descendue. Elle est dedans aussi.
+TOBI message Gardien | > Enfermé dehors, chambre 212 😭 | Ouverture : 45 €. Je passe dans 2 h.
+PLAN gros TOBI
+TOBI dit (colere) Quarante-cinq euros ! Pour tourner une clé !
+PLAN gros NOX
+NOX dit (curieux) Tu as un plan ?
+PLAN gros TOBI
+TOBI dit (fier) Ma carte étudiante. Dans les films, ça marche.
+TOBI marche armoire
+PLAN large
+ATTENDRE 0.8
+BRUIT pop
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (gene) Elle s'est cassée en deux.
+PLAN gros NOX
+NOX dit (sec) Comme dans les films.
+TOBI marche lit
+TOBI assis
+NOX marche centre
+PLAN gros TOBI
+TOBI dit (resigne) Je dors sur le banc. Deux heures, c'est rien.
+BRUIT ding
+TOBI message Gardien | Petit souci… je me suis enfermé dehors aussi 😅
+PLAN gros TOBI
+TOBI dit (surpris) Le gardien ? Il veut quoi ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Savoir si tu connais quelqu'un. Il paie quarante-cinq euros.
+ATTENDRE 0.4

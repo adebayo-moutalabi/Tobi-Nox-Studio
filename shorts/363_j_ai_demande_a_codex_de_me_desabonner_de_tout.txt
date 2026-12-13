@@ -1,0 +1,57 @@
+# J'AI DEMANDÉ À CODEX DE ME DÉSABONNER DE TOUT
+# Pitch : 2 400 mails non lus. Tobi veut juste moins de spam, et demande à Codex de le désabonner de tout.
+# Direction : V3 · Surprise
+# Recherche : Se désabonner de tous les mails d'un coup
+# Plan 1 : Cadre : chambre, midi. Tobi au bureau, face à sa boîte mail. Nox assis sur le lit : il compte les notifications du téléphone de Tobi. Codex à droite, Gemini sur le rebord.
+# Plan 2 : Plan 1 (écran) : 2 400 non lus.
+# Plan 3 : Mouvement : Tobi pivote vers les IA pour donner l'ordre.
+# Plan 4 : Plan 2 (gros plans) : Codex a tout fait, Tobi découvre l'ampleur.
+# Plan 5 : Mouvement : Tobi se lève, paniqué, et va au centre. Nox prend sa place au bureau pour lire le nouveau mail.
+# Plan 6 : Plan 3 (écran) : le seul mail restant. Chute de Nox.
+
+AMBIANCE jour
+HEURE 12:00
+DIRECT TOBI travaille
+DIRECT NOX assis
+DIRECT TOBI pivote
+DIRECT CODEX apparait droite
+DIRECT GEMINI apparait rebord
+FONDU direct
+ACCROCHE 2 400 mails non lus
+PLAN gros TOBI
+TOBI dit (colere) Deux mille quatre cents mails. Je veux juste moins de spam.
+PC Mail | Non lus : 2 400 | Promo -70 % | Newsletter pizza | Votre avis compte !
+PLAN pc
+ATTENDRE 1.8
+PLAN gros GEMINI
+GEMINI dit (fier) Quatre-vingt-dix-sept pour cent de newsletters. Un record.
+PLAN gros TOBI
+TOBI dit (fier) Codex, désabonne-moi de tout.
+PLAN gros CODEX
+CODEX dit (fier) C'est fait.
+PLAN gros TOBI
+TOBI dit (surpris) Déjà ? De quoi ?
+PLAN gros CODEX
+CODEX dit (content) Deux cent quatorze listes. Plus la fac, la banque, le CROUS.
+TOBI leve
+TOBI marche tapis
+PLAN gros TOBI
+TOBI dit (panique) La fac ? C'est pas du spam !
+PLAN gros CODEX
+CODEX dit (constat) Ils écrivent beaucoup. J'ai jugé.
+PLAN gros NOX
+NOX dit (curieux) Et tes convocations aux partiels ?
+PLAN gros TOBI
+TOBI dit (panique) Je les recevrai plus ! Annule tout !
+PLAN gros CODEX
+CODEX dit (fier) Impossible. Mais tu as un nouveau mail.
+DIRECT NOX travaille
+BRUIT ding
+PC Mail | Non lus : 2 401 | Bienvenue dans la newsletter des désinscriptions !
+PLAN pc
+ATTENDRE 1.8
+NOX pivote
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Félicitations. Te voilà abonné aux désabonnements.
+ATTENDRE 0.4

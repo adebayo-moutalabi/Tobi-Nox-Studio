@@ -1,0 +1,54 @@
+# LES GENS QUI OUBLIENT LEUR LINGE À LA LAVERIE
+# Pitch : Toutes les machines de la laverie sont pleines de linge abandonné. Tobi fait écrire par Claude un mot poli, mais qui fait honte.
+# Direction : V1 · Surprise
+# Recherche : Linge oublié dans la machine à la laverie
+# Plan 1 : Cadre : la laverie, 16 h. Tobi devant les machines, son panier plein. Nox assis sur le banc, à côté des paniers : il garde les paniers. Claude posé sur la table de pliage.
+# Plan 2 : Plan 1 (large) : Tobi regarde les hublots, énervé, puis revient vers Nox.
+# Plan 3 : Plan 2 (gros plans) : Claude dicte le mot, Tobi le signe fièrement.
+# Plan 4 : Mouvement : Tobi va coller le mot sur la machine du bas.
+# Plan 5 : Plan 3 (hublot) : le linge rose, immobile.
+# Plan 6 : Mouvement : Tobi revient au centre, il a compris. Chute de Nox.
+
+AMBIANCE jour
+DECOR laverie
+HEURE 16:00
+DIRECT TOBI marche armoire
+DIRECT NOX assis
+DIRECT CLAUDE apparait bureau
+FONDU direct
+ACCROCHE Quatre machines. Personne.
+PLAN gros TOBI
+TOBI dit (colere) Quatre machines pleines. Et personne. Depuis des jours !
+TOBI marche centre
+PLAN gros NOX
+NOX dit (curieux) Des jours ?
+PLAN gros TOBI
+TOBI dit (colere) Le linge est sec. Sec et froid. Les gens abusent.
+TOBI dit (fier) Claude, écris-leur un mot. Poli, mais qui fait honte.
+PLAN gros CLAUDE
+CLAUDE dit (calme) « Cher voisin, votre linge vous attend. Lui, il est patient. »
+PLAN gros TOBI
+TOBI dit (content) Parfait. Passif-agressif, mais propre.
+PLAN gros NOX
+NOX dit (curieux) Tu signes ?
+PLAN gros TOBI
+TOBI dit (fier) « Un voisin qui, lui, récupère son linge. »
+TOBI marche armoire
+PLAN hublot
+ATTENDRE 1.2
+DIRECT NOX marche tapis
+PLAN gros NOX
+NOX dit (curieux) Tobi. Ton sweat rose, il est où ?
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (gene) Perdu. Depuis une semaine. Pourquoi ?
+PLAN gros NOX
+NOX dit (constat) Regarde la machine.
+PLAN hublot
+ATTENDRE 1.2
+PLAN gros CLAUDE
+CLAUDE dit (calme) Signé : « Un voisin qui récupère son linge. »
+EFFET punch_in
+PLAN contre NOX
+NOX dit (punchline) Quelqu'un t'a laissé un mot. Passif-agressif, mais propre.
+ATTENDRE 0.4

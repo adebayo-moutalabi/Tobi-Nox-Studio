@@ -1,0 +1,51 @@
+# J'AI TROUVÉ LA FAILLE DE LA CARTE DE FIDÉLITÉ DU KEBAB
+# Pitch : Dix tampons, un kebab offert. Tobi lit la règle de très près, et Nox finit par faire la queue avec lui.
+# Direction : V2 · Surprise
+# Recherche : Astuce carte de fidélité kebab gratuit
+# Plan 1 : Cadre : le kebab du campus, 20 h 30. Tobi au comptoir, la carte de fidélité à la main. Nox assis sur la banquette : il garde la table. Gemini sur le rebord de la fenêtre.
+# Plan 2 : Plan 1 (gros plans) : Tobi lit la règle, il a une idée.
+# Plan 3 : Mouvement : Tobi revient vers la table, au centre, pour convaincre Nox.
+# Plan 4 : Plan 2 (gros plans) : Gemini calcule. Nox se laisse embarquer.
+# Plan 5 : Mouvement : Nox se lève et va faire la queue au comptoir. Les tampons montent.
+# Plan 6 : Plan 3 (affiche) : la récompense. Chute de Nox.
+
+AMBIANCE soir
+DECOR kebab
+HEURE 20:30
+DIRECT TOBI marche bureau
+DIRECT NOX assis
+DIRECT GEMINI apparait rebord
+FONDU direct
+ACCROCHE Dix tampons = un kebab
+PLAN gros TOBI
+TOBI dit (fier) Carte de fidélité. Dix tampons, un kebab offert.
+TOBI marche centre
+PLAN gros NOX
+NOX dit (curieux) Dix kebabs à payer ?
+PLAN gros TOBI
+TOBI dit (illumine) Non. Lis la règle : « Un tampon par commande. »
+PLAN gros NOX
+NOX dit (constat) Par commande. Pas par kebab.
+PLAN gros TOBI
+TOBI dit (fier) Gemini, la commande la moins chère ?
+PLAN gros GEMINI
+GEMINI dit (fier) Une sauce blanche seule : cinquante centimes. Dix commandes : cinq euros.
+PLAN gros NOX
+NOX dit (constat) Un kebab coûte sept cinquante.
+PLAN gros TOBI
+TOBI dit (excite) Deux euros cinquante d'économie. Nox, tu es avec moi ?
+PLAN gros NOX
+NOX dit (calme) Je fais la queue.
+PLAN large
+NOX marche bureau
+INSERT Carte de fidélité | 10 / 10 | tampons
+PLAN gros TOBI
+TOBI dit (excite) Dix tampons ! Le kebab offert !
+DIRECT NOX marche tapis
+INSERT Récompense | COMMANDE HABITUELLE | offerte
+PLAN gros TOBI
+TOBI dit (surpris) « Ma commande habituelle » ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ta commande habituelle. Une sauce blanche.
+ATTENDRE 0.4

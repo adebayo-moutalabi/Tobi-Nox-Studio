@@ -1,0 +1,53 @@
+# QUAND TON CRUSH ÉCRIT « ON PEUT S'APPELER ? »
+# Pitch : À 23 h, Inès écrit « On peut s'appeler 5 min ? C'est important. » Tobi demande à Claude de prévoir tous les scénarios avant de décrocher.
+# Direction : V1 · Miroir
+# Recherche : Que veut dire on peut s'appeler message
+# Plan 1 : Cadre : chambre, 23 h 10. Tobi au bureau, tourné vers la chambre : il finissait sa soirée. Nox assis sur le lit : il attend que Tobi aille dormir pour éteindre. Claude sur le rebord de la fenêtre.
+# Plan 2 : Plan 1 (gros plan) : le message d'Inès arrive, Tobi se fige.
+# Plan 3 : Mouvement : Tobi se lève et fait les cent pas jusqu'au centre.
+# Plan 4 : Plan 2 (gros plans) : les scénarios de Claude, la panique monte.
+# Plan 5 : Mouvement : Tobi retourne au bureau pour écrire sa réponse, Nox se lève et vient au centre.
+# Plan 6 : Plan 3 (téléphone) : la réponse d'Inès. Chute de Nox.
+
+AMBIANCE soir
+HEURE 23:10
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX assis
+DIRECT CLAUDE apparait rebord
+FONDU direct
+ACCROCHE « On peut s'appeler ? »
+BRUIT ding
+TOBI message Inès | On peut s'appeler 5 min ? C'est important.
+PLAN gros TOBI
+TOBI dit (panique) « C'est important. » À vingt-trois heures.
+PLAN gros NOX
+NOX dit (calme) Appelle-la.
+PLAN gros TOBI
+TOBI dit (panique) Jamais sans préparation. Claude, tous les scénarios.
+TOBI leve
+TOBI marche centre
+PLAN gros CLAUDE
+CLAUDE dit (calme) Trois. Elle déménage. Elle est fâchée. Ou elle a besoin d'aide.
+PLAN gros TOBI
+TOBI dit (panique) Fâchée ? J'ai fait quoi ?
+PLAN gros NOX
+NOX dit (sec) Tu as liké sa photo de 2019.
+PLAN gros TOBI
+TOBI dit (gene) Le pouce a glissé. Claude, scénario deux, je dis quoi ?
+PLAN gros CLAUDE
+CLAUDE dit (calme) J'ai préparé une réponse pour chaque cas. Douze au total.
+PLAN gros TOBI
+TOBI dit (fier) Parfait. Je relis les douze au PC, et je rappelle.
+DIRECT NOX marche tapis
+DIRECT TOBI marche bureau
+DIRECT TOBI travaille
+BRUIT ding
+TOBI message Inès | Laisse, c'est bon 😅 | J'ai appelé Sami, il m'a expliqué l'exercice 3.
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (surpris) Sami ? Il a pas préparé, lui !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Justement. Lui, il a décroché.
+ATTENDRE 0.4

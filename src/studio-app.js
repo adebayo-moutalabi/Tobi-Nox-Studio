@@ -352,6 +352,16 @@ import A350 from '../shorts/350_quand_tu_revises_a_23h47_avec_3_ia.txt';
 import A351 from '../shorts/351_quand_ton_ia_repond_a_ton_crush_a_ta_place.txt';
 import A352 from '../shorts/352_quand_ta_mere_visite_ta_chambre_crous_en_visio.txt';
 import A353 from '../shorts/353_quand_tu_codes_un_site_en_5_minutes_avec_l_ia.txt';
+import A354 from '../shorts/354_les_gens_qui_oublient_leur_linge_a_la_laverie.txt';
+import A355 from '../shorts/355_la_cagnotte_d_anniversaire_ou_tout_le_monde_met_1_euro.txt';
+import A356 from '../shorts/356_quand_ton_crush_ecrit_on_peut_s_appeler.txt';
+import A357 from '../shorts/357_la_photo_mode_revision_a_la_bu.txt';
+import A358 from '../shorts/358_ma_photo_de_profil_pro_trop_retouchee.txt';
+import A359 from '../shorts/359_secret_santa_budget_10_euros.txt';
+import A360 from '../shorts/360_j_ai_trouve_la_faille_de_la_carte_de_fidelite_du_kebab.txt';
+import A361 from '../shorts/361_enferme_dehors_en_pyjama.txt';
+import A362 from '../shorts/362_trois_semaines_sans_chauffage_au_crous.txt';
+import A363 from '../shorts/363_j_ai_demande_a_codex_de_me_desabonner_de_tout.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -612,6 +622,16 @@ startViewer({
     "351. Quand ton IA répond à ton crush à ta place": A351,
     "352. Quand ta mère visite ta chambre CROUS en visio": A352,
     "353. Quand tu codes un site en 5 minutes avec l'IA": A353,
+    "354. Les gens qui oublient leur linge à la laverie": A354,
+    "355. La cagnotte d'anniversaire où tout le monde met 1 €": A355,
+    "356. Quand ton crush écrit « on peut s'appeler ? »": A356,
+    "357. La photo « mode révision » à la BU": A357,
+    "358. Ma photo de profil pro trop retouchée": A358,
+    "359. Secret Santa : budget 10 €, et lui ?": A359,
+    "360. J'ai trouvé la faille de la carte de fidélité du kebab": A360,
+    "361. Enfermé dehors, 45 € pour ouvrir": A361,
+    "362. Trois semaines sans chauffage au CROUS": A362,
+    "363. J'ai demandé à Codex de me désabonner de tout": A363,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

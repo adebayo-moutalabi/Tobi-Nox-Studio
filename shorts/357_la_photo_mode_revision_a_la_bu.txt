@@ -1,0 +1,51 @@
+# LA PHOTO « MODE RÉVISION » À LA BU
+# Pitch : Tobi vient à la BU pour une seule chose : la photo « mode révision ». Il la poste avec le lieu, pour faire vrai.
+# Direction : V3 · Surprise
+# Recherche : Faire semblant de réviser à la bibliothèque
+# Plan 1 : Cadre : la BU, 10 h. Tobi assis à la table de lecture, livres ouverts, tourné vers Nox. Nox debout au milieu, face à lui : il guide le cadrage du téléphone posé sur les livres.
+# Plan 2 : Plan 1 (gros plans) : Tobi prend la pose, chuchote, puis avoue.
+# Plan 3 : Mouvement : Tobi se lève et commence à ranger, il va vers la sortie au centre.
+# Plan 4 : Plan 2 (gros plans) : les notifications du groupe de projet.
+# Plan 5 : Mouvement : Tobi recule jusqu'à la table et se rassoit, coincé. Chute de Nox.
+
+AMBIANCE jour
+DECOR bu
+HEURE 10:00
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX marche centre
+FONDU direct
+ACCROCHE Mode révision activé
+PLAN gros TOBI
+TOBI dit (chuchote) Livres ouverts, surligneur, lampe verte. Nox, dis-moi quand c'est cadré.
+PLAN gros NOX
+NOX dit (chuchote) Tu révises quoi ?
+PLAN gros TOBI
+TOBI dit (chuchote) Rien. Je fais la photo. Après, je rentre.
+PLAN gros NOX
+NOX dit (sec) Tu es venu pour la photo.
+PLAN gros TOBI
+TOBI dit (fier) Et je la poste avec le lieu. Pour faire vrai.
+TOBI message Story | > Pas de pause avant le partiel 📚🔥 | 📍 BU du campus
+TOBI leve
+TOBI marche tapis
+PLAN gros TOBI
+TOBI dit (content) Mission accomplie. On rentre.
+BRUIT ding
+TOBI message Groupe projet | Il est à la BU !!! | On arrive. Bouge pas. | On a réservé la salle jusqu'à 19 h.
+PLAN gros TOBI
+TOBI dit (gene) Mon groupe de projet. Ils me cherchent depuis deux semaines.
+PLAN gros TOBI
+TOBI dit (panique) Dix-neuf heures ?! Je dis que c'était une vieille photo !
+PLAN gros NOX
+NOX dit (sec) Postée il y a cinq minutes.
+DIRECT TOBI marche bureau
+DIRECT NOX marche droite
+DIRECT TOBI travaille
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (resigne) Bon. Je fais quoi, maintenant ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Ta story disait vrai. Pour neuf heures.
+ATTENDRE 0.4

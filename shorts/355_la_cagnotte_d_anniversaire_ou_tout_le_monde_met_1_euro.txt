@@ -1,0 +1,57 @@
+# LA CAGNOTTE D'ANNIVERSAIRE OÙ TOUT LE MONDE MET 1 €
+# Pitch : La cagnotte de Léa ferme à minuit et Tobi n'a que trois euros. Il compense avec un très long poème écrit par Gemini.
+# Direction : V3 · Miroir
+# Recherche : Combien mettre dans une cagnotte d'anniversaire
+# Plan 1 : Cadre : chambre, 22 h 30. Tobi allongé sur le lit, téléphone en main : il découvre la cagnotte. Nox au bureau, devant le PC : c'est lui qui tient les comptes de Tobi. Gemini sur le rebord.
+# Plan 2 : Plan 1 (lit) : le message du groupe, la panique.
+# Plan 3 : Mouvement : Tobi se lève et va au bureau. Nox lui laisse la chaise et va au milieu de la chambre.
+# Plan 4 : Plan 2 (écran) : son euro et son poème sur la cagnotte.
+# Plan 5 : Mouvement : Tobi pivote, fier. Nox s'approche.
+# Plan 6 : Plan 3 (écran) : la liste des autres participants. Chute de Nox.
+
+AMBIANCE soir
+HEURE 22:30
+DIRECT TOBI dort
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT GEMINI apparait rebord
+FONDU direct
+ACCROCHE Cagnotte : fin à minuit
+PLAN lit
+TOBI dit (panique) La cagnotte de Léa ferme à minuit. Il me reste un euro.
+TOBI message Groupe promo | Cagnotte pour l'anniversaire de Léa 🎂 | Fin ce soir à minuit !
+PLAN gros NOX
+NOX dit (calme) Mets-le.
+DIRECT TOBI assis
+PLAN gros TOBI
+TOBI dit (gene) Un euro, ça se voit. Tout le monde voit les montants.
+TOBI leve
+DIRECT NOX marche tapis
+DIRECT TOBI marche bureau
+DIRECT TOBI travaille
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (illumine) Je compense avec le message. Gemini, un poème. Long.
+PLAN gros GEMINI
+GEMINI dit (fier) J'ai lu quatre mille poèmes d'anniversaire. Le mien fait quarante vers.
+PC Cagnotte de Léa | Tobi : 1 € | « Ô Léa, lumière de la promo… » (40 vers)
+PLAN pc
+ATTENDRE 1.8
+PLAN gros TOBI
+TOBI dit (content) Un euro, quarante vers. Ça fait riche.
+DIRECT NOX marche centre
+PLAN gros NOX
+NOX dit (curieux) Tu as lu les autres ?
+PLAN gros TOBI
+TOBI dit (fier) Pas besoin. Le mien est le plus long.
+PC Cagnotte de Léa | Sami : 1 € « Ô Léa, lumière de la promo… » | Yanis : 1 € « Ô Léa, lumière de la promo… » | Total : 14 €
+PLAN pc
+ATTENDRE 2.6
+PLAN gros TOBI
+TOBI dit (surpris) Ils ont tous mis un euro ?
+PLAN gros GEMINI
+GEMINI dit (fier) Et tous le même poème. J'ai été très demandé ce soir.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Léa reçoit quatorze euros. Et le même poème, en quatorze exemplaires.
+ATTENDRE 0.4

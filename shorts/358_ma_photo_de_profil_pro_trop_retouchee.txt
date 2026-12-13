@@ -1,0 +1,56 @@
+# MA PHOTO DE PROFIL PRO TROP RETOUCHÉE
+# Pitch : Tobi veut une photo de profil qui fasse « futur directeur ». Gemini la retouche, juste un peu.
+# Direction : V3 · Surprise
+# Recherche : Photo de profil professionnelle retouchée avec l'IA
+# Plan 1 : Cadre : chambre, 15 h. Tobi devant le miroir, il se trouve une tête d'étudiant. Nox au bureau, tourné vers lui : il a la photo ouverte sur le PC. Gemini sur le rebord.
+# Plan 2 : Plan 1 (miroir) : Tobi se regarde, déçu.
+# Plan 3 : Mouvement : Tobi va au centre, face à Nox, pour commander la retouche.
+# Plan 4 : Mouvement : Tobi s'assoit au bureau pour voir le résultat. Nox lui laisse la place et va au centre.
+# Plan 5 : Plan 2 (écran) : la photo avant et après, puis le mail du recruteur.
+# Plan 6 : Mouvement : Tobi pivote, ravi. Chute de Nox.
+
+AMBIANCE jour
+HEURE 15:00
+DIRECT TOBI marche miroir
+DIRECT NOX travaille
+DIRECT NOX pivote
+DIRECT GEMINI apparait rebord
+FONDU direct
+ACCROCHE L'air d'un futur directeur
+PLAN miroir
+TOBI dit (gene) J'ai l'air d'un étudiant qui a mangé des pâtes à midi.
+TOBI marche centre
+PLAN gros NOX
+NOX dit (constat) Tu as mangé des pâtes à midi.
+PLAN gros TOBI
+TOBI dit (fier) Pour ma photo de profil, il me faut l'air d'un futur directeur.
+TOBI dit (fier) Gemini, retouche. Juste un peu.
+PLAN gros GEMINI
+GEMINI dit (fier) J'ai analysé dix mille photos de dirigeants. Je corrige tout.
+DIRECT TOBI marche bureau
+DIRECT NOX marche tapis
+DIRECT TOBI travaille
+PC Photo de profil | Avant : Tobi, 21 ans | Après : costume, mâchoire carrée, tempes grises
+PLAN pc
+ATTENDRE 1.8
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (content) Les tempes grises ! Ça fait expérimenté !
+PLAN gros NOX
+NOX dit (sec) Ça fait quarante-cinq ans.
+PLAN gros GEMINI
+GEMINI dit (fier) Quarante-sept. J'ai ajouté de la sagesse.
+PLAN gros TOBI
+TOBI dit (fier) Je la mets partout. Les recruteurs vont adorer.
+DIRECT TOBI travaille
+BRUIT ding
+PC Mail d'un recruteur | Votre profil nous intéresse | Poste : directeur régional | 20 ans d'expérience exigés | Entretien demain, en personne
+PLAN pc
+ATTENDRE 2.6
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (excite) Directeur régional ! Entretien demain !
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) En personne. Il te reste une nuit pour prendre vingt-six ans.
+ATTENDRE 0.4

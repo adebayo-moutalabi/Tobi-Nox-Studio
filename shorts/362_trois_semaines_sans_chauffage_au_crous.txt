@@ -1,0 +1,62 @@
+# TROIS SEMAINES SANS CHAUFFAGE AU CROUS
+# Pitch : Cinq mails au CROUS, aucune réponse, quatorze degrés dans la chambre. Nox a une idée pour qu'ils viennent enfin.
+# Direction : V2 · Surprise
+# Recherche : Pas de chauffage résidence CROUS que faire
+# Plan 1 : Cadre : chambre, 21 h 30, lumière froide. Tobi assis au bord du lit, les bras serrés : il a froid. Nox au bureau, collé au PC : c'est la seule chose chaude de la chambre.
+# Plan 2 : Plan 1 (gros plans) : quatorze degrés, cinq mails sans réponse.
+# Plan 3 : Mouvement : Tobi se lève et va au bureau. Nox lui laisse la chaise et descend sur le tapis.
+# Plan 4 : Plan 2 (écran) : le mail au CROUS.
+# Plan 5 : Mouvement : on frappe. Tobi court ouvrir.
+# Plan 6 : Plan 3 (agent) : Tobi recule ; : un agent de sécurité avec un extincteur. Chute de Nox.
+
+AMBIANCE soir
+HEURE 21:30
+DIRECT TOBI assis
+DIRECT NOX travaille
+DIRECT NOX pivote
+FONDU direct
+ACCROCHE 14 °C dans la chambre
+LUMIERE froide
+PLAN gros TOBI
+TOBI dit (resigne) Quatorze degrés. Trois semaines sans radiateur. Cinq mails au CROUS.
+PLAN gros NOX
+NOX dit (constat) Zéro réponse.
+PLAN gros TOBI
+TOBI dit (colere) J'écris en majuscules. Ça, ils vont le lire.
+PLAN gros NOX
+NOX dit (sec) Ils lisent. Ils s'en fichent.
+PLAN gros TOBI
+TOBI dit (curieux) Alors ils réagissent à quoi ?
+PLAN gros NOX
+NOX dit (calme) Au danger. Seulement au danger.
+TOBI leve
+DIRECT NOX marche tapis
+TOBI marche bureau
+TOBI travaille
+PLAN gros TOBI
+TOBI dit (illumine) Alors j'écris : « Pour me chauffer, j'allume un barbecue. »
+PLAN gros NOX
+NOX dit (calme) Ajoute : « Dans la chambre. »
+PC Mail au CROUS | Objet : barbecue dans la chambre | Faute de radiateur, je me chauffe au barbecue.
+PLAN pc
+ATTENDRE 1.8
+ATTENDRE 1
+HEURE 21:42
+BRUIT toc
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (excite) Douze minutes ! Le technicien !
+TOBI leve
+TOBI court porte
+PLAN porte
+FOULE 1 extincteur
+ATTENDRE 0.8
+TOBI marche frigo
+PLAN agent
+ATTENDRE 1.6
+PLAN gros TOBI
+TOBI dit (surpris) Il a un extincteur. Pas de radiateur.
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Tu as signalé un barbecue. Pas un radiateur.
+ATTENDRE 0.4
