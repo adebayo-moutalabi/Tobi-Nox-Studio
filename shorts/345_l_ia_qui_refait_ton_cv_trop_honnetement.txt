@@ -46,6 +46,7 @@ PLAN gros TOBI
 TOBI dit (mauvaisefoi) Oups. Au pire, ils répondent jamais. Comme d'habitude.
 BRUIT ding
 TOBI leve
+TOBI marche centre
 PLAN gros NOX
 NOX dit (curieux) Ils viennent de répondre. En deux minutes.
 PC Mail de RH Stages | Réponse à votre candidature | Reçue il y a 2 minutes
