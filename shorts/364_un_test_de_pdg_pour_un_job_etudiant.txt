@@ -1,0 +1,66 @@
+# UN TEST DE PDG POUR UN JOB ÉTUDIANT
+# Pitch : Soixante questions de psychologie pour un job à mi-temps : Tobi se fait souffler le profil du candidat parfait.
+# Direction : V2 · Miroir
+# Recherche : Test de personnalité entretien job étudiant
+# Plan 1 : Cadre : chambre, 15 h. Tobi assis au bureau, il remplit le test en ligne. Nox assis sur le lit, d'où il voit l'écran. Claude sur le rebord, Gemini à droite.
+# Plan 2 : Plan 1 (écran puis bureau) : le test, question 1 sur 60. Tobi agacé.
+# Plan 3 : Mouvement : Tobi pivote vers Claude pour se faire souffler les réponses.
+# Plan 4 : Plan 2 (miroir) : Tobi se lève et va répéter son profil de leader devant le miroir.
+# Plan 5 : Mouvement : Tobi revient au bureau et se rassoit pour finir le test.
+# Plan 6 : Plan 3 (écran) : ding, la réponse arrive. Nox quitte le lit et vient au centre.
+# Plan 7 : Plan 4 (gros plan) : chute de Nox.
+
+AMBIANCE jour
+HEURE 15:00
+DIRECT TOBI travaille
+DIRECT NOX assis
+DIRECT CLAUDE apparait rebord
+DIRECT GEMINI apparait droite
+TABLEAU OBJECTIF | JOB ÉTUDIANT
+FONDU direct
+ACCROCHE 60 questions pour un job
+PLAN gros TOBI
+TOBI dit (colere) Soixante questions de psycho pour un job à mi-temps.
+PC Safari : Test de personnalité | Job étudiant | Question 1 / 60
+PLAN pc
+ATTENDRE 1.8
+PLAN gros NOX
+NOX dit (sec) Tu réponds honnêtement ?
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Surtout pas. Claude, le profil du candidat parfait.
+PLAN gros CLAUDE
+CLAUDE dit (calme) « Je transforme chaque obstacle en levier de croissance collective. »
+PLAN gros TOBI
+TOBI dit (fier) Ça, c'est fort. Et « aimez-vous la pression » ?
+TOBI leve
+TOBI marche miroir
+PLAN miroir
+TOBI dit (fier) J'adore la pression. La pression m'adore.
+PLAN gros GEMINI
+GEMINI dit (excite) Dix sur dix ! Les recruteurs adorent le stress positif.
+PLAN gros NOX
+NOX dit (ironique) Le micro-ondes te fait transpirer.
+TOBI marche bureau
+TOBI travaille
+COMPTEUR Question : 60 / 60
+PLAN gros TOBI
+TOBI dit (content) Chut. Dernière : « Êtes-vous un leader né ? »
+PLAN gros CLAUDE
+CLAUDE dit (calme) Coche « absolument ». Ajoute une phrase sur la vision.
+BRUIT pop
+ATTENDRE 0.6
+BRUIT ding
+PC Mail du restaurant | Restaurant : votre candidature | Score de leadership : 98 / 100 | Profil : leader visionnaire
+PLAN pc
+ATTENDRE 1.8
+TOBI pivote
+NOX marche centre
+PLAN gros GEMINI
+GEMINI dit (fier) Top deux pour cent des candidats !
+PLAN gros TOBI
+TOBI dit (excite) Quatre-vingt-dix-huit ! Ils me mettent où ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Félicitations, leader visionnaire. Tu commences demain à la plonge.
+ATTENDRE 0.4

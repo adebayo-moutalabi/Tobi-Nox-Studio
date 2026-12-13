@@ -1,0 +1,55 @@
+# J'AI EU 99 % AU TEST ÉCOLO
+# Pitch : Tobi passe le calculateur d'empreinte carbone sans tricher. Ses réponses sont exemplaires.
+# Direction : V1 · Débat
+# Recherche : Calculer son empreinte carbone étudiant
+# Plan 1 : Cadre : chambre, 19 h 30, lumière froide. Tobi devant le frigo. Nox à la fenêtre : il surveille le radiateur coupé et l'air froid. Gemini sur le lit.
+# Plan 2 : Plan 1 (frigo) : Tobi annonce son bilan carbone.
+# Plan 3 : Mouvement : Tobi traverse la chambre et s'assoit au bureau pour lancer le calculateur, puis pivote vers Gemini.
+# Plan 4 : Plan 2 (écran puis gros plans) : Gemini pose les questions, Tobi répond fièrement.
+# Plan 5 : Mouvement : le score tombe. Nox quitte la fenêtre et vient au centre.
+# Plan 6 : Plan 3 (gros plan) : chute de Nox.
+
+AMBIANCE soir
+HEURE 19:30
+DIRECT TOBI marche frigo
+DIRECT NOX marche fenetre
+DIRECT GEMINI apparait lit
+TABLEAU DEVENIR | ÉCO-RESPONSABLE
+FONDU direct
+ACCROCHE 99 % écolo ?
+LUMIERE froide
+PLAN gros TOBI
+TOBI dit (fier) Ce soir, je calcule mon empreinte carbone. Zéro triche.
+PLAN gros NOX
+NOX dit (sec) Tu veux te faire peur ?
+PLAN gros TOBI
+TOBI dit (calme) Non, assumer. Gemini, pose les vraies questions.
+TOBI marche bureau
+TOBI travaille
+PC Safari : Calculateur d'empreinte carbone | Question 1 / 3 | Combien de vols cette année ?
+PLAN pc
+ATTENDRE 1.8
+TOBI pivote
+PLAN gros GEMINI
+GEMINI dit (curieux) Combien de vols en avion cette année ?
+PLAN gros TOBI
+TOBI dit (fier) Zéro. Respect total de la planète.
+PLAN gros NOX
+NOX dit (sec) Par conviction ?
+PLAN gros GEMINI
+GEMINI dit (curieux) Et la viande rouge, par semaine ?
+PLAN gros TOBI
+TOBI dit (content) Zéro. Des pâtes et l'eau du robinet.
+PLAN gros GEMINI
+GEMINI dit (excite) Top un pour cent des étudiants ! Et le chauffage ?
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Coupé. Sobriété énergétique assumée.
+BRUIT pop
+INSERT Score écolo | 99 % | exemplaire
+PLAN gros TOBI
+TOBI dit (fier) Quatre-vingt-dix-neuf pour cent. Je suis un modèle, Nox.
+NOX marche centre
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Zéro avion, zéro viande, zéro chauffage : t'es juste fauché.
+ATTENDRE 0.4

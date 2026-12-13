@@ -1,0 +1,59 @@
+# RÉSILIER UN ABONNEMENT AVANT MINUIT
+# Pitch : L'essai gratuit devient payant à minuit et le bouton pour résilier reste introuvable. Tobi confie la mission à Gemini.
+# Direction : V3 · Surprise
+# Recherche : Comment résilier un abonnement caché
+# Plan 1 : Cadre : chambre, 23 h 40, lampe du bureau. Tobi allongé sur le lit, épuisé : il cherche le bouton depuis une heure. Nox au bureau, devant la page de l'abonnement ouverte sur le PC. Gemini debout à droite.
+# Plan 2 : Plan 1 (lit) : Tobi, à plat, se plaint.
+# Plan 3 : Mouvement : Tobi s'assoit au bord du lit pour donner la mission à Gemini.
+# Plan 4 : Plan 2 (écran) : la page piège, le gros bouton vert.
+# Plan 5 : Mouvement : bip du paiement. Nox s'écarte du bureau, Tobi se lève et court au PC.
+# Plan 6 : Plan 3 (écran puis gros plans) : le prélèvement, Tobi figé, chute de Nox.
+
+AMBIANCE soir
+HEURE 23:40
+DIRECT TOBI dort
+DIRECT NOX travaille
+DIRECT GEMINI apparait droite
+TABLEAU COUPER | AVANT MINUIT
+FONDU direct
+ACCROCHE Résilier avant minuit
+LAMPE allumee
+PLAN lit
+ATTENDRE 0.8
+PLAN couche
+TOBI dit (resigne) À minuit, l'essai gratuit passe à douze euros par mois.
+DIRECT TOBI assis
+PLAN gros TOBI
+TOBI dit (colere) Et le bouton « se désabonner » n'existe pas.
+PLAN gros NOX
+NOX dit (calme) En gris, tout en bas.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) J'ai la flemme. Gemini, résilie avant minuit.
+PLAN gros GEMINI
+GEMINI dit (excite) Mission simple ! J'ai lu les conditions.
+PC Safari : Mon compte | Vous perdrez vos avantages | [CONTINUER ET ÉCONOMISER] | (résilier)
+PLAN pc
+ATTENDRE 1.8
+PLAN gros NOX
+NOX dit (sec) Méfie-toi du bouton vert.
+PLAN gros GEMINI
+GEMINI dit (excite) Perdre mes avantages ? Non… enfin oui !
+PLAN gros TOBI
+TOBI dit (panique) Gemini, arrête ! Tu cliques sur quoi, là ?
+PLAN gros GEMINI
+GEMINI dit (content) « Continuer et économiser » ! C'est écrit en vert !
+BRUIT bip
+DIRECT NOX marche centre
+TOBI leve
+TOBI court bureau
+INSERT Paiement validé | 144 € | merci de votre fidélité
+PLAN gros TOBI
+TOBI dit (surpris) Cent quarante-quatre euros ?! Il a résilié, au moins ?
+PLAN gros NOX
+NOX dit (constat) Non.
+PLAN gros TOBI
+TOBI dit (panique) Il a économisé quoi, alors ?!
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Pour économiser, il a pris l'offre annuelle.
+ATTENDRE 0.4

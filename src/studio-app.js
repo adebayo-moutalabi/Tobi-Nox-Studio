@@ -362,6 +362,9 @@ import A360 from '../shorts/360_j_ai_trouve_la_faille_de_la_carte_de_fidelite_du
 import A361 from '../shorts/361_enferme_dehors_en_pyjama.txt';
 import A362 from '../shorts/362_trois_semaines_sans_chauffage_au_crous.txt';
 import A363 from '../shorts/363_j_ai_demande_a_codex_de_me_desabonner_de_tout.txt';
+import A364 from '../shorts/364_un_test_de_pdg_pour_un_job_etudiant.txt';
+import A365 from '../shorts/365_j_ai_eu_99_au_test_ecolo.txt';
+import A366 from '../shorts/366_resilier_un_abonnement_avant_minuit.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -632,6 +635,9 @@ startViewer({
     "361. Enfermé dehors, 45 € pour ouvrir": A361,
     "362. Trois semaines sans chauffage au CROUS": A362,
     "363. J'ai demandé à Codex de me désabonner de tout": A363,
+    "364. Un test de PDG pour un job étudiant": A364,
+    "365. J'ai eu 99 % au test écolo": A365,
+    "366. Résilier un abonnement avant minuit": A366,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
