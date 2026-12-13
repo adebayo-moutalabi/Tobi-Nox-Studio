@@ -50,7 +50,8 @@ function laverie(g) {
     cyl(g, [0.775, y - 0.04, z], 0.27, 0.03, '#b7c0c8', { axis: 'x', m: 0.8, r: 0.3 });
     cyl(g, [0.765, y - 0.04, z], 0.215, 0.03, '#16222e', { axis: 'x', r: 0.15, m: 0.3 });
     const d = new THREE.Group(); d.position.set(0.752, y - 0.04, z); g.add(d); // le linge qui tourne derrière le hublot
-    [['#ff8fab', 0.09, 0.05], ['#5b8def', -0.08, 0.06], ['#f2b92e', 0.02, -0.1]].forEach(([c, a, b]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), mat(c)); s.position.set(0, a, b); s.scale.x = 0.2; d.add(s); });
+    (i === 1 && !k ? [['#ff8fab', 0.0, 0.0, 0.3, 1.7], ['#ff8fab', -0.1, 0.09, 1.3, 0.9]] // la machine arrêtée : un seul sweat rose, oublié
+      : [['#ff8fab', 0.07, 0.04, 0.4], ['#5b8def', -0.08, 0.05, -0.7], ['#f2b92e', 0.0, -0.09, 1.2], ['#ff8fab', -0.02, 0.1, 2.1]]).forEach(([c, a, b, r, z = 1]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), mat(c)); s.position.set(0, a, b); s.scale.set(0.2, 0.55 * z, 1.45 * z); s.rotation.x = r; d.add(s); }); // du linge froissé, pas des balles
     drums.push([d, (i + k) % 2 ? 0 : 5 + i]);
     box(g, [0.776, y + 0.4, z], [0.012, 0.1, 0.7], '#2b3540'); box(g, [0.77, y + 0.4, z + 0.25], [0.012, 0.03, 0.05], k ? '#ff5f57' : '#5ccb74', { e: k ? '#ff5f57' : '#5ccb74', ei: 2 });
   }
@@ -92,7 +93,7 @@ function kebab(g) {
 
 function bu(g) {
   floor(g, tiles('#a8743f', '#9c6a38', 2), '#ffffff', 0.5);
-  panel(g, sign(['☾'], { bg: '#22345a', colors: ['#f4f1ec'], size: 120 }), WIN, [1.52, 1.3]);
+  panel(g, sign(['CHUT', 'Salle de lecture'], { bg: '#2f6b4f', colors: ['#fff1c9', '#ffffff'], size: [120, 52] }), WIN, [1.52, 1.3]); // une affiche, pas une fenêtre : la BU sert le jour comme le soir
   // Table de lecture avec ses lampes vertes, à la place du bureau
   box(g, [RX, 0.725, -1.0], [RD, 0.045, 1.76], '#7a4a25', { r: 0.45 }); for (const z of [-1.82, -0.18]) box(g, [RX, 0.35, z], [RD - 0.04, 0.7, 0.05], '#6a3f1f');
   for (const z of [-1.45, -0.6]) { cyl(g, [1.22, 0.76, z], 0.06, 0.02, '#b08d3c', { m: 0.8, r: 0.3 }); cyl(g, [1.22, 0.86, z], 0.01, 0.2, '#b08d3c', { m: 0.8, r: 0.3 }); box(g, [1.2, 0.98, z], [0.1, 0.06, 0.26], '#1f7a4d', { e: '#39c27b', ei: 0.9, r: 0.3 }); const p = new THREE.PointLight('#fff1c9', 0.9, 1.6, 1.8); p.position.set(1.12, 0.9, z); g.add(p); }

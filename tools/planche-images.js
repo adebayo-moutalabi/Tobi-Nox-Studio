@@ -22,6 +22,7 @@ window.plancheImages = async (nom, largeur = 200, pas = 0) => {
   const images = []; let last = '', wait = 0, n = 0;
   const tous = Math.max(1, Math.round(pas * 15));
   while (p.story.running) {
+    if (p.story.ffing) { await tick(); continue; } // comme l'export : une action DIRECT se joue hors champ, sans image ni temps
     await step(); n++;
     const l = now.dataset.line || '';
     if (l !== last) { last = l; wait = 18; }

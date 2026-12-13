@@ -50,6 +50,8 @@ const PLANS = {
   clavier: [[0.66, 1.2, -1.5], [1.0, 0.8, -1.02], 42],
   pc: [[0.42, 1.0, -1.05], [1.06, 0.86, -1.05], 46],
   ecran: [[0.8, 1.02, -0.66], [1.1, 0.92, -1.05], 44],
+  agent: [[0.05, 1.45, 1.45], [-0.1, 1.1, 3.4], 34], // la porte ouverte, Tobi écarté : qui attend dans le couloir (FOULE 1 extincteur)
+  hublot: [[-0.05, 0.78, 1.1], [0.77, 0.5, 1.06], 52], // laverie : le hublot de la machine du bas, arrêtée, le linge oublié dedans
   tableau: [[0.42, 1.2, -0.9], [0.42, 1.07, -1.84], 42], // tout le tableau dans la largeur du format vertical, le texte lisible
 };
 const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -368,15 +370,16 @@ export function createPlayer(v, ui) {
     const walk = v.walkTo(a, dest, run).then(() => { if (track === a) track = null; });
     if (free && !auto) return walk;
     follow(a);
-    if (v.pos(a).distanceTo(dest) < 1.4) return walk;
+    const sp = (a.speed || [1.1, 3])[run ? 1 : 0]; // Nox marche quatre fois moins vite que Tobi : on coupe selon la durée du trajet, pas sa longueur
+    if (v.pos(a).distanceTo(dest) / sp < 1.3) return walk;
     let done = false; walk.then(() => { done = true; });
     await Promise.race([walk, v.wait(0.8)]);
     if (!done && a.goal) {
       const rest = a.pathRest || [], end = (rest.length ? rest[rest.length - 1] : a.goal).clone().setY(0);
       const prev = (rest.length >= 2 ? rest[rest.length - 2] : rest.length ? a.goal : v.pos(a)).clone().setY(0);
       const seg = end.clone().sub(prev), len = seg.length();
-      if (end.distanceTo(v.pos(a)) > 0.8 && len > 0.05) {
-        const dir = seg.normalize(), pre = end.clone().addScaledVector(dir, -Math.min(0.45, len));
+      if (end.distanceTo(v.pos(a)) > Math.min(0.8, sp * 1.2) && len > 0.05) {
+        const dir = seg.normalize(), pre = end.clone().addScaledVector(dir, -Math.min(0.45, sp * 0.6, len));
         a.pathRest = null; a.goal = end; a.pathYaw = null;
         a.hero.root.position.set(pre.x, a.hero.root.position.y, pre.z); a.hero.root.rotation.y = Math.atan2(dir.x, dir.z);
         follow(a); // nouvel angle : c'est une coupe, pas un saut
@@ -513,6 +516,10 @@ export function createPlayer(v, ui) {
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
         }
+        if (k === 'hublot') { // personne devant la machine : on voit le linge dans le hublot
+          hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).x > -0.1 && Math.abs(v.pos(x).z - 1.06) < 0.8);
+          for (const x of hiddenForShot) x.hero.root.visible = false;
+        }
         if (k === 'tableau') { // personne entre la caméra et le tableau : on lit tout le texte
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && Math.abs(v.pos(x).x - 0.42) < 0.55 && v.pos(x).z < -0.75);
           for (const x of hiddenForShot) x.hero.root.visible = false;
@@ -576,9 +583,9 @@ export function createPlayer(v, ui) {
         room.lock.set({ date: dateText() }); return undefined;
       }
       case 'bruit': sfx(plain(c.args[0] || 'pop')); return undefined;
-      case 'foule': { // FOULE 5 : une file d'étudiants dans le couloir, porte ouverte (FOULE 0 la fait partir)
+      case 'foule': { // FOULE 5 : une file d'étudiants dans le couloir, porte ouverte (FOULE 0 la fait partir). FOULE 1 extincteur : un agent de sécurité incendie
         const n = Math.max(0, Math.min(8, parseInt(c.args[0] ?? '5', 10) || 0));
-        foule.set(n);
+        foule.set(n, { extincteur: plain(c.args[1] || '') === 'extincteur' });
         if (n) return v.swing(room.entryDoor, -1.5, 0.6);
         return v.swing(room.entryDoor, 0, 0.6);
       }
