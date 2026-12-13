@@ -1,5 +1,7 @@
 # Prompt à copier pour un autre agent
 
+Pour un agent qui écrit directement au format du Studio. Pour l'agent d'idées de l'auteur, préférer `FORMAT_IDEES.md` (fiches de réalisation lisibles, que Claude transforme).
+
 À coller tel quel dans un autre outil (ChatGPT, Gemini, NotebookLM, un autre Claude). Remplacer les deux blocs entre crochets à la fin. Sa réponse se colle dans un fichier `lot.txt`, puis :
 
 ```bash
@@ -48,11 +50,12 @@ CE QUE LE STUDIO SAIT JOUER (lignes du script)
 - Chiffre plein écran : INSERT Titre | GROS CHIFFRE | légende
 - Compteur : COMPTEUR Libellé : valeur
 - Temps : HEURE 23:47 (avec AMBIANCE soir ou jour qui correspond), TEMPS Trois jours plus tard | Jour 4 | 20 € (une fois au plus).
-- Sons : BRUIT ding | pop | bip | sonnerie | alarme | marteau
+- Sons : BRUIT ding | pop | bip | sonnerie | alarme | marteau | toc
+- File d'attente dans le couloir : FOULE 5 (la porte s'ouvre), puis PLAN file ; FOULE 0 pour les faire partir.
 - Effets, deux au plus : EFFET punch_in (juste avant la chute), EFFET shake, EFFET whip_cut, REGARD camera.
 - Lumière : LUMIERE alarme | froide | normale, LAMPE eteinte.
 - Gestes : TOBI geste victoire &, TOBI geste effondre (toujours suivi de TOBI geste releve avant qu'il reparle), TOBI frigo, TOBI court porte.
-- Impossible pour l'instant : d'autres voix, un plan selfie de visio, une IA dans l'écran du PC. Écris autour, ou note-le dans « besoins ».
+- Pas encore là : d'autres voix, un plan selfie de visio, une IA dans l'écran du PC. Si l'épisode en a besoin, note-le dans « besoins » avec la raison : le Studio le construira.
 
 ORDRE DE TRAVAIL (obligatoire, pour chaque épisode)
 1. Le cadre : lieu, moment, et où est chacun au départ, choisi pour la situation (couché s'il a la flemme, au bureau s'il tape…). Jamais la même position de départ par habitude.

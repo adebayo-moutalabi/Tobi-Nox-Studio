@@ -15,6 +15,7 @@ Toujours dans cet ordre, jamais le texte en premier :
 2. **Le découpage** : la liste des plans, et pour chacun qui est où et ce qu'on voit.
 3. **Les mouvements entre les plans** : ce qui se passe d'un plan à l'autre (il se lève, traverse la chambre, s'assoit au bureau, court à la porte, revient vers Nox). Chaque épisode fait changer de place Tobi ou Nox au moins deux fois.
 4. **Le texte** : ce qui est dit, posé sur ce découpage. Écrire la chute d'abord, puis remonter jusqu'à l'accroche.
+4 bis. **Ce qui manque se crée** : un plan, un décor, un objet ou un figurant que l'épisode demande et que le Studio n'a pas encore se construit avant la génération (exemples : `FOULE 5` et `PLAN file` pour une file d'attente dans le couloir, `BRUIT toc`). Le noter dans la section 7.
 5. **La relecture** : un deuxième regard note chaque épisode avec la grille de `RELECTEUR.md` (seuil 15 sur 20). En dessous, on réécrit ou on écarte.
 6. **La génération** : import dans le Studio, contrôles, puis planche d'images (section 10) regardée à l'œil.
 
@@ -118,7 +119,9 @@ Nox : `assis` (lit), `travaille` puis `pivote` (bureau), `marche <lieu>`, `suit 
 
 Pièges vus en images : un personnage qui marche vers un meuble lui tourne le dos (le ramener vers le centre avant qu'il parle) ; un objet pris dans le frigo reste dans sa main tout l'épisode.
 
-**Ce que le Studio ne sait pas encore faire :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC, des accessoires nouveaux. Dans ce cas, écrire autour (message, mail, écran) ou noter le besoin dans le champ `besoins`, pour décider avec l'auteur s'il faut l'ajouter au Studio.
+**Ajouts du 13 décembre 2026 :** `BRUIT toc` (on frappe à la porte), `FOULE 5` (une file d'étudiants dans le couloir de l'étage, la porte s'ouvre ; `FOULE 0` les fait partir), `PLAN file` (la file vue par-dessus l'épaule de Tobi, à la porte), `PLAN tableau` cadre tout le tableau et cache qui passe devant. Les déplacements sont suivis par la caméra et un long trajet est coupé au montage.
+
+**Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.
 
 **Interdits de date :** aucun mois ni jour de la semaine dans le dialogue sans `date:`. Rien d'affiché ne contredit l'heure.
 
@@ -191,6 +194,7 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 3. Importer : `node tools/importer-lot.mjs lot.txt`.
 4. `node build.mjs`, `node tools/controle-episodes.mjs A B`, `node tools/audit-temps.mjs`.
 5. Regarder la planche d'images de chaque épisode : `eval(await (await fetch('/tools/planche-images.js')).text()); await plancheImages('N.')`. Vérifier que chacun est là où le découpage le dit, de face quand il parle, sans objet qui n'a rien à faire là.
+5 bis. Regarder la pellicule (une image toutes les 0,5 s) : `await plancheImages('N.', 150, 0.5)` puis `montrePlanche(debut, fin, 5)`. Chercher les plans vides, trop longs, ce qu'on ne comprend pas entre deux plans. Puis lancer le sous-agent de `VERIFICATEUR.md` et corriger jusqu'à zéro anomalie bloquante.
 6. Lancer l'audit de cadrage dans le Studio : `eval(await (await fetch('/tools/audit-cadrage.js')).text()); await auditCadrage(['N.'])`. `{}` veut dire que tout va bien. Pour une réplique où Tobi est « caché », raccourcir la réplique ; s'il est « hors du cadre » après `effondre`, ajouter `TOBI geste releve`.
 7. Une ligne dans `JOURNAL.md`, un commit par lot, puis `git branch -f fable-v2 main && git push origin main fable-v2`.
 8. Répondre à l'auteur en français simple, avec un tableau : numéro, titre, piste, chute. Signaler les épisodes à ne pas publier côte à côte et ce qui n'a pas été vérifié en images.

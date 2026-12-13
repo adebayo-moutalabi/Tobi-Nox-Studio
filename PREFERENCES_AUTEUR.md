@@ -371,10 +371,20 @@ L'auteur a transmis sa méthode en 4 temps (cadre, plans et mouvements, script, 
 - **Verdict sur ses 17 :** les épisodes 1 à 9 sont déjà produits (345 à 353). Sur les 8 autres, 4 valent d'être produits après corrections (devoir à 23 h 59, boîte sans produit, message à la promo, 2 € négociés) : `lancement/lot-2026-12-13.txt`. Les 4 autres refont un épisode existant (réveil à 5 h ↔ 25, groupe de projet ↔ 40 et 272, post de réseau pro ↔ 34 publié, documentaire animalier ↔ 265).
 
 Contradictions signalées :
-- Ses tableaux posent Nox « sur le bureau » dans les 17 épisodes, sans qu'il bouge, alors qu'il demande le 12 décembre que personne ne reste toujours à la même place (et la charte veut que Nox bouge au moins une fois).
+- Ses tableaux posent Nox « sur le bureau » dans les 17 épisodes, sans qu'il bouge, alors qu'il demande depuis le 20 novembre que chacun ait une place choisie pour la scène (charte, « Varier la mise en scène »).
 - Le corps de Nox change d'un tableau à l'autre : « Je n'ai pas de bras » (épisode 9), puis il tend le bras, applaudit, coche un carnet (5, 13, 14).
 - Ses tableaux citent des marques (réseau pro, seconde main, visio, jeu de foot, messagerie) : la charte les évite.
-- La mère fait la chute de l'épisode 11, alors qu'il veut la mère rare dans les chutes.
-- Beaucoup de répliques dépassent 12 mots, et celles de Nox ses 6 mots habituels.
-- Six chutes sur quatorze reposent sur le même ressort (l'IA se trompe et ça réussit quand même) et Inès revient deux fois : le public devine la fin.
+- La mère fait la chute de l'épisode 11 : ce n'est pas une contradiction (précision du même jour : la règle vise les chutes qui parlent de la mère, pas celles où elle intervient).
+- Beaucoup de répliques dépassent 12 mots, et celles de Nox ses 6 mots habituels (précision du même jour : permis si la scène l'exige).
+- Chiffre corrigé après vérification : cinq chutes sur quatorze suivent « une bêtise finit par réussir » (3, 4, 5, 8, 12), dont deux seulement par une erreur d'IA (5 et 8). Deux autres sont des idées absurdes qui marchent (2 et 6). Inès revient deux fois (5 et 12), avec la même fin positive.
 - Épisode 14 : les frais de port s'ajoutaient aussi au prix de départ, donc la chute « ça fait 12,50 » ne tenait pas. Nouvelle chute : le sweat neuf coûte 11 € en magasin.
+
+## Précisions de l'auteur sur la revue (13 décembre 2026, plus tard)
+
+- **Nox a une place choisie pour chaque scène**, pas toujours la même : c'est une question de cadrage, de plan et de mise en scène. Mettre chaque élément au bon endroit, au bon moment, pour une bonne raison. (Il le demandait déjà bien avant le 12 décembre : la charte le note dès le 20 novembre 2026.)
+- **Les règles ne sont pas figées.** Une réplique peut dépasser 12 mots si la situation l'exige. La qualité passe avant la règle.
+- **« La mère rare dans les chutes »** vise les chutes qui parlent de la mère, pas celles où elle intervient.
+- **Toute proposition se justifie**, clairement.
+- **Un plan, un décor ou un objet qui manque se crée.** Le Studio doit avoir la liste de plans la plus complète et la plus originale possible. Ne plus « écrire autour » d'un manque : on le construit.
+- **Défauts vus en images :** plan du tableau illisible, plan vide sur la porte pendant que Tobi va au bureau (3 à 5 s), fil perdu dans le 349 (on secoue, on ne voit personne), Tobi qui tape « en l'air » au bureau. Passer vite d'un plan à l'autre quand il ne sert plus.
+- **Il veut une vérification systématique** (sous-agent) de la logique, de la chronologie et des images avant de livrer.
