@@ -388,3 +388,13 @@ Contradictions signalées :
 - **Un plan, un décor ou un objet qui manque se crée.** Le Studio doit avoir la liste de plans la plus complète et la plus originale possible. Ne plus « écrire autour » d'un manque : on le construit.
 - **Défauts vus en images :** plan du tableau illisible, plan vide sur la porte pendant que Tobi va au bureau (3 à 5 s), fil perdu dans le 349 (on secoue, on ne voit personne), Tobi qui tape « en l'air » au bureau. Passer vite d'un plan à l'autre quand il ne sert plus.
 - **Il veut une vérification systématique** (sous-agent) de la logique, de la chronologie et des images avant de livrer.
+
+## Trois fiches d'épisodes (14 décembre 2026)
+
+L'auteur a envoyé trois fiches au format de sa méthode (fiche, observation, chute, cadre, plans, script) : test de personnalité pour un job étudiant, bilan carbone du fauché, abonnement impossible à résilier. Produites en 364, 365 et 366.
+
+Écarts signalés, chacun justifié :
+- Ses fiches mettent les Aînés « sur l'écran du PC » ou du téléphone : dans le Studio, ils sont dans la chambre (décision déjà notée le 12 décembre).
+- 364 : Nox n'est pas posé sur le mini-frigo (pas de perchoir à cet endroit) mais assis sur le lit, d'où il voit l'écran. Tobi dit une réplique devant le miroir, sinon l'aller-retour ne se comprenait pas.
+- 365 : son titre « …quand je suis juste fauché » et la réplique de Nox sur le découvert donnaient la chute avant la fin. Titre devenu « J'ai eu 99 % au test écolo », réplique remplacée par « Par conviction ? ». Sa chute est gardée mot pour mot.
+- 366 : Codex remplacé par Gemini, parce que le 363 (Codex désabonne Tobi de tout) avait déjà la même mécanique. Gemini « a lu les conditions » et croit le bouton « économiser ». Sa chute devient « Pour économiser, il a pris l'offre annuelle » : « pour fermer la page » ne correspondait à rien de ce qu'on voit. Le prix (12 € par mois) est dit au début pour que 144 € se comprenne.

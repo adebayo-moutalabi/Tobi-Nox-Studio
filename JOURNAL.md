@@ -899,3 +899,5 @@ Voir `TACHES.md`.
 - 13 décembre 2026 : lot 354-363 (laverie, cagnotte, « on peut s'appeler ? », photo à la BU, photo de profil retouchée, Secret Santa, kebab, enfermé dehors, chauffage au CROUS, désabonnement). Relu sur 20 par un sous-agent (14 à 17, corrigé), puis vérifié en images par deux sous-agents, deux passages. Créés pour l'occasion : `PLAN hublot`, `PLAN agent`, `FOULE 1 extincteur`, un sweat rose oublié dans la machine arrêtée, une affiche à la BU. Moteur : un long trajet de Nox est coupé au montage. Outil : la pellicule saute les actions DIRECT, comme l'export.
 
 - 13 décembre 2026 : message clair « La 3D est désactivée dans ce navigateur » sur le Studio, Tobi, Nox et les jeux, au lieu d'un écran noir quand WebGL est coupé (cas vu dans le Chrome de l'auteur).
+
+- 14 décembre 2026 : épisodes 364 à 366 à partir de trois fiches de l'auteur (test de personnalité, score écolo, résiliation avant minuit), relus sur 20 et vérifiés en images. Créés : PLAN couche, bouton vert et lien gris sur l'écran Safari.
