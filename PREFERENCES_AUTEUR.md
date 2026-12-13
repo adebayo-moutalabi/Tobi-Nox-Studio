@@ -362,3 +362,19 @@ Points signalés :
 - Ses épisodes 3 (« 3 IA ») et 5 (« relu par 3 IA ») n'ont que deux IA plus Nox : titres ajustés pour rester honnêtes.
 - Le 348 (loyer) touche le même sujet que le 207, mais par un autre angle (fausse start-up et visite du directeur).
 - Ses chutes données à Tobi (351, 353) sont gardées, même si la règle habituelle donne la chute à Nox.
+
+## Niveau professionnel et relecture (13 décembre 2026)
+
+L'auteur a transmis sa méthode en 4 temps (cadre, plans et mouvements, script, fiche) avec 3 pilotes et 14 épisodes, et demande si l'ensemble vaut d'être produit, s'il suit la méthode, et des stratégies pour un contenu de niveau professionnel.
+
+- **Sa méthode suit bien l'ordre du 12 décembre.** Ajouts retenus : écrire la chute d'abord, une relecture notée sur 20 avant de générer (`skills/tobi-nox-episodes/RELECTEUR.md`), et un lot équilibré.
+- **Verdict sur ses 17 :** les épisodes 1 à 9 sont déjà produits (345 à 353). Sur les 8 autres, 4 valent d'être produits après corrections (devoir à 23 h 59, boîte sans produit, message à la promo, 2 € négociés) : `lancement/lot-2026-12-13.txt`. Les 4 autres refont un épisode existant (réveil à 5 h ↔ 25, groupe de projet ↔ 40 et 272, post de réseau pro ↔ 34 publié, documentaire animalier ↔ 265).
+
+Contradictions signalées :
+- Ses tableaux posent Nox « sur le bureau » dans les 17 épisodes, sans qu'il bouge, alors qu'il demande le 12 décembre que personne ne reste toujours à la même place (et la charte veut que Nox bouge au moins une fois).
+- Le corps de Nox change d'un tableau à l'autre : « Je n'ai pas de bras » (épisode 9), puis il tend le bras, applaudit, coche un carnet (5, 13, 14).
+- Ses tableaux citent des marques (réseau pro, seconde main, visio, jeu de foot, messagerie) : la charte les évite.
+- La mère fait la chute de l'épisode 11, alors qu'il veut la mère rare dans les chutes.
+- Beaucoup de répliques dépassent 12 mots, et celles de Nox ses 6 mots habituels.
+- Six chutes sur quatorze reposent sur le même ressort (l'IA se trompe et ça réussit quand même) et Inès revient deux fois : le public devine la fin.
+- Épisode 14 : les frais de port s'ajoutaient aussi au prix de départ, donc la chute « ça fait 12,50 » ne tenait pas. Nouvelle chute : le sweat neuf coûte 11 € en magasin.

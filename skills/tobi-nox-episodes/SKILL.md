@@ -14,8 +14,9 @@ Toujours dans cet ordre, jamais le texte en premier :
 1. **Le cadre** : le lieu, le moment, et où est chacun au départ, choisi pour la situation. Quelqu'un qui a la flemme de se lever est couché. Quelqu'un qui tape est assis au bureau. Pas de Tobi debout sur le tapis et de Nox assis sur le lit par défaut.
 2. **Le découpage** : la liste des plans, et pour chacun qui est où et ce qu'on voit.
 3. **Les mouvements entre les plans** : ce qui se passe d'un plan à l'autre (il se lève, traverse la chambre, s'assoit au bureau, court à la porte, revient vers Nox). Chaque épisode fait changer de place Tobi ou Nox au moins deux fois.
-4. **Le texte** : ce qui est dit, posé sur ce découpage.
-5. **La génération** : import dans le Studio, contrôles, puis planche d'images (section 10) regardée à l'œil.
+4. **Le texte** : ce qui est dit, posé sur ce découpage. Écrire la chute d'abord, puis remonter jusqu'à l'accroche.
+5. **La relecture** : un deuxième regard note chaque épisode avec la grille de `RELECTEUR.md` (seuil 15 sur 20). En dessous, on réécrit ou on écarte.
+6. **La génération** : import dans le Studio, contrôles, puis planche d'images (section 10) regardée à l'œil.
 
 ## 1. Avant d'écrire
 
@@ -186,7 +187,7 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 ## 10. Produire
 
 1. Écrire le lot dans un fichier hors du dépôt, ou dans `lancement/` (privé).
-2. Vérifier sans écrire : `node tools/importer-lot.mjs lot.txt --essai`.
+2. Vérifier sans écrire : `node tools/importer-lot.mjs lot.txt --essai`, puis faire relire le lot avec `RELECTEUR.md`.
 3. Importer : `node tools/importer-lot.mjs lot.txt`.
 4. `node build.mjs`, `node tools/controle-episodes.mjs A B`, `node tools/audit-temps.mjs`.
 5. Regarder la planche d'images de chaque épisode : `eval(await (await fetch('/tools/planche-images.js')).text()); await plancheImages('N.')`. Vérifier que chacun est là où le découpage le dit, de face quand il parle, sans objet qui n'a rien à faire là.
