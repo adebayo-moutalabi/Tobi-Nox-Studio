@@ -185,7 +185,13 @@ export function createLaptop() {
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = color; ctx.fillRect(0, 0, W, 78); dots(39);
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(150, 16, W - 300, 46, 12); ctx.fill(); ctx.fillStyle = '#4b4e57'; ctx.textAlign = 'center'; ctx.font = `600 27px ${F}`; ctx.fillText(name, W / 2, 40, W - 340); ctx.textAlign = 'left';
       const y0 = 104, h = (H - y0 - 20) / Math.max(rows.length, 1);
-      each((r, i, last) => { const y = y0 + i * h; ctx.fillStyle = last ? '#fdecea' : '#f3f4f6'; ctx.beginPath(); ctx.roundRect(40, y, W - 80, h - 14, 14); ctx.fill(); ctx.fillStyle = last ? '#c0302a' : '#17191f'; ctx.font = `${last ? 800 : 700} ${Math.min(50, h * 0.42)}px ${F}`; ctx.fillText(r, 70, y + (h - 14) / 2, W - 140); });
+      // [TEXTE] : gros bouton vert qui attire le clic. (texte) : petit lien gris, presque caché.
+      each((r, i, last) => {
+        const y = y0 + i * h, btn = /^\[.*\]$/.test(r), tiny = /^\(.*\)$/.test(r), t = btn || tiny ? r.slice(1, -1) : r;
+        if (tiny) { ctx.fillStyle = '#8e9199'; ctx.font = `500 ${Math.min(34, h * 0.3)}px ${F}`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, y + (h - 14) / 2, W - 140); ctx.textAlign = 'left'; return; }
+        if (btn) { ctx.fillStyle = '#1f9d55'; ctx.beginPath(); ctx.roundRect(70, y, W - 140, h - 14, (h - 14) / 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.min(50, h * 0.42)}px ${F}`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, y + (h - 14) / 2, W - 200); ctx.textAlign = 'left'; return; }
+        ctx.fillStyle = last ? '#fdecea' : '#f3f4f6'; ctx.beginPath(); ctx.roundRect(40, y, W - 80, h - 14, 14); ctx.fill(); ctx.fillStyle = last ? '#c0302a' : '#17191f'; ctx.font = `${last ? 800 : 700} ${Math.min(50, h * 0.42)}px ${F}`; ctx.fillText(t, 70, y + (h - 14) / 2, W - 140);
+      });
     } else if (app === 'banque') {
       ctx.fillStyle = '#f2f5f9'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = color; ctx.fillRect(0, 0, W, 120); dots(30);
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 34px ${F}`; ctx.fillText(name, W / 2, 32, W - 240); ctx.font = `500 25px ${F}`; ctx.fillText('Comptes   Virements   Cartes', W / 2, 88); ctx.textAlign = 'left';
