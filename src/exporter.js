@@ -1,7 +1,7 @@
 // Export vidéo image par image : le temps de l'histoire avance d'exactement 1/fps par image,
 // donc la vidéo est parfaitement fluide, même sur un ordinateur lent.
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
-import { playSfx, addMusic } from './sound.js';
+import { playSfx, addMusic, voie } from './sound.js';
 
 const RATE = 48000;
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -98,7 +98,7 @@ export async function exportVideo(v, player, text, { width = 1080, height = 1920
 async function encodeAudio(muxer, player, seconds, music) {
   const clips = player.clips;
   const off = new OfflineAudioContext(2, Math.ceil(seconds * RATE), RATE);
-  for (const c of clips) { const s = off.createBufferSource(); s.buffer = c.buffer; if (c.rate) { s.playbackRate.setValueAtTime(1, c.start); s.playbackRate.linearRampToValueAtTime(c.rate, c.start + c.dur); } s.connect(off.destination); s.start(c.start); }
+  for (const c of clips) { const s = off.createBufferSource(); s.buffer = c.buffer; if (c.rate) { s.playbackRate.setValueAtTime(1, c.start); s.playbackRate.linearRampToValueAtTime(c.rate, c.start + c.dur); } s.connect(voie(off, off.destination, c.faible)); s.start(c.start); }
   for (const e of player.sfx) if (e.start < seconds) playSfx(off, off.destination, e.type, e.start);
   if (music) addMusic(off, off.destination, seconds, clips, music.file, player.musicCuts);
   const mix = await off.startRendering();

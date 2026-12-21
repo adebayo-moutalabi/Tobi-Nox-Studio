@@ -440,6 +440,12 @@ const MORE = {
     add(P, 'head', 0.16 * w, 0.14 * w, 0.03 * Math.sin(t * TAU * 5) * w);
     return P;
   }],
+  ecrit: [2.1, (t) => { // écrit au tableau de la main droite, de gauche à droite
+    const P = base(t), w = bell(t, 0, 0.14, 0.88, 1), u = seg(t, 0.14, 0.88), z = Math.sin(t * 62);
+    reach(P, 'R', -1, lerp3(restWrist('R'), [-0.1 - 0.3 * u, 1.17 + 0.035 * z * w, 0.4], w), [-1, -0.5, 0]);
+    mixHand(P, 'R', -1, 1.1, w, 0.8);
+    return P;
+  }],
   toss: [1.1, (t) => { // jette ce qu'il tient par-dessus son épaule droite
     const P = base(t), arme = bell(t, 0, 0.16, 0.2, 0.28), jet = bell(t, 0.28, 0.48, 0.75, 1);
     reach(P, 'R', -1, lerp3(restWrist('R'), jet > 0.001 ? [-0.42, 1.5, 0.02] : [-0.24, 1.12, 0.34], jet > 0.001 ? jet : arme), [-1, -0.4, 0]);

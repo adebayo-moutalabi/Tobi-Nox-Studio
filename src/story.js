@@ -15,7 +15,8 @@ import { mountWriter } from './writer.js';
 import { TONS } from './tones.js';
 import { envelope, ralentir } from './talk.js';
 import { createLook } from './look.js';
-import { playSfx } from './sound.js';
+import { playSfx, voie } from './sound.js';
+import { createProjection } from './projection.js';
 import { gestures } from './mocap.js';
 import { unlockGestures, syncGestures, forgetGestures } from './gestes-prives.js';
 import { mountSauvegarde } from './sauvegarde.js';
@@ -24,14 +25,14 @@ const TAU_ALARM = Math.PI * 4; // deux éclats par seconde
 const readTime = (s, max) => Math.min(max, 1.2 + 0.18 * (s.match(/\S+/g) || []).length); // temps de lecture d'un écran
 const GESTES = {
   saluer: 'wave', oui: 'nod', non: 'no', epaules: 'shrug', reflechir: 'think', montrer: 'point', applaudir: 'clap', pouce: 'thumb',
-  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count',
+  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count', ecrire: 'ecrit',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
 const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen' };
 const LIEUX = {
   gauche: [-0.12, 0.62], milieu: [0.26, 0.42], droite: [0.62, 0.1], // une ligne dégagée, à l'écart des jambes de Tobi : personne ne se cache derrière un autre
   centre: [0.1, 0.2], tapis: [0.1, -0.3], fenetre: [0, -1.6], lit: [0.12, 0.35], bureau: [0.42, -0.46], armoire: [0.6, 0.4],
-  frigo: [0.5, 1.24], miroir: [-0.42, -1.5], couloir: [0, 1.9], porte: [0, 2.72],
+  frigo: [0.5, 1.24], tableau: [0.12, -1.38], miroir: [-0.42, -1.5], couloir: [0, 1.9], porte: [0, 2.72],
 };
 // Places en hauteur pour les Aînés, avec apparait : x, y, z
 const PERCHOIRS = { bureau: [0.96, 0.745, -0.6], chaise: [0.42, 0.5, -1.05], lit: [-0.72, 0.63, 0.72], rebord: [0.22, 1.1, -1.72] };
@@ -53,6 +54,9 @@ const PLANS = {
   ecran: [[0.8, 1.02, -0.66], [1.1, 0.92, -1.05], 44],
   agent: [[0.05, 1.45, 1.45], [-0.1, 1.1, 3.4], 34], // la porte ouverte, Tobi écarté : qui attend dans le couloir (FOULE 1 extincteur)
   hublot: [[-0.05, 0.78, 1.1], [0.77, 0.5, 1.06], 52], // laverie : le hublot de la machine du bas, arrêtée, le linge oublié dedans
+  projection: [[0.6, 1.2, 0.7], [-0.7, 1.1, 0.7], 42], // Nox et ce qu'il projette, cadrés selon sa place
+  bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
+  ardoise: [[0.76, 1.5, -0.32], [0.29, 1.2, -1.8], 49], // Tobi qui écrit au tableau, vu par-dessus son épaule droite
   tableau: [[0.42, 1.2, -0.9], [0.42, 1.07, -1.84], 42], // tout le tableau dans la largeur du format vertical, le texte lisible
 };
 const plain = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -123,6 +127,8 @@ export function createPlayer(v, ui) {
   // Le soir est l'ambiance par défaut : ses effets sont préparés dès l'ouverture, pas pendant l'export.
   look.setMood('soir');
   look.warm();
+  let discret = false; // SONS discrets : aucun bruit ajouté tout seul par les écrans, et le téléphone vibre au lieu de sonner
+  const autoSfx = (type) => { if (!discret) sfx(type); else if (type === 'bip') sfx('vibre'); };
   const sfx = (type) => {
     if (ffing) return;
     sfxList.push({ type, start: v.simTime - playT0 });
@@ -249,6 +255,7 @@ export function createPlayer(v, ui) {
     v.camera.fov = fov * lens(); v.camera.updateProjectionMatrix();
     v.controls.minDistance = 0.1; v.controls.target.copy(target); v.camera.position.copy(pos); v.controls.update();
     clearProps(pos, target, v.camera.fov);
+    { const t = actor('tobi'), p = v.pos(t); if (!t.hero.seat && Math.hypot(p.x - LIEUX.tableau[0], p.z - LIEUX.tableau[1]) < 0.3) room.chair.visible = false; } // il écrit au tableau : le dossier de la chaise coupait l'image
     shoot(pos, target);
   }
   // Cadrage : la tête garde toujours de l'air au-dessus d'elle. Les murs sont traversables pour reculer.
@@ -272,6 +279,8 @@ export function createPlayer(v, ui) {
     const c = v.camera.position, near = v.actors.filter((x) => x !== a && x.hero.root.visible && (x.id === 'tobi' ? Math.hypot(c.x - v.pos(x).x, c.z - v.pos(x).z) <= 0.42 : eyes(x).distanceTo(c) <= (x.hero.off ? 0.7 : 0.38)));
     for (const x of near) { x.hero.root.visible = false; hiddenForShot.push(x); }
   };
+  let seulAvec = null; // PLAN projection : Nox seul avec son image, même pendant qu'il parle
+  const isole = () => { if (seulAvec) for (const x of v.actors) if (x !== seulAvec && x.hero.root.visible) { x.hero.root.visible = false; hiddenForShot.push(x); } };
   const showHidden = () => { for (const x of hiddenForShot) x.hero.root.visible = true; hiddenForShot = []; };
   // Un meuble ne doit pas boucher le haut et le centre de l'image. Le bas peut montrer le lit ou le bureau où le personnage est assis.
   function clearFrame(c, target, fov) {
@@ -417,9 +426,10 @@ export function createPlayer(v, ui) {
       m.position.y += 0.26 * dt; m.position.x += u.dx * dt; m.rotation.z += dt; m.scale.setScalar(0.042 * u.k * Math.min(1, u.t * 5) * Math.min(1, (1 - u.t) * 2.2) * (0.7 + 0.6 * u.t)); // il gonfle, puis se dissipe
     }
   }
+  const projo = createProjection(v.scene);
   v.onFrame = (dt) => {
     ui.tick?.(dt);
-    foule.update(dt); fumer(dt);
+    foule.update(dt); fumer(dt); projo.update(dt);
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -473,7 +483,7 @@ export function createPlayer(v, ui) {
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
-    v.tidy('pen'); smoker = null; for (const p of puffs.splice(0)) p.removeFromParent();
+    v.tidy('pen'); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
     for (const a of v.actors) { a.ralenti = 0; if (a.hero.off) { a.hero.off = a.hero.peek = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
@@ -526,7 +536,7 @@ export function createPlayer(v, ui) {
         look.hideInsert();
         if (k === 'duo') { auto = false; duo(); return undefined; }
         grosOf = null;
-        showHidden(); // ceux qu'on avait retirés du plan précédent
+        seulAvec = null; showHidden(); // ceux qu'on avait retirés du plan précédent
         drama = false; fx.tilt = 0;
         if (k === 'gros' || k === 'closeup_tobi' || k === 'closeup_nox') { auto = false; grosOf = actor(k === 'closeup_nox' ? 'nox' : k === 'closeup_tobi' ? 'tobi' : plain(c.args[1] || 'tobi')); closeUp(grosOf); return undefined; }
         if (k === 'contre' || k === 'low_drama') { auto = false; grosOf = actor(plain(c.args[1] || 'tobi')); drama = true; lowShot = true; closeUp(grosOf); lowShot = false; fx.tilt = 0.07; return undefined; } // contre-plongée, inclinée de 4°
@@ -536,6 +546,7 @@ export function createPlayer(v, ui) {
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
         }
+        if (k === 'projection') { const p = projo.cadre(); if (p) { aim(p.pos, p.cible, 56); seulAvec = p.who; isole(); } return undefined; } // Nox seul avec son image : personne devant
         if (k === 'hublot') { // personne devant la machine : on voit le linge dans le hublot
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).x > -0.1 && Math.abs(v.pos(x).z - 1.06) < 0.8);
           for (const x of hiddenForShot) x.hero.root.visible = false;
@@ -563,7 +574,7 @@ export function createPlayer(v, ui) {
           const m = /^(>?)\s*(?:\[(\d{1,2}[:h]\d{2})\])?\s*(.*)$/.exec(x);
           return { me: !!m[1], time: m[2] || '', text: m[3] };
         });
-        sfx('bip');
+        autoSfx('bip');
         if (a?.id === 'tobi' && !a.hero.seat) { v.attach(a, v.item('phone')); a.hero.motion.setHold(false); a.hero.motion.clearPose(); a.hero.motion.togglePose(clipFor(a, 'mx_texto_debout')); closeUp(a); await v.wait(0.8); }
         look.chat(name, lines);
         await v.wait(readTime(lines.map((l) => l.text).join(' '), 4.2) + 0.3); // le téléphone sort, puis le temps de lire : plus d'écran figé
@@ -580,14 +591,14 @@ export function createPlayer(v, ui) {
       case 'lumiere': { // LUMIERE vive | douce | normale | froide | alarme
         const k = plain(c.args[0] || 'normale');
         alarm.visible = k === 'alarme'; cold.visible = k === 'froide';
-        if (k === 'alarme') sfx('alarme');
+        if (k === 'alarme') autoSfx('alarme');
         look.setLight(k === 'alarme' || k === 'froide' ? 'normale' : k); return undefined;
       }
       case 'insert': {
         const [title = '', big = '', small = ''] = c.text.split('|').map((x) => x.trim());
         const kind = look.insert(title, big, small);
         if (kind === 'temps') return timeJump(title, big);
-        sfx(/[€$]/.test(big) ? 'ding' : 'pop');
+        autoSfx(/[€$]/.test(big) ? 'ding' : 'pop');
         return v.wait(readTime(`${title} ${big} ${small}`, 3.2)); // 1,2 s + 0,18 s par mot, 3,2 s au plus (audit du 22 novembre 2026)
       }
       case 'temps': { // saut dans le temps : TEMPS Trois jours plus tard | Jour 4 | Reste : 20 €
@@ -613,7 +624,7 @@ export function createPlayer(v, ui) {
         const [kind = '', title = '', ...rows] = c.text.split('|').map((x) => x.trim());
         const k = plain(kind);
         if (!['vinted', 'appel', 'document', 'tiktok', 'scan', 'banque', 'interphone', 'rencontre'].includes(k)) { room.laptop.clear(c.text === 'efface' ? '' : c.text || undefined); return undefined; } // ECRAN efface, ou un texte : l'écran du PC
-        look.screen(k, title, rows.filter(Boolean)); sfx(k === 'appel' ? 'sonnerie' : k === 'interphone' ? 'alarme' : k === 'scan' ? 'bip' : 'pop');
+        look.screen(k, title, rows.filter(Boolean)); autoSfx(k === 'appel' ? 'sonnerie' : k === 'interphone' ? 'alarme' : k === 'scan' ? 'bip' : 'pop');
         return v.wait(readTime(`${title} ${rows.join(' ')}`.replace(/;/g, ' '), 4.4) + (k === 'tiktok' || k === 'document' ? 0.6 : 0.2));
       }
       case 'chambre': { // CHAMBRE vide | normale : Nox a tout vendu
@@ -644,7 +655,7 @@ export function createPlayer(v, ui) {
       case 'lampe': room.lamp.intensity = plain(c.args[0] || '') === 'allumee' ? 2.2 : 0; return undefined;
       case 'porte': return v.swing(room.entryDoor, plain(c.args[0] || '') === 'ouverte' ? -1.5 : 0, 0.8);
       case 'dit': {
-        speaking = c; showHidden();
+        speaking = c; showHidden(); isole();
         const to = c.to && actor(c.to), b = to?.hero.root.visible ? to : partner(a), tone = TONS[c.tone], before = a.look;
         track = null;
         for (const x of v.actors) { // tout le monde regarde celui qui parle, mais pas au même instant : on réagit à la voix
@@ -680,11 +691,11 @@ export function createPlayer(v, ui) {
         if (geste && !emotion && !a.hero.motion.pose) a.hero.play(GESTES[geste]); // le geste part avec la voix
         if (voice) {
           voice.env ||= envelope(voice.buffer);
-          clips.push({ buffer: voice.buffer, start: t0 - playT0, ...(slow ? { rate: slow, dur } : {}) });
-          if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; if (slow) { src.playbackRate.setValueAtTime(1, audioCtx.currentTime); src.playbackRate.linearRampToValueAtTime(slow, audioCtx.currentTime + dur); } src.connect(audioCtx.destination); src.start(); }
+          clips.push({ buffer: voice.buffer, start: t0 - playT0, ...(slow ? { rate: slow, dur } : {}), ...(a.hero.off ? { faible: true } : {}) });
+          if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; if (slow) { src.playbackRate.setValueAtTime(1, audioCtx.currentTime); src.playbackRate.linearRampToValueAtTime(slow, audioCtx.currentTime + dur); } src.connect(voie(audioCtx, audioCtx.destination, a.hero.off)); src.start(); }
         }
         cap = { ...chunk(c.text), t0, dur: dur || c.text.length * 0.078 + 0.1, color: { nox: '#8feaff', claude: '#f2a585', codex: '#b9b0ff', gemini: '#8fbaff', centi: '#a8ecc9' }[a.id] || '#f2b92e' };
-        const essai = !voice && !offline && ui.trial?.() ? voixEssai.dit(a.id, prononce(c.spoken || c.text)) : null;
+        const essai = !voice && !offline && ui.trial?.() ? voixEssai.dit(a.id, prononce(c.spoken || c.text), a.hero.off) : null;
         await v.say(a, c.text, dur, voice && slow ? ralentir(voice.env, slow) : voice?.env);
         if (a.hero.off) { a.hero.peek = false; a.hero.setExpression('sommeil'); }
         if (essai) await essai;
@@ -707,6 +718,21 @@ export function createPlayer(v, ui) {
       case 'eteint': a.hero.off = true; a.hero.grey = true; a.look = null; a.hero.setExpression('sommeil'); return undefined; // Nox s'affaisse, yeux fermés ; ses répliques ne rouvrent qu'un œil
       case 'ralentit': a.ralenti = parseFloat(c.args[0]) || 0.55; return undefined; // sa prochaine réplique ralentit, comme une batterie qui lâche
       case 'coin': a.glitch = 'coin'; a.look = null; return undefined; // puni, face au mur (repare le libère)
+      case 'sons': discret = /^discret/.test(plain(c.args[0] || '')); return undefined;
+      case 'projette': { // NOX projette Titre | +50 | légende : l'image sort de lui et flotte au-dessus ; NOX projette stop
+        if (plain(c.args[0] || '') === 'stop') { projo.stop(); return undefined; }
+        const deja = projo.on; if (!deja) sfx('projecteur');
+        a.look = null; projo.show(a, c.text.split('|').map((x) => x.trim()));
+        return v.wait(0.5);
+      }
+      case 'ecrit': { // TOBI ecrit 17 + 28 = : debout devant le tableau (TOBI marche tableau), les signes suivent sa main
+        const [debut, fin] = c.text.includes('>') ? c.text.split('>').map((x) => x.trim()) : ['', c.text]; // « déjà écrit > ajouté »
+        const tout = debut ? `${debut} ${fin}` : fin, n0 = debut ? debut.length + 1 : 0;
+        a.look = null; a.faceYaw = Math.PI; await v.wait(0.4);
+        const d = a.hero.play('ecrit') || 2.6; sfx('feutre'); await v.wait(d * 0.14);
+        for (let i = n0 + 1; i <= tout.length && !stopped; i++) { room.board.calcul(tout, i); await v.wait((d * 0.7) / (tout.length - n0)); }
+        await v.wait(0.6); a.faceYaw = 0.25; return undefined; // il se retourne vers la chambre, le tableau reste visible à côté de lui
+      }
       case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
       case 'jette': a.look = null; return v.toss(a);
       case 'musique': musicCuts.push({ start: v.simTime - playT0, on: /^repr/.test(plain(c.args[0] || 'coupe')) }); return undefined; // MUSIQUE coupe | reprend

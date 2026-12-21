@@ -363,10 +363,16 @@ export function createBoard() {
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.32), new THREE.MeshBasicMaterial({ color: '#f7f6f1' }));
   plane.name = 'ecriture'; group.add(plane);
   let lines = ['Objectifs', '- Réviser chapitres 3 et 4', '- Fiches de maths', '- Rendre le rapport', '- Dormir un peu...']; // sans jour de la semaine : le tableau se lit à l'image
+  let calcul = null; // TOBI ecrit : une seule ligne, énorme, qui se lit sur un téléphone
   function draw() {
     if (!ctx) return;
     const W = canvas.width, H = canvas.height;
     ctx.fillStyle = '#f8f7f2'; ctx.fillRect(0, 0, W, H);
+    if (calcul) {
+      let k = 330; do { ctx.font = `700 ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 6; } while (k > 60 && ctx.measureText(calcul.tout).width > W - 110);
+      ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b3fae'; ctx.fillText(calcul.vu, 55, H / 2);
+      tex.needsUpdate = true; return;
+    }
     // Lisible sur un téléphone : l'écriture prend toute la place disponible, en traits épais et foncés.
     const fit = (text, size, weight) => { let k = size; do { ctx.font = `${weight} ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 4; } while (k > 40 && ctx.measureText(text).width > W - 90); return k + 4; };
     const rest = lines.slice(1), big = rest.length <= 3;
@@ -387,5 +393,5 @@ export function createBoard() {
     draw();
     document.fonts?.load?.('700 86px Caveat').then(draw).catch(() => {});
   }
-  return { group, write(l) { lines = l; draw(); } };
+  return { group, write(l) { calcul = null; lines = l; draw(); }, calcul(tout, n) { calcul = { tout, vu: tout.slice(0, n) }; draw(); }, efface() { if (calcul) { calcul = null; draw(); } } };
 }

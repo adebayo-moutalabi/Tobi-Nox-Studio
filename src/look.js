@@ -41,6 +41,8 @@ function createPost(v) {
   const ao = new GTAOPass(scene, camera, size.x, size.y);
   ao.updateGtaoMaterial({ radius: 0.2, distanceExponent: 1.3, thickness: 1, scale: 1.1, samples: 8, distanceFallOff: 1, screenSpaceRadius: false });
   ao.blendIntensity = 0.85;
+  const cache = ao.overrideVisibility.bind(ao); // la lumière projetée par Nox n'a pas d'épaisseur : elle ne fait pas d'ombre de contact
+  ao.overrideVisibility = () => { cache(); scene.traverse((o) => { if (o.userData.lumiere) o.visible = false; }); };
   composer.addPass(ao);
   composer.addPass(new UnrealBloomPass(size.clone(), 0.14, 0.5, 0.94));
   composer.addPass(new OutputPass());

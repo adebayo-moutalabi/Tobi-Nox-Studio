@@ -9,11 +9,11 @@ const homme = (x) => /Paul|Thomas|Henri|Claude|Remy|Rémy|Nicolas/i.test(x.name)
 const francaises = () => (synth?.getVoices().filter((x) => x.lang.toLowerCase().startsWith('fr')) || []).sort((a, b) => homme(b) - homme(a));
 
 export const voixEssai = {
-  dit(who, text) {
+  dit(who, text, faible) {
     if (!synth) return null;
     return new Promise((done) => {
       const u = new SpeechSynthesisUtterance(text), liste = francaises(), rangVoix = Object.keys(TIMBRES).indexOf(who);
-      u.lang = 'fr-FR'; Object.assign(u, TIMBRES[who] || {});
+      u.lang = 'fr-FR'; Object.assign(u, TIMBRES[who] || {}); if (faible) u.volume = 0.4;
       if (liste.length) u.voice = liste[Math.max(rangVoix, 0) % liste.length];
       u.onend = done; u.onerror = done;
       setTimeout(done, text.length * 150 + 2000); // certains navigateurs n'annoncent jamais la fin
