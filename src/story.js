@@ -1078,14 +1078,18 @@ export function mountStory(v, stories) {
     if (s === 'todo') eps.sort((a, b) => (pubs?.published(a) ? 1 : 0) - (pubs?.published(b) ? 1 : 0));
     return [...eps, ...rest];
   };
+  // Étiquettes : ligne « # Étiquettes : A, B » en tête du script, plus la série (SERIE astuce → Nox t'explique, Astuce)
+  const etiquettes = (k) => { const t = stories[k] || '', e = ((/^#\s*[ÉE]tiquettes?\s*:\s*(.*)$/mi.exec(t) || [])[1] || '').split(/\s*[,·]\s*/).filter(Boolean), se = /^SERIE\s+(\w+)/m.exec(t)?.[1]; if (se) e.unshift("Nox t'explique", se === 'actu' ? 'Actu' : 'Astuce'); return [...new Set(e)]; };
+  const majFiltres = () => { const sel = el('epsSort'); if (!sel) return; const v = sel.value, toutes = [...new Set(Object.keys(stories).flatMap(etiquettes))].sort((a, b) => a.localeCompare(b, 'fr')); sel.querySelectorAll('option[data-tag]').forEach((o) => o.remove()); for (const t of toutes) { const o = document.createElement('option'); o.value = 'tag:' + t; o.dataset.tag = '1'; o.textContent = '🏷 ' + t; sel.append(o); } if ([...sel.options].some((o) => o.value === v)) sel.value = v; };
   const renderEps = () => {
     const q = plainTxt((el('epsSearch')?.value || '').trim()), words = q.split(/\s+/).filter(Boolean);
-    const shown = ordered().filter((k) => sortKey() !== 'fav' || favs.has(k)).filter((k) => !words.length || words.every((w) => plainTxt(k + ' ' + ((/^#\s*Pitch\s*:\s*(.*)$/mi.exec(stories[k]) || [])[1] || '')).includes(w)));
+    const shown = ordered().filter((k) => sortKey() !== 'fav' || favs.has(k)).filter((k) => !sortKey().startsWith('tag:') || etiquettes(k).includes(sortKey().slice(4))).filter((k) => !words.length || words.every((w) => plainTxt(k + ' ' + etiquettes(k).join(' ') + ' ' + ((/^#\s*Pitch\s*:\s*(.*)$/mi.exec(stories[k]) || [])[1] || '')).includes(w)));
     el('epsCount').textContent = words.length ? `${shown.length} épisode${shown.length > 1 ? 's' : ''} sur ${Object.keys(stories).length}` : `${Object.keys(stories).length} épisodes`;
     el('eps').replaceChildren(...shown.map((k) => {
     const m = /^(\d+)\.\s*(.*)$/.exec(k), li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span');
     b.type = 'button'; n.textContent = m ? m[1].padStart(2, '0') : '—';
     b.append(n, m ? m[2] : k);
+    const et = etiquettes(k); if (et.length) { const box = document.createElement('i'); box.className = 'etq'; for (const t of et) { const c = document.createElement('em'); c.textContent = t; box.append(c); } b.append(box); }
     if (pubs?.published(k)) { const tag = document.createElement('small'); tag.textContent = 'Publiée'; b.append(tag); }
     b.addEventListener('click', () => openEp(k));
     const star = document.createElement('button'); star.type = 'button'; star.className = 'fav' + (favs.has(k) ? ' on' : ''); star.textContent = favs.has(k) ? '★' : '☆';
@@ -1096,6 +1100,7 @@ export function mountStory(v, stories) {
   }));
     if (!shown.length) { const li = document.createElement('li'); li.className = 'epsCount'; li.textContent = sortKey() === 'fav' && !words.length ? 'Aucun favori. Touche l’étoile d’un épisode pour l’ajouter.' : 'Aucun épisode ne correspond.'; el('eps').append(li); }
   };
+  majFiltres();
   try { const o = localStorage.getItem(ORDER); if (o && el('epsSort')) el('epsSort').value = o; } catch { /* stockage bloqué */ }
   el('epsSearch')?.addEventListener('input', () => { renderEps(); el('eps').scrollTop = 0; });
   el('epsSort')?.addEventListener('change', () => { try { localStorage.setItem(ORDER, sortKey()); } catch { /* stockage bloqué */ } renderEps(); el('eps').scrollTop = 0; });
