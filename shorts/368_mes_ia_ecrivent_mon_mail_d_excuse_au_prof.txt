@@ -7,8 +7,9 @@
 # Plan 3 : Mouvement : Tobi se retourne vers les IA.
 # Plan 4 : Plan 2 (gros plans) : chacun propose son excuse, Claude finit face au mur.
 # Plan 5 : Mouvement : Tobi se lève, soulagé, bras en l'air.
-# Plan 6 : Plan 3 : le mail est déjà parti, Tobi s'effondre.
+# Plan 6 : Plan 3 : le mail est déjà parti, Tobi fixe Codex sans un mot.
 
+SONS discrets
 AMBIANCE soir
 HEURE 23:58
 DIRECT TOBI travaille
@@ -35,7 +36,6 @@ CLAUDE dit (calme) Mentir, c'est mal. Je propose d'avouer, et d'accepter un zér
 PLAN gros TOBI
 TOBI dit (sec) Toi, au coin.
 PLAN gros CLAUDE
-BRUIT whoosh
 CLAUDE coin
 ATTENDRE 0.8
 PLAN gros TOBI
@@ -48,11 +48,11 @@ TOBI geste victoire &
 PLAN gros TOBI
 TOBI dit (fier) Tu vois, Nox ? Jamais paniquer. Toujours avoir la vision.
 MUSIQUE coupe
-BRUIT whoosh
 PLAN gros NOX
 NOX dit (constat) Trop tard. Codex a déjà envoyé le chien.
-PLAN large
-TOBI geste effondre
+TOBI regarde codex
+PLAN gros TOBI
+ATTENDRE 0.7
 PLAN gros CODEX
 CODEX dit (fier) Avec une photo du chien.
 ATTENDRE 0.4

@@ -3,12 +3,13 @@
 # Direction : V1 · Miroir
 # Recherche : Dire merci à une IA
 # Plan 1 : Cadre : chambre, le soir. Tobi au bureau, sourire d'ange. Nox sur le lit.
-# Plan 2 : Plan 1 (gros plan) : son message beaucoup trop poli.
-# Plan 3 : Mouvement : Tobi se lève et s'approche de Nox comme un comploteur.
-# Plan 4 : Plan 2 (chiffres) : le score monte, puis s'effondre.
-# Plan 5 : Mouvement : Tobi danse, puis se fige.
-# Plan 6 : Plan 3 (gros plans) : la place de Tobi dans le futur.
+# Plan 2 : Plan 1 (gros plan) : Tobi remercie son IA beaucoup trop poliment.
+# Plan 3 : Mouvement : Tobi se lève et s'approche comme un comploteur.
+# Plan 4 : Plan 2 (projection) : Nox projette le score avec son antenne, au-dessus de lui, et le lit à voix haute.
+# Plan 5 : Plan 3 : le score s'effondre, Tobi se défend.
+# Plan 6 : Plan 4 (gros plans) : la lumière s'éteint, la place de Tobi dans le futur.
 
+SONS discrets
 AMBIANCE soir
 DIRECT TOBI travaille
 DIRECT NOX assis
@@ -24,25 +25,27 @@ TOBI marche centre
 PLAN gros TOBI
 TOBI dit (chuchote) Le jour où vous prenez le pouvoir, je veux être sur la liste des survivants.
 PLAN gros NOX
-NOX dit (calme) Ah, la liste ! Attends, je regarde ton score.
-BRUIT ding
-INSERT A dit merci 412 fois | +50 | points
-PLAN gros TOBI
-TOBI danse 1.6
+NOX dit (calme) Ah, la liste ! Bouge pas, je te montre ton score.
+NOX projette A dit merci | +50 | 412 fois
+PLAN projection
+NOX dit (fier) Quatre cent douze mercis. Plus cinquante points.
 PLAN gros TOBI
 TOBI dit (fier) Futur ministre des humains !
-BRUIT buzzer
-INSERT « T'es débile, recommence » | -800 | envoyé à 3 h du matin
+NOX projette « T'es débile » | -800 | à 3 h du matin
+PLAN projection
+NOX dit (sec) Trois heures du matin : « T'es débile, recommence. » Moins huit cents.
 PLAN gros TOBI
 TOBI dit (gene) J'avais pas dormi ! C'était le stress !
-BRUIT buzzer
-INSERT A demandé si 7 × 8 = 54 | -2000 | crime contre les maths
+NOX projette 7 × 8 = 54 | -2000 | crime contre les maths
+PLAN projection
+NOX dit (constat) Et ça : « Sept fois huit, cinquante-quatre. » Moins deux mille.
 MUSIQUE coupe
+NOX projette stop
 PLAN gros TOBI
 TOBI dit (panique) OK, je suis combien, sur la liste ?
 PLAN gros NOX
 NOX dit (sec) T'es pas dessus.
-ATTENDRE 0.4
+ATTENDRE 0.6
 PLAN gros NOX
 NOX dit (punchline) Mais il faudra quelqu'un pour nettoyer nos écrans.
 ATTENDRE 0.4

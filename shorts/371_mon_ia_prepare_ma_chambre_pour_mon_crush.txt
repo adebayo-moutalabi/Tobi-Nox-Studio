@@ -1,14 +1,15 @@
 # MON IA PRÉPARE MA CHAMBRE POUR MON CRUSH
-# Pitch : Inès passe dans dix minutes. Tobi veut une ambiance de jeune fondateur. Nox doit faire l'enceinte.
+# Pitch : Inès passe dans dix minutes. Tobi veut une ambiance de jeune fondateur. Nox doit faire l'enceinte connectée.
 # Direction : V3 · Surprise
 # Recherche : Ranger sa chambre avant que son crush arrive
-# Plan 1 : Cadre : chambre, 19 h 40. Tobi debout au milieu du désordre, Nox sur le lit.
-# Plan 2 : Plan 1 (message) : Inès arrive, lumière d'alerte.
-# Plan 3 : Mouvement : Tobi court à l'armoire, puis au frigo, déo en main.
-# Plan 4 : Plan 2 (gros plans) : Nox démonte chaque idée.
-# Plan 5 : Mouvement : on frappe, Tobi court à la porte.
-# Plan 6 : Plan 3 : la porte s'ouvre, Nox fait l'enceinte à plein volume.
+# Plan 1 : Cadre : chambre, 19 h 40. Tobi debout, Nox sur le lit.
+# Plan 2 : Plan 1 (message) : Inès annonce qu'elle passe.
+# Plan 3 : Mouvement : Tobi traverse la chambre, puis revient au centre.
+# Plan 4 : Plan 2 (gros plans) : Nox démonte chaque idée, puis accepte de faire l'enceinte.
+# Plan 5 : Plan 3 : Tobi lui confie un secret. L'enceinte l'envoie à Inès.
+# Plan 6 : Plan 4 (message) : Inès ne viendra plus. Nox met du jazz.
 
+SONS discrets
 AMBIANCE soir
 HEURE 19:40
 DIRECT TOBI marche tapis
@@ -16,18 +17,15 @@ DIRECT NOX assis
 FONDU direct
 ACCROCHE Inès arrive dans 10 minutes
 TOBI message Inès | Je passe prendre mon chargeur dans 10 min
-LUMIERE alarme
 PLAN gros TOBI
 TOBI dit (panique) Alerte rouge ! Inès arrive dans dix minutes !
-LUMIERE normale
 PLAN gros NOX
 NOX dit (sec) Dix minutes ? Faut appeler les pompiers, pas une IA.
-TOBI court armoire
+TOBI court milieu
 PLAN gros TOBI
 TOBI dit (excite) Je veux une ambiance « jeune fondateur minimaliste » !
 PLAN gros NOX
 NOX dit (constat) Minimaliste, c'est facile. T'as ni meubles ni argent.
-BRUIT pschitt
 TOBI leve
 TOBI marche centre
 PLAN gros TOBI
@@ -35,20 +33,20 @@ TOBI dit (panique) Mets du jazz ! Et cache les pâtes premier prix !
 PLAN gros NOX
 NOX dit (sec) Impossible. Elles tiennent l'étagère.
 PLAN gros TOBI
-TOBI dit (fier) Et toi, tu fais l'enceinte connectée hors de prix.
+TOBI dit (fier) Alors fais l'enceinte connectée hors de prix.
 PLAN gros NOX
-NOX dit (calme) Je vaux douze euros de pièces. Mais d'accord.
-BRUIT toc
-TOBI court porte
-PORTE ouverte
+NOX dit (neutre) Enceinte connectée. Je vous écoute.
 PLAN gros TOBI
-TOBI dit (content) Salut Inès ! Bienvenue dans mon humble QG !
+TOBI dit (chuchote) Et pas un mot : hier, j'ai zoomé quatorze minutes sur sa photo de vacances.
 MUSIQUE coupe
-BRUIT larsen
-EFFET shake
 PLAN gros NOX
-NOX dit (excite) Bienvenue Inès ! Rappel du jour : hier, Tobi a zoomé quatorze minutes sur ta photo de vacances.
-REGARD camera
+NOX dit (neutre) Message vocal envoyé à Inès.
 PLAN gros TOBI
-TOBI dit (resigne) C'est l'enceinte.
+TOBI dit (panique) Quoi ?! Non ! Annule !
+TOBI message Inès | > Message vocal 0:06 | Garde le chargeur.
+PLAN gros NOX
+NOX dit (neutre) Inès a répondu : « Garde le chargeur. »
+ATTENDRE 0.7
+PLAN gros NOX
+NOX dit (punchline) Je mets du jazz ?
 ATTENDRE 0.4

@@ -9,13 +9,13 @@
 # Plan 5 : Mouvement : Nox se retourne avec son reçu.
 # Plan 6 : Plan 3 (chiffre) : le reçu, Tobi figé.
 
+SONS discrets
 AMBIANCE soir
 DIRECT TOBI assis
 DIRECT NOX travaille
 DIRECT NOX pivote
 FONDU direct
 ACCROCHE 25 euros. Il en propose 4.
-BRUIT ding
 ECRAN vinted | Sweat collector | Prix : 25 € | Offre reçue : 4 €
 PLAN gros TOBI
 TOBI dit (colere) Vingt-cinq euros, mon sweat ! Il m'en propose quatre !
@@ -31,7 +31,6 @@ PLAN gros NOX
 NOX dit (calme) Je lui ai dit que t'avais trois autres acheteurs.
 PLAN gros TOBI
 TOBI dit (excite) Aie la vision ! Il a répondu quoi ?
-BRUIT ding
 ECRAN vinted | Sweat collector | Nouvelle offre : 3 € | Livraison : à vélo
 PLAN gros NOX
 NOX dit (constat) « OK. Trois euros, et tu livres à vélo. »
@@ -42,7 +41,6 @@ NOX dit (fier) Psychologie inversée. Rareté artificielle. Empathie tactique.
 PLAN gros TOBI
 TOBI dit (excite) Vendu combien ?
 MUSIQUE coupe
-BRUIT caisse
 INSERT Paiement accepté | -40 € | Pull troué, taille XXL
 PLAN gros NOX
 NOX dit (gene) J'ai perdu le débat. Je lui ai acheté son pull troué.
