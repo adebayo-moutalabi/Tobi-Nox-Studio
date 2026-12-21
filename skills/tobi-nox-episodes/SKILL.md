@@ -142,6 +142,8 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - `PLAN bureauduo` : Tobi debout au bureau et l'Aîné posé dessus, dans la même image.
 - Bruits d'objets réels : `feutre`, `projecteur`, `vibre`. Éviter `ding`, `buzzer`, `fanfare`, `caisse`, `whoosh`, `larsen`, `disque` : l'auteur les trouve classiques. Deux bruits au plus par épisode, seulement pour un objet qu'on voit ; sinon, couper la musique.
 
+- **Fiche de l'auteur :** ses répliques se reprennent mot pour mot. Pour raccourcir, couper les attentes et les trajets, jamais les blagues. `TOBI ecrit … &`, puis `PLAN ardoise`, puis une réplique : il parle en écrivant.
+
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
 
 **Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.

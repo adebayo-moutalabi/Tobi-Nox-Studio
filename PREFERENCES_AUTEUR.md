@@ -432,3 +432,5 @@ Proposer l'idée et le dialogue avant de produire.
 - **Personnage absent :** si on ne peut pas montrer quelqu'un, l'histoire ne doit pas dépendre de sa présence. Le 371 est réécrit : Inès n'écrit que des messages.
 - **Pas de geste sans raison :** Tobi ne s'écroule plus à la fin du 368, il ne comprenait pas pourquoi il se couchait.
 - **367 :** Tobi va au tableau avec son stylo, Nox reste présent d'une voix faible, Claude est à côté du bureau et se réveille quand le Wi-Fi revient, puis Tobi retourne vers lui.
+
+**Garder ses répliques telles quelles** (21 décembre 2026) : sur le 367, il a trouvé les blagues et la chute réduites. Quand il donne un script, ses répliques sont reprises mot pour mot. Pour gagner du temps, on coupe les attentes et les déplacements, jamais les blagues. S'il faut vraiment changer une réplique, le lui dire avant. Conséquence pour le 367 : ChatGPT et Chrome sont de nouveau cités, comme dans sa fiche, et l'épisode dépasse un peu 50 secondes.
