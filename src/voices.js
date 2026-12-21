@@ -133,7 +133,7 @@ export function mountVoices({ el, player, parseStory, onChange }) {
 
   const lineId = (r) => {
     const tag = voiceTag(r.tone), plain = model.value === STABLE, said = prononce(r.spoken), text = tag && !plain ? `[${tag}] ${said}` : said;
-    return { voice: pick[r.who].value, plain, text, id: [pick[r.who].value, model.value, text].join('|') };
+    return { voice: pick[r.who].value, plain, text, id: [pick[r.who].value, model.value, text, ...(r.sp && r.sp !== 1 ? [`v${r.sp}`] : [])].join('|') };
   };
 
   const makeLine = async (i, force) => {
@@ -142,6 +142,7 @@ export function mountVoices({ el, player, parseStory, onChange }) {
     const fresh = !buf;
     if (fresh) {
       const body = { text, model_id: model.value, ...(plain ? { previous_text: rows[i - 1]?.text, next_text: rows[i + 1]?.text } : {}) };
+      if (r.sp && r.sp !== 1) { reglages[voice] ||= await call(`/voices/${encodeURIComponent(voice)}/settings`).then((x) => x.json()).catch(() => ({})); body.voice_settings = { ...reglages[voice], speed: r.sp }; }
       buf = await (await call(`/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).arrayBuffer();
       await cache.put(id, buf);
     }
@@ -173,7 +174,10 @@ export function mountVoices({ el, player, parseStory, onChange }) {
     }));
   };
 
-  const readLines = () => parseStory(el('storyText').value).filter((c) => c.verb === 'dit' && c.who).map((c) => ({ who: c.who, text: c.text, spoken: c.spoken, tone: c.tone }));
+  // VITESSE 1.1 dans le script : débit plus rapide demandé à ElevenLabs (0,7 à 1,2), sans changer la hauteur de la voix.
+  const vitesse = () => { const v = /^VITESSE\s+([\d.,]+)/m.exec(el('storyText').value); return v ? Math.min(1.2, Math.max(0.7, Number(v[1].replace(',', '.')))) : 1; };
+  const readLines = () => { const sp = vitesse(); return parseStory(el('storyText').value).filter((c) => c.verb === 'dit' && c.who).map((c) => ({ who: c.who, text: c.text, spoken: c.spoken, tone: c.tone, sp })); };
+  const reglages = {}; // réglages enregistrés de chaque voix : on n'y change que la vitesse
 
   // Si tout l'épisode a déjà été créé, on le rejoue avec les vraies voix, sans dépenser de crédit.
   const warm = async () => {

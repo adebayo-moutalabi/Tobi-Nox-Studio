@@ -604,6 +604,7 @@ export function createPlayer(v, ui) {
         return undefined;
       }
       case 'compteur': hookText = ''; ui.counter(c.text); return undefined;
+      case 'vitesse': return undefined; // VITESSE 1.1 : lue par src/voices.js au moment de créer les voix
       case 'serie': ui.serie?.(plain(c.args[0] || '') || null); return undefined; // SERIE astuce | actu : la pastille « Nox t'explique » reste à l'écran
       case 'guide': { // GUIDE COURS : la carte de fin montre le vrai guide promis (src/guides.js)
         const g = GUIDES[(c.args[0] || '').toUpperCase()];

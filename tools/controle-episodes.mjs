@@ -58,7 +58,8 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
     if (/^PLAN pc/.test(l)) pcs++;
     if (l.trim() && !/^EFFET /.test(l)) prev = l;
   }
-  const s = Math.round(words / 3 + pcs * 1.8);
+  const vit = Number((/^VITESSE\s+([\d.,]+)/m.exec(lines.join('\n'))?.[1] || '1').replace(',', '.')) || 1; // VITESSE 1.1 : voix plus rapides
+  const s = Math.round(words / 3 / vit + pcs * 1.8);
   if (!lines.some((l) => l.startsWith('ACCROCHE'))) pb.push('pas d\'ACCROCHE');
   // Règles de l'audit du 22 novembre 2026 : 26 à 38 s, 50 au plus, 12 à 16 répliques, un seul saut dans le temps.
   const repliques = lines.filter((l) => / dit \(/.test(l)).length, temps = lines.filter((l) => /^TEMPS /.test(l)).length;
