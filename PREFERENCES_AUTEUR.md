@@ -416,3 +416,5 @@ Proposer l'idée et le dialogue avant de produire.
 **Refusé le même jour :** Nox se fait passer pour un grille-pain pendant un contrôle de chambre. Il demande une autre direction, appuyée sur ce qui fait des vues et sur les accroches.
 
 **L'histoire racontée en voix off, c'est pour les vidéos longues** (sa décision, 21 décembre 2026) : « c'est plus du storytelling ». Pas de récit en voix off dans les Shorts : une scène jouée, avec des dialogues. Sujet gardé pour une vidéo longue : « J'ai suivi le mauvais cours pendant 3 mois ». La voix off reste à créer dans le Studio.
+
+**L'idée qui lui plaît beaucoup** (21 décembre 2026, une de ses fiches) : « Le jour où toutes les IA ont planté ». Tobi doit réfléchir tout seul, y arrive, puis redemande aussitôt à l'IA de vérifier. À retenir : une situation que tout le monde connaît, du jeu physique, un rire toutes les 3 secondes, et une chute où Tobi agit au lieu d'être résumé par Nox. Il demande comment la produire dans le Studio et quels effets créer.

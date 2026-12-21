@@ -907,3 +907,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : idée du grille-pain refusée. Nouvelle direction proposée, l'histoire racontée en voix off. Aucun épisode produit.
 
 - 21 décembre 2026 : décision de l'auteur, l'histoire racontée en voix off est réservée aux vidéos longues. Les Shorts restent des scènes jouées.
+
+- 21 décembre 2026 : l'auteur aime beaucoup l'idée « Le jour où toutes les IA ont planté ». Plan de production proposé, aucun épisode produit.
