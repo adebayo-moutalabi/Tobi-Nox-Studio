@@ -415,4 +415,4 @@ Proposer l'idée et le dialogue avant de produire.
 
 **Refusé le même jour :** Nox se fait passer pour un grille-pain pendant un contrôle de chambre. Il demande une autre direction, appuyée sur ce qui fait des vues et sur les accroches.
 
-**Direction proposée, en attente de son avis :** l'histoire racontée. Tobi raconte en voix off quelque chose qui lui est arrivé, et l'image montre qu'il arrange la vérité. Premier sujet : « J'ai suivi le mauvais cours pendant 3 mois ». Le Studio n'a pas encore de voix off : à créer s'il dit oui.
+**L'histoire racontée en voix off, c'est pour les vidéos longues** (sa décision, 21 décembre 2026) : « c'est plus du storytelling ». Pas de récit en voix off dans les Shorts : une scène jouée, avec des dialogues. Sujet gardé pour une vidéo longue : « J'ai suivi le mauvais cours pendant 3 mois ». La voix off reste à créer dans le Studio.
