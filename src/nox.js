@@ -238,6 +238,7 @@ const EXPRESSIONS = {
   amour: { heart: 1, smile: 0.75 },
   sommeil: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
   dort: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
+  veille: { blinkL: 0.68, blinkR: 0.68, flat: 0.4 }, // batterie faible : les yeux mi-clos
   oeil: { blinkL: 0.96, flat: 0.4 }, // batterie vide : il n'ouvre plus qu'un œil
 };
 // Part de l'expression gardée sur la bouche pendant la parole
@@ -356,8 +357,8 @@ export function createNox({ scale = 1, form = null } = {}) {
     eyes(x, y) { state.glance = { lookL: Math.max(0, x), lookR: Math.max(0, -x), lookU: Math.max(0, y), lookD: Math.max(0, -y) }; state.glanceT = 0.5; }, // les yeux partent avant la tête
     setLocomotion: motion.setLocomotion,
     play: motion.play,
-    off: false, peek: false, // éteint : tête et buste tombent ; peek : il rouvre un œil le temps d'une réplique
-    setExpression(name) { if (api.off) name = api.peek ? 'oeil' : 'sommeil'; state.exprName = name; state.expr = EXPRESSIONS[name] || {}; },
+    off: false, peek: false, veille: false, // éteint : tête et buste tombent ; peek : il rouvre un œil le temps d'une réplique
+    setExpression(name) { if (api.off) name = api.veille ? 'veille' : api.peek ? 'oeil' : 'sommeil'; state.exprName = name; state.expr = EXPRESSIONS[name] || {}; },
     say(text, onEnd, duration, env) {
       const seq = [];
       for (const ch of text) {
@@ -376,7 +377,7 @@ export function createNox({ scale = 1, form = null } = {}) {
       const tilt = TILT[state.exprName] || [0, 0, 0], kt = 1 - Math.exp(-dt * 7);
       state.tilt = (state.tilt || [0, 0, 0]).map((x, i) => x + (tilt[i] - x) * kt);
       addRot(bones.head, ...state.tilt);
-      state.off = (state.off || 0) + ((api.off ? (api.peek ? 0.45 : 1) : 0) - (state.off || 0)) * (1 - Math.exp(-dt * 3.2));
+      state.off = (state.off || 0) + ((api.off ? (api.veille ? 0.5 : api.peek ? 0.45 : 1) : 0) - (state.off || 0)) * (1 - Math.exp(-dt * 3.2));
       if (state.off > 0.004) { addRot(bones.chest, 0.22 * state.off, 0, 0.1 * state.off); addRot(bones.head, 0.3 * state.off, 0, 0.2 * state.off); }
       state.time += dt;
       state.blinkT -= dt;

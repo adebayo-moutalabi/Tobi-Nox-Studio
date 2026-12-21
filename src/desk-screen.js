@@ -85,7 +85,7 @@ export function createLaptop() {
   const S = { title: 'notes.txt', text: '', caret: 0, board: null, boardT: 0 };
   // Fenêtres d'applications, sans logo : on les reconnaît à leur couleur et à leur mise en page.
   const APPS = { word: ['#2b579a', 'Accueil   Insertion   Mise en page   Révision'], powerpoint: ['#c43e1c', 'Accueil   Insertion   Création   Diaporama'], excel: ['#217346', 'Accueil   Insertion   Formules   Données'], canva: ['#7d2ae8', 'Modèles   Éléments   Texte   Photos'],
-    safari: ['#e6e7ea', ''], banque: ['#12355b', 'Comptes   Virements   Cartes'], terminal: ['#2b2d31', ''], code: ['#1f2228', ''], notes: ['#e9b949', ''], finder: ['#e6e7ea', ''], stats: ['#14161d', ''], discord: ['#2b2d36', ''], camera: ['#000000', ''], agenda: ['#d8483e', ''], chat: ['#ffffff', ''], jeu: ['#5c94fc', ''], claude: ['#16161a', ''] };
+    safari: ['#e6e7ea', ''], banque: ['#12355b', 'Comptes   Virements   Cartes'], terminal: ['#2b2d31', ''], code: ['#1f2228', ''], notes: ['#e9b949', ''], finder: ['#e6e7ea', ''], stats: ['#14161d', ''], discord: ['#2b2d36', ''], camera: ['#000000', ''], agenda: ['#d8483e', ''], chat: ['#ffffff', ''], jeu: ['#5c94fc', ''], alerte: ['#c4201c', ''], claude: ['#16161a', ''] };
   const ALIAS = { chrome: 'safari', navigateur: 'safari', vscode: 'code', slack: 'discord', whatsappweb: 'discord', calendrier: 'agenda', sheets: 'excel', docs: 'word', slides: 'powerpoint', keynote: 'powerpoint', pages: 'word', numbers: 'excel', chatgpt: 'chat', assistant: 'chat', game: 'jeu', claudecode: 'claude' };
   // Outils du quotidien : navigateur, banque, terminal, code, notes, fichiers, statistiques, discussion, caméra, agenda.
   function drawTool(W, H, app, name, rows, color, F, show) {
@@ -93,6 +93,16 @@ export function createLaptop() {
     const each = (fn) => rows.forEach((r, i) => { const p = show(i); if (!p) return; ctx.globalAlpha = p; fn(r, i, i === rows.length - 1 && rows.length > 1); ctx.globalAlpha = 1; });
     const count = (r) => r.replace(/\d[\d ]*\d|\d/, (n) => { const k = Math.min(1, Math.max(0, (S.boardT - 0.4) / 0.7)); return Math.round(Number(n.replace(/\s/g, '')) * (1 - (1 - k) ** 3)).toLocaleString('fr-FR').replace(/\u202f/g, ' '); });
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    if (app === 'alerte') { // PC Alerte : Pas d'Internet | Wi-Fi coupé : tout l'écran rouge, un Wi-Fi barré
+      ctx.fillStyle = color; ctx.fillRect(0, 0, W, H);
+      const x = W / 2, y = H * 0.44; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#fff'; ctx.lineWidth = 20; ctx.lineCap = 'round';
+      for (const r of [62, 112, 162]) { ctx.beginPath(); ctx.arc(x, y, r, -Math.PI * 0.75, -Math.PI * 0.25); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(x, y - 8, 17, 0, 7); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 46; ctx.beginPath(); ctx.moveTo(x - 105, y - 165); ctx.lineTo(x + 105, y + 15); ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(x - 105, y - 165); ctx.lineTo(x + 105, y + 15); ctx.stroke(); ctx.lineCap = 'butt';
+      ctx.textAlign = 'center'; ctx.font = `800 104px ${F}`; ctx.fillText(name, x, H * 0.64, W - 60);
+      ctx.font = `600 50px ${F}`; rows.forEach((r, i) => ctx.fillText(r, x, H * 0.81 + i * 58, W - 60)); ctx.textAlign = 'left'; return true;
+    }
     if (app === 'claude') { // Claude Code dans un terminal : l'accueil, les demandes, puis l'alerte de limite avec sa jauge qui se remplit
       const M = '"Cascadia Code", Consolas, monospace', O = '#d97757', T = S.boardT, ease = (x) => 1 - (1 - Math.max(0, Math.min(1, x))) ** 3;
       ctx.fillStyle = '#16161a'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#2a2a30'; ctx.fillRect(0, 0, W, 48); dots(24);
@@ -363,14 +373,27 @@ export function createBoard() {
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.32), new THREE.MeshBasicMaterial({ color: '#f7f6f1' }));
   plane.name = 'ecriture'; group.add(plane);
   let lines = ['Objectifs', '- Réviser chapitres 3 et 4', '- Fiches de maths', '- Rendre le rapport', '- Dormir un peu...']; // sans jour de la semaine : le tableau se lit à l'image
+  let rature = null; // TOBI barre : le mot déjà écrit, rayé
   let calcul = null; // TOBI ecrit : une seule ligne, énorme, qui se lit sur un téléphone
   function draw() {
     if (!ctx) return;
     const W = canvas.width, H = canvas.height;
     ctx.fillStyle = '#f8f7f2'; ctx.fillRect(0, 0, W, H);
     if (calcul) {
-      let k = 330; do { ctx.font = `700 ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 6; } while (k > 60 && ctx.measureText(calcul.tout).width > W - 110);
-      ctx.textBaseline = 'middle'; ctx.fillStyle = '#1b3fae'; ctx.fillText(calcul.vu, 55, H / 2);
+      const { tout, vu, gros = '', grosVu = '', cercle = 0 } = calcul, encre = '#1b3fae';
+      const taille = (t, max) => { let k = max; do { ctx.font = `700 ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 6; } while (k > 60 && ctx.measureText(t).width > W - 110); };
+      ctx.textBaseline = 'middle'; ctx.fillStyle = encre; ctx.strokeStyle = encre; ctx.lineCap = 'round';
+      if (rature) { // le mot raté reste en haut, barré
+        taille(rature.mot, rature.fini ? 170 : 330); const y = rature.fini ? 105 : H / 2, w = ctx.measureText(rature.mot).width;
+        ctx.fillText(rature.mot, 55, y); ctx.lineWidth = rature.fini ? 11 : 18; ctx.beginPath(); ctx.moveTo(38, y + 14); ctx.lineTo(38 + (w + 34) * rature.k, y + 14 - 26 * rature.k); ctx.stroke();
+      }
+      const place = !!(rature?.fini || gros); // le résultat vient en grand sous le calcul
+      if (!rature || rature.fini) { taille(tout, place ? 235 : 330); ctx.fillText(vu, 55, place ? 300 : H / 2); }
+      if (gros) {
+        taille(gros, 340); const w = ctx.measureText(gros).width, x = W / 2 - w / 2 + 60; ctx.fillText(grosVu, x, 540);
+        if (cercle) { ctx.lineWidth = 13; ctx.beginPath(); ctx.ellipse(x + w / 2, 535, w / 2 + 85, 142, -0.05, -2.2, -2.2 + 6.6 * cercle); ctx.stroke(); }
+      }
+      ctx.lineCap = 'butt';
       tex.needsUpdate = true; return;
     }
     // Lisible sur un téléphone : l'écriture prend toute la place disponible, en traits épais et foncés.
@@ -393,5 +416,8 @@ export function createBoard() {
     draw();
     document.fonts?.load?.('700 86px Caveat').then(draw).catch(() => {});
   }
-  return { group, write(l) { calcul = null; lines = l; draw(); }, calcul(tout, n) { calcul = { tout, vu: tout.slice(0, n) }; draw(); }, efface() { if (calcul) { calcul = null; draw(); } } };
+  return { group, write(l) { calcul = rature = null; lines = l; draw(); }, calcul(tout, n) { if (rature) rature.fini = true; calcul = { tout, vu: tout.slice(0, n) }; draw(); },
+    resultat(tout, gros, n, cercle) { if (rature) rature.fini = true; calcul = { tout, vu: tout, gros, grosVu: gros.slice(0, n), cercle }; draw(); }, // en grand, puis entouré
+    barre(k) { if (!calcul) return; rature = { mot: rature?.mot || calcul.tout, k, fini: false }; draw(); },
+    efface() { if (calcul) { calcul = rature = null; draw(); } } };
 }

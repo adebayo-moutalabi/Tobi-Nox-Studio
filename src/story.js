@@ -25,7 +25,7 @@ const TAU_ALARM = Math.PI * 4; // deux éclats par seconde
 const readTime = (s, max) => Math.min(max, 1.2 + 0.18 * (s.match(/\S+/g) || []).length); // temps de lecture d'un écran
 const GESTES = {
   saluer: 'wave', oui: 'nod', non: 'no', epaules: 'shrug', reflechir: 'think', montrer: 'point', applaudir: 'clap', pouce: 'thumb',
-  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count', ecrire: 'ecrit',
+  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count', ecrire: 'ecrit', brandir: 'brandit',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
 const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen' };
@@ -484,7 +484,7 @@ export function createPlayer(v, ui) {
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
     v.tidy('pen'); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
-    for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
+    for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
   }
@@ -659,10 +659,10 @@ export function createPlayer(v, ui) {
         const to = c.to && actor(c.to), b = to?.hero.root.visible ? to : partner(a), tone = TONS[c.tone], before = a.look;
         track = null;
         for (const x of v.actors) { // tout le monde regarde celui qui parle, mais pas au même instant : on réagit à la voix
-          if (x === a || !x.hero.root.visible || x.carried || x.hero.seat === 'lie') continue;
+          if (x === a || x.ecrit || !x.hero.root.visible || x.carried || x.hero.seat === 'lie') continue;
           if (x === to || x.look === a) { x.look = a; continue; } // celui à qui l'on parle le regardait déjà
           const me = c; v.wait(0.35 + 0.1 * (x.id.length % 3)).then(() => { // la tête d'abord, le corps ensuite
-            if (speaking !== me || !x.hero.root.visible) return;
+            if (speaking !== me || x.ecrit || !x.hero.root.visible) return;
             x.look = a; if (!x.goal && !x.hero.seat && !x.spot) v.wait(0.25).then(() => { if (speaking === me) v.face(x, a, true); });
           });
         }
@@ -716,6 +716,7 @@ export function createPlayer(v, ui) {
       case 'mimique': return a.hero.setExpression(plain(c.args[0] || 'neutre'));
       case 'panne': a.glitch = true; if (a.id === 'nox') { a.hero.grey = true; a.hero.setExpression('doute'); } return undefined; // plus de Wi-Fi : l'IA perd les pédales
       case 'eteint': a.hero.off = true; a.hero.grey = true; a.look = null; a.hero.setExpression('sommeil'); return undefined; // Nox s'affaisse, yeux fermés ; ses répliques ne rouvrent qu'un œil
+      case 'veille': a.hero.off = a.hero.veille = a.hero.grey = true; a.look = null; a.hero.setExpression('veille'); return undefined; // batterie faible : yeux mi-clos, voix faible, il reste avec nous
       case 'ralentit': a.ralenti = parseFloat(c.args[0]) || 0.55; return undefined; // sa prochaine réplique ralentit, comme une batterie qui lâche
       case 'coin': a.glitch = 'coin'; a.look = null; return undefined; // puni, face au mur (repare le libère)
       case 'sons': discret = /^discret/.test(plain(c.args[0] || '')); return undefined;
@@ -726,17 +727,27 @@ export function createPlayer(v, ui) {
         return v.wait(0.5);
       }
       case 'ecrit': { // TOBI ecrit 17 + 28 = : debout devant le tableau (TOBI marche tableau), les signes suivent sa main
+        const lent = /^lentement\s+/i.test(c.text), entoure = /\s+entour[ée]$/i.test(c.text); c = { ...c, text: c.text.replace(/^lentement\s+/i, '').replace(/\s+entour[ée]$/i, '') };
         const [debut, fin] = c.text.includes('>') ? c.text.split('>').map((x) => x.trim()) : ['', c.text]; // « déjà écrit > ajouté »
         const tout = debut ? `${debut} ${fin}` : fin, n0 = debut ? debut.length + 1 : 0;
         a.ecrit = true; a.look = null; a.faceYaw = Math.PI; await v.wait(0.4);
-        const d = a.hero.play('ecrit') || 2.6; sfx('feutre'); await v.wait(d * 0.14);
-        for (let i = n0 + 1; i <= tout.length && !stopped; i++) { room.board.calcul(tout, i); await v.wait((d * 0.7) / (tout.length - n0)); }
+        const d = a.hero.play(lent ? 'ecritlent' : 'ecrit') || 2.6; sfx('feutre'); if (lent) v.wait(1.9).then(() => { if (!stopped) sfx('feutre'); }); await v.wait(d * 0.14);
+        if (entoure) { // > 45 entouré : le résultat en grand sous le calcul, puis le cercle
+          for (let i = 1; i <= fin.length && !stopped; i++) { room.board.resultat(debut, fin, i, 0); await v.wait((d * 0.6) / fin.length); }
+          await v.wait(d * 0.2); a.hero.play('entoure'); sfx('trait'); await v.wait(0.26);
+          for (let i = 1; i <= 14 && !stopped; i++) { room.board.resultat(debut, fin, fin.length, i / 14); await v.wait(0.05); }
+        } else for (let i = n0 + 1; i <= tout.length && !stopped; i++) { room.board.calcul(tout, i); await v.wait((d * 0.7) / (tout.length - n0)); }
         await v.wait(0.6); a.ecrit = false; a.faceYaw = 0.25; return undefined; // il se retourne vers la chambre, le tableau reste visible à côté de lui
       }
+      case 'barre': // TOBI barre : il raye ce qu'il vient d'écrire et reste face au tableau
+        a.ecrit = true; a.look = null; a.faceYaw = Math.PI; await v.wait(0.35);
+        a.hero.play('barre'); await v.wait(0.27); sfx('trait');
+        for (let i = 1; i <= 6 && !stopped; i++) { room.board.barre(i / 6); await v.wait(0.05); }
+        return v.wait(0.45);
       case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
       case 'jette': a.look = null; return v.toss(a);
       case 'musique': musicCuts.push({ start: v.simTime - playT0, on: /^repr/.test(plain(c.args[0] || 'coupe')) }); return undefined; // MUSIQUE coupe | reprend
-      case 'repare': a.hero.off = a.hero.peek = false; a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; a.hero.setExpression('neutre'); return undefined;
+      case 'repare': a.hero.off = a.hero.peek = a.hero.veille = false; a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; a.hero.setExpression('neutre'); return undefined;
       case 'geste': {
         const k0 = plain(c.args[0] || '');
         if (k0 === 'pompes') return v.wait(a.hero.play('pushups', () => a.hero.play('prone_flat')) || 0.2); // deux pompes, puis à plat ventre

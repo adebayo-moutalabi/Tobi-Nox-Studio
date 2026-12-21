@@ -33,13 +33,17 @@ function burst(ctx, dest, t, peak, release, filter, freq, q = 1, to = 0) {
 // Une voix éteinte (Nox sans Wi-Fi) reste compréhensible, mais plus basse et étouffée.
 export function voie(ctx, dest, faible) {
   if (!faible) return dest;
-  const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 2100; g.gain.value = 0.42;
+  const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 2100; g.gain.value = 0.447; /* -7 dB */
   f.connect(g); g.connect(dest); return f;
 }
 
 export function playSfx(ctx, dest, type, t) {
   // Bruits d'objets qu'on voit : discrets, irréguliers, sans note de musique.
   if (type === 'feutre') for (let i = 0; i < 9; i++) { const d = i * 0.17 + 0.05 * Math.sin(i * 4.1), l = 0.07 + 0.05 * Math.abs(Math.sin(i * 2.7)); burst(ctx, dest, t + d, 0.32, l, 'bandpass', 2300 + 500 * Math.sin(i * 3.3), 2.2, 3100 + 400 * Math.cos(i * 1.9)); burst(ctx, dest, t + d, 0.22, 0.02, 'lowpass', 420); }
+  if (type === 'clic') { burst(ctx, dest, t, 0.5, 0.018, 'bandpass', 1900, 1.2); burst(ctx, dest, t + 0.035, 0.32, 0.03, 'lowpass', 420); } // un interrupteur sec
+  if (type === 'bouchon') { burst(ctx, dest, t, 0.16, 0.05, 'bandpass', 3400, 1.4); burst(ctx, dest, t + 0.07, 0.6, 0.016, 'bandpass', 1500, 1.6); burst(ctx, dest, t + 0.075, 0.3, 0.035, 'lowpass', 600); } // le feutre qu'on débouche
+  if (type === 'reconnexion') { tone(ctx, dest, t, 740, 0.09, 0.07); burst(ctx, dest, t, 0.2, 0.012, 'bandpass', 2600, 1.2); } // notification courte et sèche
+  if (type === 'trait') burst(ctx, dest, t, 0.3, 0.2, 'bandpass', 2300, 2.2, 3400);
   if (type === 'projecteur') { burst(ctx, dest, t, 0.75, 0.03, 'bandpass', 1300, 1.5); burst(ctx, dest, t + 0.09, 0.45, 0.035, 'lowpass', 500); burst(ctx, dest, t + 0.12, 0.1, 0.8, 'bandpass', 260, 0.8, 620); }
   if (type === 'vibre') for (const d of [0, 0.42]) for (let i = 0; i < 9; i++) burst(ctx, dest, t + d + i * 0.028, 1, 0.026, 'bandpass', 175, 1.6);
   if (type === 'key') { burst(ctx, dest, t, 0.16, 0.028, 'highpass', 2200); tone(ctx, dest, t, 190, 0.08, 0.03); }
