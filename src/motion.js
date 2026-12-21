@@ -68,6 +68,8 @@ export function createMotion(root, bones, clips) {
     } else actions[c.name] = mixer.clipAction(c);
   }
 
+  const socle = new Map(); // pose de base de chaque os, avant les gestes
+  for (const c of clips) for (const tr of c.tracks) { const bone = tr.name.endsWith('.quaternion') && bones[tr.name.split('.')[0]]; if (bone && !socle.has(bone)) socle.set(bone, bone.quaternion.clone()); }
   const layers = { hold: new Layer(), pose: new Layer(), gesture: new Layer() };
   const s = { loco: 'idle', full: null, done: null, current: null, seat: null, moving: false, poseName: null };
 
@@ -145,7 +147,11 @@ export function createMotion(root, bones, clips) {
       runFull(up, () => { s.seat = null; s.loco = 'idle'; fadeTo('idle', 0.3); done?.(); });
     },
     update(dt) {
+      // Le mixeur ne réécrit que les os dont l'animation change : sans cette remise à zéro, un geste terminé laissait
+      // les épaules tournées de 35 à 50°, et le geste suivant (taper au clavier) croisait les bras.
+      for (const [bone, q] of socle) bone.quaternion.copy(q);
       mixer.update(dt);
+      for (const [bone, q] of socle) q.copy(bone.quaternion);
       layers.hold.update(dt); layers.pose.update(dt); layers.gesture.update(dt);
     },
   };

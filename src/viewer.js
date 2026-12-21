@@ -322,7 +322,7 @@ export function startViewer(cfg) {
   // ---- Regards : la tête vise les yeux de l'autre ---------------------------
   const lq = { f: new THREE.Vector3(), h: new THREE.Vector3(), t: new THREE.Vector3(), w: new THREE.Quaternion(), d: new THREE.Quaternion(), p: new THREE.Quaternion(), id: new THREE.Quaternion() };
   function applyLook(a, dt) {
-    a.lookW = (a.lookW || 0) + (((a.look || a.lens) && (!a.hero.off || a.hero.peek) && a.glitch !== 'coin' ? 1 : 0) - (a.lookW || 0)) * (1 - Math.exp(-dt * 7));
+    a.lookW = (a.lookW || 0) + (((a.look || a.lens) && (!a.hero.off || a.hero.peek) && a.glitch !== 'coin' && !/^(prone|pushups)/.test(a.hero.motion.loco || '') ? 1 : 0) - (a.lookW || 0)) * (1 - Math.exp(-dt * 5));
     if (a.look) a.lastLook = a.look;
     a.hero.gaze = null;
     if (a.lookW < 0.01 || (!a.lastLook && !a.lens)) return;
@@ -341,6 +341,7 @@ export function startViewer(cfg) {
     }
     if (NATURAL.gaze) { if (!a.aim) a.aim = lq.t.clone(); a.aim.lerp(lq.t, 1 - Math.exp(-dt * (a.extra ? 9 : 5.5))).normalize(); lq.t.copy(a.aim); }
     if (a.cheat && !a.lens) { head.getWorldPosition(lq.f); lq.f.subVectors(camera.position, lq.f).normalize(); lq.t.lerp(lq.f, a.cheat).normalize(); } // il parle à l'autre, mais son visage reste ouvert vers nous
+    if (!a.extra && a.hero.seat !== 'lie' && a.hero.bones.chest) { cou(a, head, dt); if (NATURAL.gaze && !a.lens && b !== a) listen(a, b, head, dt); return; }
     head.getWorldQuaternion(lq.w);
     lq.f.set(0, 0, 1).applyQuaternion(lq.w);
     lq.d.setFromUnitVectors(lq.f, lq.t);
@@ -357,6 +358,29 @@ export function startViewer(cfg) {
       lq.f.copy(lq.t).applyQuaternion(lq.w.invert()); // la cible, vue depuis le logo
       a.hero.gaze = [Math.max(-1, Math.min(1, lq.f.x * 1.6)) * a.lookW, Math.max(-1, Math.min(1, lq.f.y * 1.6)) * a.lookW];
     }
+  }
+
+  // Un vrai cou : la tête tourne et se penche, sans jamais rouler sur l'épaule. Au-delà de 30°, le buste accompagne. La vitesse est limitée.
+  const eu = new THREE.Euler(0, 0, 0, 'YXZ'), HAUT = new THREE.Vector3(0, 1, 0);
+  function cou(a, head, dt) {
+    const chest = a.hero.bones.chest;
+    chest.getWorldQuaternion(lq.w); lq.f.set(0, 0, 1).applyQuaternion(lq.w);
+    const base = Math.atan2(lq.f.x, lq.f.z), N = a.cou || (a.cou = { y: 0, p: 0, vy: 0, vp: 0 });
+    let y = Math.atan2(Math.sin(Math.atan2(lq.t.x, lq.t.z) - base), Math.cos(Math.atan2(lq.t.x, lq.t.z) - base));
+    if (Math.abs(y) > 2 && N.y * y < 0) y = -y; // la cible passe dans son dos : il ne fait pas le tour par l'autre côté
+    const most = a.hero.motion.pose === 'type' ? 0.5 : a.id === 'tobi' ? (a.hero.seat ? 1.2 : 1.15) : 1; // quand il tape, il regarde surtout son écran
+    y = Math.max(-most, Math.min(most, y));
+    const p = Math.max(-0.3, Math.min(0.36, Math.asin(Math.max(-1, Math.min(1, lq.t.y)))));
+    if (a.lookW < 0.08) { N.y = 0; N.p = 0; N.vy = N.vp = 0; }
+    const n = Math.ceil(dt / 0.012), h = dt / n; // pas fixes : même mouvement à 15 ou 60 images par seconde
+    for (let i = 0; i < n; i++) for (const [k, v, to] of [['y', 'vy', y], ['p', 'vp', p]]) { // ressort amorti : il démarre, tourne, se pose
+      N[v] += ((to - N[k]) * 95 - N[v] * 19) * h; N[v] = Math.max(-5.2, Math.min(5.2, N[v])); N[k] += N[v] * h;
+    }
+    const buste = a.id === 'tobi' && a.hero.motion.pose !== 'type' && !a.ecrit ? Math.sign(N.y) * Math.max(0, Math.abs(N.y) - 0.45) * 0.45 * a.lookW : 0;
+    if (buste) { lq.p.setFromAxisAngle(HAUT, buste); chest.parent.getWorldQuaternion(lq.d); lq.w.premultiply(lq.p); chest.quaternion.copy(lq.d.invert().multiply(lq.w)); chest.updateMatrixWorld(true); }
+    lq.d.setFromEuler(eu.set(-N.p, base + N.y, 0));
+    head.parent.getWorldQuaternion(lq.p);
+    head.quaternion.slerp(lq.p.invert().multiply(lq.d), a.lookW * 0.94);
   }
 
   // Celui qui écoute n'est pas une statue : il hoche la tête de temps en temps et la penche un peu, sans rythme régulier.
