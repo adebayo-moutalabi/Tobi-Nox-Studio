@@ -238,6 +238,7 @@ const EXPRESSIONS = {
   amour: { heart: 1, smile: 0.75 },
   sommeil: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
   dort: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
+  vide: { flat: 0.75, blinkL: 0.22, blinkR: 0.22 }, // regard vide, bouche droite
   veille: { blinkL: 0.68, blinkR: 0.68, flat: 0.4 }, // batterie faible : les yeux mi-clos
   oeil: { blinkL: 0.96, flat: 0.4 }, // batterie vide : il n'ouvre plus qu'un œil
 };

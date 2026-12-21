@@ -15,6 +15,6 @@ const SONS = [
   [/\bAie la vision\b/g, () => `${aie} la vision`],
   [/\bCEO\b/g, 'si-i-o'], [/\bIA\b/g, 'i-a'], [/\bAPL\b/g, 'a-pé-elle'], [/\bCROUS\b/g, 'crousse'],
   [/\bJT\b/g, 'ji-té'], [/\bTD\b/g, 'té-dé'], [/\bL2\b/g, 'elle deux'], [/\bL3\b/g, 'elle trois'], [/\bPC\b/g, 'pé-cé'],
-  [/\bBaguetteGPT\b/g, 'Baguette ji-pi-ti'], [/\bHead of Growth\b/g, 'Hèd ove Grôsse'],
+  [/\bChatGPT\b/g, 'tchatte ji-pi-ti'], [/\bBaguetteGPT\b/g, 'Baguette ji-pi-ti'], [/\bHead of Growth\b/g, 'Hèd ove Grôsse'],
 ];
 export const prononce = (text) => SONS.reduce((t, [mot, son]) => t.replace(mot, son), text);

@@ -302,15 +302,15 @@ export function createLook(v) {
     },
     setLight(name) { v.renderer.toneMappingExposure = exposure * ({ vive: 1.2, douce: 0.85 }[name] || 1); },
     setMood(name) {
-      const on = name === 'soir';
-      soir.visible = on; vignette.visible = on; face.visible = true; face.intensity = on ? 3 : 0.45; v.mood = name; polish = on; // la lumière de face garde le visage lisible, de jour comme de nuit
+      const aube = name === 'aube', on = name === 'soir' || aube; // aube : le matin, volet fermé, aucune lampe allumée
+      soir.visible = on && !aube; vignette.visible = on; face.visible = true; face.intensity = aube ? 1.5 : on ? 3 : 0.45; v.mood = name; polish = on; // la lumière de face garde le visage lisible, de jour comme de nuit
       exposure = on ? 1.02 : 0.9; v.renderer.toneMappingExposure = exposure;
-      v.room?.sky.material.color.set(on ? '#141a3a' : '#fffdf4');
+      v.room?.sky.material.color.set(aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4');
       v.room?.setShutter(on ? false : true);
       const L = lights;
       scene.background = on ? new THREE.Color(NIGHT) : day.bg;
-      L.hemi.intensity = on ? 0.72 : day.hemi * 0.9;
-      L.hemi.color.set(on ? '#7a6d92' : day.hc); L.hemi.groundColor.set(on ? '#2e2838' : day.hg);
+      L.hemi.intensity = aube ? 0.8 : on ? 0.72 : day.hemi * 0.9;
+      L.hemi.color.set(aube ? '#6f82b5' : on ? '#7a6d92' : day.hc); L.hemi.groundColor.set(on ? '#2e2838' : day.hg);
       scene.environmentIntensity = on ? 0.1 : day.env;
       L.key.intensity = on ? 0 : day.key * 0.78; L.fill.intensity = on ? 0 : day.fill * 0.8;
       L.key.visible = !on; L.fill.visible = !on; // pas d'ombre de soleil à calculer la nuit

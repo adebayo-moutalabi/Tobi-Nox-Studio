@@ -8,8 +8,8 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   const lines = readFileSync('shorts/' + f, 'utf8').split(/\r?\n/), pb = [];
   let words = 0, pcs = 0, last = null, prev = '';
   // Places connues du Studio (LIEUX et PERCHOIRS de src/story.js) : une faute ne passe plus en silence.
-  const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau'];
-  const PERCH = ['bureau', 'chaise', 'lit', 'rebord'];
+  const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau', 'chevet'];
+  const PERCH = ['bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran'];
   let suit = false;
   for (const l of lines) {
     const p = /^(?:DIRECT )?(\w+) (apparait|marche|court|entre) (\S+)/.exec(l);
@@ -29,7 +29,7 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
       if (/Puis-je|je vais être honnête/i.test(m[3])) pb.push('formule interdite');
     } else if (/^(PC |TEMPS|TOBI message|PLAN pc)/.test(l)) last = null;
     if (/^PLAN pc/.test(l)) pcs++;
-    if (l.trim()) prev = l;
+    if (l.trim() && !/^EFFET /.test(l)) prev = l;
   }
   const s = Math.round(words / 3 + pcs * 1.8);
   if (!lines.some((l) => l.startsWith('ACCROCHE'))) pb.push('pas d\'ACCROCHE');

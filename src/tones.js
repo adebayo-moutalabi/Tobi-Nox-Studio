@@ -19,6 +19,7 @@ export const TONS = {
   colere: { voix: 'frustrated, loud', visage: 'colere', ecoute: 'peur' },
   surpris: { voix: 'gasps, surprised', visage: 'surprise' },
   panique: { voix: 'panicking, breathless', visage: 'peur', ecoute: 'surprise' },
+  plat: { voix: 'flat, monotone, emotionless', visage: 'vide', ecoute: 'surprise' }, // le sourire a disparu
   chuchote: { voix: 'whispers', visage: 'doute' },
 };
 

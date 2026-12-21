@@ -17,6 +17,7 @@ import { envelope, ralentir } from './talk.js';
 import { createLook } from './look.js';
 import { playSfx, voie } from './sound.js';
 import { createProjection } from './projection.js';
+import { createCouette } from './couette.js';
 import { gestures } from './mocap.js';
 import { unlockGestures, syncGestures, forgetGestures } from './gestes-prives.js';
 import { mountSauvegarde } from './sauvegarde.js';
@@ -28,14 +29,14 @@ const GESTES = {
   viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count', ecrire: 'ecrit', brandir: 'brandit',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
-const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen' };
+const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen', baskets: 'baskets' };
 const LIEUX = {
   gauche: [-0.12, 0.62], milieu: [0.26, 0.42], droite: [0.62, 0.1], // une ligne dégagée, à l'écart des jambes de Tobi : personne ne se cache derrière un autre
   centre: [0.1, 0.2], tapis: [0.1, -0.3], fenetre: [0, -1.6], lit: [0.12, 0.35], bureau: [0.42, -0.46], armoire: [0.6, 0.4],
-  frigo: [0.5, 1.24], tableau: [0.12, -1.38], miroir: [-0.42, -1.5], couloir: [0, 1.9], porte: [0, 2.72],
+  frigo: [0.5, 1.24], tableau: [0.12, -1.38], miroir: [-0.42, -1.5], couloir: [0, 1.9], porte: [0, 2.72], chevet: [-0.2, 0.62],
 };
 // Places en hauteur pour les Aînés, avec apparait : x, y, z
-const PERCHOIRS = { bureau: [0.96, 0.745, -0.6], chaise: [0.42, 0.5, -1.05], lit: [-0.72, 0.63, 0.72], rebord: [0.22, 1.1, -1.72] };
+const PERCHOIRS = { bureau: [0.96, 0.745, -0.6], chaise: [0.42, 0.5, -1.05], lit: [-0.72, 0.63, 0.72], rebord: [0.22, 1.1, -1.72], bout: [0.98, 0.745, -0.28], ecran: [0.95, 0.745, -1.42] };
 // position caméra, cible, focale
 const PLANS = {
   large: [[0.05, 1.55, 2.75], [0, 0.9, -1.9], 58],
@@ -56,6 +57,9 @@ const PLANS = {
   hublot: [[-0.05, 0.78, 1.1], [0.77, 0.5, 1.06], 52], // laverie : le hublot de la machine du bas, arrêtée, le linge oublié dedans
   projection: [[0.6, 1.2, 0.7], [-0.7, 1.1, 0.7], 42], // Nox et ce qu'il projette, cadrés selon sa place
   bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
+  reveil: [[0.78, 1.16, -1.3], [1.25, 1.07, -1.66], 34], // l'heure sur le second ordinateur
+  chevet: [[0.6, 0.78, 0.12], [-0.55, 0.5, 0.62], 52], // Nox au pied du lit, Tobi sous la couette derrière lui
+  chaussettes: [[0.3, 0.6, 1.5], [0.1, 0.42, -0.3], 44], // Tobi debout, des pieds à la main
   ardoise: [[0.76, 1.5, -0.32], [0.29, 1.2, -1.8], 49], // Tobi qui écrit au tableau, vu par-dessus son épaule droite
   tableau: [[0.42, 1.2, -0.9], [0.42, 1.07, -1.84], 42], // tout le tableau dans la largeur du format vertical, le texte lisible
 };
@@ -175,7 +179,7 @@ export function createPlayer(v, ui) {
   const inside = (c) => c.x > -1.34 && c.x < 1.34 && c.z > -1.84 && c.z < 2.9 && c.y > 0.25 && c.y < 2.42;
   // Caméra vivante : arrivée en douceur, léger arc, avancée lente et souffle de caméra à l'épaule.
   let shot = null, shotSide = 1;
-  const fx = { punch: 0, punchK: 0, shake: 0, whip: 0, whipNext: false, tilt: 0 }; // effets demandés par le script
+  const fx = { zoom: 0, zoomK: 0, punch: 0, punchK: 0, shake: 0, whip: 0, whipNext: false, tilt: 0 }; // effets demandés par le script
   const shoot = (pos, target) => {
     shotSide = -shotSide; shot = { pos: pos.clone(), target: target.clone(), t: 0, side: shotSide };
     if (fx.whipNext) { fx.whipNext = false; fx.whip = 1; } // panoramique filé : le nouveau plan arrive en balayant
@@ -190,6 +194,8 @@ export function createPlayer(v, ui) {
     v.camera.position.x += 0.0035 * sway(1.3, 2.9); v.camera.position.y += 0.003 * sway(1.1, 2.3); v.camera.position.z += 0.0035 * sway(0.9, 2.1);
     v.controls.target.copy(shot.target); v.controls.target.x += 0.0022 * sway(0.8, 1.9); v.controls.target.y += 0.0022 * sway(1.2, 2.7);
     fx.punchK += (fx.punch - fx.punchK) * (1 - Math.exp(-dt / 0.045)); // zoom sec de 7 %
+    fx.zoomK = fx.zoom ? Math.min(0.24, fx.zoomK + dt * 0.055) : 0; // zoom lent, jusqu'au plan suivant
+    if (fx.zoomK) v.camera.position.lerp(shot.target, fx.zoomK);
     if (fx.punchK > 0.001) v.camera.position.lerp(shot.target, 0.07 * fx.punchK);
     if (fx.whip > 0) { // le plan arrive en balayant : la cible part de côté et revient très vite
       const side = new THREE.Vector3().subVectors(shot.target, v.camera.position).cross(camUp).normalize();
@@ -203,7 +209,7 @@ export function createPlayer(v, ui) {
     }
     v.controls.update();
   }
-  v.afterCamera = () => { if (fx.tilt && shot && running && !track) v.camera.rotateZ(fx.tilt); }; // contre-plongée dramatique, penchée de 4°
+  v.afterCamera = () => { couette.bras(); if (fx.tilt && shot && running && !track) v.camera.rotateZ(fx.tilt); }; // contre-plongée dramatique, penchée de 4°
   // Comme sur un tournage : un meuble qui passe devant l'objectif est retiré le temps du plan.
   // On ne touche ni aux murs ni au sol (trop grands), ni à ce qui est près du personnage (le lit ou le bureau où il est assis).
   let propsHidden = [];
@@ -427,9 +433,19 @@ export function createPlayer(v, ui) {
     }
   }
   const projo = createProjection(v.scene);
+  const couette = createCouette(v.scene);
+  let baskets = null; // couleurs d'origine des chaussures, gardées pendant qu'il est en chaussettes
+  function chausse(oui) {
+    const g = actor('tobi').hero.meshes.body.geometry, P = g.attributes.position, C = g.attributes.color;
+    if (oui) { if (baskets) { C.array.set(baskets); C.needsUpdate = true; baskets = null; } return; }
+    if (baskets) return; baskets = C.array.slice();
+    const c = new THREE.Color('#dcdad4');
+    for (let i = 0; i < P.count; i++) if (P.getY(i) < 0.115) { const k = 0.92 + 0.08 * Math.abs(Math.sin(i * 1.7)); C.setXYZ(i, c.r * k, c.g * k, c.b * k); }
+    C.needsUpdate = true;
+  }
   v.onFrame = (dt) => {
     ui.tick?.(dt);
-    foule.update(dt); fumer(dt); projo.update(dt);
+    foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt);
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -483,7 +499,7 @@ export function createPlayer(v, ui) {
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
-    v.tidy('pen'); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
+    v.tidy('pen'); v.tidy('baskets'); couette.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
     for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
@@ -533,7 +549,7 @@ export function createPlayer(v, ui) {
     switch (c.verb) {
       case 'plan': {
         const k = { wide_room: 'large', desk_pc: 'pc', hallway_door: 'porte' }[plain(c.args[0] || 'large')] || plain(c.args[0] || 'large'); auto = k === 'auto'; track = null; otsOf = null; drama = false; fx.tilt = 0;
-        look.hideInsert();
+        look.hideInsert(); fx.zoom = 0;
         if (k === 'duo') { auto = false; duo(); return undefined; }
         grosOf = null;
         seulAvec = null; showHidden(); // ceux qu'on avait retirés du plan précédent
@@ -542,6 +558,7 @@ export function createPlayer(v, ui) {
         if (k === 'contre' || k === 'low_drama') { auto = false; grosOf = actor(plain(c.args[1] || 'tobi')); drama = true; lowShot = true; closeUp(grosOf); lowShot = false; fx.tilt = 0.07; return undefined; } // contre-plongée, inclinée de 4°
         if (k === 'ots' || k === 'ots_tobi_to_nox' || k === 'ots_nox_to_tobi') { auto = false; const who = actor(k === 'ots_tobi_to_nox' ? 'nox' : k === 'ots_nox_to_tobi' ? 'tobi' : plain(c.args[1] || 'nox')); grosOf = null; otsOf = who; if (!overShoulder(who)) { grosOf = who; closeUp(who); } return undefined; }
         if (!auto) cut(k);
+        if (k === 'chevet') { const n = actor('nox'), c = v.camera.position; n.faceYaw = Math.atan2(c.x - v.pos(n).x, c.z - v.pos(n).z); }
         if (k === 'pc' || k === 'ecran' || k === 'clavier') { // la caméra ne doit jamais se retrouver dans un personnage
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
@@ -606,7 +623,7 @@ export function createPlayer(v, ui) {
         look.insert(title, big, small, 'temps');
         return timeJump(title, big);
       }
-      case 'heure': clockFixed = true; room.lock.set({ time: c.args[0] || '', fixed: true }); return undefined; // heure imposée par l'histoire : elle ne bouge plus
+      case 'heure': clockFixed = true; room.lock.set({ time: c.args[0] || '', fixed: true, ...(c.args[1] === 'seule' ? { date: '' } : {}) }); return undefined; // « seule » : sans la date à l'écran ; heure imposée par l'histoire : elle ne bouge plus
       case 'date': { // DATE Mardi, ou DATE Mardi 11 février
         const [wd, day, month] = c.text.split(/\s+/), w = JOURS.findIndex((x) => plain(x) === plain(wd || '')), m = MOIS.findIndex((x) => plain(x) === plain(month || ''));
         if (w < 0) throw new Error(`jour inconnu : ${wd}`);
@@ -636,6 +653,7 @@ export function createPlayer(v, ui) {
       case 'effet': { // EFFET punch_in | shake | whip_cut
         const k = plain(c.args[0] || '').replace(/[-\s]/g, '_');
         if (k === 'punch_in' || k === 'punch') fx.punch = 1; // jusqu'à la fin de la prochaine réplique
+        else if (k === 'zoom_lent') fx.zoom = 1;
         else if (k === 'shake' || k === 'secousse') fx.shake = 1;
         else if (k === 'whip_cut' || k === 'whip') fx.whipNext = true; // le prochain plan arrive en balayant
         else throw new Error(`effet inconnu : ${c.args[0]}`);
@@ -744,6 +762,14 @@ export function createPlayer(v, ui) {
         a.hero.play('barre'); await v.wait(0.27); sfx('trait');
         for (let i = 1; i <= 6 && !stopped; i++) { room.board.barre(i / 6); await v.wait(0.05); }
         return v.wait(0.45);
+      case 'couette': { // TOBI couette tete | buste | vole | non : il dort dessous
+        const k = plain(c.args[0] || 'buste');
+        if (k === 'non') { couette.range(); return undefined; }
+        if (!['tete', 'buste', 'vole'].includes(k)) throw new Error(`couette inconnue : ${c.args[0]}`);
+        couette.met(a, k); return v.wait(k === 'vole' ? 0.3 : 0.5);
+      }
+      case 'chaussettes': chausse(false); return undefined; // il a retiré ses baskets
+      case 'avance': { const d = new THREE.Vector3(0, 0, 0.1).applyQuaternion(a.hero.root.quaternion); return v.glide(a, a.hero.root.position.clone().add(d), a.hero.root.rotation.y, 0.45); } // un petit pas, même perché
       case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
       case 'jette': a.look = null; return v.toss(a);
       case 'musique': musicCuts.push({ start: v.simTime - playT0, on: /^repr/.test(plain(c.args[0] || 'coupe')) }); return undefined; // MUSIQUE coupe | reprend
