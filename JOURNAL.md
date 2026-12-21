@@ -915,3 +915,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : retours de l'auteur sur 367 à 371. Créés : écriture au tableau, projection de Nox, voix faible d'une IA éteinte, sons d'objets réels, `SONS discrets`. 367, 370 et 371 réécrits, fin du 368 changée, bruitages retirés du 368 et du 369.
 
 - 21 décembre 2026 : 367, répliques de la fiche de l'auteur remises mot pour mot ; Tobi peut parler en écrivant au tableau.
+
+- 21 décembre 2026 : 367 refait selon la correction A de l'auteur. Nouveau dans le Studio : `NOX veille`, `TOBI barre`, `TOBI ecrit lentement`, résultat en grand `entouré`, `PC Alerte`, bruits `clic`, `bouchon`, `reconnexion`.

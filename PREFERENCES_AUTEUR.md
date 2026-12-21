@@ -434,3 +434,5 @@ Proposer l'idée et le dialogue avant de produire.
 - **367 :** Tobi va au tableau avec son stylo, Nox reste présent d'une voix faible, Claude est à côté du bureau et se réveille quand le Wi-Fi revient, puis Tobi retourne vers lui.
 
 **Garder ses répliques telles quelles** (21 décembre 2026) : sur le 367, il a trouvé les blagues et la chute réduites. Quand il donne un script, ses répliques sont reprises mot pour mot. Pour gagner du temps, on coupe les attentes et les déplacements, jamais les blagues. S'il faut vraiment changer une réplique, le lui dire avant. Conséquence pour le 367 : ChatGPT et Chrome sont de nouveau cités, comme dans sa fiche, et l'épisode dépasse un peu 50 secondes.
+
+**367, version définitive** (21 décembre 2026) : l'auteur a fourni sa « correction A ». Elle remplace la version remise plus tôt le même jour : ChatGPT n'est plus cité, Tobi ne jette plus le stylo, les bruits se limitent au clic de coupure, au bouchon, au feutre et à une petite notification. Nox reste présent, yeux mi-clos, voix à -7 dB.

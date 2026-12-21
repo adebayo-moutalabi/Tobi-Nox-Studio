@@ -142,6 +142,9 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - `PLAN bureauduo` : Tobi debout au bureau et l'Aîné posé dessus, dans la même image.
 - Bruits d'objets réels : `feutre`, `projecteur`, `vibre`. Éviter `ding`, `buzzer`, `fanfare`, `caisse`, `whoosh`, `larsen`, `disque` : l'auteur les trouve classiques. Deux bruits au plus par épisode, seulement pour un objet qu'on voit ; sinon, couper la musique.
 
+- `NOX veille` : batterie faible, yeux mi-clos, voix faible jusqu'à `NOX repare`. Son texte peut passer sur un plan de Tobi (`PLAN fenetre`, `PLAN gros TOBI`).
+- `TOBI ecrit lentement C-O-R…`, `TOBI barre` (raye le mot), `TOBI ecrit 17 + 28 = > 45 entouré` (résultat en grand, encerclé), `TOBI geste brandir`.
+- `PC Alerte : Pas d'Internet | Wi-Fi coupé` : écran rouge. Bruits sobres : `clic`, `bouchon`, `reconnexion`.
 - **Fiche de l'auteur :** ses répliques se reprennent mot pour mot. Pour raccourcir, couper les attentes et les trajets, jamais les blagues. `TOBI ecrit … &`, puis `PLAN ardoise`, puis une réplique : il parle en écrivant.
 
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
