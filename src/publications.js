@@ -749,27 +749,97 @@ const ENTREPRENEURIAT = new Set([83, 89, 92, 93, 69, 70, 71, 73, 76, 78, 64, 65,
 const numero = (key) => Number((/^(\d+)\./.exec(key) || [])[1]) || 0;
 export const rang = (key) => { const n = numero(key), i = ORDRE.indexOf(n); return i >= 0 ? i + 1 : ORDRE.length + n; };
 
-// Hashtags précis : les IA présentes et le sujet de l'épisode passent avant les mots généraux. Six au maximum.
-const SUJETS = [[/CROUS|loyer/i, '#crous'], [/partiel|examen|ton mémoire|mon mémoire|devoir/i, '#partiels'], [/\bstage\b/i, '#stage'], [/start-up|client|levée de fonds/i, '#startup'], [/bourse|\bAPL\b|banque/i, '#argent']];
-const hashtags = (n, text) => {
-  const ia = [/^CLAUDE dit/m.test(text) && '#claudecode', /^CODEX dit/m.test(text) && '#codex', /^GEMINI dit/m.test(text) && '#gemini'].filter(Boolean);
-  const sujet = SUJETS.filter(([re]) => re.test(text)).map(([, tag]) => tag).slice(0, 2);
-  return [...ia, ...sujet, ENTREPRENEURIAT.has(n) ? '#entrepreneuriat' : '#étudiant', '#ia', '#humour'].filter((t, k, all) => all.indexOf(t) === k).slice(0, 6);
+// Tags et hashtags propres à chaque épisode (règle de l'auteur, 22 décembre 2026 : variés, jamais la même liste).
+// Ce que disent les plateformes (vérifié le 22 décembre 2026) :
+// - YouTube : le titre, la miniature et la description comptent plus que les tags ; les tags aident surtout pour
+//   les fautes de frappe courantes (« chat gpt »). Champ de 500 caractères. Les 3 premiers hashtags s'affichent
+//   au-dessus du titre ; au-delà de 60 hashtags, YouTube les ignore ; un hashtag sans lien avec la vidéo est interdit.
+// - Instagram : 5 hashtags au plus par publication depuis décembre 2025.
+// On met donc d'abord le sujet précis de l'épisode, puis les IA présentes, puis la série, et un mot général qui tourne.
+const THEMES = [
+  [/entretien|recruteu|embauche/gi, ['#entretiendembauche', '#recrutement'], ["entretien d'embauche", 'préparer un entretien', 'questions entretien', 'recruteur']],
+  [/\bCV\b|lettre de motivation|candidature/g, ['#cv', '#lettredemotivation'], ['CV', 'lettre de motivation', 'faire son CV avec l\'IA', 'candidature']],
+  [/\bstage|alternan/gi, ['#stage', '#alternance'], ['trouver un stage', 'stage étudiant', 'alternance']],
+  [/partiel|examen|révis|fiches? de|rattrapage/gi, ['#revisions', '#partiels'], ['réviser ses partiels', 'méthode de révision', 'fiches de révision', 'examens']],
+  [/mémoire|exposé|dissert|devoir|rendu/gi, ['#devoirs', '#memoire'], ['devoirs', 'mémoire', 'exposé', 'rendre un devoir']],
+  [/\bprof\b|amphi|\bfac\b|universit|\bBU\b|\bL3\b|master/gi, ['#fac', '#universite'], ['vie à la fac', 'université', 'amphi', 'prof']],
+  [/prompt/gi, ['#prompt', '#promptengineering'], ['prompt', 'écrire un bon prompt', 'prompt chatgpt', 'prompt engineering']],
+  [/chat ?gpt/gi, ['#chatgpt', '#openai'], ['chatgpt', 'chat gpt', 'openai']],
+  [/agents? (IA|autonomes?)|OpenAI|nouveau modèle/gi, ['#actuia', '#agentsia'], ['actu IA', 'agents IA', 'OpenAI', 'nouveautés IA']],
+  [/hallucin|invent[ée]|\b(tu|il|elle|ça|IA) (me )?ment\b|\bmens\b|mentir|\bsources?\b|fake news/gi, ['#hallucination', '#espritcritique'], ['hallucination IA', 'vérifier une source', 'IA qui invente', 'fake news']],
+  [/start-?up|levée de fonds|investisseu|business|lancer (ton|mon|un) projet|\bMVP\b|client/gi, ['#startup', '#entrepreneur'], ['lancer son projet', 'entrepreneur étudiant', 'startup', 'business']],
+  [/Carrd|Canva|Tally|no-?code|site web|landing/gi, ['#nocode', '#canva'], ['no code', 'créer un site gratuit', 'Canva', 'outils gratuits']],
+  [/budget|fin de mois|€|euros?\b|banque|compte en banque|solde|\bAPL\b|bourse|économ|fauché/gi, ['#budget', '#argent'], ['budget étudiant', 'fin de mois', 'économiser', 'argent étudiant']],
+  [/CROUS|loyer|coloc|proprio|logement/gi, ['#crous', '#logementetudiant'], ['CROUS', 'logement étudiant', 'loyer', 'colocation']],
+  [/Inès|crush|amour|\bdate\b|rencard|rencontre|bisou|copine/gi, ['#crush', '#amour'], ['crush', 'message à son crush', 'amour', 'rencard']],
+  [/\bmaman\b|ta mère|ma mère|famille|parents|cousin|tata|tonton/gi, ['#maman', '#famille'], ['maman', 'famille', 'parents', 'appel de maman']],
+  [/pâtes|cuisine|frigo|kebab|manger|repas|nouilles|courses/gi, ['#cuisineetudiante', '#bouffe'], ['cuisine étudiante', 'repas pas cher', 'pâtes', 'frigo vide']],
+  [/dormir|sommeil|réveil|nuit blanche|sieste|insomn/gi, ['#sommeil', '#reveil'], ['sommeil', 'réveil', 'nuit blanche', 'se lever le matin']],
+  [/sport|salle de sport|pompes|muscu|courir|abdos/gi, ['#sport', '#motivation'], ['sport', 'salle de sport', 'motivation', 'muscu']],
+  [/jeu vidéo|jeux vidéo|console|gaming|manette|\bPS5\b/gi, ['#gaming', '#jeuxvideo'], ['jeux vidéo', 'gaming', 'console']],
+  [/tiktok|insta|réseaux|abonnés|followers|influen|vues|story/gi, ['#reseauxsociaux', '#influenceur'], ['réseaux sociaux', 'influenceur', 'abonnés', 'TikTok']],
+  [/vinted|revend|seconde main|leboncoin/gi, ['#vinted', '#secondemain'], ['Vinted', 'vendre sur Vinted', 'seconde main']],
+  [/job|boulot|patron|salaire|serveur|plonge|livreur|shift/gi, ['#jobetudiant', '#travail'], ['job étudiant', 'petit boulot', 'travail', 'salaire']],
+  [/\bmail|e-mail|boîte de réception/gi, ['#mail', '#productivite'], ['mail', 'écrire un mail', 'boîte mail']],
+  [/procrastin|flemme|onglets|deadline|to-?do/gi, ['#procrastination', '#productivite'], ['procrastination', 'productivité', 'arrêter de procrastiner', 'organisation']],
+  [/linkedin/gi, ['#linkedin', '#reseaupro'], ['LinkedIn', 'réseau professionnel']],
+  [/vocal|\boral\b|prise de parole|\bmicro\b/gi, ['#oral', '#prisedeparole'], ['oral', 'prise de parole', 'mode vocal IA']],
+  [/laverie|lessive|machine à laver|linge/gi, ['#laverie', '#galere'], ['laverie', 'lessive', 'galère étudiante']],
+  [/cadeau|Noël|anniversaire/gi, ['#cadeau', '#noel'], ['idée cadeau', 'cadeau', 'Noël']],
+  [/mot de passe|hack|pirat|arnaque|phishing|sécurité/gi, ['#cybersecurite', '#arnaque'], ['mot de passe', 'cybersécurité', 'arnaque en ligne']],
+  [/abonnement|résili|netflix|spotify|essai gratuit/gi, ['#abonnement', '#arnaque'], ['abonnement', 'résilier un abonnement', 'essai gratuit']],
+  [/carbone|écolo|planète|climat/gi, ['#ecologie', '#climat'], ['écologie', 'bilan carbone']],
+  [/NotebookLM|Gemini Notebook/gi, ['#notebooklm', '#outilsia'], ['NotebookLM', 'Gemini Notebook', 'réviser avec l\'IA']],
+  [/Word|Excel|PowerPoint|diapo|slides/g, ['#bureautique', '#outilsia'], ['Word', 'PowerPoint', 'outils IA']],
+];
+const IAS = [[/^CLAUDE dit/m, '#claudeai', ['Claude', 'Claude IA', 'Anthropic']], [/^CODEX dit/m, '#codex', ['Codex', 'OpenAI Codex']], [/^GEMINI dit/m, '#gemini', ['Gemini', 'Google Gemini']]];
+// Mots généraux, tous vrais pour chaque épisode : ils tournent d'un épisode à l'autre au lieu d'être toujours les mêmes.
+const GENERAUX = ['#humour', '#sitcom', '#animation3d', '#viedetudiant', '#etudiant', '#intelligenceartificielle', '#robot', '#drole', '#ia', '#humourfrancais'];
+const MOTS_GENERAUX = ['Tobi et Nox', 'Tobi Nox', 'humour étudiant', 'vie étudiante', 'sitcom animée', 'animation 3D', 'intelligence artificielle', 'IA', 'robot IA', 'humour IA', 'sketch drôle', 'shorts humour'];
+
+const sujets = (n, text) => {
+  const dialogue = text.split('\n').filter((l) => /^[A-Z]+ (dit|message|tape)|^PC|^ECRAN|^INSERT|^NOX projette/.test(l)).join('\n');
+  const tete = [TITRES[n] || '', RECHERCHE[n] || '', ...text.split('\n').filter((l) => /^#\s*(Pitch|Recherche|[A-ZÀ-Ü0-9 '’,!?%€-]+$)/.test(l))].join('\n');
+  const tous = THEMES.map(([re, hash, mots], i) => {
+    const score = (tete.match(re) || []).length * 3 + Math.min((dialogue.match(re) || []).length, 4) + (hash[0] === '#startup' && ENTREPRENEURIAT.has(n) ? 3 : 0);
+    return { score, hash, mots, i };
+  }).filter((t) => t.score > 0).sort((a, b) => b.score - a.score || a.i - b.i);
+  // Les deux sujets principaux, puis seulement ceux qui reviennent : une mention isolée (« un client ») ne fait pas un sujet.
+  return tous.filter((t, k) => k < 2 || t.score >= 2);
+};
+const tourne = (n, liste, k) => Array.from({ length: k }, (_, j) => liste[(n * 3 + j * 7) % liste.length]);
+const uniques = (l) => l.filter((t, k) => t && l.findIndex((u) => u && u.toLowerCase() === t.toLowerCase()) === k);
+
+const hashtags = (n, text, max = 8) => {
+  const th = sujets(n, text), ia = IAS.filter(([re]) => re.test(text)).map(([, h]) => h);
+  const serie = /^SERIE\s+actu/mi.test(text) ? ['#actuia'] : /^SERIE\s+astuce/mi.test(text) ? ['#astuceia'] : [];
+  const precis = uniques([...th.slice(0, 2).map((t) => t.hash[0]), ...serie, ...ia.slice(0, 1), ...th.slice(2, 4).map((t) => t.hash[0]), ...th.slice(0, 2).map((t) => t.hash[1]), ...ia.slice(1)]);
+  const garde = Math.max(max - 2, Math.min(precis.length, max - 1));
+  return uniques([...precis.slice(0, garde), ...tourne(n, GENERAUX, 4)]).slice(0, max);
+};
+const motsCles = (n, text) => {
+  const recherche = (RECHERCHE[n] || (/^#\s*Recherche\s*:\s*(.*)$/mi.exec(text) || [])[1] || '').split(/,|\s[-–]\s/).map((m) => m.trim());
+  const th = sujets(n, text), ia = IAS.filter(([re]) => re.test(text)).flatMap(([, , m]) => m);
+  const serie = /^SERIE\s+actu/mi.test(text) ? ['actu IA', 'Nox t\'explique'] : /^SERIE\s+astuce/mi.test(text) ? ['astuce IA', 'tuto IA', 'Nox t\'explique'] : [];
+  const liste = uniques([...recherche, 'Tobi et Nox', ...th.slice(0, 3).flatMap((t) => t.mots.slice(0, 3)), ...serie, ...ia, ...th.slice(3, 6).flatMap((t) => t.mots.slice(0, 2)), ...tourne(n, MOTS_GENERAUX, 6), ...MOTS_GENERAUX]);
+  const out = []; let len = 0;
+  for (const m of liste) { if (m.length > 100) continue; if (len + m.length + 2 > 480) break; out.push(m); len += m.length + 2; }
+  return out.join(', ');
 };
 
 export function fiche(key, text = '', num = 0) {
   const n = numero(key);
   if (!n) return null;
-  const titre = `${TITRES[n] || key.replace(/^\d+\.\s*/, '')} · Tobi & Nox${num ? ` #${num}` : ''}`, tags = hashtags(n, text);
+  const titre = `${TITRES[n] || key.replace(/^\d+\.\s*/, '')} · Tobi & Nox${num ? ` #${num}` : ''}`, tags = hashtags(n, text), court = hashtags(n, text, 5);
   const accroche = ACCROCHES[n] || (/^#\s*Pitch\s*:\s*(.*)$/mi.exec(text) || [])[1] || '';
   const recherche = RECHERCHE[n] || (/^#\s*Recherche\s*:\s*(.*)$/mi.exec(text) || [])[1] || '';
   const mots = tags.join(' ');
   return {
     n, rang: rang(key), titre, tags,
-    motsCles: ['Tobi et Nox', 'humour étudiant', 'vie étudiante', 'animation 3D', 'IA', 'robot', ...tags.filter((t) => ['#claude', '#codex', '#gemini', '#entrepreneuriat'].includes(t)).map((t) => t.slice(1))].join(', '),
+    motsCles: motsCles(n, text),
     description: `${recherche ? recherche + '\n\n' : ''}${accroche}\n\nTobi est étudiant et en galère. Nox est son IA, dans un corps de robot. Abonne-toi pour suivre leurs prochaines catastrophes.\n\n${mots}`,
-    tiktok: `${accroche} ${mots} #animation3d`,
-    instagram: `${accroche}\n\n${mots} #animation3d`,
+    tiktok: `${accroche} ${court.join(' ')}`,
+    instagram: `${accroche}\n\n${court.join(' ')}`,
     commentaire: n in QUESTIONS ? QUESTIONS[n] : 'Ça t\'est déjà arrivé ?', // question vide : rien à épingler
   };
 }
