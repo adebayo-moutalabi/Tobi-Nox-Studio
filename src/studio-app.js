@@ -370,6 +370,9 @@ import A368 from '../shorts/368_mes_ia_ecrivent_mon_mail_d_excuse_au_prof.txt';
 import A369 from '../shorts/369_mon_ia_negocie_sur_vinted_a_ma_place.txt';
 import A370 from '../shorts/370_pourquoi_je_dis_toujours_merci_a_mon_ia.txt';
 import A371 from '../shorts/371_mon_ia_prepare_ma_chambre_pour_mon_crush.txt';
+import A372 from '../shorts/372_mon_ia_bloque_ma_carte_pour_un_kebab.txt';
+import A373 from '../shorts/373_j_ai_demande_a_mes_ia_d_etre_100_honnetes.txt';
+import A374 from '../shorts/374_j_ai_demande_a_mon_ia_de_me_reveiller_a_7_h.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -648,6 +651,9 @@ startViewer({
     "369. Mon IA négocie sur Vinted à ma place": A369,
     "370. Pourquoi je dis toujours merci à mon IA": A370,
     "371. Mon IA prépare ma chambre pour mon crush": A371,
+    "372. Mon IA bloque ma carte pour un kebab": A372,
+    "373. J'ai demandé à mes IA d'être 100 % honnêtes": A373,
+    "374. J'ai demandé à mon IA de me réveiller à 7 h": A374,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

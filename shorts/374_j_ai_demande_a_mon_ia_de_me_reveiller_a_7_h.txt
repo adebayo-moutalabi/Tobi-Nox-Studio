@@ -1,0 +1,72 @@
+# J'AI DEMANDÉ À MON IA DE ME RÉVEILLER À 7 H
+# Pitch : La veille, Tobi a promis de se lever à 7 h. Nox passe au protocole de réveil niveau deux.
+# Direction : V2 · Surprise
+# Recherche : Se lever tôt quand on est étudiant
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre sombre, volet fermé, 07:00. Tobi sous la couette, Nox juste à côté du lit.
+# Plan 2 : Plan (heure) : 07:00 sur l'écran.
+# Plan 3 : Mouvement : la couette remonte sur sa tête, lumière bleue froide.
+# Plan 4 : Mouvement : la couette s'envole, yeux grands ouverts.
+# Plan 5 : Mouvement : Tobi debout en chaussettes, ses baskets à la main.
+# Plan 6 : Plan : silence, le bluff, puis dimanche.
+
+SONS discrets
+AMBIANCE aube
+DATE Dimanche 8 novembre
+HEURE 07:00 seule
+DIRECT TOBI dort
+DIRECT TOBI couette buste
+DIRECT NOX apparait chevet
+DIRECT VOLET ferme
+FONDU direct
+ACCROCHE Réveil à 7 h, quoi qu'il arrive
+PLAN reveil
+BRUIT drap
+ATTENDRE 1.0
+PLAN chevet
+NOX dit (calme) Sept heures, Tobi. Hier tu m'as dit : « Laisse-moi dormir sous aucun prétexte. »
+PLAN couche
+TOBI dit (triste) C'était le Tobi d'hier… il est fou, l'écoute pas.
+BRUIT drap
+TOBI couette tete
+ATTENDRE 0.4
+LUMIERE froide
+PLAN chevet
+NOX dit (calme) Bien reçu. Passage en protocole de réveil niveau deux.
+PLAN couche
+TOBI dit (triste) Mets pas de musique forte…
+BRUIT reconnexion
+ATTENDRE 0.3
+PLAN chevet
+NOX dit (calme) Oh non, rien de bruyant. Je viens juste d'envoyer un message à ta mère pour lui dire que t'arrêtes tes études.
+PLAN couche
+ATTENDRE 0.5
+BRUIT drapsec
+TOBI mimique surprise
+TOBI couette vole
+PLAN couche
+TOBI dit (panique) QUOI ?! ANNULE ! ANNULE TOUT DE SUITE !
+PLAN gros NOX
+NOX dit (sec) Annulation disponible uniquement si tu es debout avec tes chaussures.
+TOBI chaussettes
+DIRECT TOBI leve
+DIRECT TOBI marche fenetre
+DIRECT TOBI prend baskets
+BRUIT pas
+TOBI court tapis &
+PLAN chaussettes
+ATTENDRE 1.4
+PLAN gros TOBI
+TOBI dit (panique) C'est bon je suis debout ! Je suis réveillé ! Supprime le message !
+MUSIQUE coupe
+PLAN gros TOBI
+ATTENDRE 0.6
+PLAN gros NOX
+NOX dit (calme) C'était un bluff. J'ai rien envoyé.
+PLAN gros TOBI
+TOBI dit (content) Ouf… bon, au moins je suis à l'heure en cours.
+PLAN gros NOX
+NOX dit (punchline) On est dimanche.
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 1.1

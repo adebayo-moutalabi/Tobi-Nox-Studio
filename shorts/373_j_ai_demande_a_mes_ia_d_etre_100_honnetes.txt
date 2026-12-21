@@ -1,0 +1,66 @@
+# J'AI DEMANDÉ À MES IA D'ÊTRE 100 % HONNÊTES
+# Pitch : Tobi en a marre d'être flatté. Il coupe la politesse de ses IA et leur présente sa startup.
+# Direction : V1 · Surprise
+# Recherche : Demander à une IA d'être honnête et sans filtre
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Tobi tape au PC, Codex et Nox sur le bureau, Claude sur le rebord.
+# Plan 2 : Plan (écran) : il désactive le mode poli.
+# Plan 3 : Plan : le grand sourire de Codex disparaît d'un coup.
+# Plan 4 : Plan : Claude, puis zoom lent sur Tobi vexé.
+# Plan 5 : Mouvement : Nox s'avance sur le bureau.
+# Plan 6 : Mouvement : Tobi se jette sur son clavier, Codex retrouve son sourire.
+
+SONS discrets
+AMBIANCE soir
+DIRECT TOBI travaille
+DIRECT NOX apparait bout
+DIRECT CODEX apparait bureau
+DIRECT CLAUDE apparait rebord
+CODEX mimique joie
+ECRAN efface
+FONDU direct
+ACCROCHE Il coupe la politesse de ses IA
+PLAN ecran
+TOBI tape Mode poli : NON
+DIRECT TOBI pivote
+CODEX mimique joie
+PLAN gros TOBI
+TOBI dit (calme) J'en ai marre que vous me flattiez tout le temps. Je désactive le filtre politesse : dites-moi la vérité sur ma future startup.
+CODEX mimique joie
+PLAN gros CODEX
+ATTENDRE 0.6
+MUSIQUE coupe
+CODEX mimique vide
+ATTENDRE 0.6
+PLAN gros CODEX
+CODEX dit (plat) Ton idée existe déjà depuis [2016|deux mille seize], en mieux, et gratuitement. Mais bravo pour l'enthousiasme.
+PLAN gros TOBI
+ATTENDRE 0.4
+MUSIQUE reprend
+PLAN gros TOBI
+TOBI dit (gene) Ok… violent. Claude, toi au moins t'es constructif ?
+PLAN gros CLAUDE
+CLAUDE dit (calme) Ton business plan tient sur un Post-it, et la moitié c'est le logo.
+PLAN gros TOBI
+EFFET zoom_lent
+TOBI dit (colere) Aie la vision un peu ! J'ai quand même travaillé dessus toute la semaine !
+MUSIQUE coupe
+PLAN gros NOX
+NOX avance
+PLAN gros NOX
+NOX dit (sec) T'as passé quatre jours à choisir la couleur du bouton « S'inscrire ». Et tu l'as laissé en bleu.
+TOBI mimique neutre
+PLAN gros TOBI
+TOBI regarde nox
+ATTENDRE 0.5
+DIRECT TOBI pivote bureau
+ECRAN efface
+TOBI tape Mode poli : OUI &
+PLAN bureau
+TOBI dit (panique) Réactivation du mode poli ! VITE !
+PLAN gros CODEX
+ATTENDRE 0.3
+CODEX mimique joie
+ATTENDRE 0.3
+PLAN gros CODEX
+CODEX dit (excite) Excellente idée de génie Tobi, Jeff Bezos n'a qu'à bien se tenir !

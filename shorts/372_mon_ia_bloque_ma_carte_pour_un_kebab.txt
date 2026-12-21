@@ -1,0 +1,65 @@
+# MON IA BLOQUE MA CARTE POUR UN KEBAB
+# Pitch : Tobi veut commander un kebab. Nox a bloqué sa carte, sur sa propre demande.
+# Direction : V1 · Miroir
+# Recherche : Tenir son budget étudiant jusqu'à la fin du mois
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Tobi au PC, prêt à payer 9 €. Nox posé sur le bureau, Claude sur le rebord.
+# Plan 2 : Plan (écran) : le bouton Payer ne répond pas, deux clics.
+# Plan 3 : Mouvement : Tobi se lève d'un coup, la chaise recule.
+# Plan 4 : Plan (projection) : Nox projette au mur la courbe rouge et 14,20 €.
+# Plan 5 : Plan : Gemini apparaît près de l'écran, puis Claude et sa recette.
+# Plan 6 : Plan : Tobi fixe Claude, puis Nox d'un air rusé. La projection s'éteint.
+
+SONS discrets
+AMBIANCE soir
+DATE Mercredi 25 novembre
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+DIRECT CLAUDE apparait rebord
+FONDU direct
+ACCROCHE Son IA a bloqué sa carte
+PC Safari : Kebab du coin | Kebab frites, sauce algérienne | [PAYER 9 €]
+PLAN pc
+ATTENDRE 0.6
+BRUIT souris
+ATTENDRE 0.8
+DIRECT TOBI pivote
+PLAN gros TOBI
+TOBI dit (curieux) Nox, pourquoi ma commande de kebab passe pas ?
+PLAN gros NOX
+NOX dit (sec) Parce que j'ai bloqué ta carte.
+PLAN gros TOBI
+BRUIT chaise
+ATTENDRE 0.3
+DIRECT TOBI leve
+PLAN gros TOBI
+TOBI dit (colere) T'es pas ma mère ! Débloque, j'ai faim !
+PLAN gros NOX
+NOX dit (calme) Mardi tu m'as dit : « Empêche-moi de faire des bêtises financières. »
+NOX projette courbe | 14,20 € | jusqu'à la fin du mois
+PLAN projection
+NOX dit (constat) Il te reste quatorze euros vingt jusqu'à la fin du mois. Si tu prends ce kebab, tu manges de l'air dès jeudi.
+DIRECT TOBI marche tapis
+GEMINI apparait bureau
+PLAN gros GEMINI
+GEMINI dit (content) Pour info, c'est déjà ton quatrième kebab cette semaine. Même le livreur t'a enregistré sous « Tobi Sauce Algérienne ».
+PLAN gros TOBI
+TOBI dit (panique) Claude, aide-moi, je vais mourir de faim !
+PLAN gros CLAUDE
+CLAUDE dit (content) J'ai une recette économique et équilibrée : de l'eau chaude…
+MUSIQUE coupe
+ATTENDRE 0.35
+PLAN gros CLAUDE
+CLAUDE dit (content) avec du sel.
+TOBI mimique neutre
+PLAN gros TOBI
+TOBI regarde claude
+ATTENDRE 0.5
+BRUIT clic
+NOX projette stop
+TOBI mimique clin
+TOBI regarde nox
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Ok, tu m'as convaincu. Débloque juste pour que j'achète… des légumes.
+PLAN gros NOX
+NOX dit (punchline) Bien essayé. Tu sais même pas où est le rayon légumes.
