@@ -39,6 +39,7 @@ PLAN projection
 CLAUDE dit (calme) Si dix inconnus laissent leur mail, tu codes. Sinon, t'as économisé six mois de ta vie et trois cents euros de serveurs.
 TOBI pose stylo
 TOBI marche centre
+TOBI geste menton &
 PLAN gros TOBI
 TOBI dit (illumine) Attends… c'est ultra-malin ça. Je teste ce soir !
 BRUIT clic
@@ -46,6 +47,7 @@ NOX projette stop
 ATTENDRE 0.5
 PLAN gros NOX
 NOX dit (sec) Parfait. Et règle d'or : ta mère et tes trois potes ne comptent pas dans les dix inscrits.
+TOBI geste abattu &
 PLAN gros TOBI
 TOBI dit (gene) …ah. Bon bah j'ai zéro inscrit.
 ATTENDRE 0.6

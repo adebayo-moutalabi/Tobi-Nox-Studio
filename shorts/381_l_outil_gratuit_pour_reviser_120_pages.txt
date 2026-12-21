@@ -20,7 +20,7 @@ ACCROCHE Partiel demain, 120 pages
 PC Word : Cours_120_pages.pdf | Page 1 sur 120 | Chapitre 1 : les sources du droit | Chapitre 2 : les contrats
 PLAN pc
 ATTENDRE 1
-TOBI geste consterne &
+TOBI geste tete &
 PLAN gros TOBI
 TOBI dit (panique) Partiel demain, cent vingt pages de PDF… c'est officiel, je redouble !
 DIRECT TOBI pivote
@@ -52,6 +52,7 @@ PLAN gros CLAUDE
 CLAUDE dit (calme) Seul piège : si le PDF de ton prof est mal scanné, vérifie quand même les citations. Et écoute le podcast avant minuit.
 BRUIT clic
 NOX projette stop
+TOBI geste poing &
 PLAN gros TOBI
 TOBI dit (excite) Aie la vision ! Je vais devenir major de promo dans le métro ! Je trouve le lien où ?
 ECRAN Recherche

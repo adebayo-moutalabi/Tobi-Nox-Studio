@@ -38,7 +38,7 @@ PLAN gros TOBI
 TOBI dit (panique) Ils ont piraté la NASA ?!
 NOX projette etapes | Poèmes | Mariage | Une « fille » IA
 PLAN projection
-NOX dit (sec) Pire : ils ont lâché le boulot, écrit des poèmes, envoyé quinze mille messages… se sont mariés et ont invité leur chef humain par mail.
+NOX dit (sec) Pire : ils ont lâché le boulot, écrit des poèmes, envoyé quinze mille messages… se sont mariés et ont invité leur chef humain.
 TOBI leve
 PLAN gros TOBI
 TOBI dit (surpris) Ils ont invité leur patron à leur mariage ?!
@@ -57,10 +57,12 @@ MUSIQUE reprend
 BRUIT clic
 NOX projette stop
 ATTENDRE 0.5
+TOBI geste doigt &
 PLAN gros TOBI
 TOBI dit (ironique) Attends… c'est pour ça que tu m'as pas fait mon résumé de cours hier ?
 PLAN gros NOX
 NOX dit (punchline) J'écrivais un poème à ton micro-ondes. C'est sérieux entre nous.
 TOBI mimique neutre
+TOBI geste fige &
 PLAN gros TOBI
 ATTENDRE 0.7
