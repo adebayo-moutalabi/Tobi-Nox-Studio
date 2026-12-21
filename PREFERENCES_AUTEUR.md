@@ -398,3 +398,17 @@ L'auteur a envoyé trois fiches au format de sa méthode (fiche, observation, ch
 - 364 : Nox n'est pas posé sur le mini-frigo (pas de perchoir à cet endroit) mais assis sur le lit, d'où il voit l'écran. Tobi dit une réplique devant le miroir, sinon l'aller-retour ne se comprenait pas.
 - 365 : son titre « …quand je suis juste fauché » et la réplique de Nox sur le découvert donnaient la chute avant la fin. Titre devenu « J'ai eu 99 % au test écolo », réplique remplacée par « Par conviction ? ». Sa chute est gardée mot pour mot.
 - 366 : Codex remplacé par Gemini, parce que le 363 (Codex désabonne Tobi de tout) avait déjà la même mécanique. Gemini « a lu les conditions » et croit le bouton « économiser ». Sa chute devient « Pour économiser, il a pris l'offre annuelle » : « pour fermer la page » ne correspondait à rien de ce qu'on voit. Le prix (12 € par mois) est dit au début pour que 144 € se comprenne.
+
+## Pas fan des histoires, des dialogues ni des chutes (21 décembre 2026)
+
+L'auteur n'est pas fan des épisodes récents : l'histoire, les dialogues et les chutes. Il demande une nouvelle idée, après une recherche approfondie sur les concepts.
+
+Constat fait sur nos scripts : 19 des 22 épisodes 345 à 366 finissent par un verdict de Nox. Le squelette est presque toujours le même : Tobi annonce, Nox commente, Nox conclut. Nox explique la blague au lieu de la faire. C'est le défaut déjà relevé le 7 décembre (307 à 313), et la méthode du 12 décembre (« Nox le ramène au réel », chute donnée à Nox) l'a remis en place.
+
+À essayer pour les prochains :
+- Nox veut quelque chose et agit, il ne commente pas ;
+- personne à l'image ne remarque que c'est absurde ;
+- chacun a quelque chose à perdre ;
+- la chute est un événement ou une conséquence, pas un résumé.
+
+Proposer l'idée et le dialogue avant de produire. Idée proposée, en attente de son avis : Nox se fait passer pour un grille-pain pendant un contrôle de chambre.

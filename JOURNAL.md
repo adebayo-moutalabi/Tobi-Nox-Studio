@@ -901,3 +901,5 @@ Voir `TACHES.md`.
 - 13 décembre 2026 : message clair « La 3D est désactivée dans ce navigateur » sur le Studio, Tobi, Nox et les jeux, au lieu d'un écran noir quand WebGL est coupé (cas vu dans le Chrome de l'auteur).
 
 - 14 décembre 2026 : épisodes 364 à 366 à partir de trois fiches de l'auteur (test de personnalité, score écolo, résiliation avant minuit), relus sur 20 et vérifiés en images. Créés : PLAN couche, bouton vert et lien gris sur l'écran Safari.
+
+- 21 décembre 2026 : retour de l'auteur (pas fan des histoires, dialogues et chutes) noté, avec le constat sur les épisodes 345 à 366. Aucun épisode produit.
