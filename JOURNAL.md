@@ -909,3 +909,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : décision de l'auteur, l'histoire racontée en voix off est réservée aux vidéos longues. Les Shorts restent des scènes jouées.
 
 - 21 décembre 2026 : l'auteur aime beaucoup l'idée « Le jour où toutes les IA ont planté ». Plan de production proposé, aucun épisode produit.
+
+- 21 décembre 2026 : épisodes 367 à 371 d'après cinq fiches de l'auteur, vérifiés en images (audit de cadrage sans défaut). Créés : stylo à prendre et à jeter, geste compter, front qui fume, Nox qui ralentit et s'éteint, Claude au coin, coupure de musique et sept bruitages.

@@ -125,6 +125,15 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 
 **Ajouts du lot 364-366 :** `PLAN couche` (Tobi allongé dans le lit, visage et buste vus d'au-dessus : le gros plan ne marche pas quand il est couché). Sur un écran `PC Safari`, une ligne `[TEXTE]` devient un gros bouton vert et une ligne `(texte)` un petit lien gris, pour les pages pièges (`PC Safari : Mon compte | Vous perdrez vos avantages | [CONTINUER] | (résilier)`). Pour s'asseoir au bord du lit sans 3 s de marche muette, `DIRECT TOBI assis`.
 
+**Ajouts du lot 367-371 (21 décembre 2026) :**
+- `TOBI prend stylo` (assis, il l'a tout de suite en main), `TOBI jette` (l'objet tenu traverse l'image ; le lancer avec `&`, puis `ATTENDRE 0.8`).
+- `TOBI geste compter` : il compte sur ses doigts, un par un (environ 3 s, prévoir un `BRUIT disque` avant).
+- `TOBI fume` / `TOBI fume stop` : de petits nuages sortent de son front quand il réfléchit trop.
+- `NOX ralentit 0.5` : sa prochaine réplique ralentit jusqu'à la moitié de sa vitesse. `NOX eteint` : il s'affaisse, yeux fermés, et n'ouvre qu'un œil pour parler. `NOX repare` le rallume.
+- `CLAUDE coin` : puni, face au mur (avec `PLAN gros CLAUDE` juste avant).
+- `MUSIQUE coupe` / `MUSIQUE reprend` : silence net avant une chute, entendu dans la vidéo exportée.
+- Bruits : `coupure`, `disque`, `fanfare`, `buzzer`, `caisse`, `pschitt`, `larsen`.
+
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
 
 **Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.

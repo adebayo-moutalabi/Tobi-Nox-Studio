@@ -418,3 +418,10 @@ Proposer l'idée et le dialogue avant de produire.
 **L'histoire racontée en voix off, c'est pour les vidéos longues** (sa décision, 21 décembre 2026) : « c'est plus du storytelling ». Pas de récit en voix off dans les Shorts : une scène jouée, avec des dialogues. Sujet gardé pour une vidéo longue : « J'ai suivi le mauvais cours pendant 3 mois ». La voix off reste à créer dans le Studio.
 
 **L'idée qui lui plaît beaucoup** (21 décembre 2026, une de ses fiches) : « Le jour où toutes les IA ont planté ». Tobi doit réfléchir tout seul, y arrive, puis redemande aussitôt à l'IA de vérifier. À retenir : une situation que tout le monde connaît, du jeu physique, un rire toutes les 3 secondes, et une chute où Tobi agit au lieu d'être résumé par Nox. Il demande comment la produire dans le Studio et quels effets créer.
+
+**Ses cinq fiches, produites en 367 à 371** (21 décembre 2026) : panne des IA, mail au prof, Vinted, « merci » à son IA, chambre avant Inès.
+- Il garde la blague « J'ai peur que tu fasses un AVC » (367). Cela nuance sa règle « pas d'humour noir » : une exagération de ce genre passe quand il la demande.
+- ChatGPT est remplacé par Codex, déjà personnage de la série. « Avec un emoji patte » devient « Avec une photo du chien ».
+- 367 : l'erreur 503 devient « Aucune connexion », et le calcul a une raison (il doit de l'argent à Léo et à Inès).
+- 371 : Inès est à la porte, mais on ne la voit pas et elle ne parle pas. Tobi ajoute « C'est l'enceinte. » pour finir sur lui.
+- Marques retirées : Bic, Chrome, Eco+, AliExpress, Loup de Wall Street.
