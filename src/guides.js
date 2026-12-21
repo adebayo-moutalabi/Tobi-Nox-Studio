@@ -21,6 +21,24 @@ export const GUIDES = {
     page: 'guides/mvp.html',
     verifie: '21 décembre 2026',
   },
+ORAL: {
+    titre: "S'entraîner à un entretien avec le mode vocal",
+    points: ['Ouvrir le mode vocal', 'Le prompt du recruteur strict', 'Le piège du « défaut »', '5 questions qui reviennent'],
+    page: 'guides/oral.html',
+    verifie: '22 décembre 2026',
+  },
+  MOTS: {
+    titre: "10 tics qui trahissent un texte écrit par l'IA",
+    points: ['Les 10 expressions', 'La règle du fait chiffré', 'Le prompt de relecture'],
+    page: 'guides/mots.html',
+    verifie: '22 décembre 2026',
+  },
+  ZERO: {
+    titre: 'Lancer son projet à 0 €',
+    points: ['Carrd, Canva, Tally', 'Quand commencer à payer', 'Ce que dit la loi sur les e-mails'],
+    page: 'guides/zero.html',
+    verifie: '22 décembre 2026',
+  },
 };
 
 // Ce que doit contenir un guide pour être publié (vérifié par tools/controle-episodes.mjs) :

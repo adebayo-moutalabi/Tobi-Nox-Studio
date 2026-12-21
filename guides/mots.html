@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 tics qui trahissent un texte écrit par l'IA · Nox t'explique</title>
+<meta name="description" content="Le guide promis en commentaire : la liste des 10 tics IA et la règle pour les remplacer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 5</span></header>
+  <p class="pastille">Astuce · Écrire avec l'IA</p>
+  <h1>10 tics <mark>qui trahissent l'IA.</mark></h1>
+  <p class="sous">La liste, et <b>la règle pour les remplacer</b> par du vrai.</p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MOTS</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 5</span></header>
+  <p class="pastille">Les tics 1 à 5</p>
+  <h2>À chercher <mark>avant d'envoyer.</mark></h2>
+  <div class="liste"><div><b>« Voici une proposition… »</b><span>la phrase de l'IA restée en haut : à effacer</span></div><div><b>« Passionné par les défis »</b><span>dis quel défi, avec un chiffre</span></div><div><b>« En effet »</b><span>une fois par texte, pas par paragraphe</span></div><div><b>« Plonger au cœur de »</b><span>« découvrir », « travailler sur »</span></div><div><b>« Il est important de noter que »</b><span>dis directement la chose</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MOTS</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 5</span></header>
+  <p class="pastille">Les tics 6 à 10</p>
+  <h2>Et ceux-là <mark>aussi.</mark></h2>
+  <div class="liste"><div><b>« Dans un monde en constante évolution »</b><span>supprime, commence par le fait</span></div><div><b>« N'hésitez pas à »</b><span>« Je reste disponible pour… »</span></div><div><b>« Fort de mon expérience »</b><span>dis laquelle, et combien de temps</span></div><div><b>« Véritable »</b><span>presque toujours inutile</span></div><div><b>« En conclusion »</b><span>à l'écrit court, la dernière phrase suffit</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MOTS</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 5</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>LA RÈGLE 1 / 1</small><h2>Un fait chiffré à la place</h2></div></div>
+  <p class="explique">Remplace chaque adjectif vague par une chose vérifiable : ce que tu as fait, combien, en combien de temps.</p>
+  <div class="liste"><div><b>Vague</b><span>« Très dynamique et motivé. »</span></div><div><b>Précis</b><span>« J'ai géré trois projets en autonomie. »</span></div></div>
+  <div class="carte prompt"><small>LE PROMPT DE RELECTURE</small><p id="relis">Relis ce texte et souligne chaque expression vague ou typique d'un texte généré par une IA. Pour chacune, propose une version plus simple et demande-moi le fait précis qui manque. Ne réécris pas le reste.</p><button type="button" onclick="copie('relis', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MOTS</span></footer>
+</section>
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 5</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>Ces mots ne prouvent rien.<br><mark>Ils font tiquer.</mark></h2>
+  <p class="explique">Un humain peut les écrire aussi, et les détecteurs d'IA se trompent souvent. Le but n'est pas de « cacher » l'IA : c'est d'écrire un texte qui parle de toi.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>Lis ton texte à voix haute.</p><em>Si une phrase sonne comme une pub, réécris-la.</em></div></div>
+  <p class="sources">Vérifié le 22 décembre 2026. Sources : relectures de l'équipe Tobi &amp; Nox, inspirées de la page « Signs of AI writing » de Wikipédia (en anglais).</p>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MOTS</span></footer>
+</section>
+
+</main>
+<script>
+function copie(id, b) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => { b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600); }); }
+</script>
+</body>
+</html>
