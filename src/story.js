@@ -33,7 +33,7 @@ const GESTES = {
   tete: 'tete', soupir: 'soupir', col: 'col', menton: 'menton', penche: 'penche', fige: 'fige', doigt: 'doigt', frotte: 'frotte', ciel: 'ciel', moi: 'moi', montre_poignet: 'montre', bailler: 'bailler', poing: 'poing', supplie: 'supplie', tempes: 'tempes', abattu: 'abattu', hanches: 'hips', croise: 'crossed',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
-const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen', baskets: 'baskets' };
+const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen', baskets: 'baskets', carte: 'card' };
 const LIEUX = {
   gauche: [-0.12, 0.62], milieu: [0.26, 0.42], droite: [0.62, 0.1], // une ligne dégagée, à l'écart des jambes de Tobi : personne ne se cache derrière un autre
   centre: [0.1, 0.2], tapis: [0.1, -0.3], fenetre: [0, -1.6], lit: [0.12, 0.35], bureau: [0.42, -0.46], armoire: [0.6, 0.4],

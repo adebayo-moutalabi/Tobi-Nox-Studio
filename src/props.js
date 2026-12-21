@@ -73,6 +73,11 @@ const BUILD = {
       }
     }
   },
+  card(p) { // carte bancaire, tenue par un bord : grossie d'un tiers pour se lire en plan moyen
+    box(p, [0, 0.036, 0], [0.114, 0.072, 0.003], '#2c5fd6');
+    box(p, [-0.03, 0.044, 0.0017], [0.018, 0.014, 0.001], '#e6c25a', { vary: 0 });
+    box(p, [0.0, 0.016, 0.0017], [0.08, 0.006, 0.001], '#dfe6f7', { vary: 0 });
+  },
   pen(p) { // stylo bille bleu, un peu grossi pour se lire en plan moyen
     yLoft(p, [[-0.07, 0.0016], [-0.052, 0.0058], [0.07, 0.0062]], 8, '#f1eee6');
     yLoft(p, [[0.06, 0.0072], [0.112, 0.0072], [0.118, 0.005]], 8, '#2458c9');
@@ -111,6 +116,7 @@ export const PROPS = {
   bottle: { label: 'Gourde', use: 'drink', grip: { rot: [0, 0, 0] }, floor: { y: 0.1, rx: 0 } },
   mug: { label: 'Tasse', use: 'drink', grip: { rot: [0, 0, 0], y: 0.045 }, floor: { y: 0.045, rx: 0 } },
   phone: { label: 'Téléphone', use: 'phone', grip: { rot: [0, Math.PI / 2, 0] }, floor: { y: 0.006, rx: -Math.PI / 2 } },
+  card: { label: 'Carte bancaire', use: null, grip: { rot: [0, Math.PI / 2, 0] }, floor: { y: 0.002, rx: -Math.PI / 2 } },
   pen: { label: 'Stylo', use: null, grip: { rot: [0.25, 0, 0], y: 0.02 }, floor: { y: 0.007, rx: -Math.PI / 2 } },
   baskets: { label: 'Baskets', use: null, grip: { rot: [0, 0, 0] }, floor: { y: 0.215, rx: 0 } },
   bag: { label: 'Sac', use: null },
