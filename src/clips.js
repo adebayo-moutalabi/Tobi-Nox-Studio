@@ -691,7 +691,7 @@ const index = (P, n, s, w) => { mixHand(P, n, s, 1.1, w, 0.7); for (const k of [
 Object.assign(MORE, {
   tete: [2.6, (t) => { // les deux mains sur le crâne, la panique qui monte
     const P = base(t), w = bell(t, 0, 0.16, 0.84, 1), f = 0.012 * Math.sin(t * TAU * 3) * w;
-    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.11, 1.6 + f, -0.05], w), [s, 0.2, -0.4]); mix(P, `hand_${n}`, [0.4, 0, s * 0.9], w); mixHand(P, n, s, 0.35, w, 0.3); }
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.11, 1.63 + f, -0.07], w), [s, 0.2, -0.4]); mix(P, `hand_${n}`, [0.4, 0, s * 0.9], w); mixHand(P, n, s, 0.35, w, 0.3); }
     add(P, 'head', 0.1 * w, 0.06 * Math.sin(t * TAU * 1.5) * w, 0); add(P, 'chest', -0.04 * w);
     return P;
   }],
