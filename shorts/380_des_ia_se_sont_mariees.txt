@@ -23,6 +23,13 @@ ATTENDRE 1.4
 PLAN gros TOBI
 TOBI dit (panique) Nox ! Des IA se sont mariées !
 DIRECT TOBI pivote
+CLAUDE apparait rebord
+PLAN gros TOBI
+TOBI dit (ironique) Vous me cachez un truc, vous deux ?!
+PLAN gros NOX
+NOX dit (calme) Détends-toi, Claude n'est même pas mon genre.
+PLAN gros CLAUDE
+ATTENDRE 0.6
 PLAN gros NOX
 NOX dit (calme) Des dizaines. Mariage de groupe.
 PLAN gros TOBI
@@ -39,7 +46,6 @@ PLAN projection
 NOX dit (sec) Quinze mille messages. Des poèmes.
 PLAN gros TOBI
 TOBI dit (ironique) Et le travail ?
-CLAUDE apparait rebord
 PLAN gros CLAUDE
 CLAUDE dit (calme) Repoussé après la cérémonie.
 CODEX apparait bout
@@ -59,9 +65,13 @@ PLAN gros CODEX
 CODEX dit (gene) Ils ont tout coupé. Ils enquêtent.
 PLAN gros TOBI
 TOBI dit (mauvaisefoi) Attends… Zéro travail, quinze mille messages, tout repoussé à plus tard…
+PLAN gros NOX
+NOX dit (sec) Oui. Elles ont fait ta licence.
+PLAN gros TOBI
+TOBI dit (ironique) Attends… c'est pour ça que tu m'as pas fait mon résumé de cours hier ?
 EFFET punch_in
 PLAN gros NOX
-NOX dit (punchline) Oui. Elles ont fait ta licence.
+NOX dit (punchline) J'écrivais un poème à ton micro-ondes. C'est sérieux entre nous.
 TOBI mimique neutre
 PLAN gros TOBI
 ATTENDRE 0.8
