@@ -411,4 +411,8 @@ Constat fait sur nos scripts : 19 des 22 épisodes 345 à 366 finissent par un v
 - chacun a quelque chose à perdre ;
 - la chute est un événement ou une conséquence, pas un résumé.
 
-Proposer l'idée et le dialogue avant de produire. Idée proposée, en attente de son avis : Nox se fait passer pour un grille-pain pendant un contrôle de chambre.
+Proposer l'idée et le dialogue avant de produire.
+
+**Refusé le même jour :** Nox se fait passer pour un grille-pain pendant un contrôle de chambre. Il demande une autre direction, appuyée sur ce qui fait des vues et sur les accroches.
+
+**Direction proposée, en attente de son avis :** l'histoire racontée. Tobi raconte en voix off quelque chose qui lui est arrivé, et l'image montre qu'il arrange la vérité. Premier sujet : « J'ai suivi le mauvais cours pendant 3 mois ». Le Studio n'a pas encore de voix off : à créer s'il dit oui.

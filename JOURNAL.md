@@ -903,3 +903,5 @@ Voir `TACHES.md`.
 - 14 décembre 2026 : épisodes 364 à 366 à partir de trois fiches de l'auteur (test de personnalité, score écolo, résiliation avant minuit), relus sur 20 et vérifiés en images. Créés : PLAN couche, bouton vert et lien gris sur l'écran Safari.
 
 - 21 décembre 2026 : retour de l'auteur (pas fan des histoires, dialogues et chutes) noté, avec le constat sur les épisodes 345 à 366. Aucun épisode produit.
+
+- 21 décembre 2026 : idée du grille-pain refusée. Nouvelle direction proposée, l'histoire racontée en voix off. Aucun épisode produit.
