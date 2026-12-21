@@ -1,0 +1,58 @@
+# MES IA ÉCRIVENT MON MAIL D'EXCUSE AU PROF
+# Pitch : Il reste deux minutes pour rendre le devoir. Tobi demande une excuse crédible à trois IA.
+# Direction : V3 · Surprise
+# Recherche : Mail d'excuse au prof pour un devoir en retard
+# Plan 1 : Cadre : chambre, 23 h 58. Tobi au bureau, Nox sur le lit, les trois IA autour.
+# Plan 2 : Plan 1 (chiffre) : le devoir ne contient que son nom.
+# Plan 3 : Mouvement : Tobi se retourne vers les IA.
+# Plan 4 : Plan 2 (gros plans) : chacun propose son excuse, Claude finit face au mur.
+# Plan 5 : Mouvement : Tobi se lève, soulagé, bras en l'air.
+# Plan 6 : Plan 3 : le mail est déjà parti, Tobi s'effondre.
+
+AMBIANCE soir
+HEURE 23:58
+DIRECT TOBI travaille
+DIRECT NOX assis
+DIRECT CLAUDE apparait rebord
+DIRECT CODEX apparait bureau
+DIRECT GEMINI apparait droite
+FONDU direct
+ACCROCHE 23 h 58, devoir à rendre à minuit
+INSERT Devoir.docx | Tobbi | 1 mot sur 1 500
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (panique) Deux minutes pour rendre le devoir ! J'ai écrit que mon nom !
+PLAN gros NOX
+NOX dit (sec) Et t'as fait une faute à ton prénom.
+PLAN gros TOBI
+TOBI dit (panique) Trouvez-moi une excuse crédible, vite !
+PLAN gros CODEX
+CODEX dit (fier) « Cher prof, mon chien a mangé mon PDF. »
+PLAN gros TOBI
+TOBI dit (colere) J'habite dans neuf mètres carrés ! Même un hamster y serait claustrophobe !
+PLAN gros CLAUDE
+CLAUDE dit (calme) Mentir, c'est mal. Je propose d'avouer, et d'accepter un zéro avec dignité.
+PLAN gros TOBI
+TOBI dit (sec) Toi, au coin.
+PLAN gros CLAUDE
+BRUIT whoosh
+CLAUDE coin
+ATTENDRE 0.8
+PLAN gros TOBI
+TOBI dit (panique) Gemini, sauve-moi !
+PLAN gros GEMINI
+GEMINI dit (fier) Pas besoin d'excuse. Le prof a annulé le devoir hier, à quatorze heures.
+TOBI leve
+TOBI marche centre
+TOBI geste victoire &
+PLAN gros TOBI
+TOBI dit (fier) Tu vois, Nox ? Jamais paniquer. Toujours avoir la vision.
+MUSIQUE coupe
+BRUIT whoosh
+PLAN gros NOX
+NOX dit (constat) Trop tard. Codex a déjà envoyé le chien.
+PLAN large
+TOBI geste effondre
+PLAN gros CODEX
+CODEX dit (fier) Avec une photo du chien.
+ATTENDRE 0.4

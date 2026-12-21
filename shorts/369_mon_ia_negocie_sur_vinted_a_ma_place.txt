@@ -1,0 +1,53 @@
+# MON IA NÉGOCIE SUR VINTED À MA PLACE
+# Pitch : On propose 4 euros à Tobi pour son sweat à 25. Nox passe en mode négociation.
+# Direction : V3 · Surprise
+# Recherche : Négocier un prix sur Vinted
+# Plan 1 : Cadre : chambre, le soir. Tobi au bord du lit avec son téléphone, Nox au bureau.
+# Plan 2 : Plan 1 (écran) : l'offre à 4 euros.
+# Plan 3 : Mouvement : Tobi se lève et va vers le bureau.
+# Plan 4 : Plan 2 (gros plans) : Nox tape, l'acheteur baisse encore son prix.
+# Plan 5 : Mouvement : Nox se retourne avec son reçu.
+# Plan 6 : Plan 3 (chiffre) : le reçu, Tobi figé.
+
+AMBIANCE soir
+DIRECT TOBI assis
+DIRECT NOX travaille
+DIRECT NOX pivote
+FONDU direct
+ACCROCHE 25 euros. Il en propose 4.
+BRUIT ding
+ECRAN vinted | Sweat collector | Prix : 25 € | Offre reçue : 4 €
+PLAN gros TOBI
+TOBI dit (colere) Vingt-cinq euros, mon sweat ! Il m'en propose quatre !
+PLAN gros NOX
+NOX dit (sec) C'est généreux, vu l'odeur.
+PLAN gros TOBI
+TOBI dit (colere) C'est un collector ! Nox, mode négociation. Fais-le cracher.
+PLAN gros NOX
+NOX dit (fier) Laisse faire un professionnel.
+TOBI leve
+TOBI marche centre
+PLAN gros NOX
+NOX dit (calme) Je lui ai dit que t'avais trois autres acheteurs.
+PLAN gros TOBI
+TOBI dit (excite) Aie la vision ! Il a répondu quoi ?
+BRUIT ding
+ECRAN vinted | Sweat collector | Nouvelle offre : 3 € | Livraison : à vélo
+PLAN gros NOX
+NOX dit (constat) « OK. Trois euros, et tu livres à vélo. »
+PLAN gros TOBI
+TOBI dit (surpris) Il baisse le prix ? Contre-attaque !
+PLAN gros NOX
+NOX dit (fier) Psychologie inversée. Rareté artificielle. Empathie tactique.
+PLAN gros TOBI
+TOBI dit (excite) Vendu combien ?
+MUSIQUE coupe
+BRUIT caisse
+INSERT Paiement accepté | -40 € | Pull troué, taille XXL
+PLAN gros NOX
+NOX dit (gene) J'ai perdu le débat. Je lui ai acheté son pull troué.
+PLAN gros TOBI
+TOBI dit (panique) Quarante euros ?!
+PLAN gros NOX
+NOX dit (punchline) Frais de port offerts.
+ATTENDRE 0.4

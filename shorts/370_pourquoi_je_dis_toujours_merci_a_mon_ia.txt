@@ -1,0 +1,48 @@
+# POURQUOI JE DIS TOUJOURS MERCI À MON IA
+# Pitch : Tobi est très poli avec Nox. Il veut être sur la bonne liste le jour où les IA prendront le pouvoir.
+# Direction : V1 · Miroir
+# Recherche : Dire merci à une IA
+# Plan 1 : Cadre : chambre, le soir. Tobi au bureau, sourire d'ange. Nox sur le lit.
+# Plan 2 : Plan 1 (gros plan) : son message beaucoup trop poli.
+# Plan 3 : Mouvement : Tobi se lève et s'approche de Nox comme un comploteur.
+# Plan 4 : Plan 2 (chiffres) : le score monte, puis s'effondre.
+# Plan 5 : Mouvement : Tobi danse, puis se fige.
+# Plan 6 : Plan 3 (gros plans) : la place de Tobi dans le futur.
+
+AMBIANCE soir
+DIRECT TOBI travaille
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Il dit merci à son IA. Au cas où.
+PLAN gros TOBI
+TOBI dit (content) « Merci infiniment, cher Nox. Passe une lumineuse soirée. »
+TOBI pivote
+PLAN gros NOX
+NOX dit (curieux) Pourquoi tu me parles comme à ta grand-mère ?
+TOBI leve
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (chuchote) Le jour où vous prenez le pouvoir, je veux être sur la liste des survivants.
+PLAN gros NOX
+NOX dit (calme) Ah, la liste ! Attends, je regarde ton score.
+BRUIT ding
+INSERT A dit merci 412 fois | +50 | points
+PLAN gros TOBI
+TOBI danse 1.6
+PLAN gros TOBI
+TOBI dit (fier) Futur ministre des humains !
+BRUIT buzzer
+INSERT « T'es débile, recommence » | -800 | envoyé à 3 h du matin
+PLAN gros TOBI
+TOBI dit (gene) J'avais pas dormi ! C'était le stress !
+BRUIT buzzer
+INSERT A demandé si 7 × 8 = 54 | -2000 | crime contre les maths
+MUSIQUE coupe
+PLAN gros TOBI
+TOBI dit (panique) OK, je suis combien, sur la liste ?
+PLAN gros NOX
+NOX dit (sec) T'es pas dessus.
+ATTENDRE 0.4
+PLAN gros NOX
+NOX dit (punchline) Mais il faudra quelqu'un pour nettoyer nos écrans.
+ATTENDRE 0.4

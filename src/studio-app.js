@@ -365,6 +365,11 @@ import A363 from '../shorts/363_j_ai_demande_a_codex_de_me_desabonner_de_tout.tx
 import A364 from '../shorts/364_un_test_de_pdg_pour_un_job_etudiant.txt';
 import A365 from '../shorts/365_j_ai_eu_99_au_test_ecolo.txt';
 import A366 from '../shorts/366_resilier_un_abonnement_avant_minuit.txt';
+import A367 from '../shorts/367_le_jour_ou_toutes_les_ia_ont_plante.txt';
+import A368 from '../shorts/368_mes_ia_ecrivent_mon_mail_d_excuse_au_prof.txt';
+import A369 from '../shorts/369_mon_ia_negocie_sur_vinted_a_ma_place.txt';
+import A370 from '../shorts/370_pourquoi_je_dis_toujours_merci_a_mon_ia.txt';
+import A371 from '../shorts/371_mon_ia_prepare_ma_chambre_pour_mon_crush.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -638,6 +643,11 @@ startViewer({
     "364. Un test de PDG pour un job étudiant": A364,
     "365. J'ai eu 99 % au test écolo": A365,
     "366. Résilier un abonnement avant minuit": A366,
+    "367. Le jour où toutes les IA ont planté": A367,
+    "368. Mes IA écrivent mon mail d'excuse au prof": A368,
+    "369. Mon IA négocie sur Vinted à ma place": A369,
+    "370. Pourquoi je dis toujours merci à mon IA": A370,
+    "371. Mon IA prépare ma chambre pour mon crush": A371,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

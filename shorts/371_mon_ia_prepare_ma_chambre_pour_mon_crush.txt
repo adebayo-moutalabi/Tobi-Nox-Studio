@@ -1,0 +1,54 @@
+# MON IA PRÉPARE MA CHAMBRE POUR MON CRUSH
+# Pitch : Inès passe dans dix minutes. Tobi veut une ambiance de jeune fondateur. Nox doit faire l'enceinte.
+# Direction : V3 · Surprise
+# Recherche : Ranger sa chambre avant que son crush arrive
+# Plan 1 : Cadre : chambre, 19 h 40. Tobi debout au milieu du désordre, Nox sur le lit.
+# Plan 2 : Plan 1 (message) : Inès arrive, lumière d'alerte.
+# Plan 3 : Mouvement : Tobi court à l'armoire, puis au frigo, déo en main.
+# Plan 4 : Plan 2 (gros plans) : Nox démonte chaque idée.
+# Plan 5 : Mouvement : on frappe, Tobi court à la porte.
+# Plan 6 : Plan 3 : la porte s'ouvre, Nox fait l'enceinte à plein volume.
+
+AMBIANCE soir
+HEURE 19:40
+DIRECT TOBI marche tapis
+DIRECT NOX assis
+FONDU direct
+ACCROCHE Inès arrive dans 10 minutes
+TOBI message Inès | Je passe prendre mon chargeur dans 10 min
+LUMIERE alarme
+PLAN gros TOBI
+TOBI dit (panique) Alerte rouge ! Inès arrive dans dix minutes !
+LUMIERE normale
+PLAN gros NOX
+NOX dit (sec) Dix minutes ? Faut appeler les pompiers, pas une IA.
+TOBI court armoire
+PLAN gros TOBI
+TOBI dit (excite) Je veux une ambiance « jeune fondateur minimaliste » !
+PLAN gros NOX
+NOX dit (constat) Minimaliste, c'est facile. T'as ni meubles ni argent.
+BRUIT pschitt
+TOBI leve
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (panique) Mets du jazz ! Et cache les pâtes premier prix !
+PLAN gros NOX
+NOX dit (sec) Impossible. Elles tiennent l'étagère.
+PLAN gros TOBI
+TOBI dit (fier) Et toi, tu fais l'enceinte connectée hors de prix.
+PLAN gros NOX
+NOX dit (calme) Je vaux douze euros de pièces. Mais d'accord.
+BRUIT toc
+TOBI court porte
+PORTE ouverte
+PLAN gros TOBI
+TOBI dit (content) Salut Inès ! Bienvenue dans mon humble QG !
+MUSIQUE coupe
+BRUIT larsen
+EFFET shake
+PLAN gros NOX
+NOX dit (excite) Bienvenue Inès ! Rappel du jour : hier, Tobi a zoomé quatorze minutes sur ta photo de vacances.
+REGARD camera
+PLAN gros TOBI
+TOBI dit (resigne) C'est l'enceinte.
+ATTENDRE 0.4
