@@ -925,3 +925,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : écrans du PC crédibles (`src/sites.js`) : une interface par situation (annonces, commande, trajet, banque, visio, encyclopédie, panier, navigation privée…), de vrais mails et une application choisie pour la frappe (`ECRAN Word`, `Chat`, `Recherche`, `Mail`, `Code`, `PowerPoint`, `Commande`). Le contrôle des scripts signale un écran passe-partout.
 
 - 21 décembre 2026 : épisodes 375 à 379 d'après cinq scripts de l'auteur, répliques mot pour mot. Créés : téléphone posé sur le bureau (`TELEPHONE`), projections panier, liste et camembert, `AMBIANCE nuit`, `TABLEAU schema`, `TOBI bras croises`, feutre reposé sur le rebord, cinq bruits sobres. La lumière de face baisse quand la caméra est tout près : le visage de Tobi ne devient plus gris.
+
+- 21 décembre 2026 : piste « actualité drôle » notée dans les préférences, aucun épisode produit.

@@ -456,3 +456,5 @@ Proposer l'idée et le dialogue avant de produire.
 - Il veut alterner les épisodes « conseil des IA » et les duos Tobi et Nox.
 
 **Format informatif à l'étude** (21 décembre 2026) : il aimerait des vidéos simples et rapides (une question courte, une réponse courte), peut-être une par jour, avec des outils ou des conseils pour les étudiants, les entrepreneurs ou ceux qui se lancent. Rien n'est décidé.
+
+**Humour et information ensemble** (21 décembre 2026) : il montre une vraie actualité de l'IA racontée avec humour comme exemple de ce qui pourrait marcher. Cela contredit la règle « éviter l'actualité de l'IA », tirée des vues de la chaîne : à lui dire, et à tester. Règle proposée : une info étonnante que tout le monde comprend, des faits vérifiés dans au moins deux sources, et une chute qui ramène à la vie d'étudiant de Tobi.
