@@ -436,3 +436,10 @@ Proposer l'idée et le dialogue avant de produire.
 **Garder ses répliques telles quelles** (21 décembre 2026) : sur le 367, il a trouvé les blagues et la chute réduites. Quand il donne un script, ses répliques sont reprises mot pour mot. Pour gagner du temps, on coupe les attentes et les déplacements, jamais les blagues. S'il faut vraiment changer une réplique, le lui dire avant. Conséquence pour le 367 : ChatGPT et Chrome sont de nouveau cités, comme dans sa fiche, et l'épisode dépasse un peu 50 secondes.
 
 **367, version définitive** (21 décembre 2026) : l'auteur a fourni sa « correction A ». Elle remplace la version remise plus tôt le même jour : ChatGPT n'est plus cité, Tobi ne jette plus le stylo, les bruits se limitent au clic de coupure, au bouchon, au feutre et à une petite notification. Nox reste présent, yeux mi-clos, voix à -7 dB.
+
+**ChatGPT, c'est Codex** (21 décembre 2026) : « ChatGPT c'est codex oublie pas ». Quand un de ses scripts fait parler ChatGPT, c'est Codex qui joue le rôle, avec les mêmes répliques. Aucun nouveau personnage à créer.
+
+**Ses trois scripts, produits en 372 à 374** (21 décembre 2026) : kebab et carte bloquée, IA 100 % honnêtes, réveil à 7 h. Répliques reprises mot pour mot.
+- 373 cite Jeff Bezos : cela contredit sa règle d'éviter les vrais noms, gardé parce que c'est sa réplique.
+- 374 : « Laisse-moi dormir sous aucun prétexte » dit le contraire de l'idée (il faudrait « Ne me laisse dormir sous aucun prétexte »). Gardé tel quel, correction proposée.
+- Les fiches annoncent 27 à 28 secondes, les épisodes en font 44 à 49 avec les répliques complètes.

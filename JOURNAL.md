@@ -917,3 +917,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : 367, répliques de la fiche de l'auteur remises mot pour mot ; Tobi peut parler en écrivant au tableau.
 
 - 21 décembre 2026 : 367 refait selon la correction A de l'auteur. Nouveau dans le Studio : `NOX veille`, `TOBI barre`, `TOBI ecrit lentement`, résultat en grand `entouré`, `PC Alerte`, bruits `clic`, `bouchon`, `reconnexion`.
+
+- 21 décembre 2026 : épisodes 372 à 374 d'après trois scripts de l'auteur, répliques mot pour mot, Codex à la place de ChatGPT. Créés : couette, chaussettes et baskets, courbe projetée au mur, ambiance aube, plans reveil, chevet et chaussettes, zoom lent, cinq bruits sobres.
