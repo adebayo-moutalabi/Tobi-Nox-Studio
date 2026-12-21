@@ -484,7 +484,7 @@ export function createPlayer(v, ui) {
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
     v.tidy('pen'); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
-    for (const a of v.actors) { a.ralenti = 0; if (a.hero.off) { a.hero.off = a.hero.peek = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
+    for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
   }
@@ -666,7 +666,7 @@ export function createPlayer(v, ui) {
             x.look = a; if (!x.goal && !x.hero.seat && !x.spot) v.wait(0.25).then(() => { if (speaking === me) v.face(x, a, true); });
           });
         }
-        if (b.hero.root.visible && !a.carried && !b.carried && a.hero.seat !== 'lie' && b.hero.seat !== 'lie') { a.look = b; if (!a.goal && !a.hero.seat && !a.spot) v.face(a, b, true); }
+        if (b.hero.root.visible && !a.carried && !b.carried && a.hero.seat !== 'lie' && b.hero.seat !== 'lie') { if (!a.ecrit) { a.look = b; if (!a.goal && !a.hero.seat && !a.spot) v.face(a, b, true); } } // il parle en écrivant : il reste face au tableau
         shotN++;
         const fort = !!a.hero.seat || c.text.split(/\s+/).length <= 4 || ['panique', 'surpris', 'colere', 'punchline', 'illumine'].includes(c.tone);
         lowShot = (drama && grosOf === a) || (!fort && a.id === 'tobi' && shotN % 3 === 0);
@@ -685,8 +685,8 @@ export function createPlayer(v, ui) {
         a.ralenti = 0;
         const talkClip = clipFor(a, a.hero.seat ? 'mx_parle_assis' : 'mx_parle'); // gestuelle enregistrée, si elle est activée
         const ground = /^(prone_flat|pushups_fast)$/.test(a.hero.motion.loco) || /^(pushups|collapse)$/.test(a.hero.motion.gesture || ''); // au sol : les bras restent posés
-        const geste = !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
-        const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
+        const geste = !a.ecrit && !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
+        const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
         if (talkPose) a.hero.motion.togglePose(talkPose);
         if (geste && !emotion && !a.hero.motion.pose) a.hero.play(GESTES[geste]); // le geste part avec la voix
         if (voice) {
@@ -728,10 +728,10 @@ export function createPlayer(v, ui) {
       case 'ecrit': { // TOBI ecrit 17 + 28 = : debout devant le tableau (TOBI marche tableau), les signes suivent sa main
         const [debut, fin] = c.text.includes('>') ? c.text.split('>').map((x) => x.trim()) : ['', c.text]; // « déjà écrit > ajouté »
         const tout = debut ? `${debut} ${fin}` : fin, n0 = debut ? debut.length + 1 : 0;
-        a.look = null; a.faceYaw = Math.PI; await v.wait(0.4);
+        a.ecrit = true; a.look = null; a.faceYaw = Math.PI; await v.wait(0.4);
         const d = a.hero.play('ecrit') || 2.6; sfx('feutre'); await v.wait(d * 0.14);
         for (let i = n0 + 1; i <= tout.length && !stopped; i++) { room.board.calcul(tout, i); await v.wait((d * 0.7) / (tout.length - n0)); }
-        await v.wait(0.6); a.faceYaw = 0.25; return undefined; // il se retourne vers la chambre, le tableau reste visible à côté de lui
+        await v.wait(0.6); a.ecrit = false; a.faceYaw = 0.25; return undefined; // il se retourne vers la chambre, le tableau reste visible à côté de lui
       }
       case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
       case 'jette': a.look = null; return v.toss(a);
