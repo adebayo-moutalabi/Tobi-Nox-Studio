@@ -373,6 +373,11 @@ import A371 from '../shorts/371_mon_ia_prepare_ma_chambre_pour_mon_crush.txt';
 import A372 from '../shorts/372_mon_ia_bloque_ma_carte_pour_un_kebab.txt';
 import A373 from '../shorts/373_j_ai_demande_a_mes_ia_d_etre_100_honnetes.txt';
 import A374 from '../shorts/374_j_ai_demande_a_mon_ia_de_me_reveiller_a_7_h.txt';
+import A375 from '../shorts/375_mes_ia_repondent_a_ma_mere_sur_whatsapp.txt';
+import A376 from '../shorts/376_mes_ia_jugent_mon_panier_a_2_h_du_matin.txt';
+import A377 from '../shorts/377_quand_tu_poses_une_question_pour_un_ami_a_ton_ia.txt';
+import A378 from '../shorts/378_mes_ia_jugent_mes_11_idees_de_startup.txt';
+import A379 from '../shorts/379_mon_ia_analyse_ma_journee_productive.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -654,6 +659,11 @@ startViewer({
     "372. Mon IA bloque ma carte pour un kebab": A372,
     "373. J'ai demandé à mes IA d'être 100 % honnêtes": A373,
     "374. J'ai demandé à mon IA de me réveiller à 7 h": A374,
+    "375. Mes IA répondent à ma mère sur WhatsApp": A375,
+    "376. Mes IA jugent mon panier à 2 h du matin": A376,
+    "377. Quand tu poses une question « pour un ami » à ton IA": A377,
+    "378. Mes IA jugent mes 11 idées de startup": A378,
+    "379. Mon IA analyse ma journée « productive »": A379,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

@@ -1,0 +1,65 @@
+# MES IA RÉPONDENT À MA MÈRE SUR WHATSAPP
+# Pitch : La mère de Tobi demande s'il mange bien. Il laisse ses IA écrire la réponse.
+# Direction : V2 · Miroir
+# Recherche : Quoi répondre à sa mère qui demande si on mange bien
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Le téléphone vibre sur le bureau, le message de Maman est lisible.
+# Plan 2 : Plan : Tobi assis au bureau, tourné vers ses IA. Nox assis à côté du PC, Codex et Claude tout près.
+# Plan 3 : Mouvement : Codex s'avance, sourire maximal, puis Claude très sérieux.
+# Plan 4 : Mouvement : Nox s'avance vers le téléphone, trois petits clics, message envoyé.
+# Plan 5 : Plan (téléphone) : silence, double vibration, « Maman, appel entrant ».
+# Plan 6 : Plan : Tobi figé. Cut sec.
+
+SONS discrets
+AMBIANCE soir
+HEURE 20:12
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX apparait bout
+DIRECT CODEX apparait bureau
+DIRECT CLAUDE apparait rebord
+TELEPHONE message Maman | Tu manges bien en ce moment ?
+FONDU direct
+ACCROCHE Répondre à maman avec l'IA
+PLAN telephone
+TELEPHONE vibre
+ATTENDRE 0.7
+PLAN gros TOBI
+TOBI dit (panique) Alerte ! Ma mère m'écrit : « Tu manges bien en ce moment ? » Si je réponds mal, elle débarque avec dix kilos de tupperwares.
+PLAN gros NOX
+NOX dit (sec) Accepte les tupperwares, ton frigo fait de l'écho.
+PLAN gros TOBI
+TOBI dit (fier) Je suis un homme indépendant ! Trouvez une réponse mature et rassurante.
+CODEX avance
+CODEX mimique joie
+PLAN gros CODEX
+CODEX dit (excite) Facile ! « Coucou maman, je savoure des glucides complexes riches en sodium ! »
+PLAN gros TOBI
+TOBI dit (sec) Si j'écris « glucides complexes », elle pense que je suis dans une secte. Claude ?
+DIRECT CODEX apparait bureau
+PLAN gros CLAUDE
+CLAUDE dit (calme) Sois honnête : « J'ai dîné des céréales sans lait à minuit, mais mon moral reste stable. »
+PLAN gros TOBI
+TOBI dit (colere) Elle va appeler les pompiers avant la fin de la phrase ! Nox, fais un truc normal !
+NOX avance
+PLAN gros NOX
+BRUIT tapote
+ATTENDRE 0.9
+PLAN gros NOX
+NOX dit (calme) C'est envoyé. Court, crédible, zéro doute.
+PLAN gros TOBI
+TOBI dit (content) Ah, enfin un pro ! T'as écrit quoi ?
+MUSIQUE coupe
+TELEPHONE appel Maman
+PLAN telephone
+TELEPHONE vibre 2
+ATTENDRE 0.3
+PLAN gros NOX
+NOX dit (constat) J'ai mis : « Oui maman t'inquiète, j'ai mangé des légumes. »
+PLAN gros TOBI
+TOBI dit (curieux) C'est parfait ! Pourquoi elle m'appelle déjà ?
+PLAN gros NOX
+NOX dit (punchline) Elle a répondu : « Qui a volé le téléphone de mon fils ? »
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 0.8

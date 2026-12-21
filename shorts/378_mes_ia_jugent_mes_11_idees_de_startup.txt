@@ -1,0 +1,61 @@
+# MES IA JUGENT MES 11 IDÉES DE STARTUP
+# Pitch : Tobi tient l'idée du siècle. Nox ressort les onze précédentes.
+# Direction : V1 · Miroir
+# Recherche : Trouver une idée de startup quand on est étudiant
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, l'après-midi. Tobi debout devant le tableau, feutre en main, un croquis brouillon.
+# Plan 2 : Plan : Tobi se tourne vers Codex, posé sur le bureau.
+# Plan 3 : Plan (projection) : « 11 projets abandonnés », la liste floue dessous.
+# Plan 4 : Plan : Gemini lit la projection, Claude précise.
+# Plan 5 : Mouvement : la projection s'éteint, Tobi revient, sûr de lui, près du tableau.
+# Plan 6 : Plan : silence, Nox le fixe. Tobi cligne une fois. Cut sec.
+
+SONS discrets
+AMBIANCE jour
+HEURE 16:20
+TABLEAU schema
+DIRECT NOX apparait ecran
+DIRECT CODEX apparait bureau
+DIRECT CLAUDE apparait bout
+DIRECT GEMINI apparait lit
+DIRECT TOBI prend stylo
+DIRECT TOBI marche tableau
+FONDU direct
+ACCROCHE Son idée à 3 millions
+PLAN tableau
+BRUIT trait
+ATTENDRE 0.9
+TOBI geste brandir &
+PLAN gros TOBI
+TOBI dit (illumine) Les gars, j'ai l'idée du siècle : un Uber… mais pour garder les plantes vertes quand les gens partent en vacances !
+PLAN gros NOX
+NOX dit (sec) Tu veux mettre un cactus dans une Clio ?
+PLAN gros TOBI
+TOBI dit (excite) Codex, dis-lui que c'est du génie !
+CODEX mimique joie
+PLAN gros CODEX
+CODEX dit (excite) C'est le futur de la GreenTech ! Je vois déjà une levée de fonds de trois millions !
+NOX projette liste | 11 projets abandonnés | Réseau social pour pigeons | Appli qui dit s'il pleut | Location de chaussettes | Coach de sieste | Kebab par abonnement
+PLAN projection
+NOX dit (constat) Avant de lever trois millions, regardons le cimetière de tes onze autres « idées du siècle ».
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'était des prototypes stratégiques !
+PLAN gros GEMINI
+GEMINI dit (constat) Projet quatre : un réseau social pour pigeons. Projet huit : une appli qui dit s'il pleut… en te demandant d'ouvrir la fenêtre.
+PLAN gros CLAUDE
+CLAUDE dit (calme) Et tu payes toujours cent quarante euros par an pour des noms de domaine vides.
+BRUIT clic
+NOX projette stop
+DIRECT TOBI marche tapis
+PLAN fenetre
+TOBI marche tableau
+PLAN gros TOBI
+TOBI dit (fier) Peu importe ! Celle des plantes, c'est la bonne. J'achète le nom de domaine ce soir.
+MUSIQUE coupe
+PLAN gros NOX
+ATTENDRE 0.8
+PLAN gros NOX
+NOX dit (punchline) Déjà pris. Par toi, en avril dernier. T'as juste oublié.
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 0.9

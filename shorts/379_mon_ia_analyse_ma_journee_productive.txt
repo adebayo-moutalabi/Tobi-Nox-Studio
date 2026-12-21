@@ -1,0 +1,61 @@
+# MON IA ANALYSE MA JOURNÉE « PRODUCTIVE »
+# Pitch : Tobi passe en mode milliardaire dès demain. Nox projette d'abord sa journée d'hier.
+# Direction : V1 · Miroir
+# Recherche : Être plus productif quand on est étudiant
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Tobi debout au tableau, il écrit 05:00 en gros. Nox l'observe depuis le lit.
+# Plan 2 : Plan : Tobi pointe Nox avec son feutre.
+# Plan 3 : Plan (projection) : le camembert, un énorme bloc rouge.
+# Plan 4 : Plan (projection) : la part orange s'illumine, Tobi croise les bras.
+# Plan 5 : Plan (projection) : silence, le petit trait vert.
+# Plan 6 : Mouvement : la projection s'éteint, Tobi repose le feutre sur le rebord du tableau. Cut sec.
+
+SONS discrets
+AMBIANCE soir
+DATE Lundi 16 novembre
+DIRECT NOX assis
+DIRECT TOBI prend stylo
+DIRECT TOBI marche tableau
+FONDU direct
+ACCROCHE Demain, réveil 5 h
+TOBI ecrit 05:00 &
+PLAN ardoise
+TOBI dit (fier) Demain, mode milliardaire : réveil cinq heures, sport, douche froide, huit heures de révisions !
+PLAN gros NOX
+NOX dit (sec) Tu t'es déjà essoufflé en lisant le programme.
+TOBI geste brandir &
+PLAN gros TOBI
+TOBI dit (excite) Aie la vision ! Organise-moi ça à la minute près !
+PLAN gros NOX
+NOX dit (calme) D'accord. Mais d'abord, regardons ta journée « productive » d'hier.
+NOX projette camembert | rouge ; 4 h 10 | orange ; 2 h 30 | vert ; 12 min
+NOX projette vise 1
+PLAN projection
+NOX dit (constat) En rouge : quatre heures dix à regarder des vidéos sur comment être plus productif.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est de la recherche documentaire !
+NOX projette vise 2
+PLAN projection
+NOX dit (constat) En orange : deux heures trente à choisir la playlist parfaite pour travailler.
+TOBI bras croises &
+PLAN gros TOBI
+TOBI dit (fier) On bosse pas sans la bonne fréquence cérébrale !
+MUSIQUE coupe
+TOBI bras normal &
+NOX projette vise 3
+PLAN gros TOBI
+TOBI dit (curieux) Et le tout petit trait vert là, c'est quoi ?
+PLAN projection
+NOX dit (sec) Douze minutes de vrai travail. Dont huit pour choisir la couleur de ton titre.
+BRUIT clic
+NOX projette stop
+PLAN fenetre
+TOBI pose stylo
+ATTENDRE 0.3
+PLAN gros TOBI
+TOBI dit (resigne) Ok… on commence le mode milliardaire lundi prochain.
+PLAN gros NOX
+NOX dit (punchline) On est lundi, Tobi.
+TOBI mimique vide
+PLAN gros TOBI
+ATTENDRE 0.8

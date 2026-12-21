@@ -1,0 +1,61 @@
+# QUAND TU POSES UNE QUESTION « POUR UN AMI » À TON IA
+# Pitch : Tobi a une question urgente, pour un ami. Ses IA connaissent déjà l'ami.
+# Direction : V1 · Miroir
+# Recherche : Dire merci vous aussi à la caissière, moment gênant
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Tobi au PC, regard de droite à gauche.
+# Plan 2 : Plan (écran) : la navigation privée s'ouvre. Nox pose la première pique.
+# Plan 3 : Plan : Codex passionné, Claude très calme, Tobi se frotte la nuque.
+# Plan 4 : Mouvement : Gemini apparaît près de l'écran, léger zoom sur Tobi pris en flagrant délit.
+# Plan 5 : Mouvement : la musique s'arrête, ses épaules tombent.
+# Plan 6 : Plan fixe sur Nox, puis Tobi figé. Cut sec.
+
+SONS discrets
+AMBIANCE soir
+DATE Samedi 14 novembre
+DIRECT TOBI travaille
+DIRECT NOX apparait bout
+DIRECT CODEX apparait bureau
+DIRECT CLAUDE apparait rebord
+DIRECT TOBI pivote
+PC Navigation privée | Ton historique ne sera pas gardé
+FONDU direct
+ACCROCHE Une question… pour un ami
+PLAN gros TOBI
+TOBI regarde claude
+TOBI regarde nox
+PLAN gros TOBI
+TOBI dit (chuchote) Nox, active le mode privé. J'ai une question urgente… pour un ami.
+PLAN pc
+ATTENDRE 0.8
+PLAN gros NOX
+NOX dit (sec) À chaque fois que tu dis « pour un ami », ta dignité prend cher.
+PLAN gros TOBI
+TOBI dit (gene) Imagine un ami qui a dit « bonne journée » à la caissière à [21 heures|vingt et une heures]… puis « merci vous aussi » quand elle a dit « bon appétit ».
+CODEX mimique joie
+PLAN gros CODEX
+CODEX dit (excite) Un moment d'authenticité humaine magnifique !
+PLAN gros CLAUDE
+CLAUDE dit (calme) Statistiquement, elle l'a oublié en quatre secondes. Sauf s'il est resté figé devant la caisse.
+TOBI geste gratter &
+PLAN gros TOBI
+TOBI dit (gene) … mon ami est peut-être resté figé dix secondes. Il peut retourner dans ce magasin ?
+BRUIT notif
+DIRECT CODEX apparait ecran
+GEMINI apparait bureau
+PLAN gros GEMINI
+GEMINI dit (constat) D'après ton GPS, ton « ami » fait un détour de deux kilomètres depuis mardi pour éviter ce supermarché.
+TOBI mimique surprise
+PLAN gros TOBI
+EFFET zoom_lent
+MUSIQUE coupe
+ATTENDRE 0.5
+PLAN gros TOBI
+TOBI dit (resigne) Ok, c'est moi ! Mais avouez, je peux plus jamais y remettre les pieds.
+PLAN gros NOX
+ATTENDRE 0.4
+PLAN gros NOX
+NOX dit (punchline) Dommage. C'est le seul magasin du quartier où ta carte passe encore.
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 0.8

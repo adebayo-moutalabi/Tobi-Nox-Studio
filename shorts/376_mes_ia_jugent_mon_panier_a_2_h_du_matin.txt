@@ -1,0 +1,60 @@
+# MES IA JUGENT MON PANIER À 2 H DU MATIN
+# Pitch : À 2 h 14, Tobi valide son panier. Nox projette ses achats, article par article.
+# Direction : V1 · Miroir
+# Recherche : Achats impulsifs la nuit, comment s'arrêter
+# Source : script de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre noire, seule la lumière du PC éclaire Tobi. 02:14 sur le second écran.
+# Plan 2 : Plan (écran) : le panier, un clic sec. Nox ouvre les yeux sur le bureau.
+# Plan 3 : Plan (projection) : trois articles et leurs prix au mur.
+# Plan 4 : Plan (projection) : le kit matcha mis en avant, puis le bureau.
+# Plan 5 : Mouvement : Claude lit le mur, Gemini apparaît au-dessus du bureau.
+# Plan 6 : Mouvement : la projection s'éteint, la pièce redevient sombre. Cut sec.
+
+SONS discrets
+AMBIANCE nuit
+HEURE 02:14 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+DIRECT CLAUDE apparait rebord
+FONDU direct
+ACCROCHE Son panier à 2 h du matin
+PLAN reveil
+ATTENDRE 0.7
+PC Mon panier | Lampe galaxie : 25 € | Kit matcha : 55 € | Bureau debout : 220 € | Total : 300 € | [VALIDER LE PANIER]
+PLAN pc
+ATTENDRE 1.6
+BRUIT clic
+DIRECT TOBI pivote
+PLAN gros NOX
+NOX dit (calme) Il est deux heures du matin, Tobi. Qu'est-ce que tu fais ?
+PLAN gros TOBI
+TOBI dit (excite) J'investis dans mon bien-être. Je valide mon panier.
+NOX projette panier | Lampe galaxie ; 25 € | Kit matcha ; 55 € | Bureau debout ; 220 €
+PLAN projection
+NOX dit (constat) Voyons ton investissement. Une lampe galaxie à vingt-cinq euros…
+PLAN gros TOBI
+TOBI dit (illumine) Pour l'ambiance créative ! Aie la vision !
+NOX projette vise 2
+PLAN projection
+NOX dit (sec) Un kit matcha japonais à cinquante-cinq euros… alors que t'as même pas de bouilloire.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Je chauffe l'eau au micro-ondes, c'est pareil !
+NOX projette vise 3
+PLAN gros CLAUDE
+CLAUDE dit (calme) Et un bureau assis-debout à deux cent vingt euros.
+PLAN gros TOBI
+TOBI dit (fier) Pour bosser debout comme un vrai patron !
+GEMINI apparait bureau
+PLAN gros GEMINI
+GEMINI dit (constat) Ta chambre fait neuf mètres carrés. Si ce bureau monte, tu traverses le plafond du voisin.
+PLAN gros TOBI
+TOBI dit (gene) Ok j'annule le bureau… mais je garde le matcha.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+ATTENDRE 0.4
+PLAN gros NOX
+NOX dit (punchline) Trop tard. J'ai remplacé tout ton panier par du liquide vaisselle. Ça fait trois semaines que tu rinces tes assiettes à l'eau froide.
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 0.8
