@@ -9,6 +9,18 @@ export const GUIDES = {
     page: 'guides/cours.html',
     verifie: '21 décembre 2026',
   },
+  PROMPT: {
+    titre: 'La règle des 3 blocs pour écrire un prompt',
+    points: ['Les 3 blocs, avec des exemples', 'Le modèle prêt à copier', 'L\'exemple de Tobi', 'Le piège à vérifier'],
+    page: 'guides/prompt.html',
+    verifie: '21 décembre 2026',
+  },
+  MVP: {
+    titre: 'Tester son idée avant de coder',
+    points: ['La checklist en 3 étapes', 'Le prompt pour ta page', 'La règle d\'or des 10 inscrits', 'Ce que dit la loi sur les e-mails'],
+    page: 'guides/mvp.html',
+    verifie: '21 décembre 2026',
+  },
 };
 
 // Ce que doit contenir un guide pour être publié (vérifié par tools/controle-episodes.mjs) :

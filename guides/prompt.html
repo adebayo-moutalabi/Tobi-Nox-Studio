@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La règle des 3 blocs pour écrire un prompt · Nox t'explique</title>
+<meta name="description" content="Le guide promis dans la vidéo : la règle des 3 blocs et le modèle de prompt prêt à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 6</span></header>
+  <p class="pastille">Astuce · Écrire à une IA</p>
+  <h1>Des prompts <mark>qui marchent.</mark></h1>
+  <p class="sous">La règle des 3 blocs, et <b>le modèle prêt à copier.</b></p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 6</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>BLOC 1 / 3</small><h2>Un rôle précis</h2></div></div>
+  <p class="explique">Dis à l'IA qui elle doit être. Un rôle exigeant donne des réponses exigeantes.</p>
+  <div class="duo"><div class="carte"><small>FLOU</small><p>« Aide-moi. »</p></div><div class="carte jaune"><small>PRÉCIS</small><p>« Tu es un investisseur exigeant. »</p></div></div>
+  <div class="reflexe"><span>✓</span><div><small>POURQUOI</small><p>Le rôle fixe le niveau d'exigence et le vocabulaire.</p><em>Les guides officiels d'OpenAI et d'Anthropic recommandent tous les deux de donner un rôle.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 6</span></header>
+  <div class="titre-etape"><span class="ico">2</span><div><small>BLOC 2 / 3</small><h2>Ton contexte, en chiffres</h2></div></div>
+  <p class="explique">L'IA ne connaît pas ta vie. Donne-lui ce qui change la réponse.</p>
+  <div class="trois"><div class="carte"><strong>0 €</strong><p>ton budget</p></div><div class="carte"><strong>Qui ?</strong><p>ta cible</p></div><div class="carte"><strong>2 h</strong><p>ton temps par soir</p></div></div>
+  <div class="reflexe"><span>✓</span><div><small>LE PIÈGE</small><p>Ne colle jamais de données privées.</p><em>Mots de passe, numéros de carte, papiers d'identité : jamais dans un prompt.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 6</span></header>
+  <div class="titre-etape"><span class="ico">3</span><div><small>BLOC 3 / 3</small><h2>Le format et l'interdit</h2></div></div>
+  <p class="explique">Dis exactement à quoi doit ressembler la réponse, et ce que tu ne veux pas.</p>
+  <div class="liste"><div><b>Le format</b><span>« Un tableau en cinq lignes. »</span></div><div><b>L'interdit</b><span>« Zéro blabla marketing. »</span></div><div><b>La critique</b><span>« Critique mes failles. »</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 6</span></header>
+  <p class="pastille">Le modèle prêt à copier</p>
+  <h2>Remplace les <mark>[crochets].</mark></h2>
+  <div class="carte prompt"><small>LE MODÈLE</small><p id="modele">Tu es [un rôle précis et exigeant]. Mon contexte : [qui je suis], budget [X €], cible [qui], temps [X h par semaine], objectif [quoi, pour quand]. Donne-moi [le format exact : tableau, liste, nombre de lignes]. Interdit : [ce que tu ne veux pas]. Termine par les 3 plus grosses failles de mon idée.</p><button type="button" onclick="copie('modele', this)">Copier</button></div>
+  <div class="carte prompt"><small>L'EXEMPLE DE TOBI</small><p id="exemple">Tu es un investisseur exigeant. Mon contexte : étudiant, budget 0 €, cible les étudiants de ma fac, 2 h par soir, objectif un premier client dans un mois. Donne-moi un plan d'action en tableau de 5 lignes. Interdit : le blabla marketing. Termine par les 3 plus grosses failles de mon idée.</p><button type="button" onclick="copie('exemple', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">6 / 6</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>Un bon prompt aide.<br><mark>Il ne garantit rien.</mark></h2>
+  <p class="explique">L'IA peut encore inventer un chiffre ou une source. Plus ta décision compte, plus tu vérifies.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>Demande d'où vient chaque chiffre, puis vérifie-le toi-même.</p><em>Une réponse sûre d'elle n'est pas une réponse vraie.</em></div></div>
+  <p class="sources">Vérifié le 21 décembre 2026. Sources : guide « Prompt engineering » d'OpenAI et guide de rédaction de prompts d'Anthropic (donner un rôle, du contexte, un format précis).</p>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire PROMPT</span></footer>
+</section>
+
+</main>
+<script>
+function copie(id, b) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => { b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600); }); }
+</script>
+</body>
+</html>

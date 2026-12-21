@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester son idée avant de coder · Nox t'explique</title>
+<meta name="description" content="Le guide promis en commentaire : la checklist en 3 étapes pour tester une idée de startup avant de coder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 6</span></header>
+  <p class="pastille">Astuce · Lancer un projet</p>
+  <h1>Teste ton idée <mark>avant de coder.</mark></h1>
+  <p class="sous">La checklist en 3 étapes, et <b>la règle qui évite de se mentir.</b></p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 6</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>ÉTAPE 1 / 3</small><h2>Une page simple, en 1 h</h2></div></div>
+  <p class="explique">Une seule page : le problème en une phrase, ta solution en une phrase, un bouton. Une IA peut t'aider à l'écrire, un formulaire gratuit suffit pour commencer.</p>
+  <div class="carte prompt"><small>LE PROMPT POUR LA PAGE</small><p id="page">Écris le texte d'une page d'une minute de lecture pour [mon idée]. Le problème de [ma cible] en une phrase, ma solution en une phrase, trois bénéfices concrets, et un bouton « Rejoindre la bêta ». Pas de promesse que je ne peux pas tenir.</p><button type="button" onclick="copie('page', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 6</span></header>
+  <div class="titre-etape"><span class="ico">2</span><div><small>ÉTAPE 2 / 3</small><h2>Le bouton « Rejoindre la bêta »</h2></div></div>
+  <p class="explique">Il récolte seulement un e-mail. Dis clairement à quoi il servira : prévenir de la sortie, rien d'autre.</p>
+  <div class="reflexe"><span>✓</span><div><small>OBLIGATOIRE EN FRANCE</small><p>Quand tu récoltes des e-mails, tu dois dire pourquoi et comment se désinscrire.</p><em>C'est le RGPD : une phrase sous le bouton suffit pour un test.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 6</span></header>
+  <div class="titre-etape"><span class="ico">3</span><div><small>ÉTAPE 3 / 3</small><h2>20 vraies personnes</h2></div></div>
+  <p class="explique">Montre la page à vingt personnes qui ont vraiment le problème, pas à ton entourage.</p>
+  <div class="trois"><div class="carte"><strong>20</strong><p>personnes qui ont le problème</p></div><div class="carte"><strong>10</strong><p>e-mails laissés : tu codes</p></div><div class="carte"><strong>0</strong><p>ta mère et tes potes</p></div></div>
+  <div class="reflexe"><span>✓</span><div><small>LA RÈGLE D'OR</small><p>Ta mère et tes trois potes ne comptent pas.</p><em>Ils disent oui pour te faire plaisir. Un inconnu dit oui parce qu'il en a besoin.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 6</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>Un e-mail,<br><mark>ce n'est pas un paiement.</mark></h2>
+  <p class="explique">Dix inscrits, c'est un repère pour un premier test, pas une règle scientifique. Un signal plus fort : quelqu'un qui accepte de payer d'avance, même peu.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>Appelle trois inscrits et demande-leur comment ils font aujourd'hui.</p><em>Leurs réponses valent plus que le chiffre.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">6 / 6</span></header>
+  <p class="pastille">La checklist</p>
+  <h2>Ce soir, <mark>avant une ligne de code.</mark></h2>
+  <ul class="coche">
+    <li><b>Écrire la page</b><span>problème, solution, bouton</span></li>
+    <li><b>Ajouter la phrase RGPD</b><span>pourquoi l'e-mail, comment partir</span></li>
+    <li><b>La montrer à 20 inconnus</b><span>qui ont le problème</span></li>
+    <li><b>Compter les e-mails</b><span>10 : tu codes, sinon tu changes</span></li>
+  </ul>
+  <p class="sources">Vérifié le 21 décembre 2026. Sources : la méthode du produit minimum viable (Eric Ries, « The Lean Startup ») et la CNIL sur l'information des personnes dont on collecte les données.</p>
+  <img class="nox petit" src="nox.png" alt="">
+  <footer><span>Nox t'explique</span><span>Guide du commentaire MVP</span></footer>
+</section>
+
+</main>
+<script>
+function copie(id, b) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => { b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600); }); }
+</script>
+</body>
+</html>
