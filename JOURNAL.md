@@ -929,3 +929,4 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : piste « actualité drôle » notée dans les préférences, aucun épisode produit.
 - 21 décembre 2026 : série cousine « Nox t'explique » : pastille `SERIE`, carte de fin `GUIDE`, premier guide (`guides/cours.html`, Gemini Notebook), projection `etapes`, écran d'article d'actualité, contrôle des promesses. Épisodes 380 (actu, IA mariées) et 381 (astuce, réviser 120 pages).
 - 21 décembre 2026 : 380, les deux blagues de faux flirt de Nox remises à la demande de l'auteur (ouverture et chute).
+- 21 décembre 2026 : épisodes 380 à 383 refaits d'après l'étude de l'auteur, répliques mot pour mot. Créés : `VITESSE` (vitesse des voix ElevenLabs, 1.1 ici, prise en compte par le contrôle), écran de carnet NotebookLM, guides PROMPT et MVP. Coupes et corrections seulement proposées, en attente de son avis.
