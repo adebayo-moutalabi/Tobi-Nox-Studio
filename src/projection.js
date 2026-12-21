@@ -14,12 +14,12 @@ export function createProjection(scene) {
   const beam = light(new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })));
   beam.frustumCulled = false;
   const glow = new THREE.PointLight('#6fe3ff', 0, 1.6, 1.6); g.add(glow);
-  const S = { on: false, t: 0, titre: '', gros: '', bas: '', num: null, who: null, vu: '', courbe: false, mur: false };
+  const S = { on: false, t: 0, titre: '', gros: '', bas: '', num: null, who: null, vu: '', courbe: false, mur: false, mode: '', items: [], vise: 0 };
   const fit = (txt, size, weight, max) => { let k = size; do { x.font = `${weight} ${k}px Inter, "Segoe UI", Arial, sans-serif`; k -= 4; } while (k > 34 && x.measureText(txt).width > max); };
   function draw(gros) {
     const w = cv.width, h = cv.height, bad = /^[-−]/.test(S.gros);
     x.clearRect(0, 0, w, h);
-    x.fillStyle = 'rgba(5, 22, 34, 0.92)'; x.fillRect(0, 0, w, h);
+    x.fillStyle = S.mode ? '#051622' : 'rgba(5, 22, 34, 0.92)'; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(143, 234, 255, 0.05)'; for (let y = 0; y < h; y += 8) x.fillRect(0, y, w, 3); // lignes de balayage
     x.strokeStyle = '#8feaff'; x.lineWidth = 7; const c = 70;
     for (const [px, py, sx, sy] of [[12, 12, 1, 1], [w - 12, 12, -1, 1], [12, h - 12, 1, -1], [w - 12, h - 12, -1, -1]]) { x.beginPath(); x.moveTo(px + sx * c, py); x.lineTo(px, py); x.lineTo(px, py + sy * c); x.stroke(); }
@@ -34,10 +34,33 @@ export function createProjection(scene) {
       x.textAlign = 'right'; x.fillStyle = '#ffffff'; fit(S.gros, 190, 800, 600); x.fillText(S.gros, 975, 170);
       x.textAlign = 'left'; x.fillStyle = '#a8e6f5'; fit(S.bas, 62, 600, 560); x.fillText(S.bas, 90, 620); tex.needsUpdate = true; return;
     }
+    const e = (d) => 1 - (1 - Math.max(0, Math.min(1, (S.t - d) / 0.3))) ** 3, net = (i) => (!S.vise || S.vise === i + 1 ? 1 : 0.28);
+    if (S.mode === 'panier') { // NOX projette panier | Lampe galaxie ; 25 € | … : une ligne par article, dessin, nom, prix
+      const n = S.items.length, hh = (h - 70) / n;
+      S.items.forEach(([nom = '', prix = ''], i) => { const y = 35 + i * hh, a = e(i * 0.16) * net(i), vu = S.vise === i + 1; x.globalAlpha = a; x.fillStyle = vu ? 'rgba(255,210,74,.2)' : 'rgba(143,234,255,.08)'; x.strokeStyle = vu ? '#ffd24a' : 'rgba(143,234,255,.5)'; x.lineWidth = vu ? 9 : 4; x.beginPath(); x.roundRect(46, y + 10, w - 92, hh - 20, 24); x.fill(); x.stroke();
+        icone(nom, 160, y + hh / 2, hh * 0.3); x.textAlign = 'left'; x.fillStyle = '#ffffff'; fit(nom, 74, 700, 400); x.fillText(nom, 262, y + hh / 2); x.textAlign = 'right'; x.fillStyle = '#ffd24a'; fit(prix, 104, 800, 230); x.fillText(prix, w - 76, y + hh / 2 + 4); });
+      x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'liste') { // le titre net, la liste floue dessous
+      const [[titre], ...reste] = S.items, m = /^(\d+)\s*(.*)$/.exec(titre); x.fillStyle = '#ffd24a'; if (m) { fit(m[1], 250, 800, 420); x.fillText(m[1], w / 2, 160); } x.fillStyle = '#ffffff'; const t2 = m ? m[2] : titre; fit(t2, 104, 800, w - 110); x.fillText(t2, w / 2, m ? 330 : 200);
+      x.save(); x.filter = 'blur(7px)'; x.fillStyle = '#a8e6f5'; reste.slice(0, 5).forEach(([r], i) => { x.globalAlpha = 0.75 * e(0.2 + i * 0.1); fit(r, 56, 600, w - 200); x.fillText(r, w / 2, 430 + i * 66); }); x.restore(); x.globalAlpha = 1; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'camembert') { // NOX projette camembert | rouge ; 4h10 | orange ; 2h30 | vert ; 12 min : les parts suivent les durées
+      const min = (s) => { const a = /(\d+)\s*h\s*(\d*)/.exec(s), b = /(\d+)\s*min/.exec(s); return a ? Number(a[1]) * 60 + Number(a[2] || 0) : b ? Number(b[1]) : 1; }, C = { rouge: '#ff4a3d', orange: '#ff9d2e', vert: '#3ddc6f' }, tot = S.items.reduce((s, [, d]) => s + min(d), 0), k = e(0.1) * Math.min(1, S.t / 0.8);
+      let a0 = -Math.PI / 2; S.items.forEach(([c, d], i) => { const a1 = a0 + (min(d) / tot) * Math.PI * 2 * k, m = (a0 + a1) / 2, dec = S.vise === i + 1 ? 22 : 0; x.globalAlpha = net(i); x.fillStyle = C[c] || '#8feaff'; x.beginPath(); x.moveTo(330 + Math.cos(m) * dec, h / 2 + Math.sin(m) * dec); x.arc(330 + Math.cos(m) * dec, h / 2 + Math.sin(m) * dec, 262, a0, a1); x.closePath(); x.fill(); a0 = a1;
+        const y = h / 2 + (i - (S.items.length - 1) / 2) * 190; x.beginPath(); x.roundRect(650, y - 34, 68, 68, 14); x.fill(); x.fillStyle = '#ffffff'; x.textAlign = 'left'; fit(d, 96, 800, 250); x.fillText(d, 738, y + 4); }); x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
+    }
     x.fillStyle = '#dff8ff'; fit(S.titre, 92, 700, w - 110); x.fillText(S.titre, w / 2, 150);
     x.fillStyle = bad ? '#ff8a78' : '#ffd24a'; fit(S.gros, 300, 800, w - 130); x.fillText(gros, w / 2, h / 2 + 20);
     x.fillStyle = '#a8e6f5'; fit(S.bas, 70, 600, w - 110); x.fillText(S.bas, w / 2, h - 120);
     tex.needsUpdate = true;
+  }
+  function icone(nom, X, Y, k) { // trois dessins simples, reconnus au premier regard
+    x.save(); x.translate(X, Y); x.lineWidth = k * 0.13; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#8feaff'; x.fillStyle = '#8feaff'; x.beginPath();
+    if (/lampe/i.test(nom)) { x.arc(0, -k * 0.15, k * 0.62, 0, 7); x.moveTo(-k * 0.5, k * 0.85); x.lineTo(k * 0.5, k * 0.85); x.moveTo(0, k * 0.5); x.lineTo(0, k * 0.85); x.stroke(); x.fillStyle = '#ffd24a'; for (const [a, b, r] of [[-0.2, -0.35, 0.1], [0.22, -0.1, 0.13], [-0.12, 0.12, 0.07]]) { x.beginPath(); x.arc(a * k, b * k, r * k, 0, 7); x.fill(); } }
+    else if (/matcha/i.test(nom)) { x.moveTo(-k * 0.8, -k * 0.3); x.lineTo(k * 0.8, -k * 0.3); x.quadraticCurveTo(k * 0.7, k * 0.75, 0, k * 0.75); x.quadraticCurveTo(-k * 0.7, k * 0.75, -k * 0.8, -k * 0.3); x.stroke(); x.fillStyle = '#7ed957'; x.beginPath(); x.ellipse(0, -k * 0.28, k * 0.68, k * 0.17, 0, 0, 7); x.fill(); x.beginPath(); for (const d of [-0.25, 0.2]) { x.moveTo(d * k, -k * 0.6); x.quadraticCurveTo(d * k + k * 0.16, -k * 0.8, d * k, -k); } x.stroke(); }
+    else { x.moveTo(-k, -k * 0.35); x.lineTo(k, -k * 0.35); x.moveTo(-k * 0.65, -k * 0.3); x.lineTo(-k * 0.65, k * 0.9); x.moveTo(k * 0.65, -k * 0.3); x.lineTo(k * 0.65, k * 0.9); x.moveTo(0, k * 0.75); x.lineTo(0, 0); x.moveTo(-k * 0.2, k * 0.22); x.lineTo(0, 0); x.lineTo(k * 0.2, k * 0.22); x.stroke(); }
+    x.restore();
   }
   const head = new THREE.Vector3(), dir = new THREE.Vector3(), a = new THREE.Vector3();
   function pose() { // devant lui et au-dessus, tournée comme lui
@@ -50,7 +73,10 @@ export function createProjection(scene) {
   }
   return {
     get on() { return S.on; },
-    show(who, [titre = '', gros = '', bas = '']) {
+    vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
+    show(who, [titre = '', gros = '', bas = '', ...suite]) {
+      const mode = /^(panier|liste|camembert)$/i.exec(titre)?.[1].toLowerCase() || '';
+      S.mode = mode; S.vise = 0; S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
       Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.x > 0.8 && who.hero.root.position.y > 0.5, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
       g.visible = true; pose(); this.update(0);
@@ -68,7 +94,7 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || (S.courbe && S.t < 1.2)) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < 1.2)) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
       panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = f * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);

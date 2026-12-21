@@ -18,6 +18,7 @@ import { createLook } from './look.js';
 import { playSfx, voie } from './sound.js';
 import { createProjection } from './projection.js';
 import { createCouette } from './couette.js';
+import { createTelephone } from './telephone.js';
 import { gestures } from './mocap.js';
 import { unlockGestures, syncGestures, forgetGestures } from './gestes-prives.js';
 import { mountSauvegarde } from './sauvegarde.js';
@@ -57,6 +58,7 @@ const PLANS = {
   hublot: [[-0.05, 0.78, 1.1], [0.77, 0.5, 1.06], 52], // laverie : le hublot de la machine du bas, arrêtée, le linge oublié dedans
   projection: [[0.6, 1.2, 0.7], [-0.7, 1.1, 0.7], 42], // Nox et ce qu'il projette, cadrés selon sa place
   bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
+  telephone: [[0.56, 1.08, -0.4], [0.785, 0.754, -0.4], 32], // le téléphone posé sur le bureau, lu d'au-dessus (TELEPHONE)
   reveil: [[0.78, 1.16, -1.3], [1.25, 1.07, -1.66], 34], // l'heure sur le second ordinateur
   chevet: [[0.6, 0.78, 0.12], [-0.55, 0.5, 0.62], 52], // Nox au pied du lit, Tobi sous la couette derrière lui
   chaussettes: [[0.3, 0.6, 1.5], [0.1, 0.42, -0.3], 44], // Tobi debout, des pieds à la main
@@ -433,7 +435,7 @@ export function createPlayer(v, ui) {
     }
   }
   const projo = createProjection(v.scene);
-  const couette = createCouette(v.scene);
+  const couette = createCouette(v.scene), telephone = createTelephone(v.scene);
   let baskets = null; // couleurs d'origine des chaussures, gardées pendant qu'il est en chaussettes
   function chausse(oui) {
     const g = actor('tobi').hero.meshes.body.geometry, P = g.attributes.position, C = g.attributes.color;
@@ -445,7 +447,7 @@ export function createPlayer(v, ui) {
   }
   v.onFrame = (dt) => {
     ui.tick?.(dt);
-    foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt);
+    foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt); telephone.update(dt);
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -492,14 +494,14 @@ export function createPlayer(v, ui) {
       v.stash(a); if (a.bag) { v.drop(a, a.bag); }
       a.hero.setExpression('neutre');
     }
-    room.setShutter(false); room.lamp.intensity = 0; room.sillBag.visible = true; room.laptop.clear('notes.txt'); room.chair.visible = !room.chairGone;
+    room.setShutter(false); room.lamp.intensity = 0; room.sillBag.visible = true; room.laptop.clear('Notes de cours.docx'); room.chair.visible = !room.chairGone;
     room.entryDoor.rotation.y = 0; room.fridgeDoor.rotation.y = 0;
     place(actor('tobi'), [0, 0.2]); place(actor('nox'), [0.3, 0.5]);
     actor('tobi').hero.root.visible = true; actor('nox').hero.root.visible = true;
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
-    v.tidy('pen'); v.tidy('baskets'); couette.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
+    v.tidy('pen'); v.tidy('baskets'); couette.range(); telephone.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
     for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
@@ -559,11 +561,11 @@ export function createPlayer(v, ui) {
         if (k === 'ots' || k === 'ots_tobi_to_nox' || k === 'ots_nox_to_tobi') { auto = false; const who = actor(k === 'ots_tobi_to_nox' ? 'nox' : k === 'ots_nox_to_tobi' ? 'tobi' : plain(c.args[1] || 'nox')); grosOf = null; otsOf = who; if (!overShoulder(who)) { grosOf = who; closeUp(who); } return undefined; }
         if (!auto) cut(k);
         if (k === 'chevet') { const n = actor('nox'), c = v.camera.position; n.faceYaw = Math.atan2(c.x - v.pos(n).x, c.z - v.pos(n).z); }
-        if (k === 'pc' || k === 'ecran' || k === 'clavier') { // la caméra ne doit jamais se retrouver dans un personnage
+        if (k === 'pc' || k === 'ecran' || k === 'clavier' || k === 'reveil') { // la caméra ne doit jamais se retrouver dans un personnage
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
         }
-        if (k === 'projection') { const p = projo.cadre(); if (p) { aim(p.pos, p.cible, 56); seulAvec = p.who; isole(); } return undefined; } // Nox seul avec son image : personne devant
+        if (k === 'projection') { const p = projo.cadre(); if (p) { p.who.look = null; p.who.faceYaw = Math.atan2(p.pos.x - v.pos(p.who).x, p.pos.z - v.pos(p.who).z); /* il présente son image face à nous */ aim(p.pos, p.cible, 56); seulAvec = p.who; isole(); } return undefined; } // Nox seul avec son image : personne devant
         if (k === 'hublot') { // personne devant la machine : on voit le linge dans le hublot
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).x > -0.1 && Math.abs(v.pos(x).z - 1.06) < 0.8);
           for (const x of hiddenForShot) x.hero.root.visible = false;
@@ -577,7 +579,7 @@ export function createPlayer(v, ui) {
       case 'decor': // DECOR laverie | kebab | bu | amphi | couloir | dehors | chambre
         for (const x of v.actors) { x.follow = null; x.goal = null; } // on change de lieu : personne ne continue à courir après quelqu'un
         decors.set(plain(c.args[0] || 'chambre')); findBlockers(); v.navOn = plain(c.args[0] || 'chambre') === 'chambre'; return undefined;
-      case 'ambiance': { const k = plain(c.args[0] || 'jour'); look.setMood(k); clockMood = k === 'soir' ? 'soir' : 'jour'; if (!clockFixed) room.lock.set({ time: clock() }); return undefined; }
+      case 'ambiance': { const k = plain(c.args[0] || 'jour'); look.setMood(k); clockMood = k === 'soir' || k === 'nuit' ? 'soir' : 'jour'; if (!clockFixed) room.lock.set({ time: clock() }); return undefined; }
       case 'pc': room.laptop.show(c.text.split('|').map((x) => x.trim())); return undefined;
       case 'appelle': { // la main part d'abord, le téléphone arrive à la taille, puis monte à l'oreille
         a.look = null; a.hero.motion.clearPose(); v.attach(a, v.item('phone')); a.hero.motion.setHold(false);
@@ -644,6 +646,12 @@ export function createPlayer(v, ui) {
         look.screen(k, title, rows.filter(Boolean)); autoSfx(k === 'appel' ? 'sonnerie' : k === 'interphone' ? 'alarme' : k === 'scan' ? 'bip' : 'pop');
         return v.wait(readTime(`${title} ${rows.join(' ')}`.replace(/;/g, ' '), 4.4) + (k === 'tiktok' || k === 'document' ? 0.6 : 0.2));
       }
+      case 'telephone': { // TELEPHONE message Maman | reçu | > envoyé ; TELEPHONE appel Maman ; TELEPHONE vibre [2] ; TELEPHONE range
+        const k = plain(c.args[0] || ''), reste = c.text.replace(/^\S+\s*/, '').split('|').map((x) => x.trim());
+        if (k === 'message') telephone.messages(reste[0], reste.slice(1).filter(Boolean)); else if (k === 'appel') telephone.appel(reste[0]);
+        else if (k === 'vibre') { const n = Number(c.args[1]) || 1; telephone.vibre(n); sfx(n > 1 ? 'vibre' : 'vibrecourt'); return v.wait(0.42 * n); } else if (k === 'range') telephone.range(); else throw new Error(`téléphone : ${c.args[0]} inconnu`);
+        return undefined;
+      }
       case 'chambre': { // CHAMBRE vide | normale : Nox a tout vendu
         const empty = plain(c.args[0] || '') === 'vide';
         room.group.children.forEach((o) => { if (/^mobilier_objets$/.test(o.name)) o.visible = !empty; });
@@ -704,7 +712,7 @@ export function createPlayer(v, ui) {
         const talkClip = clipFor(a, a.hero.seat ? 'mx_parle_assis' : 'mx_parle'); // gestuelle enregistrée, si elle est activée
         const ground = /^(prone_flat|pushups_fast)$/.test(a.hero.motion.loco) || /^(pushups|collapse)$/.test(a.hero.motion.gesture || ''); // au sol : les bras restent posés
         const geste = !a.ecrit && !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
-        const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
+        const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && a.hero.seat !== 'lie' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
         if (talkPose) a.hero.motion.togglePose(talkPose);
         if (geste && !emotion && !a.hero.motion.pose) a.hero.play(GESTES[geste]); // le geste part avec la voix
         if (voice) {
@@ -740,6 +748,7 @@ export function createPlayer(v, ui) {
       case 'sons': discret = /^discret/.test(plain(c.args[0] || '')); return undefined;
       case 'projette': { // NOX projette Titre | +50 | légende : l'image sort de lui et flotte au-dessus ; NOX projette stop
         if (plain(c.args[0] || '') === 'stop') { projo.stop(); return undefined; }
+        if (plain(c.args[0] || '') === 'vise') { projo.vise(parseInt(c.args[1], 10) || 0); return undefined; }
         const deja = projo.on; if (!deja) sfx('projecteur');
         a.look = null; projo.show(a, c.text.split('|').map((x) => x.trim()));
         return v.wait(0.5);
@@ -774,6 +783,12 @@ export function createPlayer(v, ui) {
       case 'jette': a.look = null; return v.toss(a);
       case 'musique': musicCuts.push({ start: v.simTime - playT0, on: /^repr/.test(plain(c.args[0] || 'coupe')) }); return undefined; // MUSIQUE coupe | reprend
       case 'repare': a.hero.off = a.hero.peek = a.hero.veille = false; a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; a.hero.setExpression('neutre'); return undefined;
+      case 'bras': { // TOBI bras croises | normal : il garde les bras croisés tant qu'on ne dit rien d'autre
+        const m = a.hero.motion, k = plain(c.args[0] || ''), on = m.pose === 'crossed';
+        if (k !== 'croises' && k !== 'normal') throw new Error(`bras : ${c.args[0]} inconnu`);
+        if (k === 'croises' && !on) m.togglePose('crossed'); if (k === 'normal' && on) m.clearPose();
+        return v.wait(0.3);
+      }
       case 'geste': {
         const k0 = plain(c.args[0] || '');
         if (k0 === 'pompes') return v.wait(a.hero.play('pushups', () => a.hero.play('prone_flat')) || 0.2); // deux pompes, puis à plat ventre
@@ -868,7 +883,9 @@ export function createPlayer(v, ui) {
       }
       case 'leve': a.look = null; a.hero.motion.clearPose(); await v.leave(a); if (auto) talkShot(a); return undefined; // recadre : debout, la tête sortirait du plan
       case 'prend': a.look = null; if (auto) follow(a); await v.take(a, OBJETS[plain(c.args[0] || '')]); track = null; return undefined;
-      case 'pose': return v.drop(a);
+      case 'pose':
+        if (a.held?.name === 'pen' && v.pos(a).z < -0.9) { const it = a.held; a.look = null; a.faceYaw = Math.PI; await v.wait(0.45); await v.wait((a.hero.play('barre') || 1) * 0.3); v.putAt(it, new THREE.Vector3(0.3, 0.925, -1.815), a); it.obj.rotation.set(0, 0, Math.PI / 2); sfx('pose'); await v.wait(0.35); a.faceYaw = 0.25; return v.wait(0.35); } // le feutre retourne sur le rebord du tableau
+        return v.drop(a);
       case 'utilise': v.useHeld(a); return v.wait(a.held?.def.use === 'drink' ? 3 : 0.3);
       case 'donne': return v.give(a, actor(plain(c.args[0] || '')));
       case 'suit': await toGround(a); a.follow = actor(plain(c.args[0] || '')); return undefined;

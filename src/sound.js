@@ -39,6 +39,10 @@ export function voie(ctx, dest, faible) {
 
 export function playSfx(ctx, dest, type, t) {
   // Bruits d'objets qu'on voit : discrets, irréguliers, sans note de musique.
+  if (type === 'vibrecourt') for (let i = 0; i < 9; i++) burst(ctx, dest, t + i * 0.028, 1, 0.026, 'bandpass', 175, 1.6);
+  if (type === 'tapote') { for (const d of [0, 0.21, 0.4]) burst(ctx, dest, t + d, 0.3, 0.012, 'bandpass', 1500, 1.4); burst(ctx, dest, t + 0.72, 0.1, 0.16, 'bandpass', 900, 1.1, 2400); } // trois appuis sur l'écran, puis l'envoi
+  if (type === 'notif') { tone(ctx, dest, t, 990, 0.07, 0.09); tone(ctx, dest, t + 0.09, 1320, 0.05, 0.12); }
+  if (type === 'pose') { burst(ctx, dest, t, 0.34, 0.022, 'bandpass', 1150, 1.6); burst(ctx, dest, t + 0.07, 0.14, 0.018, 'bandpass', 1500, 1.6); } // un feutre posé sur le rebord
   if (type === 'feutre') for (let i = 0; i < 9; i++) { const d = i * 0.17 + 0.05 * Math.sin(i * 4.1), l = 0.07 + 0.05 * Math.abs(Math.sin(i * 2.7)); burst(ctx, dest, t + d, 0.32, l, 'bandpass', 2300 + 500 * Math.sin(i * 3.3), 2.2, 3100 + 400 * Math.cos(i * 1.9)); burst(ctx, dest, t + d, 0.22, 0.02, 'lowpass', 420); }
   if (type === 'clic') { burst(ctx, dest, t, 0.5, 0.018, 'bandpass', 1900, 1.2); burst(ctx, dest, t + 0.035, 0.32, 0.03, 'lowpass', 420); } // un interrupteur sec
   if (type === 'bouchon') { burst(ctx, dest, t, 0.16, 0.05, 'bandpass', 3400, 1.4); burst(ctx, dest, t + 0.07, 0.6, 0.016, 'bandpass', 1500, 1.6); burst(ctx, dest, t + 0.075, 0.3, 0.035, 'lowpass', 600); } // le feutre qu'on débouche

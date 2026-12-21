@@ -72,7 +72,7 @@ export function createLook(v) {
   lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.0006; lamp.shadow.normalBias = 0.02; lamp.shadow.radius = 6;
   const wash = new THREE.PointLight('#7f70c9', 1.1, 7, 1.4); wash.position.set(0.1, 2.1, 0.9);
   const back = new THREE.PointLight('#6a5fc0', 0.5, 4, 1.5); back.position.set(0.1, 1.5, -1.6);
-  const screen = new THREE.PointLight('#a9cfff', 0.7, 1.7, 1.5); screen.position.set(1.0, 1.02, -1.0);
+  const screen = new THREE.PointLight('#a9cfff', 0.3, 1.7, 1.5); screen.position.set(1.0, 1.02, -1.0);
   const face = new THREE.PointLight('#ffd9b8', 3, 6, 1.1); face.position.set(0.25, 0.1, 0.1); camera.add(face); face.visible = false;
   const bedside = new THREE.PointLight('#ffb27a', 1.8, 3.2, 1.4); bedside.position.set(-0.2, 1.65, 0.75); // lampe de chevet : le lit reste lisible
   soir.add(lamp, lamp.target, wash, back, screen, bedside);
@@ -291,6 +291,8 @@ export function createLook(v) {
     tex.needsUpdate = true;
   }
 
+  const lueur = new THREE.PointLight('#a9ccff', 0.55, 3.2, 0.9); lueur.position.set(1.0, 1.02, -1.15); lueur.visible = false; scene.add(lueur); // AMBIANCE nuit : seule la lumière du PC éclaire la chambre
+  let faceBase = 0; const tete = new THREE.Vector3();
   const look = {
     // Prépare à l'avance les effets de la lecture et de l'export, en parallèle : sinon le premier export se fige longuement.
     warm() {
@@ -302,15 +304,15 @@ export function createLook(v) {
     },
     setLight(name) { v.renderer.toneMappingExposure = exposure * ({ vive: 1.2, douce: 0.85 }[name] || 1); },
     setMood(name) {
-      const aube = name === 'aube', on = name === 'soir' || aube; // aube : le matin, volet fermé, aucune lampe allumée
-      soir.visible = on && !aube; vignette.visible = on; face.visible = true; face.intensity = aube ? 1.5 : on ? 3 : 0.45; v.mood = name; polish = on; // la lumière de face garde le visage lisible, de jour comme de nuit
+      const nuit = name === 'nuit', aube = name === 'aube' || nuit, on = name === 'soir' || aube; // aube : le matin, volet fermé, aucune lampe allumée
+      soir.visible = on && !aube; vignette.visible = on; face.visible = true; face.intensity = faceBase = nuit ? 1.15 : aube ? 1.5 : on ? 3 : 0.45; lueur.visible = nuit; v.mood = name; polish = on; // la lumière de face garde le visage lisible, de jour comme de nuit
       exposure = on ? 1.02 : 0.9; v.renderer.toneMappingExposure = exposure;
-      v.room?.sky.material.color.set(aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4');
+      v.room?.sky.material.color.set(nuit ? '#0b1026' : aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4');
       v.room?.setShutter(on ? false : true);
       const L = lights;
       scene.background = on ? new THREE.Color(NIGHT) : day.bg;
-      L.hemi.intensity = aube ? 0.8 : on ? 0.72 : day.hemi * 0.9;
-      L.hemi.color.set(aube ? '#6f82b5' : on ? '#7a6d92' : day.hc); L.hemi.groundColor.set(on ? '#2e2838' : day.hg);
+      L.hemi.intensity = nuit ? 0.42 : aube ? 0.8 : on ? 0.72 : day.hemi * 0.9;
+      L.hemi.color.set(nuit ? '#4b5c98' : aube ? '#6f82b5' : on ? '#7a6d92' : day.hc); L.hemi.groundColor.set(on ? '#2e2838' : day.hg);
       scene.environmentIntensity = on ? 0.1 : day.env;
       L.key.intensity = on ? 0 : day.key * 0.78; L.fill.intensity = on ? 0 : day.fill * 0.8;
       L.key.visible = !on; L.fill.visible = !on; // pas d'ombre de soleil à calculer la nuit
@@ -336,6 +338,8 @@ export function createLook(v) {
       I.on = false; I.out = -1; backdrop.visible = false; card.visible = false;
     },
     update(dt) {
+      const tobi = v.actors?.[0]?.hero, os = tobi?.bones?.head; // caméra tout près de Tobi : on baisse la lumière de face, sinon son visage et ses cheveux deviennent gris
+      if (os && v.mood !== 'jour') face.intensity = faceBase * (tobi.root.visible ? Math.min(1, Math.max(0.2, os.getWorldPosition(tete).distanceTo(camera.position) / 1.35) ** 1.3) : 1);
       uiCam.aspect = camera.aspect; uiCam.updateProjectionMatrix();
       const d = 0.45, h = 2 * Math.tan((uiCam.fov * Math.PI) / 360);
       vignette.scale.set(h * 0.4 * camera.aspect * 1.02, h * 0.4 * 1.02, 1);
