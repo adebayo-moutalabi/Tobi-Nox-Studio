@@ -425,3 +425,10 @@ Proposer l'idée et le dialogue avant de produire.
 - 367 : l'erreur 503 devient « Aucune connexion », et le calcul a une raison (il doit de l'argent à Léo et à Inès).
 - 371 : Inès est à la porte, mais on ne la voit pas et elle ne parle pas. Tobi ajoute « C'est l'enceinte. » pour finir sur lui.
 - Marques retirées : Bic, Chrome, Eco+, AliExpress, Loup de Wall Street.
+
+**Ses retours sur 367, 368, 370 et 371** (21 décembre 2026) :
+- **Bruitages :** il n'aime pas les bruitages classiques (buzzer, ding) ni ceux qui font « AI slop », et n'en veut pas partout. Règle retenue : deux au plus par épisode, seulement pour un objet qu'on voit, sinon du silence.
+- **Ne pas seulement afficher :** un texte important est projeté par Nox dans la chambre et lu à voix haute, pour ceux qui ne peuvent pas lire.
+- **Personnage absent :** si on ne peut pas montrer quelqu'un, l'histoire ne doit pas dépendre de sa présence. Le 371 est réécrit : Inès n'écrit que des messages.
+- **Pas de geste sans raison :** Tobi ne s'écroule plus à la fin du 368, il ne comprenait pas pourquoi il se couchait.
+- **367 :** Tobi va au tableau avec son stylo, Nox reste présent d'une voix faible, Claude est à côté du bureau et se réveille quand le Wi-Fi revient, puis Tobi retourne vers lui.

@@ -134,6 +134,14 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - `MUSIQUE coupe` / `MUSIQUE reprend` : silence net avant une chute, entendu dans la vidéo exportée.
 - Bruits : `coupure`, `disque`, `fanfare`, `buzzer`, `caisse`, `pschitt`, `larsen`.
 
+**Ajouts du 21 décembre 2026, d'après ses retours sur 367-371 :**
+- `SONS discrets` en tête de script : les écrans n'ajoutent plus aucun bruit et le téléphone vibre au lieu de sonner. À mettre dans tous les nouveaux épisodes.
+- `TOBI marche tableau`, `PLAN ardoise`, puis `TOBI ecrit 17 + 28 =` ; pour compléter : `TOBI ecrit 17 + 28 = > 45` (avant le `>` : déjà écrit).
+- `NOX projette Titre | +50 | légende` puis `PLAN projection` : l'image sort de son antenne et flotte au-dessus de lui. `NOX projette stop` l'éteint. Nox lit toujours le contenu à voix haute, pour ceux qui ne lisent pas l'écran.
+- `CLAUDE eteint` / `CLAUDE repare` : un Aîné s'endort et se réveille. Un personnage éteint parle tout bas, d'une voix étouffée.
+- `PLAN bureauduo` : Tobi debout au bureau et l'Aîné posé dessus, dans la même image.
+- Bruits d'objets réels : `feutre`, `projecteur`, `vibre`. Éviter `ding`, `buzzer`, `fanfare`, `caisse`, `whoosh`, `larsen`, `disque` : l'auteur les trouve classiques. Deux bruits au plus par épisode, seulement pour un objet qu'on voit ; sinon, couper la musique.
+
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
 
 **Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.

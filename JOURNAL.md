@@ -911,3 +911,5 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : l'auteur aime beaucoup l'idée « Le jour où toutes les IA ont planté ». Plan de production proposé, aucun épisode produit.
 
 - 21 décembre 2026 : épisodes 367 à 371 d'après cinq fiches de l'auteur, vérifiés en images (audit de cadrage sans défaut). Créés : stylo à prendre et à jeter, geste compter, front qui fume, Nox qui ralentit et s'éteint, Claude au coin, coupure de musique et sept bruitages.
+
+- 21 décembre 2026 : retours de l'auteur sur 367 à 371. Créés : écriture au tableau, projection de Nox, voix faible d'une IA éteinte, sons d'objets réels, `SONS discrets`. 367, 370 et 371 réécrits, fin du 368 changée, bruitages retirés du 368 et du 369.
