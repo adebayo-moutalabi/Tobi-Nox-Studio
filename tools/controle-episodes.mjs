@@ -1,7 +1,8 @@
 // Contrôle des épisodes : tons connus, personnages, durée estimée, mots interdits, PLAN avant chaque nouveau personnage.
 import { TONS } from '../src/tones.js';
 import { genreDuSite } from '../src/sites.js';
-import { readFileSync, readdirSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
+import { GUIDES, CONTENU_GUIDE } from '../src/guides.js';
 const plain = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const from = Number(process.argv[2] || 101), to = Number(process.argv[3] || 140);
 let bad = 0;
@@ -23,6 +24,22 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   const dit = plain(lines.filter((l) => / dit \(/.test(l)).join(' ')), sites = lines.map((l) => /^PC Safari\s*:\s*(.*)$/.exec(l)).filter(Boolean).map((m) => m[1].split('|').map((x) => x.trim())), genres = sites.map((r) => genreDuSite(r[0], r.slice(1)));
   sites.forEach((r, i) => { if (genres[i] === 'site') pb.push(`écran trop générique : ${r[0]} (choisir une adresse qui dit la situation, voir src/sites.js)`); });
   if (/vinted/.test(dit) && genres.some((g) => g !== 'camera') && !genres.includes('ventes') && !lines.some((l) => /^ECRAN vinted/.test(l))) pb.push('on parle de Vinted, mais aucun écran de petites annonces');
+  // Promesse tenue (21 décembre 2026) : « Commente MOT » seulement si le guide MOT existe déjà, avec sa page publiée.
+  const serie = lines.map((l) => /^SERIE (\S+)/.exec(l)?.[1]).find(Boolean);
+  for (const l of lines) {
+    const m = / dit \([^)]+\) .*\bCommente(?:z)? ([A-ZÉ]{3,})\b/.exec(l); if (!m) continue;
+    const g = GUIDES[m[1]];
+    if (!g) pb.push(`promesse sans guide : « Commente ${m[1]} » (créer le guide dans src/guides.js et guides/)`);
+    else if (!existsSync(g.page)) pb.push(`guide ${m[1]} promis mais sa page ${g.page} n'existe pas`);
+    else {
+      const page = plain(readFileSync(g.page, 'utf8'));
+      if (!/verifie le \d/.test(page) || !/sources?\s*:/.test(page)) pb.push(`guide ${m[1]} : il manque la date de vérification ou les sources`);
+    }
+    if (!lines.some((x) => new RegExp(`^GUIDE ${m[1]}\\b`).test(x.trim()))) pb.push(`« Commente ${m[1]} » sans la carte de fin (ajouter : GUIDE ${m[1]})`);
+    if (serie !== 'astuce') pb.push('une promesse de guide va dans une vidéo SERIE astuce');
+  }
+  if (serie && !['astuce', 'actu'].includes(serie)) pb.push(`SERIE ${serie} inconnue (astuce ou actu)`);
+  void CONTENU_GUIDE;
   let appli = null;
   for (const l of lines) {
     const e = /^ECRAN (.+)$/.exec(l); if (e && !e[1].includes('|')) appli = e[1].trim() === 'efface' ? null : e[1].trim();

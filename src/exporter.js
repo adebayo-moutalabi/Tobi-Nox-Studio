@@ -2,6 +2,7 @@
 // donc la vidéo est parfaitement fluide, même sur un ordinateur lent.
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 import { playSfx, addMusic, voie } from './sound.js';
+import { dessinePastille, dessineFin } from './serie.js';
 
 const RATE = 48000;
 const pad = (n, l = 2) => String(n).padStart(l, '0');
@@ -74,6 +75,8 @@ export async function exportVideo(v, player, text, { width = 1080, height = 1920
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.card, width / 2, height / 2);
       }
       if (o.counter) drawCounter(ctx, o.counter, width, height);
+      if (o.serie) dessinePastille(ctx, width, height, o.serie);
+      if (o.fin) dessineFin(ctx, width, height, o.fin, o.finT / 0.5);
       if (captions && o.caption) drawCaption(ctx, o.caption, width, height);
       const frame = new VideoFrame(comp, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
       enc.encode(frame, { keyFrame: i % (fps * 2) === 0 });

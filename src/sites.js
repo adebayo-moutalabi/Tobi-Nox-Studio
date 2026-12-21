@@ -7,7 +7,7 @@ const REGLES = [ // l'adresse d'abord, puis le contenu ; la première qui corres
   ['visio', /^visio|visio-|visio\./], ['mail', /^mail\.|webmail/], ['compte', /resilier|mon compte|abonnement/], ['ia', /gpt|detecteur|analyse/], ['quiz', /question \d|test de|calculateur/],
   ['ventes', /petites-ventes|vinted|annonces|seconde-main|mes-ventes/], ['emploi', /stages?\.|offre de stage|emploi|recrut|candidat/], ['facture', /facture|cloud/], ['trajet', /taxi|trajet|covoit|train/],
   ['commande', /kebab|livraison|drive|pizza|commande|restaurant|courses/], ['logement', /location|loyer|colocation|appartement/], ['reservation', /reserv/], ['aide', /crous|caf\b|aides?\.|impots|demarche/],
-  ['avis', /avis|★/], ['boutique', /shop|boutique|panier|fiches|achat|payer/], ['commerce', /boulangerie|coiffeur|artisan/], ['recherche', /recherche|resultats/],
+  ['avis', /avis|★/], ['boutique', /shop|boutique|panier|fiches|achat|payer/], ['commerce', /boulangerie|coiffeur|artisan/], ['info', /^actu|actu-|journal|presse|news|^infos?[.-]/], ['recherche', /recherche|resultats/],
 ];
 export function genreDuSite(nom, lignes = []) {
   const n = plat(nom), tout = plat([nom, ...lignes].join(' '));
@@ -59,7 +59,7 @@ function objet(ctx, { boite }, x, y, w, h, i) { // photo d'annonce : sweat, chai
   } else for (const d of [-0.55, 0.45]) { boite(cx + k * d - k * 0.4, cy - k * 0.2, k, k * 0.5, 14, '#ffffff'); boite(cx + k * d - k * 0.4, cy + k * 0.2, k, k * 0.16, 6, '#2f6fed'); }
 }
 
-const ONGLETS = { commande: 'Commande', ventes: 'Mes annonces', encyclo: 'Encyclopédie', pro: 'Réseau pro', emploi: 'Offre de stage', aide: 'Mes démarches', avis: 'Avis clients', quiz: 'Questionnaire', compte: 'Mon compte', erreur: 'Page introuvable', facture: 'Facturation', trajet: 'Mes courses', logement: 'Annonce', reservation: 'Réservation' };
+const ONGLETS = { info: 'Actualité', commande: 'Commande', ventes: 'Mes annonces', encyclo: 'Encyclopédie', pro: 'Réseau pro', emploi: 'Offre de stage', aide: 'Mes démarches', avis: 'Avis clients', quiz: 'Questionnaire', compte: 'Mon compte', erreur: 'Page introuvable', facture: 'Facturation', trajet: 'Mes courses', logement: 'Annonce', reservation: 'Réservation' };
 
 export function dessineSite(ctx, W, H, nom, rows, show, t) {
   const genre = genreDuSite(nom, rows); if (genre === 'camera') return false;
@@ -105,6 +105,12 @@ export function dessineSite(ctx, W, H, nom, rows, show, t) {
     mot(adresse.split('/').pop().replace(/^\w/, (c) => c.toUpperCase()), 180, Y + 46, 58, '#17191f', 400, { f: SERIF }); mot('Article   Discussion   Modifier', W - 30, Y + 50, 22, '#2a5db0', 500, { a: 'right' }); fond('#a2a9b1', 180, Y + 84, W - 210, 2);
     boite(W - 270, Y + 104, 240, 330, 4, '#f8f9fa', '#c8ccd1'); silhouette(W - 150, Y + 206, 86); barres(W - 250, Y + 318, 200, 4, '#d5d9e1');
     chaque(rows, (r, i) => { const y = Y + 150 + i * 98; if (alerte) boite(176, y - 42, W - 470, 84, 4, '#fff4e5', '#f0a030'); mot(r, 194, y, 38, '#17191f', i ? 500 : 700, { f: SERIF, m: W - 506 }); }); barres(184, Y + 150 + rows.length * 98, W - 490, Math.max(2, 9 - rows.length * 3), '#e3e5ea', 28);
+  } else if (genre === 'info') { // article d'actualité : rubrique, gros titre, photo, chapô
+    fond('#fff', 0, Y, W, B); fond('#b3261e', 0, Y, W, 64); mot('ACTU · TECH', 30, Y + 33, 28, '#fff', 800); mot('Il y a 2 h', W - 30, Y + 33, 24, '#ffd9d4', 600, { a: 'right' });
+    const [titre = '', ...suite] = rows; mot(titre, 30, Y + 130, 56, '#111', 800, { f: SERIF, m: W - 60 });
+    boite(30, Y + 190, W - 60, 300, 10, '#e9edf3'); for (const [cx, c] of [[W / 2 - 110, '#f2b92e'], [W / 2 + 110, '#8fb3ff']]) { boite(cx - 62, Y + 270, 124, 104, 26, c); boite(cx - 42, Y + 296, 84, 46, 12, '#1b2030'); rond(cx - 16, Y + 318, 8, '#8feaff'); rond(cx + 16, Y + 318, 8, '#8feaff'); boite(cx - 34, Y + 380, 68, 80, 16, c); }
+    ctx.strokeStyle = '#d9a514'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(W / 2, Y + 252, 30, 0, 7); ctx.stroke(); rond(W / 2, Y + 220, 11, '#9fe8ff');
+    chaque(suite, (r, i) => mot(r, 30, Y + 540 + i * 62, 36, '#333', i ? 500 : 700, { m: W - 60 })); barres(30, Y + 540 + suite.length * 62, W - 60, 3, '#eceef2', 26);
   } else if (genre === 'pro') {
     fond('#f3f2ee', 0, Y, W, B); boite(32, Y + 20, W - 64, 236, 14, '#fff', '#dedcd5'); boite(32, Y + 20, W - 64, 92, [14, 14, 0, 0], '#2a66a8'); silhouette(130, Y + 116, 62); mot('Tobi', 220, Y + 154, 46, '#17191f', 800); mot('CEO visionnaire · 3 relations', 220, Y + 204, 30, '#5b606b', 500); bouton('Se connecter', W - 280, Y + 138, 220, 56, '#2a66a8');
     chaque(rows, (r, i) => { const [a, b] = deux(r), y = Y + 280 + i * 126; boite(32, y, W - 64, 112, 14, '#fff', '#dedcd5'); silhouette(86, y + 56, 34, '#d9a27e', '#7a5ea8'); mot(b ? a : 'Maman', 142, y + 32, 26, '#5b606b', 700); mot(b || r, 142, y + 74, 40, '#17191f', 700, { m: W - 210 }); });

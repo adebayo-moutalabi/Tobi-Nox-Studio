@@ -1,0 +1,22 @@
+// Les guides promis à la fin des vidéos « Nox t'explique · Astuce ».
+// Règle de l'auteur (21 décembre 2026) : une promesse n'est jamais fausse. Chaque mot à commenter
+// renvoie à un guide qui existe déjà, publié avant la vidéo, avec ses sources et la date de vérification.
+// Le contrôle des épisodes refuse un « Commente … » sans guide ici et sans page dans guides/.
+export const GUIDES = {
+  COURS: {
+    titre: 'Réviser un cours de 120 pages avec Gemini Notebook',
+    points: ['Les 4 étapes, dans l\'ordre', 'Les limites du compte gratuit', 'Le piège à vérifier', 'Le prompt prêt à copier'],
+    page: 'guides/cours.html',
+    verifie: '21 décembre 2026',
+  },
+};
+
+// Ce que doit contenir un guide pour être publié (vérifié par tools/controle-episodes.mjs) :
+export const CONTENU_GUIDE = [
+  'ce que l\'outil fait, en une phrase',
+  'les étapes, dans l\'ordre, avec l\'adresse officielle',
+  'ce qui est gratuit et ses limites',
+  'le piège, dit honnêtement',
+  'un exemple prêt à copier',
+  'les sources et la date de vérification',
+];

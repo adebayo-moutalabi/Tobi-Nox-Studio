@@ -19,6 +19,8 @@ import { playSfx, voie } from './sound.js';
 import { createProjection } from './projection.js';
 import { createCouette } from './couette.js';
 import { createTelephone } from './telephone.js';
+import { GUIDES } from './guides.js';
+import { dessinePastille, dessineFin } from './serie.js';
 import { gestures } from './mocap.js';
 import { unlockGestures, syncGestures, forgetGestures } from './gestes-prives.js';
 import { mountSauvegarde } from './sauvegarde.js';
@@ -602,6 +604,13 @@ export function createPlayer(v, ui) {
         return undefined;
       }
       case 'compteur': hookText = ''; ui.counter(c.text); return undefined;
+      case 'serie': ui.serie?.(plain(c.args[0] || '') || null); return undefined; // SERIE astuce | actu : la pastille « Nox t'explique » reste à l'écran
+      case 'guide': { // GUIDE COURS : la carte de fin montre le vrai guide promis (src/guides.js)
+        const g = GUIDES[(c.args[0] || '').toUpperCase()];
+        if (!g) throw new Error(`guide inconnu : ${c.args[0]} (l'ajouter dans src/guides.js)`);
+        const fiche = { ...g, mot: c.args[0].toUpperCase() }; ui.fin?.(fiche);
+        return v.wait(3.4).then(() => { if (ui.state2?.fin === fiche) ui.fin?.(null); }); // avec « & » : elle reste pendant la réplique de Nox, puis s'efface
+      }
       case 'accroche': { // phrase forte des premières secondes : elle dit tout de suite ce qui est en jeu
         const t = c.text; hookText = t; ui.counter(t);
         v.wait(3).then(() => { if (hookText === t) { hookText = ''; ui.counter(''); } });
@@ -906,7 +915,7 @@ export function createPlayer(v, ui) {
     async play(text, opts = {}) {
       if (running) return;
       setClock(text);
-      clearLimits(); decors.set('chambre'); findBlockers(); /* après le retour à la chambre : sinon les meubles d'un autre décor faussaient la caméra */ subtitles.length = 0; clips.length = 0; sfxList.length = 0; musicCuts.length = 0; lineIdx = 0; offline = !!opts.silent; cap = null; ui.caption(null); ui.counter(''); v.quiet = true; look.hideInsert(true); look.setMood('soir');
+      ui.serie?.(null); ui.fin?.(null); clearLimits(); decors.set('chambre'); findBlockers(); /* après le retour à la chambre : sinon les meubles d'un autre décor faussaient la caméra */ subtitles.length = 0; clips.length = 0; sfxList.length = 0; musicCuts.length = 0; lineIdx = 0; offline = !!opts.silent; cap = null; ui.caption(null); ui.counter(''); v.quiet = true; look.hideInsert(true); look.setMood('soir');
       hiddenForShot = [];
       const list = parseStory(text);
       adresse(list);
@@ -1106,7 +1115,14 @@ export function mountStory(v, stories) {
   el('storyFormat').addEventListener('change', format); format();
   const safe = () => el('safe').classList.toggle('on', el('storySafe').checked); // repère des zones cachées par YouTube et TikTok
   el('storySafe').addEventListener('change', safe); safe();
-  const st = { alpha: 0, target: 0, card: '' };
+  const st = { alpha: 0, target: 0, card: '', serie: null, fin: null, finT: 0 };
+  // Signature « Nox t'explique » : pastille et carte du guide, dessinées comme dans la vidéo exportée.
+  const dessineSerie = () => {
+    const c = el('serie'), r = c.getBoundingClientRect(), k = devicePixelRatio || 1;
+    if (c.width !== Math.round(r.width * k) || c.height !== Math.round(r.height * k)) { c.width = Math.round(r.width * k); c.height = Math.round(r.height * k); }
+    const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+    dessinePastille(x, c.width, c.height, st.serie); if (st.fin) dessineFin(x, c.width, c.height, st.fin, st.finT / 0.5);
+  };
   let exporting = false;
   const ui = {
     state2: st,
@@ -1120,10 +1136,12 @@ export function mountStory(v, stories) {
       box.replaceChildren(...c.words.flatMap((w, i) => { const n = document.createElement(i === c.active ? 'b' : 'span'); n.textContent = w; return [n, ' ']; }));
     },
     counter: (t) => { st.counter = t; el('counter').textContent = t; el('counter').hidden = !t; },
+    serie: (t) => { st.serie = t; if (t) document.fonts?.load('700 20px Quicksand'); dessineSerie(); },
+    fin: (g) => { st.fin = g; st.finT = 0; dessineSerie(); },
     card: (t) => { st.card = t; el('card').textContent = t; el('card').hidden = !t; },
     line: (t) => { const n = el('storyNow'); n.dataset.line = t; if (!/^(Ligne|Fin de|Lecture)/.test(t)) n.textContent = t; }, // pas de jargon à l'écran
     state: (on) => { el('storyPlay').disabled = on; el('storyStop').disabled = !on; el('storyExport').disabled = exporting; },
-    tick: (dt) => { const d = st.target - st.alpha; if (d) { st.alpha += Math.sign(d) * Math.min(Math.abs(d), dt / 0.7); el('curtain').style.opacity = st.alpha; } },
+    tick: (dt) => { if (st.fin) { st.finT += dt; if (st.finT < 0.6) dessineSerie(); } const d = st.target - st.alpha; if (d) { st.alpha += Math.sign(d) * Math.min(Math.abs(d), dt / 0.7); el('curtain').style.opacity = st.alpha; } },
   };
   ui.trial = () => el('storyTrial').checked;
   const player = createPlayer(v, ui);

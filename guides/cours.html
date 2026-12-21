@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réviser un cours de 120 pages avec Gemini Notebook · Nox t'explique</title>
+<meta name="description" content="Le guide promis dans la vidéo : les 4 étapes, les limites du compte gratuit, le piège à vérifier et le prompt prêt à copier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 8</span></header>
+  <p class="pastille">Astuce · Réviser avec l'IA</p>
+  <h1>Réviser 120 pages <mark>sans tout relire.</mark></h1>
+  <p class="sous">L'outil gratuit de Google, les 4 étapes, et <b>le piège à connaître.</b></p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 8</span></header>
+  <p class="pastille">C'est quoi ?</p>
+  <h2>Gemini Notebook,<br><mark>l'ex-NotebookLM.</mark></h2>
+  <div class="duo">
+    <div class="carte"><small>UN CHATBOT CLASSIQUE</small><p>Répond avec tout ce qu'il a lu ailleurs. Il peut mélanger ton cours avec autre chose.</p></div>
+    <div class="carte jaune"><small>GEMINI NOTEBOOK</small><p>Répond à partir de <b>tes</b> documents, et montre d'où vient chaque phrase.</p></div>
+  </div>
+  <div class="carte note"><p>Google a renommé NotebookLM en <b>Gemini Notebook</b> en juillet 2026. Même outil, tes carnets sont toujours là.</p></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 8</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>ÉTAPE 1 / 4</small><h2>Ouvre l'outil</h2></div></div>
+  <p class="explique">Va sur l'adresse officielle et connecte-toi avec ton compte Google personnel.</p>
+  <div class="carte chiffre"><strong>notebook.google.com</strong><p>Gratuit avec un compte Google personnel, sur ordinateur ou sur l'appli mobile.</p></div>
+  <div class="reflexe"><span>✓</span><div><small>BON À SAVOIR</small><p>Avec l'adresse de ta fac, l'outil peut être bloqué.</p><em>C'est l'établissement qui l'active. Sinon, prends ton compte perso.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 8</span></header>
+  <div class="titre-etape"><span class="ico">2</span><div><small>ÉTAPE 2 / 4</small><h2>Ajoute ton cours</h2></div></div>
+  <p class="explique">Crée un carnet par matière, puis dépose tes PDF, tes notes ou un lien vers une vidéo du cours.</p>
+  <div class="trois">
+    <div class="carte"><strong>50</strong><p>sources par carnet</p></div>
+    <div class="carte"><strong>500 000</strong><p>mots par source</p></div>
+    <div class="carte"><strong>200 Mo</strong><p>par fichier</p></div>
+  </div>
+  <div class="reflexe"><span>✓</span><div><small>LE PIÈGE</small><p>Un PDF protégé contre la copie est refusé.</p><em>Demande au prof une version normale, ou dépose tes propres notes.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 8</span></header>
+  <div class="titre-etape"><span class="ico">3</span><div><small>ÉTAPE 3 / 4</small><h2>Demande ta fiche</h2></div></div>
+  <p class="explique">Chaque réponse porte des petits numéros. Clique dessus : il te montre le passage exact de ton cours.</p>
+  <div class="carte prompt"><small>LE PROMPT À COPIER</small><p id="prompt">Fais-moi une fiche d'une page sur le chapitre 3 : les définitions, les 5 idées clés et les 3 pièges classiques au partiel. Pour chaque idée, cite le passage du cours.</p><button type="button" onclick="copie()">Copier</button></div>
+  <div class="carte chiffre petit"><strong>50</strong><p>questions par jour avec le compte gratuit.</p></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">6 / 8</span></header>
+  <div class="titre-etape"><span class="ico">4</span><div><small>ÉTAPE 4 / 4</small><h2>Révise autrement</h2></div></div>
+  <p class="explique">Dans le panneau Studio, il fabrique des outils de révision à partir de ton cours.</p>
+  <div class="liste">
+    <div><b>Cartes mémoire</b><span>question devant, réponse derrière</span></div>
+    <div><b>Quiz</b><span>il explique pourquoi ta réponse est fausse</span></div>
+    <div><b>Résumé audio</b><span>ton cours raconté comme un podcast, en français</span></div>
+  </div>
+  <div class="carte chiffre petit"><strong>3</strong><p>résumés audio par jour avec le compte gratuit. Lance-le pour le trajet du lendemain.</p></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">7 / 8</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>Il se trompe moins.<br><mark>Pas jamais.</mark></h2>
+  <p class="explique">Il ne connaît que tes sources. Un scan flou, une page manquante ou un tableau mal lu, et la fiche se trompe avec assurance.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>Clique sur le numéro de chaque définition et de chaque chiffre qui peut tomber.</p><em>Dix secondes par idée. C'est ton cours qui fait foi, pas la fiche.</em></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire COURS</span></footer>
+</section>
+
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">8 / 8</span></header>
+  <p class="pastille">La checklist</p>
+  <h2>Ce soir, <mark>en 10 minutes.</mark></h2>
+  <ul class="coche">
+    <li><b>Ouvrir notebook.google.com</b><span>compte Google perso</span></li>
+    <li><b>Un carnet par matière</b><span>PDF, notes, lien de la vidéo</span></li>
+    <li><b>Copier le prompt de la fiche</b><span>page 5</span></li>
+    <li><b>Lancer un quiz et un résumé audio</b><span>3 audios par jour</span></li>
+    <li><b>Vérifier chaque chiffre</b><span>clic sur le numéro</span></li>
+  </ul>
+  <p class="sources">Vérifié le 21 décembre 2026. Sources : blog officiel de Google (« NotebookLM is now Gemini Notebook », juillet 2026) et centre d'aide Gemini Notebook (limites du compte gratuit). Les limites peuvent changer : regarde l'appli.</p>
+  <img class="nox petit" src="nox.png" alt="">
+  <footer><span>Nox t'explique</span><span>Tu révises quoi ? Dis-le en commentaire.</span></footer>
+</section>
+
+</main>
+<script>
+function copie() {
+  navigator.clipboard?.writeText(document.getElementById('prompt').textContent).then(() => {
+    const b = document.querySelector('.prompt button'); b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600);
+  });
+}
+</script>
+</body>
+</html>

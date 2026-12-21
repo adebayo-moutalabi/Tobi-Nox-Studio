@@ -1,0 +1,79 @@
+/* ===== CHARTE DES GUIDES « Nox t'explique » =====
+   Reprise des carrousels de l'auteur : fond bleu ciel, crème et jaune chaud, titres en Quicksand,
+   mot clé surligné en jaune de Nox, cartes blanches arrondies, encadré sombre « Le réflexe ».
+   Une page = 1080 × 1350 (format carrousel 4:5). Toutes les tailles sont en cqw : 1 cqw = 10,8 px. */
+:root {
+  --ciel: #dff1fa; --creme: #fdf8ec; --soleil: #ffe6a3;
+  --encre: #1d2230; --doux: #5d6474; --nox: #ffc93c; --nuit: #1f2430; --bleu: #1f9ed1; --carte: #ffffff;
+  --titre: "Quicksand", "Inter", system-ui, sans-serif; --texte: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9edf2; color: var(--encre); font-family: var(--texte); -webkit-font-smoothing: antialiased; }
+.pile { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 12px 60px; }
+.page { position: relative; width: min(100%, 560px); aspect-ratio: 4 / 5; container-type: inline-size; overflow: hidden; border-radius: 18px; box-shadow: 0 10px 40px rgba(20, 30, 50, .12);
+  background: radial-gradient(120% 70% at 0% 0%, var(--ciel) 0%, transparent 60%), radial-gradient(90% 60% at 100% 100%, var(--soleil) 0%, transparent 65%), var(--creme);
+  padding: 7cqw 6.5cqw 6cqw; display: flex; flex-direction: column; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6cqw; }
+.marque { display: grid; grid-template-columns: auto auto; column-gap: 1.6cqw; align-items: center; }
+.marque img { grid-row: span 2; height: 7.5cqw; }
+.marque b { font: 700 3.04cqw var(--titre); }
+.marque small { font-size: 2.11cqw; color: var(--doux); }
+.num { font-size: 2.11cqw; background: rgba(255, 255, 255, .8); padding: .8cqw 1.6cqw; border-radius: 99px; }
+.pastille { align-self: flex-start; margin: 0 0 3cqw; background: var(--nuit); color: var(--nox); font: 700 2.51cqw var(--titre); padding: 1.2cqw 2.2cqw 1.2cqw 2cqw; border-radius: 99px; }
+.pastille::before { content: ""; display: inline-block; width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: var(--nox); margin-right: 1.1cqw; vertical-align: .1cqw; box-shadow: 0 0 0 .35cqw rgba(255, 201, 60, .25); }
+h1, h2 { font-family: var(--titre); font-weight: 700; letter-spacing: -.02em; margin: 0 0 3cqw; }
+h1 { font-size: 10.03cqw; line-height: 1.12; max-width: 82%; }
+h2 { font-size: 7.39cqw; line-height: 1.15; }
+mark { background: var(--nox); color: var(--encre); padding: 0 .8cqw; border-radius: 1cqw; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sous, .explique { font-size: 3.3cqw; line-height: 1.45; color: var(--doux); margin: 0 0 4cqw; max-width: 90%; }
+.sous b, .explique b { color: var(--encre); }
+.nox { position: absolute; right: 5cqw; bottom: 9cqw; height: 40cqw; filter: drop-shadow(0 2cqw 3cqw rgba(160, 110, 0, .25)); }
+.nox.petit { height: 22cqw; bottom: 12cqw; right: 6cqw; }
+.glisse { position: absolute; left: 6.5cqw; bottom: 11cqw; background: var(--nox); font: 700 2.64cqw var(--titre); padding: 1.4cqw 2.6cqw; border-radius: 99px; }
+footer { margin-top: auto; display: flex; justify-content: space-between; font-size: 1.98cqw; color: var(--doux); }
+footer span:last-child { color: var(--bleu); font-weight: 600; }
+.carte { background: var(--carte); border-radius: 2.4cqw; padding: 2.6cqw 3cqw; box-shadow: 0 .6cqw 2.4cqw rgba(30, 40, 60, .07); margin-bottom: 2.4cqw; }
+.carte small, .reflexe small, .titre-etape small { display: block; font-size: 1.91cqw; letter-spacing: .14em; color: var(--doux); font-weight: 600; margin-bottom: 1cqw; }
+.carte p { margin: 0; font-size: 3.04cqw; line-height: 1.4; }
+.carte.jaune { background: var(--nox); }
+.carte.jaune small { color: #6b5212; }
+.carte.note p { font-size: 2.77cqw; color: var(--doux); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+.duo .carte { margin: 0 0 2.4cqw; }
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-bottom: 2.4cqw; }
+.trois .carte { margin: 0; text-align: center; padding: 3cqw 1.4cqw; }
+.trois strong { display: block; font: 700 6.86cqw var(--titre); margin-bottom: .6cqw; }
+.trois p { font-size: 2.51cqw; color: var(--doux); }
+.chiffre strong { display: block; font: 700 6.6cqw var(--titre); margin-bottom: 1cqw; word-break: break-word; }
+.chiffre.petit { display: flex; align-items: center; gap: 2.4cqw; }
+.chiffre.petit strong { font-size: 9.24cqw; margin: 0; }
+.chiffre p { color: var(--doux); }
+.titre-etape { display: flex; gap: 2.6cqw; align-items: center; margin-bottom: 3cqw; }
+.titre-etape .ico { flex: none; width: 11cqw; height: 11cqw; border-radius: 2.4cqw; background: var(--carte); display: grid; place-items: center; font: 700 6.07cqw var(--titre); color: var(--bleu); box-shadow: 0 .6cqw 2cqw rgba(30, 40, 60, .08); }
+.titre-etape small { color: var(--bleu); margin: 0; }
+.titre-etape h2 { margin: 0; }
+.reflexe { margin-top: auto; margin-bottom: 3cqw; background: var(--nuit); color: #fff; border-radius: 2.6cqw; padding: 3cqw; display: flex; gap: 2.4cqw; }
+.reflexe > span { flex: none; width: 5.6cqw; height: 5.6cqw; border-radius: 1cqw; background: var(--nox); color: var(--encre); display: grid; place-items: center; font-weight: 800; font-size: 3.43cqw; }
+.reflexe small { color: var(--nox); }
+.reflexe p { margin: 0 0 1cqw; font: 600 3.3cqw/1.35 var(--texte); }
+.reflexe em { font-style: normal; font-size: 2.51cqw; color: #c3c8d6; }
+.prompt p { font-size: 2.9cqw; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f4f1ea; border-radius: 1.4cqw; padding: 2cqw; }
+.prompt button { margin-top: 1.8cqw; border: 0; border-radius: 99px; background: var(--nox); font: 700 2.51cqw var(--titre); padding: 1.2cqw 2.6cqw; cursor: pointer; }
+.liste { display: flex; flex-direction: column; gap: 1.6cqw; margin-bottom: 2.4cqw; }
+.liste div { background: var(--carte); border-radius: 2cqw; padding: 2.2cqw 2.6cqw; display: flex; flex-direction: column; gap: .6cqw; box-shadow: 0 .6cqw 2cqw rgba(30, 40, 60, .06); }
+.liste b { font: 700 3.43cqw var(--titre); }
+.liste span { font-size: 2.64cqw; color: var(--doux); }
+.coche { list-style: none; padding: 0; margin: 0 0 2cqw; display: flex; flex-direction: column; gap: 1.4cqw; max-width: 80%; }
+.coche li { background: var(--carte); border-radius: 1.8cqw; padding: 1.8cqw 2.2cqw 1.8cqw 7.4cqw; position: relative; box-shadow: 0 .5cqw 1.6cqw rgba(30, 40, 60, .06); }
+.coche li::before { content: ""; position: absolute; left: 2.2cqw; top: 50%; translate: 0 -50%; width: 3.2cqw; height: 3.2cqw; border: .4cqw solid var(--bleu); border-radius: .7cqw; }
+.coche b { display: block; font-size: 2.9cqw; }
+.coche span { font-size: 2.24cqw; color: var(--doux); }
+.sources { font-size: 1.98cqw; line-height: 1.45; color: var(--doux); max-width: 70%; margin: 0 0 2cqw; }
+/* Impression et export en images : une page par feuille, à la taille du carrousel. */
+@page { size: 1080px 1350px; margin: 0; }
+@media print {
+  body { background: none; }
+  .pile { padding: 0; gap: 0; }
+  .page { width: 1080px; border-radius: 0; box-shadow: none; break-after: page; }
+  .prompt button { display: none; }
+}

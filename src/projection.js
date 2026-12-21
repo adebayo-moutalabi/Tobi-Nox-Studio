@@ -41,6 +41,16 @@ export function createProjection(scene) {
         icone(nom, 160, y + hh / 2, hh * 0.3); x.textAlign = 'left'; x.fillStyle = '#ffffff'; fit(nom, 74, 700, 400); x.fillText(nom, 262, y + hh / 2); x.textAlign = 'right'; x.fillStyle = '#ffd24a'; fit(prix, 104, 800, 230); x.fillText(prix, w - 76, y + hh / 2 + 4); });
       x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
     }
+    if (S.mode === 'etapes') { // NOX projette etapes | Améliorer des puces ; barre | 15 000 messages | … : une suite numérotée, lisible, une ligne barrée si besoin
+      const n = S.items.length, hh = (h - 70) / n;
+      S.items.forEach(([t = '', f = ''], i) => { const y = 35 + i * hh, a = e(i * 0.35) * net(i), vu = S.vise === i + 1, r = Math.min(hh * 0.3, 70); x.globalAlpha = a;
+        x.fillStyle = vu ? 'rgba(255,210,74,.2)' : 'rgba(143,234,255,.08)'; x.strokeStyle = vu ? '#ffd24a' : 'rgba(143,234,255,.5)'; x.lineWidth = vu ? 9 : 4; x.beginPath(); x.roundRect(46, y + 10, w - 92, hh - 20, 24); x.fill(); x.stroke();
+        x.fillStyle = '#ffd24a'; x.beginPath(); x.arc(150, y + hh / 2, r, 0, 7); x.fill(); x.fillStyle = '#051622'; fit(String(i + 1), r * 1.3, 800, r * 1.6); x.fillText(String(i + 1), 150, y + hh / 2 + 4);
+        x.textAlign = 'left'; x.fillStyle = '#ffffff'; fit(t, Math.min(84, hh * 0.42), 700, w - 330); x.fillText(t, 250, y + hh / 2 + 2);
+        if (/barre/i.test(f)) { const tw = x.measureText(t).width; x.strokeStyle = '#ff6b5e'; x.lineWidth = 10; x.beginPath(); x.moveTo(240, y + hh / 2); x.lineTo(240 + (tw + 20) * Math.min(1, Math.max(0, (S.t - i * 0.35 - 0.5) / 0.4)), y + hh / 2); x.stroke(); }
+        x.textAlign = 'center'; });
+      x.globalAlpha = 1; tex.needsUpdate = true; return;
+    }
     if (S.mode === 'liste') { // le titre net, la liste floue dessous
       const [[titre], ...reste] = S.items, m = /^(\d+)\s*(.*)$/.exec(titre); x.fillStyle = '#ffd24a'; if (m) { fit(m[1], 250, 800, 420); x.fillText(m[1], w / 2, 160); } x.fillStyle = '#ffffff'; const t2 = m ? m[2] : titre; fit(t2, 104, 800, w - 110); x.fillText(t2, w / 2, m ? 330 : 200);
       x.save(); x.filter = 'blur(7px)'; x.fillStyle = '#a8e6f5'; reste.slice(0, 5).forEach(([r], i) => { x.globalAlpha = 0.75 * e(0.2 + i * 0.1); fit(r, 56, 600, w - 200); x.fillText(r, w / 2, 430 + i * 66); }); x.restore(); x.globalAlpha = 1; tex.needsUpdate = true; return;
@@ -75,7 +85,7 @@ export function createProjection(scene) {
     get on() { return S.on; },
     vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
     show(who, [titre = '', gros = '', bas = '', ...suite]) {
-      const mode = /^(panier|liste|camembert)$/i.exec(titre)?.[1].toLowerCase() || '';
+      const mode = /^(panier|liste|camembert|etapes)$/i.exec(titre)?.[1].toLowerCase() || '';
       S.mode = mode; S.vise = 0; S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
       Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.x > 0.8 && who.hero.root.position.y > 0.5, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
@@ -94,7 +104,7 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < 1.2)) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.2))) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
       panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = f * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);
