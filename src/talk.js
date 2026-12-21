@@ -26,6 +26,13 @@ export function envelope(buffer) {
   return { rate: RATE, seconds: buffer.duration, level, cum };
 }
 
+// Voix qui ralentit jusqu'à `r` fois sa vitesse : la bouche suit la nouvelle durée.
+export function ralentir(env, r) {
+  const T = 2 * env.seconds / (1 + r), n = Math.ceil(T * env.rate), level = new Float32Array(n), cum = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const t = i / env.rate, k = Math.min(env.level.length - 1, Math.floor((t - (1 - r) * t * t / (2 * T)) * env.rate)); level[i] = env.level[k]; cum[i] = env.cum[k]; }
+  return { rate: env.rate, seconds: T, level, cum };
+}
+
 // Retire le silence au début et à la fin d'une réplique : les personnages s'enchaînent comme une vraie discussion.
 export function trimSilence(buffer, ctx, limit = 0.012) {
   const data = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c)), n = buffer.length;

@@ -429,6 +429,23 @@ const POSES = {
   }],
 };
 const MORE = {
+  count: [4.3, (t) => { // compte sur la main gauche : poing fermé, puis un doigt après l'autre, le pouce en dernier
+    const P = base(t), w = bell(t, 0, 0.1, 0.92, 1);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.25, 1.14, 0.36], w), [1, -0.6, -0.2]);
+    const Q = { ...P }; aim(Q, 'L', 1, [-1, 0, 0], [0, 1, 0.1]);
+    mix(P, 'hand_L', Q.hand_L, w);
+    mixHand(P, 'L', 1, 1.3, w, 0.9);
+    for (let i = 0; i < 4; i++) for (const k of 'abc') mix(P, `f${i}${k}_L`, [0, 0, 0], w * seg(t, 0.14 + i * 0.13, 0.19 + i * 0.13));
+    const pouce = w * seg(t, 0.68, 0.73); mix(P, 'th_a_L', [0, 0, 0.5], pouce); mix(P, 'th_b_L', [0, 0, 0], pouce);
+    add(P, 'head', 0.16 * w, 0.14 * w, 0.03 * Math.sin(t * TAU * 5) * w);
+    return P;
+  }],
+  toss: [1.1, (t) => { // jette ce qu'il tient par-dessus son épaule droite
+    const P = base(t), arme = bell(t, 0, 0.16, 0.2, 0.28), jet = bell(t, 0.28, 0.48, 0.75, 1);
+    reach(P, 'R', -1, lerp3(restWrist('R'), jet > 0.001 ? [-0.42, 1.5, 0.02] : [-0.24, 1.12, 0.34], jet > 0.001 ? jet : arme), [-1, -0.4, 0]);
+    mixHand(P, 'R', -1, 0.1, jet, 0.1);
+    return P;
+  }],
   thumb: [2.0, (t) => {
     const P = base(t), w = bell(t, 0, 0.16, 0.84, 1);
     reach(P, 'L', 1, lerp3(restWrist('L'), [0.3, 1.16, 0.36], w), [1, -0.6, -0.3]);

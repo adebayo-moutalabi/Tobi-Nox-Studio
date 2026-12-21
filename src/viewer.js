@@ -306,6 +306,7 @@ export function startViewer(cfg) {
   // Sans Wi-Fi, les IA perdent les pédales : Claude fixe le mur de travers, Gemini tourne en rond, Nox grésille.
   function glitch(a, dt) {
     const r = a.hero.root, t = simT;
+    if (a.glitch === 'coin') { const to = Math.atan2(pos(a).x, pos(a).z - 0.6), d = Math.atan2(Math.sin(to - r.rotation.y), Math.cos(to - r.rotation.y)); r.rotation.y += d * (1 - Math.exp(-dt * 9)); return; }
     if (a.id === 'claude') { r.rotation.y = Math.atan2(-pos(a).x, -pos(a).z) + Math.PI; r.rotation.z = 0.32; }
     else if (a.id === 'gemini') { r.rotation.y += dt * 4.5; r.rotation.z = 0.08 * Math.sin(t * 5); }
     else r.rotation.z = (Math.sin(t * 9.3) > 0.7 ? 0.2 : 0.06) * Math.sign(Math.sin(t * 3.1)); // à-coups
@@ -321,7 +322,7 @@ export function startViewer(cfg) {
   // ---- Regards : la tête vise les yeux de l'autre ---------------------------
   const lq = { f: new THREE.Vector3(), h: new THREE.Vector3(), t: new THREE.Vector3(), w: new THREE.Quaternion(), d: new THREE.Quaternion(), p: new THREE.Quaternion(), id: new THREE.Quaternion() };
   function applyLook(a, dt) {
-    a.lookW = (a.lookW || 0) + ((a.look || a.lens ? 1 : 0) - (a.lookW || 0)) * (1 - Math.exp(-dt * 7));
+    a.lookW = (a.lookW || 0) + (((a.look || a.lens) && (!a.hero.off || a.hero.peek) && a.glitch !== 'coin' ? 1 : 0) - (a.lookW || 0)) * (1 - Math.exp(-dt * 7));
     if (a.look) a.lastLook = a.look;
     a.hero.gaze = null;
     if (a.lookW < 0.01 || (!a.lastLook && !a.lens)) return;
@@ -530,6 +531,21 @@ export function startViewer(cfg) {
     await wait(d * 0.5);
     placeOnFloor(it, ahead(a, a.reach));
   }
+  function tidy(name) { const it = items[name]; if (it?.onFloor) { it.obj?.removeFromParent(); it.onFloor = false; } } // fin d'un épisode : rien ne traîne par terre
+  async function toss(a) { // jette l'objet tenu en l'air, de l'autre côté : il traverse l'image, tourne, puis reste par terre
+    const it = a.held; if (!it) return;
+    a.hero.play('toss'); await wait(0.3);
+    if (a.held !== it) return;
+    const p = it.obj.getWorldPosition(new THREE.Vector3()), q = it.obj.getWorldQuaternion(new THREE.Quaternion()), k = a.propScale ?? 1;
+    release(it); scene.add(it.obj); it.obj.position.copy(p); it.obj.quaternion.copy(q); it.obj.scale.setScalar(k); it.onFloor = true; syncChips();
+    const vel = new THREE.Vector3(1.25, 2.5, -0.5).applyQuaternion(a.hero.root.quaternion);
+    while (it.onFloor && it.obj.position.y > it.def.floor.y) {
+      const dt = 1 / 30; await wait(dt);
+      vel.y -= 9.8 * dt; it.obj.position.addScaledVector(vel, dt); it.obj.rotateX(0.5); it.obj.rotateZ(0.16);
+      it.obj.position.x = Math.max(-1.3, Math.min(1.3, it.obj.position.x)); it.obj.position.z = Math.max(-1.75, Math.min(2.6, it.obj.position.z));
+    }
+    if (it.onFloor) { it.obj.position.y = it.def.floor.y; it.obj.rotation.set(it.def.floor.rx, 0, 1); }
+  }
   function useHeld(a) {
     const it = a.held;
     if (!it) return;
@@ -637,7 +653,7 @@ export function startViewer(cfg) {
   spin.addEventListener('change', () => { controls.autoRotate = spin.checked; });
   controls.autoRotateSpeed = 2.2;
 
-  const api = { lights: { key, hemi, fill: fillLight }, actors, scene, room, camera, controls, renderer, putAt, sink, leave, hop, glide, swing, stash, wait, walkTo, face, sit, stand, take, drop, give, attach, item, useHeld, say, setView, ahead, pos, get active() { return A; }, sync: () => syncChips() };
+  const api = { lights: { key, hemi, fill: fillLight }, actors, scene, room, camera, controls, renderer, putAt, sink, leave, hop, glide, swing, stash, wait, walkTo, face, sit, stand, take, drop, toss, tidy, give, attach, item, useHeld, say, setView, ahead, pos, get active() { return A; }, sync: () => syncChips() };
 
   if (actors.length > 1) {
     el('castBox').hidden = false;

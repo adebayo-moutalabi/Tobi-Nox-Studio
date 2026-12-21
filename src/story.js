@@ -13,7 +13,7 @@ import { prononce } from './prononciation.js';
 import { voixEssai } from './voix-essai.js';
 import { mountWriter } from './writer.js';
 import { TONS } from './tones.js';
-import { envelope } from './talk.js';
+import { envelope, ralentir } from './talk.js';
 import { createLook } from './look.js';
 import { playSfx } from './sound.js';
 import { gestures } from './mocap.js';
@@ -24,10 +24,10 @@ const TAU_ALARM = Math.PI * 4; // deux éclats par seconde
 const readTime = (s, max) => Math.min(max, 1.2 + 0.18 * (s.match(/\S+/g) || []).length); // temps de lecture d'un écran
 const GESTES = {
   saluer: 'wave', oui: 'nod', non: 'no', epaules: 'shrug', reflechir: 'think', montrer: 'point', applaudir: 'clap', pouce: 'thumb',
-  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer',
+  viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
-const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag' };
+const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen' };
 const LIEUX = {
   gauche: [-0.12, 0.62], milieu: [0.26, 0.42], droite: [0.62, 0.1], // une ligne dégagée, à l'écart des jambes de Tobi : personne ne se cache derrière un autre
   centre: [0.1, 0.2], tapis: [0.1, -0.3], fenetre: [0, -1.6], lit: [0.12, 0.35], bureau: [0.42, -0.46], armoire: [0.6, 0.4],
@@ -117,7 +117,7 @@ export function createPlayer(v, ui) {
   { const base = room.update; room.update = (dt) => { base(dt); decors.update(dt); }; }
   let talkTo = null, grosOf = null, lowShot = false, shotN = 0, hiddenForShot = [];
   let running = false, stopped = false, auto = false, track = null, trackT = 0, drift = 0, closing = false, playT0 = 0;
-  const subtitles = [], clips = [], sfxList = [];
+  const subtitles = [], clips = [], sfxList = [], musicCuts = [];
   const look = createLook(v);
   for (const x of v.actors) x.hero.avoid = [{ x0: 0.78, x1: 1.4, z0: -1.88, z1: -0.12, top: 0.745 }];
   // Le soir est l'ambiance par défaut : ses effets sont préparés dès l'ouverture, pas pendant l'export.
@@ -269,7 +269,7 @@ export function createPlayer(v, ui) {
   const chairTaken = () => v.actors.some((x) => x.hero.seat && Math.hypot(v.pos(x).x - room.chair.position.x, v.pos(x).z - room.chair.position.z) < 0.45);
   const free = (c, a) => (!chairTaken() || chairClear(c)) && v.actors.every((x) => x === a || !x.hero.root.visible || (x.id === 'tobi' ? Math.hypot(c.x - v.pos(x).x, c.z - v.pos(x).z) > 0.62 : eyes(x).distanceTo(c) > 0.38)); // ses bras bougent : on garde de la marge
   const unblock = (a) => {
-    const c = v.camera.position, near = v.actors.filter((x) => x !== a && x.hero.root.visible && (x.id === 'tobi' ? Math.hypot(c.x - v.pos(x).x, c.z - v.pos(x).z) <= 0.42 : eyes(x).distanceTo(c) <= 0.38));
+    const c = v.camera.position, near = v.actors.filter((x) => x !== a && x.hero.root.visible && (x.id === 'tobi' ? Math.hypot(c.x - v.pos(x).x, c.z - v.pos(x).z) <= 0.42 : eyes(x).distanceTo(c) <= (x.hero.off ? 0.7 : 0.38)));
     for (const x of near) { x.hero.root.visible = false; hiddenForShot.push(x); }
   };
   const showHidden = () => { for (const x of hiddenForShot) x.hero.root.visible = true; hiddenForShot = []; };
@@ -399,9 +399,27 @@ export function createPlayer(v, ui) {
   const alarm = new THREE.PointLight('#ff2a2a', 0, 7, 1.2); alarm.position.set(0, 2.3, 0.2); alarm.visible = false; v.scene.add(alarm);
   const cold = new THREE.PointLight('#a9c8ff', 1.4, 8, 1.1); cold.position.set(0, 2.35, -0.2); cold.visible = false; v.scene.add(cold);
   const foule = createFoule(v.scene);
+  // TOBI fume : il réfléchit trop fort, de petits nuages sortent de son front.
+  const puffs = [], puffGeo = new THREE.IcosahedronGeometry(1, 1); let smoker = null, puffT = 0, puffN = 0;
+  function fumer(dt) { // des boules low-poly opaques : les images transparentes laissaient des carrés noirs dans l'ombrage
+    if (smoker && !ffing) {
+      puffT -= dt;
+      if (puffT <= 0) {
+        puffT = 0.12; puffN++;
+        const m = new THREE.Mesh(puffGeo, new THREE.MeshStandardMaterial({ color: '#f3f3f5', emissive: '#8f939c', emissiveIntensity: 0.55, roughness: 1, flatShading: true })), h = eyes(smoker), side = Math.sin(puffN * 2.4);
+        m.position.set(h.x + 0.08 * side, h.y + 0.12, h.z + 0.05 * Math.cos(puffN * 1.7)); m.userData = { t: 0, dx: 0.08 * side, k: 0.8 + 0.4 * Math.abs(Math.cos(puffN * 1.1)) };
+        m.scale.setScalar(0.001); m.rotation.set(puffN, puffN * 2, 0); v.scene.add(m); puffs.push(m);
+      }
+    }
+    for (let i = puffs.length - 1; i >= 0; i--) {
+      const m = puffs[i], u = m.userData; u.t += dt / 1.1;
+      if (u.t >= 1) { m.removeFromParent(); m.material.dispose(); puffs.splice(i, 1); continue; }
+      m.position.y += 0.26 * dt; m.position.x += u.dx * dt; m.rotation.z += dt; m.scale.setScalar(0.042 * u.k * Math.min(1, u.t * 5) * Math.min(1, (1 - u.t) * 2.2) * (0.7 + 0.6 * u.t)); // il gonfle, puis se dissipe
+    }
+  }
   v.onFrame = (dt) => {
     ui.tick?.(dt);
-    foule.update(dt);
+    foule.update(dt); fumer(dt);
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -455,7 +473,8 @@ export function createPlayer(v, ui) {
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
-    for (const a of v.actors) { if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
+    v.tidy('pen'); smoker = null; for (const p of puffs.splice(0)) p.removeFromParent();
+    for (const a of v.actors) { a.ralenti = 0; if (a.hero.off) { a.hero.off = a.hero.peek = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
   }
@@ -644,13 +663,15 @@ export function createPlayer(v, ui) {
         if (lensNext) { lensNext = false; a.lens = true; } // regard caméra sec, sur une chute // gros plan pour les temps forts, plan moyen ou bas sinon
         if (a.hero.motion.pose === 'call') a.look = null; // au téléphone, il écoute la personne au bout du fil
         if (before !== a.look && a.look) await v.wait(0.26); // il se tourne vers l'autre, puis il parle
+        if (a.hero.off) { a.hero.peek = !a.ralenti; a.hero.setExpression('oeil'); } // éteint : il parle d'un œil
         if (tone) { a.hero.setExpression(tone.visage); if (tone.ecoute) b.hero.setExpression(tone.ecoute); }
         if (auto) {
           if (!a.carried && !b.carried && b.hero.root.visible && a.hero.seat !== 'lie' && b.hero.seat !== 'lie' && v.pos(a).distanceTo(v.pos(b)) > 0.4) { b.look = a; if (!a.hero.seat && !a.spot) v.face(a, b, true); if (!b.hero.seat && !b.spot) v.face(b, a, true); } else if (b.hero.root.visible && !a.hero.seat && !a.spot) v.face(a, b, true);
           talkTo = b; frame(a, !!a.hero.seat); talkTo = null; unblock(a);
         }
         a.hero.energy = ENERGIE[c.tone] || 1;
-        const t0 = v.simTime, voice = voices[lineIdx++], dur = voice?.buffer.duration;
+        const t0 = v.simTime, voice = voices[lineIdx++], slow = a.ralenti || 0, k = slow ? 2 / (1 + slow) : 1, dur = voice ? voice.buffer.duration * k : slow ? c.text.length * 0.078 * k : undefined;
+        a.ralenti = 0;
         const talkClip = clipFor(a, a.hero.seat ? 'mx_parle_assis' : 'mx_parle'); // gestuelle enregistrée, si elle est activée
         const ground = /^(prone_flat|pushups_fast)$/.test(a.hero.motion.loco) || /^(pushups|collapse)$/.test(a.hero.motion.gesture || ''); // au sol : les bras restent posés
         const geste = !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
@@ -659,12 +680,13 @@ export function createPlayer(v, ui) {
         if (geste && !emotion && !a.hero.motion.pose) a.hero.play(GESTES[geste]); // le geste part avec la voix
         if (voice) {
           voice.env ||= envelope(voice.buffer);
-          clips.push({ buffer: voice.buffer, start: t0 - playT0 });
-          if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; src.connect(audioCtx.destination); src.start(); }
+          clips.push({ buffer: voice.buffer, start: t0 - playT0, ...(slow ? { rate: slow, dur } : {}) });
+          if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; if (slow) { src.playbackRate.setValueAtTime(1, audioCtx.currentTime); src.playbackRate.linearRampToValueAtTime(slow, audioCtx.currentTime + dur); } src.connect(audioCtx.destination); src.start(); }
         }
         cap = { ...chunk(c.text), t0, dur: dur || c.text.length * 0.078 + 0.1, color: { nox: '#8feaff', claude: '#f2a585', codex: '#b9b0ff', gemini: '#8fbaff', centi: '#a8ecc9' }[a.id] || '#f2b92e' };
         const essai = !voice && !offline && ui.trial?.() ? voixEssai.dit(a.id, prononce(c.spoken || c.text)) : null;
-        await v.say(a, c.text, dur, voice?.env);
+        await v.say(a, c.text, dur, voice && slow ? ralentir(voice.env, slow) : voice?.env);
+        if (a.hero.off) { a.hero.peek = false; a.hero.setExpression('sommeil'); }
         if (essai) await essai;
         if (talkPose && a.hero.motion.pose === talkPose) a.hero.motion.clearPose();
         cap = null; ui.caption(null); lastTalk = a; a.lens = false; fx.punch = 0;
@@ -682,7 +704,13 @@ export function createPlayer(v, ui) {
       case 'tableau': room.board.write(c.text.split('|').map((x) => x.trim())); return undefined;
       case 'mimique': return a.hero.setExpression(plain(c.args[0] || 'neutre'));
       case 'panne': a.glitch = true; if (a.id === 'nox') { a.hero.grey = true; a.hero.setExpression('doute'); } return undefined; // plus de Wi-Fi : l'IA perd les pédales
-      case 'repare': a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; a.hero.setExpression('neutre'); return undefined;
+      case 'eteint': a.hero.off = true; a.hero.grey = true; a.look = null; a.hero.setExpression('sommeil'); return undefined; // Nox s'affaisse, yeux fermés ; ses répliques ne rouvrent qu'un œil
+      case 'ralentit': a.ralenti = parseFloat(c.args[0]) || 0.55; return undefined; // sa prochaine réplique ralentit, comme une batterie qui lâche
+      case 'coin': a.glitch = 'coin'; a.look = null; return undefined; // puni, face au mur (repare le libère)
+      case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
+      case 'jette': a.look = null; return v.toss(a);
+      case 'musique': musicCuts.push({ start: v.simTime - playT0, on: /^repr/.test(plain(c.args[0] || 'coupe')) }); return undefined; // MUSIQUE coupe | reprend
+      case 'repare': a.hero.off = a.hero.peek = false; a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; a.hero.setExpression('neutre'); return undefined;
       case 'geste': {
         const k0 = plain(c.args[0] || '');
         if (k0 === 'pompes') return v.wait(a.hero.play('pushups', () => a.hero.play('prone_flat')) || 0.2); // deux pompes, puis à plat ventre
@@ -794,11 +822,11 @@ export function createPlayer(v, ui) {
     get ffing() { return ffing; },
     get voices() { return voices; },
     set voices(l) { voices = l; },
-    subtitles, clips, sfx: sfxList,
+    subtitles, clips, sfx: sfxList, musicCuts,
     async play(text, opts = {}) {
       if (running) return;
       setClock(text);
-      clearLimits(); decors.set('chambre'); findBlockers(); /* après le retour à la chambre : sinon les meubles d'un autre décor faussaient la caméra */ subtitles.length = 0; clips.length = 0; sfxList.length = 0; lineIdx = 0; offline = !!opts.silent; cap = null; ui.caption(null); ui.counter(''); v.quiet = true; look.hideInsert(true); look.setMood('soir');
+      clearLimits(); decors.set('chambre'); findBlockers(); /* après le retour à la chambre : sinon les meubles d'un autre décor faussaient la caméra */ subtitles.length = 0; clips.length = 0; sfxList.length = 0; musicCuts.length = 0; lineIdx = 0; offline = !!opts.silent; cap = null; ui.caption(null); ui.counter(''); v.quiet = true; look.hideInsert(true); look.setMood('soir');
       hiddenForShot = [];
       const list = parseStory(text);
       adresse(list);

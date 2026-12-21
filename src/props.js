@@ -73,6 +73,11 @@ const BUILD = {
       }
     }
   },
+  pen(p) { // stylo bille bleu, un peu grossi pour se lire en plan moyen
+    yLoft(p, [[-0.07, 0.0016], [-0.052, 0.0058], [0.07, 0.0062]], 8, '#f1eee6');
+    yLoft(p, [[0.06, 0.0072], [0.112, 0.0072], [0.118, 0.005]], 8, '#2458c9');
+    box(p, [0, 0.085, 0.0085], [0.004, 0.05, 0.003], '#2458c9');
+  },
   chair(p) { // coque blanche, assise à 42 cm ; origine au sol, sous le centre de l'assise
     const w = '#f4f2ed', g = '#aeb0b3', o = { color: w, skin: 'x', vary: 0.04 }, ref = V(0, 0.2, 0.3);
     const pt = (u, v) => { // u : largeur, v : de l'avant de l'assise jusqu'en haut du dossier
@@ -99,6 +104,7 @@ export const PROPS = {
   bottle: { label: 'Gourde', use: 'drink', grip: { rot: [0, 0, 0] }, floor: { y: 0.1, rx: 0 } },
   mug: { label: 'Tasse', use: 'drink', grip: { rot: [0, 0, 0], y: 0.045 }, floor: { y: 0.045, rx: 0 } },
   phone: { label: 'Téléphone', use: 'phone', grip: { rot: [0, Math.PI / 2, 0] }, floor: { y: 0.006, rx: -Math.PI / 2 } },
+  pen: { label: 'Stylo', use: null, grip: { rot: [0.25, 0, 0], y: 0.02 }, floor: { y: 0.007, rx: -Math.PI / 2 } },
   bag: { label: 'Sac', use: null },
 };
 

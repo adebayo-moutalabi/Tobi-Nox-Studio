@@ -39,6 +39,13 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'alarme') for (let i = 0; i < 4; i++) { tone(ctx, dest, t + i * 0.25, i % 2 ? 660 : 880, 0.2, 0.35, 'square'); }
   if (type === 'sonnerie') for (let i = 0; i < 2; i++) { tone(ctx, dest, t + i * 0.45, 1046, 0.16, 0.4); tone(ctx, dest, t + i * 0.45 + 0.17, 1318, 0.16, 0.4); }
   if (type === 'toc') for (let i = 0; i < 3; i++) { tone(ctx, dest, t + i * 0.17, 180, 0.22, 0.12, 'triangle', 110); burst(ctx, dest, t + i * 0.17, 0.08, 0.07, 'lowpass', 1400); } // on frappe à la porte
+  if (type === 'coupure') { tone(ctx, dest, t, 420, 0.2, 1.1, 'sawtooth', 38); tone(ctx, dest, t, 210, 0.14, 1.2, 'triangle', 30); burst(ctx, dest, t, 0.12, 0.06, 'lowpass', 900); } // le courant tombe
+  if (type === 'disque') for (let i = 0; i < 16; i++) { const d = i * 0.085 + 0.03 * Math.sin(i * 5.3); burst(ctx, dest, t + d, 0.1, 0.03, 'bandpass', i % 3 ? 1500 : 850, 4); tone(ctx, dest, t + d, i % 4 ? 96 : 130, 0.07, 0.05, 'square'); } // vieux disque dur qui gratte
+  if (type === 'fanfare') [[0, 523], [0.12, 523], [0.24, 659], [0.36, 784], [0.52, 1046]].forEach(([d, f], i) => { tone(ctx, dest, t + d, f, 0.13, i === 4 ? 0.7 : 0.14, 'sawtooth'); tone(ctx, dest, t + d, f / 2, 0.1, i === 4 ? 0.7 : 0.14, 'triangle'); });
+  if (type === 'buzzer') { tone(ctx, dest, t, 150, 0.2, 0.55, 'sawtooth', 120); tone(ctx, dest, t, 158, 0.14, 0.55, 'square', 126); } // mauvaise réponse
+  if (type === 'caisse') { burst(ctx, dest, t, 0.12, 0.05, 'highpass', 2500); tone(ctx, dest, t + 0.07, 2093, 0.14, 0.7); tone(ctx, dest, t + 0.07, 2637, 0.1, 0.6); } // caisse enregistreuse
+  if (type === 'pschitt') burst(ctx, dest, t, 0.16, 0.75, 'highpass', 3800);
+  if (type === 'larsen') { tone(ctx, dest, t, 1900, 0.12, 0.6, 'sine', 2350); tone(ctx, dest, t + 0.05, 2900, 0.05, 0.5); } // micro trop près du haut-parleur
   if (type === 'whoosh') burst(ctx, dest, t, 0.09, 0.24, 'bandpass', 500, 1.2, 2600);
 }
 
@@ -57,14 +64,16 @@ function loFi(ctx, dest, seconds) {
 }
 
 // Baisse la musique pendant les voix, pour que les répliques restent devant.
-export function addMusic(ctx, dest, seconds, clips, file) {
+export function addMusic(ctx, dest, seconds, clips, file, cuts = []) {
   const bus = ctx.createGain(), high = 0.3, low = 0.12;
   bus.gain.setValueAtTime(high, 0);
   for (const c of [...clips].sort((a, b) => a.start - b.start)) {
     bus.gain.setTargetAtTime(low, Math.max(0, c.start - 0.08), 0.03);
-    bus.gain.setTargetAtTime(high, c.start + c.buffer.duration + 0.05, 0.12);
+    bus.gain.setTargetAtTime(high, c.start + (c.dur || c.buffer.duration) + 0.05, 0.12);
   }
   bus.gain.setTargetAtTime(0, Math.max(0, seconds - 0.8), 0.2);
-  bus.connect(dest);
+  const gate = ctx.createGain(); gate.gain.setValueAtTime(1, 0); gate.connect(dest); // MUSIQUE coupe : silence net
+  for (const c of cuts) gate.gain.setTargetAtTime(c.on ? 1 : 0, Math.max(0, c.start), c.on ? 0.15 : 0.012);
+  bus.connect(gate);
   if (file) { const s = ctx.createBufferSource(); s.buffer = file; s.loop = true; s.connect(bus); s.start(0); } else loFi(ctx, bus, seconds);
 }
