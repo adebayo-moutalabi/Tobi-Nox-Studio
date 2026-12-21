@@ -1,0 +1,68 @@
+# L'OUTIL GRATUIT POUR RÉVISER 120 PAGES DE COURS
+# Pitch : Partiel demain, 120 pages de PDF. Nox sort un vrai outil gratuit de Google, et Claude dit honnêtement où est le piège.
+# Direction : Nox t'explique · Astuce · Miroir
+# Recherche : Réviser un cours avec l'IA gratuitement, Gemini Notebook
+# Plan 1 : Cadre : chambre, le soir. Tobi au bureau devant un PDF de 120 pages. Nox sur le bureau, à côté de l'écran.
+# Plan 2 : Plan 1 (écran) : le PDF, page 1 sur 120.
+# Plan 3 : Mouvement : Tobi pivote, Gemini apparaît au bout du lit.
+# Plan 4 : Plan 2 (projection) : les quatre étapes au mur.
+# Plan 5 : Mouvement : Claude apparaît sur le rebord pour le piège.
+# Plan 6 : Plan 3 (gros Nox) : la carte du guide, puis la chute.
+
+SERIE astuce
+SONS discrets
+AMBIANCE soir
+HEURE 22:30 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+FONDU direct
+ACCROCHE 120 pages pour demain
+PC Word : Cours de droit L3.pdf | Page 1 sur 120 | Chapitre 1 : les sources du droit | Chapitre 2 : les contrats
+PLAN pc
+ATTENDRE 1.2
+PLAN gros TOBI
+TOBI dit (panique) Partiel demain. Cent vingt pages. Je suis mort.
+DIRECT TOBI pivote
+PLAN gros NOX
+NOX dit (calme) Ouvre Gemini Notebook.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Encore un abonnement à vingt euros ?
+GEMINI apparait bout
+PLAN gros GEMINI
+GEMINI dit (fier) Gratuit, avec ton compte Google. C'est la famille.
+PLAN gros TOBI
+TOBI dit (curieux) Il fait quoi, ce truc ?
+NOX projette etapes | Dépose ton PDF | Demande ta fiche | Quiz et cartes | Résumé audio
+PLAN projection
+NOX dit (constat) Il lit ton cours. Il répond avec.
+NOX projette vise 3
+PLAN gros GEMINI
+GEMINI dit (excite) Fiches, quiz, et même un podcast de ton cours !
+NOX projette vise 4
+DIRECT TOBI leve
+TOBI marche tapis
+PLAN gros TOBI
+TOBI dit (illumine) Je révise dans le bus ?!
+PLAN projection
+NOX dit (sec) Trois podcasts par jour. Pas plus.
+NOX projette stop
+PLAN gros TOBI
+TOBI dit (curieux) C'est quoi, l'arnaque ?
+CLAUDE apparait rebord
+PLAN gros CLAUDE
+CLAUDE dit (calme) Il ne connaît que ton PDF. Scan flou, fiche fausse.
+CLAUDE dit (calme) Clique sur les petits numéros. Il te montre le passage.
+PLAN gros TOBI
+TOBI dit (fier) Major de promo dans le métro !
+GUIDE COURS &
+PLAN gros NOX
+NOX dit (sec) Commente COURS. Le guide est épinglé.
+ATTENDRE 1.2
+PLAN gros TOBI
+TOBI dit (gene) Attends… tu l'as fait quand, ce guide ?
+EFFET punch_in
+PLAN gros NOX
+NOX dit (punchline) Pendant que tu disais « je suis mort ».
+TOBI mimique neutre
+PLAN gros TOBI
+ATTENDRE 0.8

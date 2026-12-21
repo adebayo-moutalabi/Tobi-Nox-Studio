@@ -378,6 +378,8 @@ import A376 from '../shorts/376_mes_ia_jugent_mon_panier_a_2_h_du_matin.txt';
 import A377 from '../shorts/377_quand_tu_poses_une_question_pour_un_ami_a_ton_ia.txt';
 import A378 from '../shorts/378_mes_ia_jugent_mes_11_idees_de_startup.txt';
 import A379 from '../shorts/379_mon_ia_analyse_ma_journee_productive.txt';
+import A380 from '../shorts/380_des_ia_se_sont_mariees.txt';
+import A381 from '../shorts/381_l_outil_gratuit_pour_reviser_120_pages.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -664,6 +666,8 @@ startViewer({
     "377. Quand tu poses une question « pour un ami » à ton IA": A377,
     "378. Mes IA jugent mes 11 idées de startup": A378,
     "379. Mon IA analyse ma journée « productive »": A379,
+    "380. Des IA se sont mariées": A380,
+    "381. L'outil gratuit pour réviser 120 pages de cours": A381,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
