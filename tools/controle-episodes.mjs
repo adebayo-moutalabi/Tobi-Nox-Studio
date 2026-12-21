@@ -1,5 +1,6 @@
 // Contrôle des épisodes : tons connus, personnages, durée estimée, mots interdits, PLAN avant chaque nouveau personnage.
 import { TONS } from '../src/tones.js';
+import { genreDuSite } from '../src/sites.js';
 import { readFileSync, readdirSync } from 'fs';
 const plain = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const from = Number(process.argv[2] || 101), to = Number(process.argv[3] || 140);
@@ -18,6 +19,15 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
     if (/^NOX seul/.test(l) || /^DECOR /.test(l)) suit = false;
   }
   if (suit) pb.push("NOX suit Tobi jusqu'à la fin (ajouter NOX seul)");
+  // Écrans crédibles (21 décembre 2026) : chaque site a sa mise en page, et Tobi tape toujours dans une application qui va avec la situation.
+  const dit = plain(lines.filter((l) => / dit \(/.test(l)).join(' ')), sites = lines.map((l) => /^PC Safari\s*:\s*(.*)$/.exec(l)).filter(Boolean).map((m) => m[1].split('|').map((x) => x.trim())), genres = sites.map((r) => genreDuSite(r[0], r.slice(1)));
+  sites.forEach((r, i) => { if (genres[i] === 'site') pb.push(`écran trop générique : ${r[0]} (choisir une adresse qui dit la situation, voir src/sites.js)`); });
+  if (/vinted/.test(dit) && genres.some((g) => g !== 'camera') && !genres.includes('ventes') && !lines.some((l) => /^ECRAN vinted/.test(l))) pb.push('on parle de Vinted, mais aucun écran de petites annonces');
+  let appli = null;
+  for (const l of lines) {
+    const e = /^ECRAN (.+)$/.exec(l); if (e && !e[1].includes('|')) appli = e[1].trim() === 'efface' ? null : e[1].trim();
+    if (/^(DIRECT )?TOBI tape /.test(l) && !appli) pb.push('TOBI tape sans application (mettre avant : ECRAN Word : idées.docx, ECRAN Chat, ECRAN Recherche, ECRAN Mail : …)');
+  }
   for (const l of lines) {
     const m = /^(\w+) dit \(([^)]+)\) (.*)$/.exec(l);
     if (m) {

@@ -45,7 +45,7 @@ NOX dit (punchline) Donc tu vends de la confiance bleue.
 PLAN gros TOBI
 TOBI dit (illumine) Attends... c'est pas mal, ça !
 TOBI pivote bureau
-ECRAN logo_v33.txt
+ECRAN PowerPoint : Logo_v33.pptx
 PLAN clavier
 TOBI tape Confiance Bleue
 TOBI pivote

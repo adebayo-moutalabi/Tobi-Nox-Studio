@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Part } from './lowpoly.js';
 import { box, mesh } from './props.js';
+import { dessineSite, dessineMail, dessineFrappe } from './sites.js';
 
 const hasDom = typeof document !== 'undefined';
 
@@ -82,7 +83,7 @@ export function createLaptop() {
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.312, 0.2), new THREE.MeshBasicMaterial({ color: '#20242f', toneMapped: false }));
   scr.name = 'ecran_pc'; scr.position.set(0, 0.115, 0.0056);
   hinge.add(scr); group.add(hinge);
-  const S = { title: 'notes.txt', text: '', caret: 0, board: null, boardT: 0 };
+  const S = { title: 'Notes de cours.docx', text: '', caret: 0, board: null, boardT: 0 };
   // Fenêtres d'applications, sans logo : on les reconnaît à leur couleur et à leur mise en page.
   const APPS = { word: ['#2b579a', 'Accueil   Insertion   Mise en page   Révision'], powerpoint: ['#c43e1c', 'Accueil   Insertion   Création   Diaporama'], excel: ['#217346', 'Accueil   Insertion   Formules   Données'], canva: ['#7d2ae8', 'Modèles   Éléments   Texte   Photos'],
     safari: ['#e6e7ea', ''], banque: ['#12355b', 'Comptes   Virements   Cartes'], terminal: ['#2b2d31', ''], code: ['#1f2228', ''], notes: ['#e9b949', ''], finder: ['#e6e7ea', ''], stats: ['#14161d', ''], discord: ['#2b2d36', ''], camera: ['#000000', ''], agenda: ['#d8483e', ''], chat: ['#ffffff', ''], jeu: ['#5c94fc', ''], alerte: ['#c4201c', ''], claude: ['#16161a', ''] };
@@ -192,16 +193,7 @@ export function createLaptop() {
       void P; return true;
     }
     if (app === 'safari') {
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = color; ctx.fillRect(0, 0, W, 78); dots(39);
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(150, 16, W - 300, 46, 12); ctx.fill(); ctx.fillStyle = '#4b4e57'; ctx.textAlign = 'center'; ctx.font = `600 27px ${F}`; ctx.fillText(name, W / 2, 40, W - 340); ctx.textAlign = 'left';
-      const y0 = 104, h = (H - y0 - 20) / Math.max(rows.length, 1);
-      // [TEXTE] : gros bouton vert qui attire le clic. (texte) : petit lien gris, presque caché.
-      each((r, i, last) => {
-        const y = y0 + i * h, btn = /^\[.*\]$/.test(r), tiny = /^\(.*\)$/.test(r), t = btn || tiny ? r.slice(1, -1) : r;
-        if (tiny) { ctx.fillStyle = '#8e9199'; ctx.font = `500 ${Math.min(34, h * 0.3)}px ${F}`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, y + (h - 14) / 2, W - 140); ctx.textAlign = 'left'; return; }
-        if (btn) { ctx.fillStyle = '#1f9d55'; ctx.beginPath(); ctx.roundRect(70, y, W - 140, h - 14, (h - 14) / 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.min(50, h * 0.42)}px ${F}`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, y + (h - 14) / 2, W - 200); ctx.textAlign = 'left'; return; }
-        ctx.fillStyle = last ? '#fdecea' : '#f3f4f6'; ctx.beginPath(); ctx.roundRect(40, y, W - 80, h - 14, 14); ctx.fill(); ctx.fillStyle = last ? '#c0302a' : '#17191f'; ctx.font = `${last ? 800 : 700} ${Math.min(50, h * 0.42)}px ${F}`; ctx.fillText(t, 70, y + (h - 14) / 2, W - 140);
-      });
+      if (!dessineSite(ctx, W, H, name, rows, show, S.boardT)) return drawTool(W, H, 'camera', name, rows, '#000', F, show);
     } else if (app === 'banque') {
       ctx.fillStyle = '#f2f5f9'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = color; ctx.fillRect(0, 0, W, 120); dots(30);
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 34px ${F}`; ctx.fillText(name, W / 2, 32, W - 240); ctx.font = `500 25px ${F}`; ctx.fillText('Comptes   Virements   Cartes', W / 2, 88); ctx.textAlign = 'left';
@@ -282,18 +274,20 @@ export function createLaptop() {
   function drawBoard(W, H) { // écran lisible à l'image : un titre et quelques lignes en grand
     const app = /^([\p{L}]+)\s*:\s*(.*)$/iu.exec(S.board[0]), kind = app && (ALIAS[app[1].toLowerCase()] || app[1].toLowerCase());
     if (app && APPS[kind]) { drawApp(W, H, kind, app[2], S.board.slice(1)); return; }
-    const [title, ...rows] = S.board, t = S.boardT, out = (x) => 1 - (1 - x) ** 3, mail = /mail|message/i.test(title);
+    if (/^(cagnotte|photo de profil|navigation priv|mon panier)/i.test(S.board[0])) { dessineSite(ctx, W, H, S.board[0], S.board.slice(1), (i) => Math.max(0, Math.min(1, (S.boardT - 0.15 - i * 0.24) / 0.28)), S.boardT); tex.needsUpdate = true; return; }
+    if (/^contrat/i.test(S.board[0])) { drawApp(W, H, 'word', `${S.board[0].replace(/ /g, '_')}.docx`, S.board); return; }
+    const [title, ...rows] = S.board, t = S.boardT, out = (x) => 1 - (1 - x) ** 3, mail = /^mail\b/i.test(title);
+    if (mail) { dessineMail(ctx, W, H, title, rows, (i) => Math.max(0, Math.min(1, (t - 0.15 - i * 0.24) / 0.28))); tex.needsUpdate = true; return; }
     const sky = ctx.createLinearGradient(0, 0, W, H); sky.addColorStop(0, '#3a2f7a'); sky.addColorStop(1, '#c0537a');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = 'rgba(20,22,27,.55)'; ctx.fillRect(0, 0, W, 34);
-    ctx.fillStyle = '#fff'; ctx.font = '600 22px "Inter", "Segoe UI", sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(mail ? 'Mail   Fichier   Édition' : 'Finder   Fichier   Édition', 24, 18);
+    ctx.fillStyle = '#fff'; ctx.font = '600 22px "Inter", "Segoe UI", sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('Finder   Fichier   Édition', 24, 18);
     const X = 26, Y = 52, Wn = W - 52, Hn = H - 76;
     ctx.fillStyle = '#f5f5f7'; ctx.beginPath(); ctx.roundRect(X, Y, Wn, Hn, 18); ctx.fill();
     ctx.fillStyle = '#e4e4e8'; ctx.beginPath(); ctx.roundRect(X, Y, Wn, 66, [18, 18, 0, 0]); ctx.fill();
     for (const [i, c] of ['#ff5f57', '#febc2e', '#28c840'].entries()) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X + 28 + i * 28, Y + 33, 9, 0, 7); ctx.fill(); }
     ctx.fillStyle = '#23252b'; ctx.textAlign = 'center'; ctx.font = '700 34px "Inter", "Segoe UI", sans-serif'; ctx.fillText(title, W / 2, Y + 34, Wn - 220);
-    const side = mail ? 170 : 0;
-    if (mail) { ctx.fillStyle = '#dcdce2'; ctx.fillRect(X, Y + 66, side, Hn - 66); ctx.fillStyle = '#2f6fed'; ctx.beginPath(); ctx.roundRect(X + 14, Y + 86, side - 28, 48, 10); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '600 26px "Inter", "Segoe UI", sans-serif'; ctx.fillText('Réception', X + 28, Y + 111); }
+    const side = 0;
     const left = X + side + 24, width = Wn - side - 48, step = (Hn - 92) / Math.max(rows.length, 1);
     ctx.textAlign = 'left';
     rows.forEach((r, i) => { // les lignes arrivent l'une après l'autre, le dernier chiffre compte
@@ -313,23 +307,7 @@ export function createLaptop() {
     if (!ctx) return;
     const W = canvas.width, H = canvas.height;
     if (S.board) { drawBoard(W, H); return; }
-    ctx.fillStyle = '#20242f'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#2d3342'; ctx.fillRect(0, 0, W, 54);
-    for (const [i, c] of ['#ff6b5e', '#f6c14e', '#5ccb74'].entries()) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(30 + i * 28, 27, 9, 0, 7); ctx.fill(); }
-    ctx.fillStyle = '#c9cfdd'; ctx.font = '26px Consolas, "Courier New", monospace'; ctx.textBaseline = 'middle'; ctx.fillText(S.title, 130, 28);
-    ctx.fillStyle = '#eef1f7'; ctx.font = '60px Consolas, "Courier New", monospace'; ctx.textBaseline = 'top';
-    const lines = [];
-    for (const para of S.text.split('\n')) {
-      let cur = '';
-      for (const w of para.split(' ')) {
-        if (ctx.measureText(`${cur} ${w}`).width > W - 70 && cur) { lines.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w;
-      }
-      lines.push(cur);
-    }
-    const show = lines.slice(-6);
-    show.forEach((l, i) => ctx.fillText(l, 34, 84 + i * 76));
-    const last = show[show.length - 1] || '';
-    if (S.caret < 0.5) { ctx.fillStyle = '#ffd27a'; ctx.fillRect(38 + ctx.measureText(last).width, 86 + (show.length - 1) * 76, 28, 58); }
+    dessineFrappe(ctx, W, H, S.title, S.text, S.caret < 0.5);
     tex.needsUpdate = true;
   }
   if (hasDom) {
@@ -374,11 +352,24 @@ export function createBoard() {
   plane.name = 'ecriture'; group.add(plane);
   let lines = ['Objectifs', '- Réviser chapitres 3 et 4', '- Fiches de maths', '- Rendre le rapport', '- Dormir un peu...']; // sans jour de la semaine : le tableau se lit à l'image
   let rature = null; // TOBI barre : le mot déjà écrit, rayé
+  let croquis = false; // TABLEAU schema : l'idée de Tobi dessinée au feutre, une plante dans une voiture
   let calcul = null; // TOBI ecrit : une seule ligne, énorme, qui se lit sur un téléphone
+  function schema(W, H) {
+    const trait = (c, l, f) => { ctx.strokeStyle = c; ctx.lineWidth = l; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); f(); ctx.stroke(); }, B = '#1b3fae', V = '#1f8a4c', R = '#c4271d';
+    ctx.fillStyle = R; ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.font = '700 118px Caveat, "Segoe Print", "Comic Sans MS", cursive'; ctx.fillText('PlantUber', W / 2, 84); trait(R, 7, () => { ctx.moveTo(330, 140); ctx.lineTo(700, 132); });
+    trait(V, 11, () => { ctx.moveTo(190, 430); ctx.lineTo(192, 270); ctx.moveTo(190, 350); ctx.quadraticCurveTo(100, 340, 96, 250); ctx.quadraticCurveTo(180, 260, 190, 350); ctx.moveTo(192, 310); ctx.quadraticCurveTo(280, 300, 290, 210); ctx.quadraticCurveTo(200, 220, 192, 310); });
+    trait(R, 11, () => { ctx.moveTo(110, 430); ctx.lineTo(272, 430); ctx.lineTo(248, 560); ctx.lineTo(136, 560); ctx.closePath(); });
+    trait(B, 12, () => { ctx.moveTo(330, 440); ctx.lineTo(480, 436); ctx.moveTo(440, 400); ctx.lineTo(484, 436); ctx.lineTo(444, 474); });
+    trait(B, 12, () => { ctx.moveTo(540, 520); ctx.lineTo(540, 430); ctx.lineTo(620, 420); ctx.lineTo(670, 330); ctx.lineTo(820, 330); ctx.lineTo(870, 420); ctx.lineTo(940, 436); ctx.lineTo(940, 520); ctx.closePath(); ctx.moveTo(744, 332); ctx.lineTo(744, 420); ctx.moveTo(624, 420); ctx.lineTo(866, 420); });
+    for (const x of [640, 850]) trait(B, 12, () => ctx.arc(x, 526, 44, 0, 7));
+    trait(V, 9, () => { ctx.moveTo(705, 412); ctx.lineTo(705, 360); ctx.moveTo(705, 385); ctx.quadraticCurveTo(676, 380, 676, 350); ctx.moveTo(705, 385); ctx.quadraticCurveTo(732, 380, 732, 350); });
+    ctx.fillStyle = B; ctx.font = '700 92px Caveat, "Segoe Print", "Comic Sans MS", cursive'; ctx.fillText('= 3 000 000 € ?', W / 2, 648); ctx.textAlign = 'left'; ctx.lineCap = 'butt';
+  }
   function draw() {
     if (!ctx) return;
     const W = canvas.width, H = canvas.height;
     ctx.fillStyle = '#f8f7f2'; ctx.fillRect(0, 0, W, H);
+    if (croquis && !calcul) { schema(W, H); tex.needsUpdate = true; return; }
     if (calcul) {
       const { tout, vu, gros = '', grosVu = '', cercle = 0 } = calcul, encre = '#1b3fae';
       const taille = (t, max) => { let k = max; do { ctx.font = `700 ${k}px Caveat, "Segoe Print", "Comic Sans MS", cursive`; k -= 6; } while (k > 60 && ctx.measureText(t).width > W - 110); };
@@ -416,8 +407,8 @@ export function createBoard() {
     draw();
     document.fonts?.load?.('700 86px Caveat').then(draw).catch(() => {});
   }
-  return { group, write(l) { calcul = rature = null; lines = l; draw(); }, calcul(tout, n) { if (rature) rature.fini = true; calcul = { tout, vu: tout.slice(0, n) }; draw(); },
+  return { group, write(l) { calcul = rature = null; croquis = /^sch[ée]ma$/i.test(l[0]); if (!croquis) lines = l; draw(); }, calcul(tout, n) { if (rature) rature.fini = true; calcul = { tout, vu: tout.slice(0, n) }; draw(); },
     resultat(tout, gros, n, cercle) { if (rature) rature.fini = true; calcul = { tout, vu: tout, gros, grosVu: gros.slice(0, n), cercle }; draw(); }, // en grand, puis entouré
     barre(k) { if (!calcul) return; rature = { mot: rature?.mot || calcul.tout, k, fini: false }; draw(); },
-    efface() { if (calcul) { calcul = rature = null; draw(); } } };
+    efface() { if (calcul || croquis) { calcul = rature = null; croquis = false; draw(); } } };
 }
