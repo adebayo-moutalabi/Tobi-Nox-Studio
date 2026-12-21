@@ -2,78 +2,77 @@
 # Pitch : Le Wi-Fi tombe, toutes les IA avec. Tobi va devoir réfléchir tout seul.
 # Direction : V1 · Miroir
 # Recherche : Vivre sans IA quand on est étudiant
-# Plan 1 : Cadre : chambre, le soir. Tobi au bureau, Claude posé à côté de l'ordinateur, Nox sur le lit.
-# Plan 2 : Plan 1 (écran) : la connexion tombe, la musique se coupe, Claude s'endort.
-# Plan 3 : Plan 2 (gros plans) : Nox s'éteint, mais on l'entend encore, tout bas.
-# Plan 4 : Mouvement : Tobi prend un stylo et va au tableau.
-# Plan 5 : Plan 3 (tableau) : il pose son calcul, fume du front, compte sur ses doigts, trouve.
-# Plan 6 : Mouvement : le Wi-Fi revient, Claude se réveille, Tobi jette le stylo et court vers lui.
+# Source : correction A de l'auteur (21 décembre 2026), répliques mot pour mot.
+# Plan 1 : Cadre : chambre, le soir. Écran rouge, Claude figé à côté de l'ordinateur, Nox affaissé sur le lit.
+# Plan 2 : Mouvement : Tobi débouche un feutre et marche vers son tableau ; Nox proteste faiblement.
+# Plan 3 : Plan (tableau) : il écrit C-O-R… très lentement, puis barre le mot.
+# Plan 4 : Plan (tableau) : 17 + 28 =, il recompte sur ses doigts, écrit 45 en gros et l'entoure.
+# Plan 5 : Mouvement : Claude s'allume, Nox rallume ses yeux, Tobi perd son air fier et retourne au bureau.
 
 SONS discrets
 AMBIANCE soir
 DIRECT TOBI travaille
 DIRECT NOX assis
 DIRECT CLAUDE apparait bureau
+CLAUDE eteint
+NOX veille
 FONDU direct
 ACCROCHE Toutes les IA ont planté
-PC Safari : Page introuvable | AUCUNE CONNEXION | ChatGPT, Claude, Gemini : hors ligne
-PLAN pc
-ATTENDRE 0.4
-LUMIERE froide
+PC Alerte : Pas d'Internet | Wi-Fi coupé
 MUSIQUE coupe
-ATTENDRE 0.7
-CLAUDE eteint
-TOBI pivote
+BRUIT clic
+LUMIERE froide
+PLAN pc
+ATTENDRE 0.9
+DIRECT TOBI pivote
 PLAN gros TOBI
-TOBI dit (panique) ChatGPT est mort ! Claude est mort ! Gemini répond plus !
-NOX ralentit 0.5
-PLAN gros NOX
-NOX dit (triste) Plus de Wi-Fi… dis à ma carte mère… que je l'aime…
-NOX eteint
-ATTENDRE 0.4
-DIRECT TOBI prend stylo
-PLAN gros TOBI
-TOBI dit (resigne) Pas le choix… je vais devoir réfléchir… tout seul.
-PLAN gros NOX
-NOX dit (calme) Fais pas ça, c'est un outil que t'as pas mis à jour depuis le bac.
-DIRECT TOBI leve
-TOBI marche tableau
-TOBI fume
-PLAN gros TOBI
-TOBI dit (curieux) Allez cerveau… comment on écrit « cordialement »… [C-O-R…|C, O, R…]
-PLAN gros NOX
-NOX dit (constat) On dirait un PC de [2006|deux mille six] qui essaie d'ouvrir Chrome.
-TOBI ecrit 17 + 28 = &
-PLAN ardoise
-TOBI dit (curieux) [17|Dix-sept] plus [28|vingt-huit]…
-ATTENDRE 1.4
-PLAN gros TOBI
-TOBI geste compter &
-ATTENDRE 2.2
-PLAN gros NOX
-NOX dit (triste) Je t'en supplie, prends tes orteils aussi, j'ai peur que tu fasses un AVC.
-TOBI fume stop
-PLAN ardoise
-TOBI ecrit 17 + 28 = > 45
-TOBI geste victoire &
-PLAN gros TOBI
-TOBI dit (illumine) [45|Quarante-cinq] ! OUI ! Qui a besoin d'intelligence artificielle ?!
-LUMIERE normale
-MUSIQUE reprend
-DIRECT TOBI marche centre
+TOBI dit (panique) Plus de Wi-Fi ! Claude est mort, Gemini répond plus !
 PLAN gros CLAUDE
 ATTENDRE 0.5
+PLAN gros NOX
+NOX dit (triste) Je suis en mode batterie faible… laisse-moi partir…
+DIRECT TOBI prend stylo
+BRUIT bouchon
+PLAN gros TOBI
+TOBI dit (resigne) Pas le choix… je vais devoir utiliser mon cerveau. Tout seul.
+DIRECT TOBI leve
+TOBI marche tableau &
+PLAN fenetre
+NOX dit (calme) Touche pas à ça… tu l'as pas mis à jour depuis le bac…
+TOBI ecrit lentement C-O-R… &
+PLAN ardoise
+TOBI dit (curieux) Allez… comment on écrit « cordialement »… avec un T à la fin ?
+PLAN gros NOX
+NOX dit (constat) On dirait un vieux PC qui essaie d'ouvrir Chrome…
+PLAN ardoise
+TOBI barre
+TOBI ecrit 17 + 28 = &
+PLAN ardoise
+TOBI dit (curieux) Ok, calcul simple : [17|dix-sept] plus [28|vingt-huit]…
+PLAN gros TOBI
+TOBI geste compter &
+ATTENDRE 0.8
+PLAN gros TOBI
+NOX dit (triste) Prends tes orteils… j'ai peur que tu fasses un AVC…
+PLAN ardoise
+TOBI ecrit 17 + 28 = > 45 entouré
+TOBI geste brandir &
+PLAN gros TOBI
+TOBI dit (illumine) Quarante-cinq ! BOOM ! Qui a besoin d'intelligence artificielle ?!
+BRUIT reconnexion
+LUMIERE normale
+ECRAN efface
+PLAN gros CLAUDE
+ATTENDRE 0.3
 CLAUDE repare
 NOX repare
 ATTENDRE 0.5
 PLAN gros NOX
 NOX dit (calme) Le Wi-Fi est revenu.
+TOBI mimique surpris
 PLAN gros TOBI
-TOBI jette &
-ATTENDRE 0.7
+ATTENDRE 0.5
 TOBI court bureau
 TOBI regarde claude
-MUSIQUE coupe
 PLAN bureauduo
-TOBI dit (panique) Claude, vérifie vite si [17|dix-sept] plus [28|vingt-huit] ça fait vraiment [45|quarante-cinq] !
-ATTENDRE 0.4
+TOBI dit (panique) Claude ! Vérifie vite si [17|dix-sept] plus [28|vingt-huit] ça fait vraiment [45|quarante-cinq] !
