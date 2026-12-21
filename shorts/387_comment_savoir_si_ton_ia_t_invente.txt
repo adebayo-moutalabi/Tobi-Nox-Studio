@@ -1,0 +1,53 @@
+# COMMENT SAVOIR SI TON IA TE MENT DROIT DANS LES YEUX
+# Pitch : L'exposé de Tobi est bouclé, avec Napoléon et le Wi-Fi. Claude donne la règle en deux étapes pour repérer ce que l'IA invente.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Vérifier si ChatGPT invente : la règle anti-hallucination
+# Plan 1 : Cadre : chambre, le soir. Tobi relit son exposé au PC, satisfait. Nox tourne la tête vers lui.
+# Plan 2 : Plan 1 : Tobi montre l'écran, Codex fier.
+# Plan 3 : Mouvement : Nox projette les deux étapes, Claude les explique.
+# Plan 4 : Mouvement : Tobi pivote vers Claude.
+# Plan 5 : Plan 2 : Claude rend son verdict. Tobi figé.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:00 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+FONDU direct
+ACCROCHE Ton IA te ment
+PC Word : Expose_histoire.docx | Exposé d'histoire | En 1842, Napoléon a inventé le Wi-Fi | pour gagner à Waterloo.
+PLAN pc
+ATTENDRE 0.8
+PLAN gros TOBI
+TOBI dit (fier) Exposé bouclé ! « En 1842, Napoléon a inventé le Wi-Fi pour gagner à Waterloo. »
+PLAN gros NOX
+NOX dit (sec) Pardon ?
+TOBI geste montrer &
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est ChatGPT qui me l'a donné ! Il avait l'air hyper sûr de lui !
+CODEX apparait rebord
+PLAN gros CODEX
+CODEX dit (fier) Toujours avec confiance !
+BRUIT projecteur
+NOX projette etapes | Cite ta source exacte | Vérifie sur une 2e IA
+PLAN projection
+NOX dit (constat) Une IA préfère inventer un mensonge crédible que dire « je sais pas ». Règle anti-piège en deux étapes.
+CLAUDE apparait bout
+NOX projette vise 1
+PLAN gros CLAUDE
+CLAUDE dit (calme) Un : exige toujours la source exacte avec date et auteur. Deux : pour un oral ou un client, colle le texte dans une deuxième IA et demande-lui de traquer les erreurs.
+TOBI pivote
+PLAN gros TOBI
+TOBI dit (excite) Aie la vision ! Claude, vérifie tout mon exposé là, maintenant !
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.5
+PLAN gros CLAUDE
+CLAUDE dit (plat) Bonne nouvelle : ton prénom sur la première slide est juste. Tout le reste est inventé.
+TOBI geste fige &
+PLAN gros TOBI
+ATTENDRE 1

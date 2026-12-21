@@ -39,7 +39,7 @@ PLAN projection
 CLAUDE dit (calme) Si dix inconnus laissent leur mail, tu codes. Sinon, t'as économisé six mois de ta vie et trois cents euros de serveurs.
 TOBI pose stylo
 TOBI marche centre
-TOBI geste menton &
+TOBI geste doigt &
 PLAN gros TOBI
 TOBI dit (illumine) Attends… c'est ultra-malin ça. Je teste ce soir !
 BRUIT clic

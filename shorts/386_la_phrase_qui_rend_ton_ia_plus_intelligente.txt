@@ -1,0 +1,59 @@
+# AJOUTE CETTE SEULE PHRASE À LA FIN DE TES PROMPTS
+# Pitch : ChatGPT conseille à Tobi un blog de cuisine. Nox lui apprend le prompt inverse, et les questions font mal.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Prompt inverse : demander à l'IA de poser des questions
+# Plan 1 : Cadre : chambre, l'après-midi. Tobi debout près du tableau, agacé. Codex sourit sur le bureau.
+# Plan 2 : Plan 1 : Tobi montre Codex du doigt, puis regarde Claude.
+# Plan 3 : Mouvement : Nox projette la phrase du prompt inverse.
+# Plan 4 : Mouvement : Tobi retourne s'asseoir au PC et tape.
+# Plan 5 : Plan 2 : les questions tombent. Silence. Chute.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 16:00 seule
+DIRECT TOBI marche tableau
+DIRECT NOX apparait ecran
+DIRECT CODEX apparait bout
+FONDU direct
+ACCROCHE Ajoute cette phrase à tes prompts
+PLAN gros TOBI
+TOBI dit (colere) J'ai demandé à ChatGPT une idée pour gagner mille euros par mois, il m'a dit : « Lance un blog de cuisine ! »
+CODEX mimique joie
+PLAN gros CODEX
+CODEX dit (content) Les recettes de pâtes cartonnent !
+TOBI geste montrer &
+PLAN gros TOBI
+TOBI dit (colere) Je sais même pas faire cuire un œuf ! Pourquoi il me sort toujours des trucs hors sujet ?!
+CLAUDE apparait rebord
+PLAN gros CLAUDE
+CLAUDE dit (calme) Parce que tu demandes une solution avant qu'il connaisse ton problème.
+BRUIT projecteur
+NOX projette etapes | « Pose-moi 5 questions avant de répondre »
+PLAN projection
+NOX dit (constat) Utilise le prompt inverse. Ajoute cette seule phrase à la fin : « Pose-moi cinq questions précises avant de me proposer quoi que ce soit. »
+TOBI marche bureau
+TOBI travaille
+ECRAN Chat
+PLAN pc
+TOBI tape Aide-moi à lancer un projet… mais pose-moi 5 questions d'abord.
+BRUIT key
+DIRECT TOBI pivote
+PLAN gros TOBI
+TOBI dit (curieux) Ok, je teste ! « Aide-moi à lancer un projet… mais pose-moi cinq questions d'abord. »
+MUSIQUE coupe
+PLAN gros CLAUDE
+CLAUDE dit (neutre) Question une : combien d'heures par semaine peux-tu travailler sans ouvrir TikTok ?
+TOBI geste fige &
+PLAN gros TOBI
+TOBI dit (gene) …Passe à la question deux.
+BRUIT clic
+NOX projette stop
+ATTENDRE 0.4
+PLAN gros NOX
+NOX dit (sec) Question deux : quel est ton budget de départ ?
+PLAN gros TOBI
+TOBI dit (resigne) …Bon, je lance le blog de pâtes.
+ATTENDRE 0.6

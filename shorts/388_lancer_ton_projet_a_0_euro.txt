@@ -1,0 +1,52 @@
+# ARRÊTE DE PAYER 120 €/MOIS POUR LANCER TON PROJET
+# Pitch : Tobi s'abonne à 120 € d'outils avant d'avoir un client. Nox lui montre comment démarrer à zéro euro.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Lancer un projet étudiant gratuitement : Carrd, Canva, Tally
+# Plan 1 : Cadre : chambre, le soir. Tobi au PC, sa carte bancaire à la main. Nox l'observe depuis le bureau.
+# Plan 2 : Plan 1 : Tobi lève sa carte, Nox le recadre.
+# Plan 3 : Mouvement : Nox projette 120 € barré, puis les trois outils gratuits.
+# Plan 4 : Plan 2 : Claude, sobre.
+# Plan 5 : Mouvement : Tobi pose sa carte. Nox coupe la projection. Chute.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:30 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT TOBI prend carte
+DIRECT NOX apparait ecran
+FONDU direct
+ACCROCHE 120 €/mois pour rien
+PLAN gros TOBI
+TOBI dit (excite) Je passe en mode CEO : site pro à trente euros, design à vingt, outils à soixante-dix… cent vingt euros par mois !
+PLAN gros NOX
+NOX dit (sec) T'as zéro client et déjà un loyer numérique.
+TOBI geste brandir &
+PLAN gros TOBI
+TOBI dit (fier) Il faut investir pour réussir ! Aie la vision !
+PLAN gros NOX
+NOX dit (sec) Non, tu payes juste pour te sentir entrepreneur.
+BRUIT projecteur
+NOX projette etapes | 120 €/mois ; barre | Carrd · Canva · Tally : 0 €
+PLAN projection
+NOX dit (constat) Pour commencer à zéro euro : ton site vitrine gratuit sur Carrd, tes visuels sur Canva gratuit, et tes formulaires clients sur Tally.
+CLAUDE apparait bout
+PLAN gros CLAUDE
+CLAUDE dit (calme) Tu payes des outils pro uniquement quand tes premiers clients payent ta facture. Jamais avant.
+TOBI pose
+BRUIT pose
+PLAN gros TOBI
+TOBI dit (surpris) Attends… je peux lancer mon projet ce soir sans dépenser un seul euro ?
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.4
+PLAN gros NOX
+NOX dit (punchline) Oui. Ce qui supprime officiellement ta dernière excuse pour procrastiner.
+TOBI geste fige &
+PLAN gros TOBI
+TOBI dit (gene) …En fait, cent vingt euros par mois c'était pas si cher.
+ATTENDRE 0.6

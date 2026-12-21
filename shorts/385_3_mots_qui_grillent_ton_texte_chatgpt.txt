@@ -1,0 +1,53 @@
+# 3 MOTS QUI GRILLENT TON TEXTE CHATGPT EN 2 SECONDES
+# Pitch : Tobi jure que sa lettre de motivation est 100 % de lui. Nox repère les trois expressions qui le trahissent.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Comment savoir si un texte vient de ChatGPT, lettre de motivation
+# Plan 1 : Cadre : chambre, le soir. Tobi au PC, bras croisés, fier. Nox regarde l'écran à côté de lui.
+# Plan 2 : Plan 1 : la lettre à l'écran, la phrase de ChatGPT tout en haut.
+# Plan 3 : Mouvement : Tobi efface, Nox projette les trois expressions.
+# Plan 4 : Plan 2 : Codex vexé, Claude calme.
+# Plan 5 : Mouvement : Nox coupe la projection. Chute.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:00 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+DIRECT CODEX apparait bout
+FONDU direct
+ACCROCHE Ta lettre vient de ChatGPT
+PC Word : Lettre_de_motivation.docx | Voici une proposition adaptée à votre demande : | Madame, Monsieur, | Passionné par les défis, je souhaite plonger au cœur de votre entreprise.
+TOBI bras croises
+PLAN gros TOBI
+TOBI dit (fier) Admire ma lettre de motivation, cent pour cent écrite par moi.
+PLAN pc
+NOX dit (sec) T'as même pas enlevé « Voici une proposition adaptée » tout en haut.
+TOBI bras normal
+BRUIT tapote
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Détail technique ! À part ça, c'est complètement indétectable !
+BRUIT projecteur
+NOX projette etapes | « Passionné par les défis » | « En effet » | « Plonger au cœur de »
+PLAN projection
+NOX dit (constat) Trois expressions qui crient « copié-collé » : « passionné par les défis », « en effet » à chaque paragraphe, et « plonger au cœur de ».
+PLAN gros CODEX
+CODEX dit (colere) Hé ! C'est ma signature littéraire !
+CLAUDE apparait rebord
+PLAN gros CLAUDE
+CLAUDE dit (calme) Remplace toujours un adjectif vague par un fait chiffré. Pas « très dynamique », mais « j'ai géré trois projets en autonomie ».
+BRUIT souris
+TOBI geste oui &
+PLAN gros TOBI
+TOBI dit (illumine) Malin ! Donc à la place de « motivé », j'écris quoi ?
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.4
+REGARD camera
+PLAN gros NOX
+NOX dit (punchline) « J'ai écrit ce mail à deux heures du matin mais j'ai vraiment besoin de ce stage. »
+PLAN gros TOBI
+ATTENDRE 0.7

@@ -1,0 +1,51 @@
+# L'ASTUCE IA POUR RÉUSSIR UN ENTRETIEN D'EMBAUCHE
+# Pitch : Entretien de stage demain. Nox joue le recruteur fatigué, et Claude donne le prompt pour s'entraîner à voix haute.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Préparer un entretien de stage avec l'IA, simulateur vocal
+# Plan 1 : Cadre : chambre, le soir. Tobi assis à son bureau, Nox posé en face de lui.
+# Plan 2 : Plan 1 : Tobi ajuste son col, Nox passe en mode recruteur.
+# Plan 3 : Mouvement : Nox projette le faux défaut barré.
+# Plan 4 : Plan 2 : Claude à côté du PC donne le prompt.
+# Plan 5 : Mouvement : Nox coupe la projection, Tobi se penche. Chute.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:00 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT NOX apparait ecran
+FONDU direct
+ACCROCHE Mon IA joue mon recruteur
+TOBI geste col &
+PLAN gros TOBI
+TOBI dit (excite) Nox, j'ai un entretien de stage demain ! Mets-toi en mode recruteur bienveillant.
+PLAN gros NOX
+NOX dit (sec) Non. Je mets le mode recruteur fatigué qui a lu quarante CV avant toi.
+ATTENDRE 0.5
+NOX dit (sec) Quel est votre plus grand défaut ?
+TOBI mimique joie
+PLAN gros TOBI
+TOBI dit (fier) Je suis… trop perfectionniste.
+BRUIT projecteur
+NOX projette etapes | Trop perfectionniste ; barre | Vrai défaut + correction
+PLAN projection
+NOX dit (constat) Éliminé en deux secondes. Tout le monde dit ça. Donne un vrai défaut et explique comment tu le corriges déjà.
+CLAUDE apparait bout
+PLAN gros CLAUDE
+CLAUDE dit (calme) La vraie astuce : lance le mode vocal de ton IA avec ce prompt — « Joue un recruteur strict, coupe-moi dès que je fais du blabla et note chaque réponse sur dix. »
+BRUIT clic
+NOX projette stop
+TOBI geste penche &
+PLAN gros TOBI
+TOBI dit (excite) Aie la vision ! Du coup, tu me mets combien sur mon perfectionnisme ?
+MUSIQUE coupe
+ATTENDRE 0.4
+GUIDE ORAL &
+PLAN gros NOX
+NOX dit (punchline) Zéro sur dix. Mais commente ORAL si tu veux le prompt exact pour faire mieux que Tobi.
+TOBI mimique colere
+PLAN gros TOBI
+ATTENDRE 0.8

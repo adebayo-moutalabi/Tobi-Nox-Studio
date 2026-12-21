@@ -382,6 +382,11 @@ import A380 from '../shorts/380_des_ia_se_sont_mariees.txt';
 import A381 from '../shorts/381_l_outil_gratuit_pour_reviser_120_pages.txt';
 import A382 from '../shorts/382_la_regle_des_3_blocs_pour_des_prompts.txt';
 import A383 from '../shorts/383_l_erreur_qui_tue_les_jeunes_startups.txt';
+import A384 from '../shorts/384_mon_ia_joue_mon_recruteur.txt';
+import A385 from '../shorts/385_3_mots_qui_grillent_ton_texte_chatgpt.txt';
+import A386 from '../shorts/386_la_phrase_qui_rend_ton_ia_plus_intelligente.txt';
+import A387 from '../shorts/387_comment_savoir_si_ton_ia_t_invente.txt';
+import A388 from '../shorts/388_lancer_ton_projet_a_0_euro.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -672,6 +677,11 @@ startViewer({
     "381. L'outil gratuit pour réviser 120 pages en 10 min": A381,
     "382. La règle des 3 blocs pour des prompts 10x meilleurs": A382,
     "383. L'erreur qui tue 90 % des jeunes startups": A383,
+    "384. L'astuce IA pour réussir un entretien d'embauche": A384,
+    "385. 3 mots qui grillent ton texte ChatGPT en 2 secondes": A385,
+    "386. Ajoute cette seule phrase à la fin de tes prompts": A386,
+    "387. Comment savoir si ton IA te ment droit dans les yeux": A387,
+    "388. Arrête de payer 120 €/mois pour lancer ton projet": A388,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
