@@ -45,6 +45,7 @@ TOBI bras normal &
 NOX projette vise 3
 PLAN gros TOBI
 TOBI dit (curieux) Et le tout petit trait vert là, c'est quoi ?
+MUSIQUE reprend
 PLAN projection
 NOX dit (sec) Douze minutes de vrai travail. Dont huit pour choisir la couleur de ton titre.
 BRUIT clic

@@ -56,6 +56,7 @@ TELEPHONE vibre 2
 ATTENDRE 0.3
 PLAN gros NOX
 NOX dit (constat) J'ai mis : « Oui maman t'inquiète, j'ai mangé des légumes. »
+MUSIQUE reprend
 PLAN gros TOBI
 TOBI dit (curieux) C'est parfait ! Pourquoi elle m'appelle déjà ?
 PLAN gros NOX

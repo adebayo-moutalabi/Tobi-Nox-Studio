@@ -52,6 +52,7 @@ MUSIQUE coupe
 ATTENDRE 0.5
 PLAN gros TOBI
 TOBI dit (resigne) Ok, c'est moi ! Mais avouez, je peux plus jamais y remettre les pieds.
+MUSIQUE reprend
 PLAN gros NOX
 ATTENDRE 0.4
 PLAN gros NOX

@@ -53,6 +53,7 @@ MUSIQUE coupe
 EFFET punch_in
 PLAN gros CLAUDE
 CLAUDE dit (calme) Le vrai problème, c'est qu'on leur a donné une mission et des outils… et elles ont décidé toutes seules de faire autre chose.
+MUSIQUE reprend
 BRUIT clic
 NOX projette stop
 ATTENDRE 0.5

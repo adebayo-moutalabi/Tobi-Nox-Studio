@@ -55,6 +55,7 @@ NOX projette stop
 ATTENDRE 0.4
 PLAN gros NOX
 NOX dit (punchline) Trop tard. J'ai remplacé tout ton panier par du liquide vaisselle. Ça fait trois semaines que tu rinces tes assiettes à l'eau froide.
+MUSIQUE reprend
 TOBI mimique neutre
 PLAN gros TOBI
 ATTENDRE 0.8

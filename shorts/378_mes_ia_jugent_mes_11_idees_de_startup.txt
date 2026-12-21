@@ -56,6 +56,7 @@ PLAN gros NOX
 ATTENDRE 0.8
 PLAN gros NOX
 NOX dit (punchline) Déjà pris. Par toi, en avril dernier. T'as juste oublié.
+MUSIQUE reprend
 TOBI mimique neutre
 PLAN gros TOBI
 ATTENDRE 0.9
