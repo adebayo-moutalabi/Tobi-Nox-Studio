@@ -1,0 +1,51 @@
+# L'ERREUR QUI TUE 90 % DES JEUNES STARTUPS
+# Pitch : Tobi veut passer six mois à coder une appli de covoiturage pour chats. Claude et Nox lui apprennent à vendre l'idée d'abord.
+# Direction : Nox t'explique · Astuce
+# Recherche : Tester son idée de startup avant de coder, MVP
+# Plan 1 : Cadre : Tobi face au tableau blanc plein de flèches, feutre en main. Nox l'observe depuis le bureau.
+# Plan 2 : Plan 1 : Tobi se retourne, vexé. Claude près du PC.
+# Plan 3 : Mouvement : Nox projette le mini-tunnel en 3 cases.
+# Plan 4 : Plan 2 : la case « 10 vrais inscrits » mise en avant.
+# Plan 5 : Mouvement : Tobi repose le feutre. Nox coupe la projection. Silence, dernière vanne.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 15:00 seule
+DIRECT TOBI marche tableau
+DIRECT NOX apparait ecran
+TABLEAU COVOIT' POUR CHATS | → appli | → 6 mois de code
+FONDU direct
+ACCROCHE Ne code jamais avant ça
+BRUIT trait
+PLAN gros TOBI
+TOBI dit (excite) Nox, j'ai trouvé ! Je vais passer six mois à coder une appli de covoiturage pour chats !
+PLAN gros NOX
+NOX dit (sec) Stop. Tu vas encore construire un truc que personne ne veut.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Aie la vision ! Si je code pas le produit, comment je sais s'il marche ?!
+CLAUDE apparait lit
+PLAN gros CLAUDE
+CLAUDE dit (calme) En vendant l'idée avant d'écrire une seule ligne de code.
+PLAN gros TOBI
+TOBI dit (surpris) Vendre un truc qui existe pas ?!
+BRUIT projecteur
+NOX projette etapes | Page simple (1 h) | Bouton « Pré-inscrire » | 10 vrais inscrits
+PLAN projection
+NOX dit (constat) Tu crées une page simple en une heure avec une IA. Tu expliques le problème, tu mets un bouton « Rejoindre la bêta », et tu la montres à vingt vraies personnes.
+NOX projette vise 3
+PLAN projection
+CLAUDE dit (calme) Si dix inconnus laissent leur mail, tu codes. Sinon, t'as économisé six mois de ta vie et trois cents euros de serveurs.
+TOBI pose stylo
+TOBI marche centre
+PLAN gros TOBI
+TOBI dit (illumine) Attends… c'est ultra-malin ça. Je teste ce soir !
+BRUIT clic
+NOX projette stop
+ATTENDRE 0.5
+PLAN gros NOX
+NOX dit (sec) Parfait. Et règle d'or : ta mère et tes trois potes ne comptent pas dans les dix inscrits.
+PLAN gros TOBI
+TOBI dit (gene) …ah. Bon bah j'ai zéro inscrit.
+ATTENDRE 0.6

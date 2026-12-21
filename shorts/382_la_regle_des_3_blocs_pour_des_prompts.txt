@@ -1,0 +1,69 @@
+# LA RÈGLE DES 3 BLOCS POUR DES PROMPTS 10X MEILLEURS
+# Pitch : ChatGPT a rendu à Tobi un business plan de collégien. Claude lui apprend la règle des trois blocs.
+# Direction : Nox t'explique · Astuce
+# Recherche : Comment écrire un bon prompt, exemple
+# Plan 1 : Cadre : Tobi tape sur son PC, Codex sourit à côté.
+# Plan 2 : Plan 1 : l'écran, « Fais moi un business plan stp ».
+# Plan 3 : Mouvement : Tobi se lève vers le tableau, Nox projette les 3 blocs.
+# Plan 4 : Plan 2 : chaque bloc s'éclaire quand Claude en parle.
+# Plan 5 : Mouvement : Tobi revient au PC, lance le nouveau prompt.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:30 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait ecran
+DIRECT CODEX apparait bureau
+FONDU direct
+ACCROCHE Ton prompt est nul
+ECRAN Chat
+PLAN pc
+TOBI tape Fais moi un business plan stp
+TOBI geste consterne &
+PLAN gros TOBI
+TOBI dit (colere) Les IA c'est nul ! J'ai demandé un business plan et ChatGPT m'a sorti un truc générique de collégien !
+CODEX mimique content
+PLAN gros CODEX
+ATTENDRE 0.5
+PLAN gros NOX
+NOX dit (sec) Montre-moi ce que t'as écrit.
+PLAN pc
+ATTENDRE 0.3
+PLAN gros NOX
+NOX dit (ironique) « Fais-moi un business plan stp »… tu parles à une IA comme à un distributeur de café.
+TOBI leve
+TOBI marche tableau
+BRUIT projecteur
+NOX projette etapes | Rôle | Contexte chiffré | Format + Interdit
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) Ok génie, j'écris quoi alors ?
+CLAUDE apparait lit
+NOX projette vise 1
+PLAN gros CLAUDE
+CLAUDE dit (calme) Toujours trois blocs. Un : donne un rôle précis. Pas « aide-moi », mais « tu es investisseur exigeant ».
+NOX projette vise 2
+PLAN projection
+CLAUDE dit (calme) Deux : ton vrai contexte en chiffres. Ton budget, ta cible, ton temps.
+PLAN gros TOBI
+TOBI dit (content) Genre « étudiant, zéro euro de budget, deux heures par soir » ?
+PLAN gros NOX
+NOX dit (sec) Enfin tu dis la vérité.
+NOX projette vise 3
+PLAN gros CLAUDE
+CLAUDE dit (calme) Trois : le format exact et ce qui est interdit. « Tableau en cinq lignes, zéro blabla marketing, critique mes failles. »
+BRUIT clic
+NOX projette stop
+TOBI marche bureau
+TOBI travaille
+ECRAN Chat
+PLAN pc
+TOBI tape Tu es investisseur exigeant. Étudiant, 0 €…
+DIRECT TOBI pivote
+PLAN gros TOBI
+TOBI dit (surpris) Oh… il vient de me sortir un vrai plan d'action… et il m'a dit que mon idée avait trois failles.
+GUIDE PROMPT &
+PLAN gros NOX
+NOX dit (punchline) C'est pour ça que ça marche. Commente PROMPT si tu veux le modèle prêt à copier.
+ATTENDRE 1.4

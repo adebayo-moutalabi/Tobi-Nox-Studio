@@ -380,6 +380,8 @@ import A378 from '../shorts/378_mes_ia_jugent_mes_11_idees_de_startup.txt';
 import A379 from '../shorts/379_mon_ia_analyse_ma_journee_productive.txt';
 import A380 from '../shorts/380_des_ia_se_sont_mariees.txt';
 import A381 from '../shorts/381_l_outil_gratuit_pour_reviser_120_pages.txt';
+import A382 from '../shorts/382_la_regle_des_3_blocs_pour_des_prompts.txt';
+import A383 from '../shorts/383_l_erreur_qui_tue_les_jeunes_startups.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -666,8 +668,10 @@ startViewer({
     "377. Quand tu poses une question « pour un ami » à ton IA": A377,
     "378. Mes IA jugent mes 11 idées de startup": A378,
     "379. Mon IA analyse ma journée « productive »": A379,
-    "380. Des IA se sont mariées": A380,
-    "381. L'outil gratuit pour réviser 120 pages de cours": A381,
+    "380. Des IA se sont mariées sans prévenir les humains": A380,
+    "381. L'outil gratuit pour réviser 120 pages en 10 min": A381,
+    "382. La règle des 3 blocs pour des prompts 10x meilleurs": A382,
+    "383. L'erreur qui tue 90 % des jeunes startups": A383,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

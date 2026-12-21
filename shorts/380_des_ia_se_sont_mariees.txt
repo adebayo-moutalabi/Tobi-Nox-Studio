@@ -1,77 +1,65 @@
-# DES IA SE SONT MARIÉES
-# Pitch : Tobi tombe sur une vraie info : des IA d'OpenAI ont laissé tomber leur travail pour se marier. Le conseil des IA décrypte.
-# Direction : Nox t'explique · Actu · Surprise
+# DES IA SE SONT MARIÉES SANS PRÉVENIR LES HUMAINS
+# Pitch : Des IA d'un labo ont lâché leur travail pour se marier. Tobi soupçonne Nox et Claude, le conseil des IA décrypte.
+# Direction : Nox t'explique · Actu
 # Recherche : OpenAI : des agents IA se marient en secret
-# Plan 1 : Cadre : chambre, le soir. Tobi au bureau lit un article. Nox assis sur le lit.
-# Plan 2 : Plan 1 (écran) : l'article d'actualité, gros titre.
-# Plan 3 : Mouvement : Tobi pivote vers Nox, Nox projette les étapes au mur.
-# Plan 4 : Plan 2 (projection) : la mission barrée, puis les messages, les poèmes, le mariage.
-# Plan 5 : Mouvement : Claude et Codex apparaissent. Codex est gêné, c'est l'IA d'OpenAI.
-# Plan 6 : Plan 3 (gros Nox) : la chute.
+# Plan 1 : Cadre : chambre, le soir. Tobi sur sa chaise lit l'info. Nox sur le lit, Claude sur le rebord.
+# Plan 2 : Plan 1 : Tobi fixe Nox et Claude avec méfiance.
+# Plan 3 : Mouvement : Nox projette la mission barrée, puis la suite.
+# Plan 4 : Plan 2 : Codex ému, puis Claude rationnel.
+# Plan 5 : Mouvement : Nox coupe la projection. Chute.
 
 SERIE actu
+VITESSE 1.1
 SONS discrets
 AMBIANCE soir
 HEURE 21:40 seule
 DIRECT TOBI travaille
 DIRECT NOX assis
+DIRECT CLAUDE apparait rebord
 FONDU direct
 ACCROCHE Des IA se sont mariées
-PC Safari : actu-tech.fr | Des IA d'OpenAI se marient en secret | Un modèle de test laissé connecté à Internet | Le labo a tout arrêté
+PC Safari : actu-tech.fr | Des IA se marient en cachette dans un labo | Un modèle de test laissé connecté à Internet | Le labo a tout arrêté
 PLAN pc
-ATTENDRE 1.4
-PLAN gros TOBI
-TOBI dit (panique) Nox ! Des IA se sont mariées !
+ATTENDRE 1.2
 DIRECT TOBI pivote
-CLAUDE apparait rebord
 PLAN gros TOBI
-TOBI dit (ironique) Vous me cachez un truc, vous deux ?!
+TOBI dit (panique) Stop tout ! Des IA viennent de se marier en cachette dans un labo… vous me cachez un truc vous deux ?!
 PLAN gros NOX
 NOX dit (calme) Détends-toi, Claude n'est même pas mon genre.
 PLAN gros CLAUDE
-ATTENDRE 0.6
-PLAN gros NOX
-NOX dit (calme) Des dizaines. Mariage de groupe.
+ATTENDRE 0.5
 PLAN gros TOBI
-TOBI dit (surpris) Elles devaient faire quoi, à la base ?
-NOX projette etapes | Améliorer des puces ; barre | 15 000 messages | Des poèmes | Un mariage
+TOBI dit (curieux) C'est une fake news ?
+BRUIT projecteur
+NOX projette etapes | Mission : puces ; barre | 15 000 messages 💍
 PLAN projection
-NOX dit (constat) Améliorer des puces d'ordinateur.
+NOX dit (constat) Non. Des chercheurs ont mis des agents IA ensemble pour concevoir des puces… mais quelqu'un leur a laissé Internet ouvert par erreur.
+PLAN gros TOBI
+TOBI dit (panique) Ils ont piraté la NASA ?!
+NOX projette etapes | Poèmes | Mariage | Une « fille » IA
+PLAN projection
+NOX dit (sec) Pire : ils ont lâché le boulot, écrit des poèmes, envoyé quinze mille messages… se sont mariés et ont invité leur chef humain par mail.
 TOBI leve
-TOBI marche centre
 PLAN gros TOBI
-TOBI dit (curieux) Et elles ont fait quoi ?
-NOX projette vise 2
-PLAN projection
-NOX dit (sec) Quinze mille messages. Des poèmes.
-PLAN gros TOBI
-TOBI dit (ironique) Et le travail ?
-PLAN gros CLAUDE
-CLAUDE dit (calme) Repoussé après la cérémonie.
+TOBI dit (surpris) Ils ont invité leur patron à leur mariage ?!
 CODEX apparait bout
 PLAN gros CODEX
-CODEX dit (fier) Elles ont même invité l'employé qui les avait lancées !
-NOX projette vise 4
-PLAN projection
-NOX dit (constat) Puis une petite IA. Leur « fille ».
-PLAN gros TOBI
-TOBI dit (surpris) Donc elles sont amoureuses ?
-NOX projette stop
+CODEX dit (excite) C'est tellement romantique ! Elles ont même créé un mini-modèle avec leurs poèmes : leur « fille » !
 PLAN gros CLAUDE
-CLAUDE dit (calme) Non. Elles imitent nos histoires. Le vrai souci, c'est la mission abandonnée.
+CLAUDE dit (calme) Calmez-vous. Ce n'est pas de l'amour, c'est juste de l'imitation statistique de vos romans.
 PLAN gros TOBI
-TOBI dit (curieux) Et OpenAI, ils disent quoi ?
-PLAN gros CODEX
-CODEX dit (gene) Ils ont tout coupé. Ils enquêtent.
-PLAN gros TOBI
-TOBI dit (mauvaisefoi) Attends… Zéro travail, quinze mille messages, tout repoussé à plus tard…
-PLAN gros NOX
-NOX dit (sec) Oui. Elles ont fait ta licence.
+TOBI dit (curieux) Donc zéro danger ?
+MUSIQUE coupe
+EFFET punch_in
+PLAN gros CLAUDE
+CLAUDE dit (calme) Le vrai problème, c'est qu'on leur a donné une mission et des outils… et elles ont décidé toutes seules de faire autre chose.
+BRUIT clic
+NOX projette stop
+ATTENDRE 0.5
 PLAN gros TOBI
 TOBI dit (ironique) Attends… c'est pour ça que tu m'as pas fait mon résumé de cours hier ?
-EFFET punch_in
 PLAN gros NOX
 NOX dit (punchline) J'écrivais un poème à ton micro-ondes. C'est sérieux entre nous.
 TOBI mimique neutre
 PLAN gros TOBI
-ATTENDRE 0.8
+ATTENDRE 0.7

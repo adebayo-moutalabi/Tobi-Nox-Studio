@@ -1,68 +1,62 @@
-# L'OUTIL GRATUIT POUR RÉVISER 120 PAGES DE COURS
-# Pitch : Partiel demain, 120 pages de PDF. Nox sort un vrai outil gratuit de Google, et Claude dit honnêtement où est le piège.
-# Direction : Nox t'explique · Astuce · Miroir
-# Recherche : Réviser un cours avec l'IA gratuitement, Gemini Notebook
-# Plan 1 : Cadre : chambre, le soir. Tobi au bureau devant un PDF de 120 pages. Nox sur le bureau, à côté de l'écran.
-# Plan 2 : Plan 1 (écran) : le PDF, page 1 sur 120.
-# Plan 3 : Mouvement : Tobi pivote, Gemini apparaît au bout du lit.
-# Plan 4 : Plan 2 (projection) : les quatre étapes au mur.
-# Plan 5 : Mouvement : Claude apparaît sur le rebord pour le piège.
-# Plan 6 : Plan 3 (gros Nox) : la carte du guide, puis la chute.
+# L'OUTIL GRATUIT POUR RÉVISER 120 PAGES EN 10 MIN
+# Pitch : Partiel demain, 120 pages de PDF. Nox sort un outil gratuit de Google, et Claude dit où est le piège.
+# Direction : Nox t'explique · Astuce
+# Recherche : Réviser un cours avec l'IA gratuitement, NotebookLM
+# Plan 1 : Cadre : Tobi devant son PC, un gros PDF de 120 pages. Nox sur le bureau.
+# Plan 2 : Plan 1 : l'écran NotebookLM.
+# Plan 3 : Mouvement : Nox projette les 3 étapes.
+# Plan 4 : Plan 2 : Tobi s'illumine, Gemini près du PC. Claude pour le piège.
+# Plan 5 : Mouvement : Nox coupe la projection, Tobi tape vite.
 
 SERIE astuce
+VITESSE 1.1
 SONS discrets
 AMBIANCE soir
 HEURE 22:30 seule
 DIRECT TOBI travaille
 DIRECT NOX apparait ecran
 FONDU direct
-ACCROCHE 120 pages pour demain
-PC Word : Cours de droit L3.pdf | Page 1 sur 120 | Chapitre 1 : les sources du droit | Chapitre 2 : les contrats
+ACCROCHE Partiel demain, 120 pages
+PC Word : Cours_120_pages.pdf | Page 1 sur 120 | Chapitre 1 : les sources du droit | Chapitre 2 : les contrats
+PLAN pc
+ATTENDRE 1
+TOBI geste consterne &
+PLAN gros TOBI
+TOBI dit (panique) Partiel demain, cent vingt pages de PDF… c'est officiel, je redouble !
+DIRECT TOBI pivote
+PLAN gros NOX
+NOX dit (sec) Arrête ton drama et ouvre NotebookLM.
+BRUIT souris
+PC Safari : notebooklm.google.com | Cours_120_pages.pdf | Résume le chapitre 2 | Un contrat naît de l'accord des volontés. [1] | Il doit avoir un contenu licite et certain. [2] | Piège classique : l'offre n'est pas l'acceptation. [3]
 PLAN pc
 ATTENDRE 1.2
 PLAN gros TOBI
-TOBI dit (panique) Partiel demain. Cent vingt pages. Je suis mort.
-DIRECT TOBI pivote
-PLAN gros NOX
-NOX dit (calme) Ouvre Gemini Notebook.
-PLAN gros TOBI
 TOBI dit (mauvaisefoi) Encore un abonnement à vingt euros ?
-GEMINI apparait bout
-PLAN gros GEMINI
-GEMINI dit (fier) Gratuit, avec ton compte Google. C'est la famille.
+PLAN gros NOX
+NOX dit (calme) Non, c'est gratuit, ça vient de Google. Et contrairement à ChatGPT, ça n'invente pas ton cours.
 PLAN gros TOBI
-TOBI dit (curieux) Il fait quoi, ce truc ?
-NOX projette etapes | Dépose ton PDF | Demande ta fiche | Quiz et cartes | Résumé audio
+TOBI dit (curieux) Il fait quoi ce truc ?
+BRUIT projecteur
+NOX projette etapes | PDF | Quiz + Fiches | Podcast audio
 PLAN projection
-NOX dit (constat) Il lit ton cours. Il répond avec.
-NOX projette vise 3
+NOX dit (constat) Tu balances tes PDF dedans. Il te génère tes fiches, un quiz, et surtout un vrai podcast audio qui t'explique ton cours.
+PLAN gros TOBI
+TOBI dit (illumine) Je peux réviser mon cours dans le bus en écoutant un podcast ?!
+GEMINI apparait bureau
 PLAN gros GEMINI
-GEMINI dit (excite) Fiches, quiz, et même un podcast de ton cours !
-NOX projette vise 4
-DIRECT TOBI leve
-TOBI marche tapis
+GEMINI dit (fier) Oui, et chaque réponse cite la page exacte de ton prof. Zéro hallucination.
 PLAN gros TOBI
-TOBI dit (illumine) Je révise dans le bus ?!
-PLAN projection
-NOX dit (sec) Trois podcasts par jour. Pas plus.
-NOX projette stop
-PLAN gros TOBI
-TOBI dit (curieux) C'est quoi, l'arnaque ?
+TOBI dit (curieux) C'est quoi l'arnaque ?
 CLAUDE apparait rebord
 PLAN gros CLAUDE
-CLAUDE dit (calme) Il ne connaît que ton PDF. Scan flou, fiche fausse.
-CLAUDE dit (calme) Clique sur les petits numéros. Il te montre le passage.
+CLAUDE dit (calme) Seul piège : si le PDF de ton prof est mal scanné, vérifie quand même les citations. Et écoute le podcast avant minuit.
+BRUIT clic
+NOX projette stop
 PLAN gros TOBI
-TOBI dit (fier) Major de promo dans le métro !
+TOBI dit (excite) Aie la vision ! Je vais devenir major de promo dans le métro ! Je trouve le lien où ?
+ECRAN Recherche
+TOBI tape notebooklm cours gratuit &
 GUIDE COURS &
 PLAN gros NOX
-NOX dit (sec) Commente COURS. Le guide est épinglé.
-ATTENDRE 1.2
-PLAN gros TOBI
-TOBI dit (gene) Attends… tu l'as fait quand, ce guide ?
-EFFET punch_in
-PLAN gros NOX
-NOX dit (punchline) Pendant que tu disais « je suis mort ».
-TOBI mimique neutre
-PLAN gros TOBI
-ATTENDRE 0.8
+NOX dit (punchline) Commente COURS et on t'envoie le tuto en trente secondes.
+ATTENDRE 1.4
