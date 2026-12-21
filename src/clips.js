@@ -686,6 +686,113 @@ POSES.type = [2.4, (t) => {
   add(P, 'head', 0.14 + 0.012 * Math.sin(t * TAU), 0, 0);
   return P;
 }];
+// Gestes du 22 décembre 2026 : ceux que les scripts demandaient et qui manquaient (repères : menton 1,24 m, front 1,42 m, haut du crâne 1,52 m)
+const index = (P, n, s, w) => { mixHand(P, n, s, 1.1, w, 0.7); for (const k of ['a', 'b', 'c']) mix(P, `f0${k}_${n}`, [0, 0, 0], w); }; // poing, index tendu
+Object.assign(MORE, {
+  tete: [2.6, (t) => { // les deux mains sur le crâne, la panique qui monte
+    const P = base(t), w = bell(t, 0, 0.16, 0.84, 1), f = 0.012 * Math.sin(t * TAU * 3) * w;
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.11, 1.6 + f, -0.05], w), [s, 0.2, -0.4]); mix(P, `hand_${n}`, [0.4, 0, s * 0.9], w); mixHand(P, n, s, 0.35, w, 0.3); }
+    add(P, 'head', 0.1 * w, 0.06 * Math.sin(t * TAU * 1.5) * w, 0); add(P, 'chest', -0.04 * w);
+    return P;
+  }],
+  soupir: [2.4, (t) => { // inspire, épaules qui montent, puis tout retombe
+    const P = base(t), up = bell(t, 0.05, 0.35, 0.42, 0.62), down = bell(t, 0.5, 0.7, 0.9, 1);
+    for (const [n, s] of SIDES) { add(P, `shoulder_${n}`, 0, 0, s * 0.14 * up - s * 0.06 * down); add(P, `arm_${n}`, 0, 0, s * 0.04 * down); }
+    add(P, 'chest', -0.08 * up + 0.12 * down); add(P, 'head', -0.12 * up + 0.22 * down); add(P, 'spine', 0.05 * down);
+    return P;
+  }],
+  col: [1.9, (t) => { // ajuste le col de son sweat, très sérieux
+    const P = base(t), w = bell(t, 0, 0.2, 0.78, 1), tug = 0.015 * Math.sin(t * TAU * 3) * w;
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.08, 1.17 + tug, 0.13], w), [s, -0.5, -0.3]); mix(P, `hand_${n}`, [-0.6, 0, s * 0.4], w); mixHand(P, n, s, 0.8, w, 0.4); }
+    add(P, 'head', -0.1 * w, 0, 0);
+    return P;
+  }],
+  menton: [3.4, (t) => { // le menton posé dans la main, il écoute ou il doute
+    const P = base(t), w = bell(t, 0, 0.14, 0.86, 1);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.0, 1.29, 0.21], w), [0.8, -0.6, -0.1]);
+    mix(P, 'hand_L', [-0.45, 0, 0.1], w); mixHand(P, 'L', 1, 1.0, w, 0.5);
+    reach(P, 'R', -1, lerp3(restWrist('R'), [0.05, 1.02, 0.2], w), [-0.8, -0.5, -0.1]); mix(P, 'hand_R', [0, 0, -0.2], w);
+    add(P, 'head', 0.06 * w, 0.05 * w, -0.1 * w); add(P, 'spine', 0.08 * w);
+    return P;
+  }],
+  penche: [2.2, (t) => { // se penche vers celui qui parle, motivé
+    const P = base(t), w = bell(t, 0, 0.25, 0.8, 1);
+    add(P, 'spine', 0.2 * w); add(P, 'chest', 0.14 * w); add(P, 'head', -0.18 * w);
+    for (const [n, s] of SIDES) add(P, `arm_${n}`, -0.25 * w, 0, -s * 0.05 * w);
+    return P;
+  }],
+  fige: [2.2, (t) => { // un petit sursaut, puis plus rien ne bouge
+    const P = base(0), j = bell(t, 0, 0.06, 0.12, 0.25), w = seg(t, 0, 0.08) * (1 - seg(t, 0.9, 1));
+    add(P, 'chest', -0.08 * j); add(P, 'head', -0.1 * j);
+    for (const [n, s] of SIDES) { add(P, `arm_${n}`, -0.12 * w, 0, s * 0.12 * w); add(P, `forearm_${n}`, -0.3 * w); mixHand(P, n, s, 0.05, w, 0.1); }
+    return P;
+  }],
+  doigt: [1.9, (t) => { // lève l'index : « attends »
+    const P = base(t), w = bell(t, 0, 0.15, 0.82, 1);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.2, 1.36, 0.28], w), [1, -0.6, -0.1]);
+    const Q = { ...P }; aim(Q, 'L', 1, [-1, 0, 0.2], [0, 1, 0]); mix(P, 'hand_L', Q.hand_L, w);
+    index(P, 'L', 1, w); add(P, 'head', 0, 0, 0.06 * w);
+    return P;
+  }],
+  frotte: [2.2, (t) => { // se frotte les mains, il a un plan
+    const P = base(t), w = bell(t, 0, 0.15, 0.85, 1), f = 0.03 * Math.sin(t * TAU * 5) * w;
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.035 + s * f, 1.05, 0.3], w), [s, -0.7, -0.2]); const Q = { ...P }; aim(Q, n, s, [0, 1, 0], [0, 0, 1]); mix(P, `hand_${n}`, Q[`hand_${n}`], w); mixHand(P, n, s, 0.15, w, 0.1); }
+    add(P, 'spine', 0.06 * w); add(P, 'head', -0.06 * w);
+    return P;
+  }],
+  ciel: [2.2, (t) => { // les bras au ciel : « mais pourquoi ? »
+    const P = base(t), w = bell(t, 0, 0.2, 0.75, 1);
+    for (const [n, s] of SIDES) { mix(P, `arm_${n}`, [-0.25, 0, s * 2.35], w); mix(P, `forearm_${n}`, [-0.35, 0, 0], w); mixHand(P, n, s, 0.05, w, 0.1); }
+    add(P, 'head', -0.25 * w); add(P, 'chest', -0.08 * w);
+    return P;
+  }],
+  moi: [1.9, (t) => { // la main sur la poitrine : « moi ? »
+    const P = base(t), w = bell(t, 0, 0.16, 0.82, 1);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.0, 1.22, 0.17], w), [1, -0.6, -0.1]);
+    { const Q = { ...P }; aim(Q, 'L', 1, [0, 1, 0.2], [-1, 0, 0]); mix(P, 'hand_L', Q.hand_L, w); } mixHand(P, 'L', 1, 0.15, w, 0.2);
+    add(P, 'head', -0.05 * w, 0, 0.08 * w); add(P, 'chest', -0.06 * w);
+    return P;
+  }],
+  montre: [2.2, (t) => { // regarde sa montre au poignet gauche
+    const P = base(t), w = bell(t, 0, 0.2, 0.8, 1);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.06, 1.12, 0.3], w), [1, -0.6, -0.1]);
+    mix(P, 'hand_L', [0, 0, 1.3], w); mixHand(P, 'L', 1, 0.4, w, 0.3);
+    add(P, 'head', 0.32 * w, 0.12 * w, 0);
+    return P;
+  }],
+  bailler: [2.8, (t) => { // bâille derrière sa main
+    const P = base(t), w = bell(t, 0.05, 0.3, 0.75, 0.95);
+    reach(P, 'R', -1, lerp3(restWrist('R'), [-0.02, 1.3, 0.22], w), [-1, -0.6, 0]);
+    mix(P, 'hand_R', [-1, 0, 0], w); mixHand(P, 'R', -1, 0.3, w, 0.2);
+    add(P, 'head', -0.25 * w); add(P, 'chest', -0.1 * w);
+    for (const [n, s] of SIDES) add(P, `shoulder_${n}`, 0, 0, s * 0.08 * w);
+    return P;
+  }],
+  poing: [1.5, (t) => { // « yes ! » : le poing monte, puis tire vers le bas
+    const P = base(t), w = bell(t, 0, 0.18, 0.75, 1), pull = bell(t, 0.3, 0.5, 0.6, 0.8);
+    reach(P, 'L', 1, lerp3(restWrist('L'), [0.2, 1.4 - 0.2 * pull, 0.24], w), [1, -0.6, -0.1]);
+    mixHand(P, 'L', 1, 1.25, w, 0.8); add(P, 'chest', 0.06 * pull); add(P, 'head', 0.08 * pull);
+    return P;
+  }],
+  supplie: [2.4, (t) => { // mains jointes devant la poitrine : « s'il te plaît »
+    const P = base(t), w = bell(t, 0, 0.16, 0.85, 1), sh = 0.012 * Math.sin(t * TAU * 4) * w;
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.02, 1.3 + sh, 0.27], w), [s, -0.7, -0.2]); const Q = { ...P }; aim(Q, n, s, [0, 1, 0], [-s, 0.2, 0]); mix(P, `hand_${n}`, Q[`hand_${n}`], w); mixHand(P, n, s, 0.05, w, 0.1); }
+    add(P, 'head', 0.08 * w, 0, 0.1 * w);
+    return P;
+  }],
+  tempes: [2.8, (t) => { // se masse les tempes, c'est trop
+    const P = base(t), w = bell(t, 0, 0.16, 0.86, 1), r = 0.008 * w;
+    for (const [n, s] of SIDES) { reach(P, n, s, lerp3(restWrist(n), [s * 0.115 + r * Math.cos(t * TAU * 3), 1.42 + r * Math.sin(t * TAU * 3), 0.19], w), [s, -0.4, -0.3]); mix(P, `hand_${n}`, [-0.5, 0, s * 1.1], w); index(P, n, s, w); }
+    add(P, 'head', 0.14 * w);
+    return P;
+  }],
+  abattu: [2.6, (t) => { // les épaules tombent, il a perdu
+    const P = base(t), w = bell(t, 0, 0.3, 0.85, 1);
+    add(P, 'chest', 0.16 * w); add(P, 'spine', 0.08 * w); add(P, 'head', 0.3 * w);
+    for (const [n, s] of SIDES) { add(P, `shoulder_${n}`, 0, 0, -s * 0.06 * w); add(P, `arm_${n}`, 0.08 * w, 0, -s * 0.06 * w); }
+    return P;
+  }],
+});
 Object.assign(gestures, MORE);
 for (const [k, v] of Object.entries(POSES)) loops[k] = v;
 const UPPER = new Set(['call', 'emo_panique', 'emo_surpris', 'emo_colere', 'emo_fier', 'emo_triste', 'emo_doute', 'emo_idee', 'emo_gene', 'emo_justifie', 'wave', 'nod', 'no', 'shrug', 'think', 'point', 'clap', ...Object.keys(MORE), ...Object.keys(POSES)]);

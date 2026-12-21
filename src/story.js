@@ -30,6 +30,7 @@ const readTime = (s, max) => Math.min(max, 1.2 + 0.18 * (s.match(/\S+/g) || []).
 const GESTES = {
   saluer: 'wave', oui: 'nod', non: 'no', epaules: 'shrug', reflechir: 'think', montrer: 'point', applaudir: 'clap', pouce: 'thumb',
   viens: 'come', stop: 'stop', gratter: 'scratch', consterne: 'facepalm', regarder: 'look', etirer: 'stretch', saluerbas: 'bow', sauter: 'jump', victoire: 'cheer', compter: 'count', ecrire: 'ecrit', brandir: 'brandit',
+  tete: 'tete', soupir: 'soupir', col: 'col', menton: 'menton', penche: 'penche', fige: 'fige', doigt: 'doigt', frotte: 'frotte', ciel: 'ciel', moi: 'moi', montre_poignet: 'montre', bailler: 'bailler', poing: 'poing', supplie: 'supplie', tempes: 'tempes', abattu: 'abattu', hanches: 'hips', croise: 'crossed',
 };
 const VARIANTES = { montrer: ['montrer', 'viens'], non: ['non', 'stop'], oui: ['oui', 'pouce'] };
 const OBJETS = { papier: 'paper', livre: 'book', gourde: 'bottle', tasse: 'mug', telephone: 'phone', sac: 'bag', stylo: 'pen', baskets: 'baskets' };
@@ -805,7 +806,8 @@ export function createPlayer(v, ui) {
         if (k0 === 'pompes_rapides' || k0 === 'turbo') { a.hero.play('pushups_fast'); return v.wait(0.2); }
         if (k0 === 'effondre' || k0 === 'collapse') return v.wait(a.hero.play('collapse', () => a.hero.play('prone_flat')) || 0.2);
         if (k0 === 'releve') { a.hero.play('idle'); return v.wait(0.5); }
-        const k = k0, d = a.hero.play(GESTES[k] || k);
+        const ASSIS = { tempes: 'facepalm', menton: 'think' }; // ces deux gestes visent le visage debout : assis, on prend leur cousin qui marche assis
+        const k = k0, d = a.hero.play((a.hero.seat && ASSIS[k]) || GESTES[k] || k);
         return v.wait(d || 0.2);
       }
       case 'danse': a.baseLoco = 'dance'; a.hero.motion.setLocomotion('dance'); return v.wait(parseFloat(c.args[0]) || 3).then(() => { a.baseLoco = 'idle'; a.hero.motion.setLocomotion('idle'); });
