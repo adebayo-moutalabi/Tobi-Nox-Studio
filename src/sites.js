@@ -7,7 +7,7 @@ const REGLES = [ // l'adresse d'abord, puis le contenu ; la première qui corres
   ['visio', /^visio|visio-|visio\./], ['mail', /^mail\.|webmail/], ['compte', /resilier|mon compte|abonnement/], ['ia', /gpt|detecteur|analyse/], ['quiz', /question \d|test de|calculateur/],
   ['ventes', /petites-ventes|vinted|annonces|seconde-main|mes-ventes/], ['emploi', /stages?\.|offre de stage|emploi|recrut|candidat/], ['facture', /facture|cloud/], ['trajet', /taxi|trajet|covoit|train/],
   ['commande', /kebab|livraison|drive|pizza|commande|restaurant|courses/], ['logement', /location|loyer|colocation|appartement/], ['reservation', /reserv/], ['aide', /crous|caf\b|aides?\.|impots|demarche/],
-  ['avis', /avis|★/], ['boutique', /shop|boutique|panier|fiches|achat|payer/], ['commerce', /boulangerie|coiffeur|artisan/], ['info', /^actu|actu-|journal|presse|news|^infos?[.-]/], ['recherche', /recherche|resultats/],
+  ['avis', /avis|★/], ['boutique', /shop|boutique|panier|fiches|achat|payer/], ['commerce', /boulangerie|coiffeur|artisan/], ['carnet', /notebook/], ['info', /^actu|actu-|journal|presse|news|^infos?[.-]/], ['recherche', /recherche|resultats/],
 ];
 export function genreDuSite(nom, lignes = []) {
   const n = plat(nom), tout = plat([nom, ...lignes].join(' '));
@@ -59,7 +59,7 @@ function objet(ctx, { boite }, x, y, w, h, i) { // photo d'annonce : sweat, chai
   } else for (const d of [-0.55, 0.45]) { boite(cx + k * d - k * 0.4, cy - k * 0.2, k, k * 0.5, 14, '#ffffff'); boite(cx + k * d - k * 0.4, cy + k * 0.2, k, k * 0.16, 6, '#2f6fed'); }
 }
 
-const ONGLETS = { info: 'Actualité', commande: 'Commande', ventes: 'Mes annonces', encyclo: 'Encyclopédie', pro: 'Réseau pro', emploi: 'Offre de stage', aide: 'Mes démarches', avis: 'Avis clients', quiz: 'Questionnaire', compte: 'Mon compte', erreur: 'Page introuvable', facture: 'Facturation', trajet: 'Mes courses', logement: 'Annonce', reservation: 'Réservation' };
+const ONGLETS = { carnet: 'Carnet', info: 'Actualité', commande: 'Commande', ventes: 'Mes annonces', encyclo: 'Encyclopédie', pro: 'Réseau pro', emploi: 'Offre de stage', aide: 'Mes démarches', avis: 'Avis clients', quiz: 'Questionnaire', compte: 'Mon compte', erreur: 'Page introuvable', facture: 'Facturation', trajet: 'Mes courses', logement: 'Annonce', reservation: 'Réservation' };
 
 export function dessineSite(ctx, W, H, nom, rows, show, t) {
   const genre = genreDuSite(nom, rows); if (genre === 'camera') return false;
@@ -105,6 +105,14 @@ export function dessineSite(ctx, W, H, nom, rows, show, t) {
     mot(adresse.split('/').pop().replace(/^\w/, (c) => c.toUpperCase()), 180, Y + 46, 58, '#17191f', 400, { f: SERIF }); mot('Article   Discussion   Modifier', W - 30, Y + 50, 22, '#2a5db0', 500, { a: 'right' }); fond('#a2a9b1', 180, Y + 84, W - 210, 2);
     boite(W - 270, Y + 104, 240, 330, 4, '#f8f9fa', '#c8ccd1'); silhouette(W - 150, Y + 206, 86); barres(W - 250, Y + 318, 200, 4, '#d5d9e1');
     chaque(rows, (r, i) => { const y = Y + 150 + i * 98; if (alerte) boite(176, y - 42, W - 470, 84, 4, '#fff4e5', '#f0a030'); mot(r, 194, y, 38, '#17191f', i ? 500 : 700, { f: SERIF, m: W - 506 }); }); barres(184, Y + 150 + rows.length * 98, W - 490, Math.max(2, 9 - rows.length * 3), '#e3e5ea', 28);
+  } else if (genre === 'carnet') { // carnet de révision (NotebookLM) : sources, réponse citée, outils Studio
+    fond('#f8f9fc', 0, Y, W, B); const [source = 'Cours.pdf', question = '', ...rep] = rows, cw = Math.round(W * 0.26);
+    fond('#fff', 0, Y, cw, B); mot('Sources', 24, Y + 40, 28, '#17191f', 700); boite(16, Y + 72, cw - 32, 64, 12, '#eef3fe', '#c9d7f7'); boite(30, Y + 86, 34, 38, 4, '#e8453c'); mot('PDF', 47, Y + 106, 13, '#fff', 800, { a: 'center' }); mot(source, 76, Y + 104, 22, '#17191f', 600, { m: cw - 100 }); barres(24, Y + 170, cw - 60, 4, '#eceef3', 30);
+    fond('#fff', W - cw, Y, cw, B); mot('Studio', W - cw + 24, Y + 40, 28, '#17191f', 700);
+    [['Résumé audio', '#e9e3ff'], ['Fiches', '#e2f4ea'], ['Quiz', '#fff1d6']].forEach(([t, c], i) => { boite(W - cw + 16, Y + 72 + i * 96, cw - 32, 80, 14, c); mot(t, W - cw + 36, Y + 112 + i * 96, 24, '#17191f', 700, { m: cw - 70 }); });
+    const cx = cw + 30, cwid = W - cw * 2 - 60; if (question) { boite(cx + cwid * 0.25, Y + 40, cwid * 0.75, 70, 20, '#e8f0fe'); mot(question, cx + cwid * 0.25 + 22, Y + 75, 26, '#17191f', 600, { m: cwid * 0.75 - 40 }); }
+    chaque(rep, (r, i) => { const y = Y + 160 + i * 74, t = r.replace(/\s*\[(\d+)\]\s*$/, ''), n = /\[(\d+)\]\s*$/.exec(r)?.[1]; mot(t, cx, y, 26, '#17191f', 500, { m: cwid - 50 }); if (n) { ctx.font = '500 26px "Inter", sans-serif'; const x2 = cx + Math.min(ctx.measureText(t).width, cwid - 50) + 10; boite(x2, y - 16, 30, 30, 15, '#dfe7fb'); mot(n, x2 + 15, y, 17, '#2a5db0', 800, { a: 'center' }); } });
+    boite(cx, Y + B - 96, cwid, 64, 32, '#fff', '#d7dce6'); mot('Pose une question sur tes sources…', cx + 28, Y + B - 64, 22, '#8a8f9a', 500, { m: cwid - 50 });
   } else if (genre === 'info') { // article d'actualité : rubrique, gros titre, photo, chapô
     fond('#fff', 0, Y, W, B); fond('#b3261e', 0, Y, W, 64); mot('ACTU · TECH', 30, Y + 33, 28, '#fff', 800); mot('Il y a 2 h', W - 30, Y + 33, 24, '#ffd9d4', 600, { a: 'right' });
     const [titre = '', ...suite] = rows; mot(titre, 30, Y + 130, 56, '#111', 800, { f: SERIF, m: W - 60 });
