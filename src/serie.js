@@ -57,6 +57,6 @@ export function dessineFin(ctx, w, h, g, f = 1) {
   const a = 'Commente', mw = ctx.measureText(a).width + s * 0.55; ctx.fillText(a, X + s * 2, by + s * 0.82);
   ctx.font = `800 ${s * 0.95}px ${K.police}`; const kw = ctx.measureText(g.mot).width; ctx.fillStyle = K.jaune; ctx.beginPath(); ctx.roundRect(X + s * 2 + mw - s * 0.2, by + s * 0.25, kw + s * 0.4, s * 1.15, s * 0.25); ctx.fill();
   ctx.fillStyle = K.encre; ctx.fillText(g.mot, X + s * 2 + mw, by + s * 0.84);
-  ctx.font = `500 ${s * 0.62}px ${K.texte}`; ctx.fillStyle = '#c9cede'; ctx.fillText('Le lien est déjà dans le commentaire épinglé', X + s * 2, by + s * 1.78, W - s * 4);
+  ctx.font = `500 ${s * 0.62}px ${K.texte}`; ctx.fillStyle = '#c9cede'; ctx.fillText('On t\'envoie le lien en réponse à ton commentaire', X + s * 2, by + s * 1.78, W - s * 4);
   ctx.restore();
 }
