@@ -76,6 +76,14 @@ Dans la console, garder l'onglet au premier plan. Ne pas lancer deux contrôles 
 
 Pour vérifier des scripts : `node tools/controle-episodes.mjs 101 140` contrôle les tons, les plans avant chaque personnage, la durée estimée (moins d'une minute), l'accroche et les mots interdits (« mémoire », « Puis-je »).
 
+### Gestes, écrans et objets du 21 décembre 2026
+
+- **Gestes :** coller `tools/audit-gestes.js` dans la console, puis `await auditGestes(['375.'])`. `{}` veut dire que rien n'est à corriger. Il cherche les bras croisés, les mains dans le visage et les têtes tordues ou trop rapides.
+- **Pose de base (`socle`, src/motion.js) :** l'animateur ne réécrit que les os qui bougent. Chaque os revient donc à sa pose de base avant chaque image, sinon un geste fini laisse l'épaule tournée.
+- **Cou (`cou`, src/viewer.js) :** vitesse et angle limités, le buste suit au-delà d'un petit angle.
+- **Sites et applications (`src/sites.js`) :** `genreDuSite` choisit l'interface d'après le titre et les lignes. Pour un nouveau site, ajouter son mot dans la liste des genres, puis son dessin dans `dessineSite`.
+- **Téléphone du bureau :** `src/telephone.js`. **Projections :** `src/projection.js` (`S.mode`).
+
 ## Lieux, regard et jeux (13 novembre 2026)
 
 - **Lieux :** `src/lieux.js` construit la laverie, le kebab et la BU. Chaque lieu réutilise les murs de la chambre et pose ses meubles là où étaient le bureau, l'armoire, la kitchenette et le lit. Les meubles de la chambre deviennent invisibles mais restent des obstacles pour la caméra : c'est pour cela que les nouveaux meubles occupent les mêmes volumes. Pour ajouter un lieu : écrire une fonction comme `kebab(g)`, l'ajouter à `BUILD` et `TINT`.

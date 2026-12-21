@@ -33,6 +33,12 @@ Deux passages : le premier liste tout, Claude corrige, le second ne cherche que 
 - Les gestes touchent leur cible (mains sur le clavier, téléphone à l'oreille, main sur la poignée).
 - Les textes à l'écran (tableau, PC, téléphone) se lisent en entier.
 
+**Écrans et mouvements (retour de l'auteur, 21 décembre 2026)**
+- L'écran du PC montre l'interface de la situation (annonces pour Vinted, commande pour un kebab, Word pour des idées), jamais une page passe-partout.
+- Ce que Tobi tape a un rapport avec la scène.
+- Les bras ne se croisent pas quand il tape, les mains n'entrent pas dans le visage, la tête ne tourne ni trop loin ni d'un coup sec. Lancer `await auditGestes(['N.'])` (`tools/audit-gestes.js`), aussi sur la version avec les gestes enregistrés.
+- Aucun visage gris ou trop éclairé en gros plan.
+
 **Mise en scène**
 - Chaque personnage, Nox compris, a une place qui a une raison dans cette scène.
 - Chaque déplacement se voit et sert l'histoire.

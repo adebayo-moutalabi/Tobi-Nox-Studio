@@ -443,3 +443,16 @@ Proposer l'idée et le dialogue avant de produire.
 - 373 cite Jeff Bezos : cela contredit sa règle d'éviter les vrais noms, gardé parce que c'est sa réplique.
 - 374 : « Laisse-moi dormir sous aucun prétexte » dit le contraire de l'idée (il faudrait « Ne me laisse dormir sous aucun prétexte »). Gardé tel quel, correction proposée.
 - Les fiches annoncent 27 à 28 secondes, les épisodes en font 44 à 49 avec les répliques complètes.
+
+**Mouvements, frappe et écrans** (21 décembre 2026, après avoir regardé le 373) :
+- **Les bras de Tobi ne se croisent jamais quand il tape**, dans aucun épisode. Bien regarder aussi comment il tourne la tête.
+- **Il tape quelque chose qui a un rapport avec la scène**, jamais un texte passe-partout.
+- **L'écran du PC ressemble à la vraie interface de la situation** : Vinted pour Vinted, un site de commande pour un kebab, Word pour des idées. Il ne veut plus voir toujours la même page.
+- **Le vérificateur contrôle tout cela** avant chaque sortie.
+
+**Ses cinq scripts, produits en 375 à 379** (21 décembre 2026) : message à sa mère, panier à 2 h du matin, question « pour un ami », 11 idées de startup, journée productive. Répliques mot pour mot, Codex dans le rôle de ChatGPT.
+- 375 : la mère est au centre et dans la chute. Cela contredit « la mère reste rare, surtout dans les chutes » : gardé, c'est son script.
+- Ses fiches annoncent 27 à 29 secondes. Avec toutes les répliques, les épisodes font 49 à 60 secondes environ.
+- Il veut alterner les épisodes « conseil des IA » et les duos Tobi et Nox.
+
+**Format informatif à l'étude** (21 décembre 2026) : il aimerait des vidéos simples et rapides (une question courte, une réponse courte), peut-être une par jour, avec des outils ou des conseils pour les étudiants, les entrepreneurs ou ceux qui se lancent. Rien n'est décidé.

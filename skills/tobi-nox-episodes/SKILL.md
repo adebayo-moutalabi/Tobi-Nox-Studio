@@ -151,6 +151,14 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - `NOX avance` (petit pas, même perché), `EFFET zoom_lent`, ton `plat` et mimique `vide` (regard vide). Bruits : `souris`, `chaise`, `drap`, `drapsec`, `pas`.
 - **Fiche de l'auteur :** ses répliques se reprennent mot pour mot. Pour raccourcir, couper les attentes et les trajets, jamais les blagues. `TOBI ecrit … &`, puis `PLAN ardoise`, puis une réplique : il parle en écrivant.
 
+**Ajouts du 21 décembre 2026 (lot 375-379) :**
+- **Ce que Tobi tape a un rapport avec la scène**, dans la bonne application : `ECRAN Word : idees.docx`, `ECRAN Chat : Mes IA`, `ECRAN Recherche : …`, `ECRAN Mail : …`, `ECRAN Code : …`, `ECRAN PowerPoint : …`, `ECRAN Commande`, puis `TOBI tape …`.
+- **L'écran suit la situation :** nommer le site dans `PC Safari : Titre | …` (Vinted, Uber Eats, SNCF, Leboncoin, LinkedIn, Wikipédia…) : `src/sites.js` dessine l'interface qui va avec. `PC Mon panier | Article : prix | Total : … | [VALIDER]` et `PC Navigation privée | …` existent aussi.
+- **Téléphone sur le bureau :** `TELEPHONE message Maman | reçu | > envoyé`, `TELEPHONE appel Maman`, `TELEPHONE vibre 2`, `TELEPHONE range`, à filmer avec `PLAN telephone`.
+- **Projections :** `NOX projette panier | Nom ; prix | …`, `NOX projette liste | 11 projets abandonnés | …` (liste floue), `NOX projette camembert | rouge ; 4 h 10 | orange ; 2 h 30 | vert ; 12 min`, puis `NOX projette vise 2` pour en montrer un seul.
+- `AMBIANCE nuit` (seul le PC éclaire), `TABLEAU schema` (croquis de la startup), `TOBI bras croises` / `TOBI bras normal`, `TOBI pose stylo` devant le tableau (il le repose sur le rebord). Bruits : `tapote`, `notif`, `vibrecourt`, `pose`.
+- **Places :** quand Tobi est assis au bureau et tourné vers la chambre, il cache la place `ecran`. Celui qui parle se met en `bureau` ou en `bout`.
+
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
 
 **Ce qui manque encore :** d'autres voix que les cinq personnages, un plan selfie de visio, une IA à l'intérieur de l'écran du PC. Règle de l'auteur (13 décembre 2026) : on ne contourne plus, on le construit. Noter le besoin dans `besoins`, le créer, puis l'ajouter à cette liste.
