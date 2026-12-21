@@ -252,3 +252,10 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 - [ ] Seuls les cinq personnages parlent, et la mère n'est pas dans la chute (sauf exception assumée).
 - [ ] Pas de mois ni de jour sans `date:`, et l'ambiance va avec l'heure.
 - [ ] Le titre est honnête, l'accroche courte, la question ouvre un débat.
+
+## 12. La série cousine « Nox t'explique » (21 décembre 2026)
+
+- Mêmes personnages et même chambre, mais `SERIE astuce` ou `SERIE actu` en première ligne : la pastille reste à l'écran toute la vidéo. La sitcom ne la porte jamais.
+- **Actu :** une vraie info étonnante, vérifiée dans deux sources au moins, décryptée en 35 à 45 s, chute sur la vie de Tobi, question débat épinglée. Pas de promesse de guide.
+- **Astuce :** un vrai outil ou conseil gratuit, le piège dit honnêtement par un Aîné, puis `GUIDE MOT &` juste avant « Commente MOT ». Le guide existe avant la vidéo (`src/guides.js`, `guides/`), sinon le contrôle refuse.
+- Chiffres et noms d'outils vérifiés le jour même (les produits changent de nom : NotebookLM est devenu Gemini Notebook).

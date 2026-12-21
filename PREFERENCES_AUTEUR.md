@@ -458,3 +458,11 @@ Proposer l'idée et le dialogue avant de produire.
 **Format informatif à l'étude** (21 décembre 2026) : il aimerait des vidéos simples et rapides (une question courte, une réponse courte), peut-être une par jour, avec des outils ou des conseils pour les étudiants, les entrepreneurs ou ceux qui se lancent. Rien n'est décidé.
 
 **Humour et information ensemble** (21 décembre 2026) : il montre une vraie actualité de l'IA racontée avec humour comme exemple de ce qui pourrait marcher. Cela contredit la règle « éviter l'actualité de l'IA », tirée des vues de la chaîne : à lui dire, et à tester. Règle proposée : une info étonnante que tout le monde comprend, des faits vérifiés dans au moins deux sources, et une chute qui ramène à la vie d'étudiant de Tobi.
+
+**Le cousin jumeau : « Nox t'explique »** (21 décembre 2026) : il veut tester une série cousine (astuces et actus) sans oublier les objectifs de départ, en la distinguant bien de la sitcom.
+- **Comment on la reconnaît :** la pastille « Nox t'explique · Astuce » ou « · Actu » en haut à gauche pendant toute la vidéo (`SERIE astuce|actu`), les fiches claires de ses carrousels (bleu ciel, crème, jaune de Nox, titres en Quicksand) et, pour une astuce, la carte de fin du guide (`GUIDE MOT`). La sitcom ne porte jamais cette pastille.
+- **La promesse n'est jamais fausse :** « Commente MOT » seulement si le guide MOT existe déjà, publié avant la vidéo (`src/guides.js` et `guides/`), avec les étapes, ce qui est gratuit et ses limites, le piège dit honnêtement, un exemple à copier, les sources et la date de vérification. Le contrôle des épisodes refuse sinon.
+- **Ses brouillons venus d'une autre IA sont réécrits :** dans l'étude, Nox flirtait (« Claude n'est même pas mon genre », un poème au micro-ondes) : retiré, pas de romance pour Nox. « Zéro hallucination » était faux, et NotebookLM s'appelle Gemini Notebook depuis juillet 2026.
+- **Les guides ne portent pas son nom** : en-tête « Tobi & Nox · Nox t'explique », tant que le lien public entre la chaîne et son nom n'est pas décidé.
+- **Le rythme proposé :** la sitcom reste la base. Test de 2 vidéos de la série par semaine pendant 4 semaines, puis comparer vues, commentaires et abonnés à la médiane des sketchs.
+

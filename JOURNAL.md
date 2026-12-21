@@ -927,3 +927,4 @@ Voir `TACHES.md`.
 - 21 décembre 2026 : épisodes 375 à 379 d'après cinq scripts de l'auteur, répliques mot pour mot. Créés : téléphone posé sur le bureau (`TELEPHONE`), projections panier, liste et camembert, `AMBIANCE nuit`, `TABLEAU schema`, `TOBI bras croises`, feutre reposé sur le rebord, cinq bruits sobres. La lumière de face baisse quand la caméra est tout près : le visage de Tobi ne devient plus gris.
 
 - 21 décembre 2026 : piste « actualité drôle » notée dans les préférences, aucun épisode produit.
+- 21 décembre 2026 : série cousine « Nox t'explique » : pastille `SERIE`, carte de fin `GUIDE`, premier guide (`guides/cours.html`, Gemini Notebook), projection `etapes`, écran d'article d'actualité, contrôle des promesses. Épisodes 380 (actu, IA mariées) et 381 (astuce, réviser 120 pages).

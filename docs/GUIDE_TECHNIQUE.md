@@ -163,6 +163,15 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 - **Décors :** `CHAMBRE vide` cache `mobilier_objets`, la chaise (`room.chairGone`) et le sac ; `LUMIERE alarme` et `froide` sont deux lumières de `story.js`, éteintes à chaque `reset()`.
 - **Obstacles de caméra :** `findBlockers()` se relance après chaque changement de décor et au début de chaque lecture, après le retour à la chambre. Avant, un épisode joué juste après un épisode à l'amphi calculait sa caméra avec les meubles de l'amphi.
 
+## Série « Nox t'explique » (21 décembre 2026)
+
+- `SERIE astuce` ou `SERIE actu` en tête du script : la pastille de `src/serie.js` reste en haut à gauche, dans l'aperçu (canvas `#serie`) et dans l'export (`src/exporter.js`).
+- `GUIDE MOT &` : la carte de fin du guide `MOT` défini dans `src/guides.js`, en bas de l'image pendant 3,4 s, puis elle s'efface. Avec `&`, la réplique suivante se joue en même temps.
+- Les guides sont des pages HTML dans `guides/` (charte : `guides/guide.css`, une page = 1080 × 1350). Pour les images du carrousel : imprimer la page en PDF avec Edge ou Chrome (`--headless --print-to-pdf`).
+- `NOX projette etapes | Texte ; barre | Texte | …` : suite numérotée lisible, `barre` raye la ligne, `NOX projette vise N` en met une en avant.
+- `PC Safari : actu-tech.fr | Titre | …` : écran d'article d'actualité (genre `info` de `src/sites.js`).
+- `tools/controle-episodes.mjs` refuse « Commente MOT » sans guide, sans page publiée, sans sources ou sans la carte `GUIDE MOT`.
+
 ## Pièges connus
 
 - **Places de `apparait` :** les perchoirs (en hauteur) sont `bureau`, `chaise`, `lit` et `rebord`. Les autres noms (`frigo`, `fenetre`, `porte`…) posent le personnage **au sol**. Une place inconnue arrête l'épisode avec une erreur.
