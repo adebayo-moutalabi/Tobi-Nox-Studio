@@ -19,14 +19,14 @@ DIRECT TOBI marche pc
 DIRECT NOX apparait bout
 FONDU direct
 ACCROCHE Mon clone bosse à ma place
-PLAN debout puis pc 1.7 puis gros TOBI 58%
+PLAN gros TOBI puis pc 1.6 puis gros TOBI 58%
 TOBI dit (fier) Nox, admire le génie : j'ai créé un clone IA entraîné sur cent pour cent de mes messages. Il va bosser à ma place !
 PLAN bout
 NOX dit (sec) Cloner un flemmard pour travailler plus… l'humanité m'épate.
 PC Tobi-GPT | allume
 TOBI regarde pc &
 TOBI geste penche &
-PLAN gros TOBI
+PLAN debout puis gros TOBI 48%
 TOBI dit (fier) Tobi-GPT, trie mes dossiers et réponds à tous mes mails !
 PLAN pc
 CLONE dit (resigne) Oula… on verra ça lundi non ?

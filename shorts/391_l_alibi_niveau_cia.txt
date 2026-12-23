@@ -55,7 +55,7 @@ TOBI blemit
 ATTENDRE 0.8
 PLAN bout
 NOX dit (curieux) Alors, il a gobé l'inondation ?
-PLAN alibi
+PLAN alibi puis bout 46% puis alibi 66%
 TOBI dit (plat) Il a répondu : « T'inquiète pas, mon père habite dans ta rue, il arrive dans cinq minutes avec sa caisse à outils. »
 PLAN bout
 NOX dit (punchline) Cours ouvrir tous les robinets.
