@@ -496,3 +496,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : défaut corrigé dans les décors (laverie, BU, kebab, amphi, couloir, dehors) : au premier plan d'un épisode, la caméra ne connaissait pas encore la place des meubles et pouvait se mettre derrière l'un d'eux.
 - 23 décembre 2026 : vrais plans à deux. `PLAN duo` et `PLAN ots` cherchent la meilleure place parmi des centaines, nouveau `PLAN reaction` (celui qui écoute), et coupe pendant une réplique (`PLAN duo TOBI puis gros TOBI 1.4`). Debout, Tobi et Nox se tournent vers la caméra au lieu d'être filmés de dos.
 - 23 décembre 2026 : règle du trois quarts : celui qui parle garde toujours son visage et sa bouche visibles, même quand il regarde l'autre de côté (avant, Tobi parlait parfois de pur profil).
+- 23 décembre 2026 : plus d'image noire au début ni à la fin de la vidéo exportée. La première image est déjà dans la scène. Nouvel outil `tools/bande-video.js` : il fabrique la vraie vidéo en petit et en montre des images.

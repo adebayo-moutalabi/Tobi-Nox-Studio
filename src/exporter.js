@@ -67,6 +67,8 @@ export async function exportVideo(v, player, text, { width = 1080, height = 1920
       if (player.ffing) { await tick(); continue; } // action hors champ : aucune image
       v.step(dt);
       await tick(); await tick();
+      if (player.noir) continue; // la première image est déjà dans la scène, jamais noire
+      if (!player.running) break; // le rideau de fin ne laisse pas d'image noire
       ctx.drawImage(v.renderer.domElement, 0, 0, width, height);
       const o = player.overlay;
       if (o.alpha > 0) { ctx.fillStyle = `rgba(14,15,18,${o.alpha})`; ctx.fillRect(0, 0, width, height); }

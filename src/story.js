@@ -622,7 +622,7 @@ export function createPlayer(v, ui) {
   }
   const limits = []; // bulles de limite encore affichées
   const clearLimits = () => { for (const sp of limits.splice(0)) sp.removeFromParent(); for (const a of v.actors) a.hero.root.traverse((m) => { if (m.material?.userData?.base) m.material.color.copy(m.material.userData.base); }); };
-  let ensuite = null; // coupe prévue pendant la prochaine réplique
+  let ouverture = false, ensuite = null; // ouverture : rideau fermé au tout début ; ensuite : coupe prévue pendant la prochaine réplique
   let drama = false, otsOf = null, lensNext = false; // contre-plongée tenue, plan par-dessus l'épaule tenu, regard caméra à la prochaine réplique
   let hookText = '', speaking = null; // la réplique en cours : un regard en retard ne vise jamais la suivante
   async function run(c) {
@@ -768,7 +768,11 @@ export function createPlayer(v, ui) {
       case 'attendre': return v.wait(parseFloat(c.args[0]) || 1);
       case 'fondu': {
         const k = plain(c.args[0] || '');
-        if (k === 'direct') { ui.curtain(false, true); return undefined; }
+        if (k === 'direct') {
+          ui.curtain(false, true);
+          if (ouverture) { const d = v.simTime - playT0; ouverture = false; playT0 = v.simTime; for (const s of sfxList) s.start = Math.max(0, s.start - d); } // la vidéo commence ici : le temps passé dans le noir ne compte pas
+          return undefined;
+        }
         ui.curtain(k === 'noir'); return v.wait(0.8);
       }
       case 'titre': ui.card(c.text); await v.wait(2.2); ui.card(''); return undefined;
@@ -1000,6 +1004,7 @@ export function createPlayer(v, ui) {
     get overlay() { return ui.state2; },
     get done() { return lineIdx; },
     get ffing() { return ffing; },
+    get noir() { return ouverture; }, // rideau encore fermé avant FONDU direct : l'export ne garde pas ces images
     get voices() { return voices; },
     set voices(l) { voices = l; },
     subtitles, clips, sfx: sfxList, musicCuts,
@@ -1010,6 +1015,7 @@ export function createPlayer(v, ui) {
       hiddenForShot = [];
       const list = parseStory(text);
       adresse(list);
+      { const d = list.findIndex((c) => c.verb === 'fondu'), l = list.findIndex((c) => c.verb === 'dit'); ouverture = d >= 0 && plain(list[d].args[0] || '') === 'direct' && (l < 0 || d < l); }
       running = true; stopped = false; ui.state(true); v.locked = true;
       ui.curtain(true, true);
       await reset();
@@ -1025,7 +1031,7 @@ export function createPlayer(v, ui) {
         await Promise.allSettled([...pending]);
         ui.line(stopped ? 'Lecture arrêtée.' : 'Fin de l’histoire.');
       } catch (e) { ui.line(`Erreur : ${e.message}`); }
-      closing = true; ui.curtain(true, true); ui.card('');
+      ouverture = false; closing = true; ui.curtain(true, true); ui.card('');
       await reset();
       ui.curtain(false, true);
       v.camera.fov = 26; v.camera.updateProjectionMatrix();
