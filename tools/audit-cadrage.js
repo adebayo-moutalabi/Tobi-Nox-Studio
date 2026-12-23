@@ -57,13 +57,14 @@ window.auditCadrage = async (names) => {
     for (let g = 0; p.story.busy && g < 300; g++) await step();
     p.story.play(document.getElementById('storyText').value);
     for (let k = 0; k < 12; k++) await step();
-    let last = '', wait = 0; const bad = [];
+    let last = '', wait = 0, plan = ''; const bad = [];
     while (p.story.running) {
       await step();
       for (const m of body()) if (!bad.includes(m)) bad.push(m);
       const l = now.dataset.line || '';
-      if (l !== last) { last = l; wait = 14; }
-      if (wait > 0 && --wait === 0) { const m = /Ligne (\d+) : (TOBI|NOX|CLAUDE|CODEX|GEMINI|CENTI) dit/.exec(l); const r = m && check(m[2]); if (r) bad.push(`ligne ${m[1]}, ${m[2]} : ${r}`); }
+      if (l !== last) { last = l; wait = 14; const q = /Ligne (\d+) :/.exec(l); if (q) plan = document.getElementById('storyText').value.split('\n').slice(0, +q[1]).reverse().find((x) => x.startsWith('PLAN ')) || ''; }
+      if (wait > 0 && --wait === 0) { const m = /Ligne (\d+) : (TOBI|NOX|CLAUDE|CODEX|GEMINI|CENTI) dit/.exec(l); const r = m && !/^PLAN reaction/.test(plan) && check(m[2]); // plan de réaction : on filme celui qui écoute, c'est voulu
+        if (r) bad.push(`ligne ${m[1]}, ${m[2]} : ${r}`); }
     }
     if (bad.length) report[o.textContent] = bad;
   }

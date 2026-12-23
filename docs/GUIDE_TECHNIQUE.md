@@ -74,6 +74,8 @@ Après un changement, relancer `tools/audit-cadrage.js` et regarder de vraies im
 
 Dans la console, garder l'onglet au premier plan. Ne pas lancer deux contrôles en même temps : ils pilotent la même lecture.
 
+Pour les plans : `node tools/plans.mjs 384` mesure un épisode avant et après la règle des plans, `--voir` montre les lignes, `--ecrire` les remplace. À l'image, `tools/audit-plans.js` dit qui on voit vraiment et quand tombent les coupes, et `tools/bande-video.js` montre des images de la vraie vidéo. `tools/voix-muettes.js` leur donne le rythme des vraies voix sans crédits ElevenLabs.
+
 Pour vérifier des scripts : `node tools/controle-episodes.mjs 101 140` contrôle les tons, les plans avant chaque personnage, la durée estimée (moins d'une minute), l'accroche et les mots interdits (« mémoire », « Puis-je »).
 
 ### Gestes, écrans et objets du 21 décembre 2026

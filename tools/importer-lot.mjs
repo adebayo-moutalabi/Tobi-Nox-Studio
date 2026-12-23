@@ -8,6 +8,7 @@
 //   node tools/importer-lot.mjs lot.txt --remplacer   réécrit les épisodes dont le numéro est donné et existe déjà
 //   node tools/importer-lot.mjs --titres           liste les titres existants (à donner à l'agent qui écrit)
 import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
+import { variePlans } from './plans.mjs';
 
 const PUB = 'src/publications.js', APP = 'src/studio-app.js';
 const PERSOS = ['TOBI', 'NOX', 'CLAUDE', 'CODEX', 'GEMINI'];
@@ -100,7 +101,7 @@ function fichier(e) {
     out.push(l);
   }
   out.push('ATTENDRE 0.4');
-  return `${tete.join('\n')}\n\n${debut.join('\n')}\n${out.join('\n')}\n`;
+  return variePlans(`${tete.join('\n')}\n\n${debut.join('\n')}\n${out.join('\n')}\n`); // plans à deux, réactions, première coupe avant 2 s
 }
 
 for (const e of episodes) {

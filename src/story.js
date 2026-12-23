@@ -112,7 +112,8 @@ function adresse(list) {
   lines.forEach((c, i) => {
     const names = [...c.text.matchAll(APPEL)].map((m) => m[1].toLowerCase()).filter((n) => n !== c.who);
     const prev = lines.slice(0, i).reverse().find((x) => x.who !== c.who);
-    c.to = names[names.length - 1] || prev?.who || lines.slice(i + 1).find((x) => x.who !== c.who)?.who || null;
+    const suivant = lines[i + 1]; // une question s'adresse à celui qui va répondre
+    c.to = names[names.length - 1] || (/\?\s*[»"]?\s*$/.test(c.text) && suivant && suivant.who !== c.who ? suivant.who : null) || prev?.who || lines.slice(i + 1).find((x) => x.who !== c.who)?.who || null;
   });
   // Un plan à deux réunit celui qui parle ensuite et celui à qui il parle (à trois, c'était parfois le voisin).
   list.forEach((c, i) => {
@@ -391,7 +392,7 @@ export function createPlayer(v, ui) {
     for (const c of places) {
       if (!room2(c) || !free(c, null)) continue;
       const da = c.distanceTo(H), db = c.distanceTo(P), va = auSol(c.clone().sub(H)), vb = auSol(c.clone().sub(P)), ka = va.dot(fa), kb = vb.dot(fb);
-      if (ka < (a.hero.seat ? 0.15 : -0.1) || (!epaule && kb < -0.55 && (b.hero.seat || b.spot)) || (epaule && (db > da * 0.85 || db < 0.58))) continue;
+      if (ka < (a.hero.seat ? 0.15 : -0.1) || (!epaule && kb < -0.15 && (b.hero.seat || b.spot)) || (epaule && (db > da * 0.85 || db < 0.58))) continue;
       for (const fov of epaule ? [42, 50, 58, 66] : [42, 50, 58, 66, 72]) {
         const th = Math.tan((fov * Math.PI) / 360), tw = th * essai2.aspect, tgt = (epaule ? H : m).clone();
         essai2.fov = fov; essai2.updateProjectionMatrix(); essai2.position.copy(c);
@@ -414,7 +415,9 @@ export function createPlayer(v, ui) {
         if (boite.x0 < -0.86 || boite.x1 > xMax + 0.12 || boite.y1 > hautMax + 0.06 || boite.y0 < basMin) continue;
         const ta = TETE(a).r / (th * da), tb = TETE(b).r / (th * db), larg = (ta + tb) / essai2.aspect; // taille des têtes à l'image
         if (epaule ? Math.abs(xb - xa) < 0.85 * larg || Math.abs(xb) < 0.42 || Math.abs(xb) > 0.82 || yb < -0.78 || yb > 0.8 || tb > 0.62 : Math.max(xa, xb) > xMax || (Math.abs(xb - xa) < larg + 0.05 && Math.abs(yb - ya) < 1.5 * (ta + tb))) continue; // les deux têtes ne se touchent pas // l'épaule : au moins la moitié de sa tête à l'image
-        const note = epaule ? 2.2 * Math.min(ta, 0.3) + 0.5 * ka - 0.35 * Math.abs(Math.abs(xb) - 0.72) - Math.max(0, tb - 0.4) : 3 * Math.min(ta, tb, 0.2) + Math.min(ta, 0.24) + 0.4 * Math.min(ka, 0.6) + 0.3 * Math.min(kb, 0.3) - (kb < -0.55 ? 0.2 : 0);
+        const w = (b.id === 'tobi' ? 0.25 : 0.13) / (tw * db), dosPlace = (Math.min(1, xb + w) - Math.max(-1, xb - w)) / 2; // part de l'image prise par celui qui est de dos
+        if (epaule && dosPlace > 0.75) continue;
+        const note = epaule ? -0.7 * dosPlace + 2.2 * Math.min(ta, 0.3) + 0.5 * ka - 0.35 * Math.abs(Math.abs(xb) - 0.72) - Math.max(0, tb - 0.4) : 3 * Math.min(ta, tb, 0.2) + Math.min(ta, 0.24) + 0.4 * Math.min(ka, 0.6) + 0.3 * Math.min(kb, 0.3) - (kb < -0.55 ? 0.2 : 0);
         bons.push({ c, tgt, fov, note: note - 0.003 * (fov - 42) - 0.5 * Math.max(0, c.y - haut - 0.08) }); // une vue trop plongeante écrase les personnages
       }
     }
@@ -631,8 +634,12 @@ export function createPlayer(v, ui) {
       case 'plan': {
         const k = { wide_room: 'large', desk_pc: 'pc', hallway_door: 'porte' }[plain(c.args[0] || 'large')] || plain(c.args[0] || 'large'); auto = k === 'auto'; track = null; otsOf = null; drama = false; fx.tilt = 0;
         look.hideInsert(); fx.zoom = 0; plan2 = null;
-        const suite = c.args.findIndex((x) => plain(x) === 'puis'); // PLAN duo TOBI puis gros TOBI 1.4 : la coupe tombe pendant la réplique
-        if (suite > 0) { const s = c.args.slice(suite + 1), d = parseFloat(String(s[s.length - 1]).replace(',', '.')); if (!s.length || !(d > 0)) throw new Error(`coupe incomplète : ${c.raw}`); ensuite = { args: s.slice(0, -1), d }; } else if (!c.coupe) ensuite = null;
+        const suite = c.args.findIndex((x) => plain(x) === 'puis'); // PLAN duo TOBI puis gros TOBI 1.4 puis reaction NOX 60% : les coupes tombent pendant la réplique
+        if (!c.coupe) ensuite = null;
+        if (suite > 0) ensuite = c.args.slice(suite + 1).join(' ').split(/\s+puis\s+/i).map((s) => {
+          const m = /^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(%|s)?$/.exec(s.trim()); if (!m) throw new Error(`coupe incomplète : ${c.raw}`);
+          const n = parseFloat(m[2].replace(',', '.')); return { args: m[1].split(/\s+/), d: m[3] === '%' ? null : n, part: m[3] === '%' ? n / 100 : null };
+        });
         grosOf = null;
         seulAvec = null; showHidden(); // ceux qu'on avait retirés du plan précédent
         drama = false; fx.tilt = 0;
@@ -820,8 +827,8 @@ export function createPlayer(v, ui) {
           if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; if (slow) { src.playbackRate.setValueAtTime(1, audioCtx.currentTime); src.playbackRate.linearRampToValueAtTime(slow, audioCtx.currentTime + dur); } src.connect(voie(audioCtx, audioCtx.destination, a.hero.off)); src.start(); }
         }
         if (ensuite) { // la coupe tombe pendant la réplique, sans couper la voix
-          const e = ensuite, me = c; ensuite = null;
-          v.wait(e.d).then(() => { if (speaking === me && running && !stopped && cap && cap.t0 === t0) run({ verb: 'plan', args: e.args, raw: 'PLAN ' + e.args.join(' '), coupe: true, avec: plain(e.args[1] || '') === a.id ? b : a }); });
+          const suites = ensuite, me = c; ensuite = null;
+          for (const e of suites) v.wait(e.d ?? e.part * (dur ?? c.text.length * 0.078)).then(() => { if (speaking === me && running && !stopped && cap && cap.t0 === t0) run({ verb: 'plan', args: e.args, raw: 'PLAN ' + e.args.join(' '), coupe: true, avec: plain(e.args[1] || '') === a.id ? b : a }); });
         }
         cap = { ...chunk(c.text), t0, dur: dur || c.text.length * 0.078 + 0.1, color: { nox: '#8feaff', claude: '#f2a585', codex: '#b9b0ff', gemini: '#8fbaff', centi: '#a8ecc9' }[a.id] || '#f2b92e' };
         const essai = !voice && !offline && ui.trial?.() ? voixEssai.dit(a.id, prononce(c.spoken || c.text), a.hero.off) : null;

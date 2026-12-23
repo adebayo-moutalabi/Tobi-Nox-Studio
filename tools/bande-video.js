@@ -1,4 +1,4 @@
-// Fabrique vraiment la vidéo (petite, sans voix) et montre des images prises dedans : ce que verra le spectateur, pas l'aperçu du Studio.
+// Fabrique vraiment la vidéo (petite, sans le son des voix, mais à leur rythme) et montre des images prises dedans : ce que verra le spectateur, pas l'aperçu du Studio.
 // Dans la console du Studio local :
 //   eval(await (await fetch('/tools/bande-video.js')).text());
 //   await bandeVideo('384.', [0, 0.5, 1, 1.5, 2]);        // numéro d'épisode ou texte complet, puis les moments en secondes
@@ -10,7 +10,10 @@ window.bandeVideo = async (quoi, temps, { pas = 1, l = 270, h = 480, fps = 30, e
   if (op) { liste.value = op.value; liste.dispatchEvent(new Event('change')); }
   const texte = op ? document.getElementById('storyText').value : quoi;
   for (let i = 0; p.story.busy && i < 600; i++) { p.step(1 / 15, true); await new Promise((r) => setTimeout(r)); } // la lecture d'avant se termine
+  if (!window.voixMuettes) (0, eval)(await (await fetch('/tools/voix-muettes.js')).text());
+  const remet = window.voixMuettes(texte); // le rythme des vraies voix
   const out = await p.exportVideo(texte, { width: l, height: h, fps, ...o });
+  remet();
   const film = document.createElement('video'); film.muted = true; film.src = URL.createObjectURL(out.blob);
   await new Promise((r) => { film.onloadeddata = r; });
   const T = temps || Array.from({ length: Math.ceil(film.duration / pas) }, (_, i) => i * pas), n = Math.min(parLigne, T.length);

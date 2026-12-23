@@ -3,6 +3,7 @@ import { TONS } from '../src/tones.js';
 import { genreDuSite } from '../src/sites.js';
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { GUIDES, CONTENU_GUIDE } from '../src/guides.js';
+import { mesurePlans, ecarts } from './plans.mjs';
 const plain = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const from = Number(process.argv[2] || 101), to = Number(process.argv[3] || 140);
 let bad = 0;
@@ -66,6 +67,7 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   if (s > 50) pb.push(`trop long (${s} s, viser 26 à 38, 50 au plus)`);
   if (repliques > 16) pb.push(`${repliques} répliques (16 au plus)`);
   if (temps > 1) pb.push(`${temps} sauts dans le temps (1 au plus)`);
+  if (parseInt(f) >= 389 || lines.some((l) => /^PLAN (duo|ots|reaction) /.test(l))) pb.push(...ecarts(mesurePlans(lines.join('\n')))); // règle des plans du 23 décembre 2026
   if (pb.length) bad++;
   console.log(`${f.padEnd(50)} ${String(words).padStart(3)} mots ~${s} s ${pb.length ? '⚠ ' + [...new Set(pb)].join(', ') : 'ok'}`);
 }
