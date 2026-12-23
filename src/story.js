@@ -631,7 +631,7 @@ export function createPlayer(v, ui) {
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
     v.tidy('pen'); v.tidy('baskets'); couette.range(); telephone.range(); souris.range(); prises.range(); if (v.room.chair && !v.actors.some((a) => a.hero.seat)) { v.room.chair.rotation.y = Math.PI / 2; v.room.chair.position.x = 0.42; } for (const a of v.actors) { a.fixe = null; a.hero.mains?.range(); a.hero.sourire?.(false); } paleur.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
-    for (const a of v.actors) { a.ralenti = a.cheat = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
+    for (const a of v.actors) { a.ralenti = 0; a.cheat = a.id === 'tobi' ? 0.5 : 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; ensuite = null; pendant = []; plan2 = null; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
   }
@@ -920,7 +920,7 @@ export function createPlayer(v, ui) {
       }
       case 'blemit': paleur.met(plain(c.args[0] || '') !== 'non'); return undefined; // TOBI blemit : il perd toutes ses couleurs
       case 'caresse': { // TOBI caresse ecran | stop : sa main va et vient sur le haut du PC
-        if (plain(c.args[0] || 'ecran') === 'stop') { a.fixe = null; a.cheat = 0; a.hero.mains.pose('R', null); return v.wait(0.35); }
+        if (plain(c.args[0] || 'ecran') === 'stop') { a.fixe = null; a.hero.mains.pose('R', null); return v.wait(0.35); }
         a.look = a.fixe = ecranPC; a.cheat = 0.5; // il parle sans quitter son écran des yeux, le visage ouvert vers nous
         a.hero.mains.pose('R', caresseEcran(v));
         return v.wait(0.5);
