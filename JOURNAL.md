@@ -528,3 +528,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Notes à jour : retours de l'auteur (gestes réels, plans professionnels, visage de Codex, chaise), charte et skill (découper comme une scène de film, relire les plans avant de publier), guide technique (corps posé sur les objets), reprise.
 - 23 décembre 2026 : Tobi a un vrai poignet dans la manche : quand sa main se plie, on ne voit plus de trou entre la manche et la main.
 - 23 décembre 2026 : Épisode 393 : la caresse de l'écran est refaite (coude plié, poignet droit, paume posée qui glisse sur le bord). Signalé par l'auteur.
+- 23 décembre 2026 : Épisode 393 : le visage de Tobi s'ouvre toujours vers nous pendant la caresse. Avant, cela dépendait de la lecture précédente (réglage jamais remis à zéro).
