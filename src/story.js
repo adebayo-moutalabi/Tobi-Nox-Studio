@@ -322,17 +322,20 @@ export function createPlayer(v, ui) {
     if (talkTo && !a.hero.seat && !a.spot && a.faceYaw != null) fwd.set(Math.sin(a.faceYaw), 0, Math.cos(a.faceYaw)); // il va se tourner : on filme déjà son visage
     if (a.extra) fwd.set(0, 0, 1); // sans partenaire, un logo se filme côté porte, là où il y a du recul
     const toB = eyes(b).sub(H).setY(0).normalize(), across = !front && near && (a.extra || (a.id === 'tobi' && a.hero.seat) || fwd.clone().normalize().dot(toB) > 0.35); // face à face, ou côte à côte ?
-    const to = (across ? (a.id === 'tobi' && a.hero.seat ? toB.clone().add(fwd.clone().normalize().multiplyScalar(1.4)) : toB) : fwd).normalize(); // assis, on reste du côté de son visage
+    // Assis, son corps ne tourne pas : si l'autre est derrière lui, on filme là où son visage peut vraiment aller (57° de cou), pas la direction de l'autre.
+    let visage = null;
+    if (near && !a.extra && (a.hero.seat || a.spot)) { const f = fwd.clone().normalize(); let e = Math.atan2(f.z * toB.x - f.x * toB.z, f.dot(toB)); if (Math.abs(e) > 2 && (a.cou?.y || 0) * e < 0) e = -e; /* pile derrière lui : son cou reste du côté où il est déjà (voir cou, src/viewer.js) */ if (Math.abs(e) > 1) visage = f.applyAxisAngle(up, Math.sign(e)); }
+    const to = (visage ? visage.clone().add(fwd.clone().normalize()) : across ? (a.id === 'tobi' && a.hero.seat ? toB.clone().add(fwd.clone().normalize().multiplyScalar(1.4)) : toB) : fwd).normalize(); // assis, on reste du côté de son visage
     a.look = near ? b : a.extra ? a.look : null; if (near) b.look = a; // face à face, ils se regardent ; côte à côte, celui qui écoute tourne la tête
     const top = H.y + (big ? 0.24 : 0.2);
     // En vertical, le cadre est étroit : la largeur vaut 0,56 fois la hauteur. On recule pour garder le corps entier, les gestes et un peu de décor.
     const tall = v.camera.aspect < 1;
     const span = tall ? (tight ? (big ? 1.55 : a.extra ? 1.2 : 1.05) : (big ? 1.95 : a.extra ? 1.55 : 1.4)) : tight ? (big ? 0.9 : a.extra ? 0.9 : 0.72) : (big ? 1.4 : a.extra ? 1.2 : 1.02); // les logos sont plus larges que hauts : le cadre vertical doit les contenir
     // On filme du côté où il regarde : d'abord de trois quarts face, et seulement s'il n'y a aucune place, de plus loin sur le côté.
-    const look3 = (near && !a.extra ? toB.clone().multiplyScalar(0.7).add(fwd.clone().normalize().multiplyScalar(0.3)) : fwd.clone()).normalize();
+    const look3 = (visage ? visage.clone() : near && !a.extra ? toB.clone().multiplyScalar(0.7).add(fwd.clone().normalize().multiplyScalar(0.3)) : fwd.clone()).normalize();
     const standing = !a.extra && near && !a.hero.seat && !a.spot; // debout, il s'ouvre vers la caméra : on peut le filmer de plus loin
     const good = a.extra ? [] : standing ? [0.1, -0.35] : [0.5, 0.15];
-    const passes = [...good.map((n) => [n, true]), ...good.map((n) => [n, false]), [-2, true], [-2, false]]; // visage et image dégagée d'abord
+    const passes = [...good.map((n) => [n, true]), ...good.map((n) => [n, false]), ...(a.extra ? [[-2, true], [-2, false]] : [[-0.1, true], [-0.1, false]])]; // visage et image dégagée d'abord ; jamais de dos ici, la suite tourne autour de lui
     for (const [need, clean] of passes) for (const [fov, k] of tall ? [[42, 1], [54, 1], [66, 1], [54, 0.88], [66, 0.88], [74, 0.8]] : [[32, 1], [42, 1], [54, 1], [42, 0.85], [54, 0.85], [54, 0.72]]) { // la pièce est étroite : on ouvre l'objectif avant de se rapprocher
       const sp = span * k, dist = sp / (2 * Math.tan((fov * Math.PI) / 360)), mid = a.extra ? Math.max(H.y + 0.02, 0.3) : Math.max(top + sp * 0.13 - sp / 2, 0.3); // un petit logo au sol : la caméra reste à sa hauteur, au-dessus du plancher
       for (const ang of across ? [0.6, -0.6, 0.8, -0.8, 1, -1, 1.25, -1.25] : [0.3, -0.3, 0.55, -0.55, 0.85, -0.85, 1.15, -1.15]) {
@@ -354,13 +357,15 @@ export function createPlayer(v, ui) {
     }
     if (a.extra && !front) { frame(a, tight, true); return; } // pas de place côté partenaire : on filme le logo de face
     // Dernier recours : celui qui parle doit être à l'image. On tourne autour de lui jusqu'à trouver une vue dégagée, avant tout plan large.
-    for (const [fov, k, strict] of [[54, 1, true], [66, 1, true], [66, 0.85, true], [74, 0.8, true], [66, 1, false], [74, 0.8, false]]) {
+    // D'abord toutes les vues de face, quitte à sortir du plan celui qui gêne ; de dos seulement s'il n'y a vraiment rien d'autre.
+    for (const dos of [false, true]) for (const [fov, k, strict] of [[54, 1, true], [66, 1, true], [66, 0.85, true], [74, 0.8, true], [66, 1, false], [74, 0.8, false]]) {
       const sp = span * k, dist = sp / (2 * Math.tan((fov * Math.PI) / 360)), mid = Math.max(a.extra ? H.y + 0.02 : top + sp * 0.13 - sp / 2, 0.3);
-      for (let i = 0; i < 16; i++) {
+      for (let i = dos ? 9 : 0; i < (dos ? 16 : 9); i++) {
         const c = H.clone().addScaledVector(fwd.clone().normalize().applyAxisAngle(up, ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 8), dist); c.y = mid + 0.03;
         const edge = new THREE.Vector3(c.z - H.z, 0, H.x - c.x).normalize().multiplyScalar(0.16);
         if (room2(c) && free(c, a) && clear(H, c) && seen(c, H) && seen(c, H.clone().add(edge)) && seen(c, H.clone().sub(edge)) && seen(c, H.clone().setY(H.y - 0.1)) && !(strict && others.some((x) => blocks(x, c, H)))) {
           aim(c, new THREE.Vector3(H.x, mid, H.z), fov / lens());
+          if (!strict) for (const x of others) if (x.id !== 'tobi' && blocks(x, c, H)) { x.hero.root.visible = false; hiddenForShot.push(x); }
           if (!a.extra && !a.hero.seat && !a.spot && !a.goal) { a.faceYaw = Math.atan2(c.x - H.x, c.z - H.z); a.cheat = 0.65; } // debout, il se tourne vers nous plutôt que d'être filmé de dos
           return;
         }

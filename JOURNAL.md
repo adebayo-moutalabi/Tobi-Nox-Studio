@@ -501,3 +501,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : épisodes 384 et 388 passés aux plans à deux (seules les lignes PLAN changent, aucune réplique).
 - 23 décembre 2026 : volume de l'export réglé tout seul à -14 LUFS, le niveau de YouTube et TikTok (la dernière vidéo exportée était à -15,9). Mesure comparée à ffmpeg : identique.
 - 23 décembre 2026 : skill des épisodes : règle des plans, nouvelles commandes de caméra et mesures ajoutées. `tools/plans.mjs` ne retouche jamais un épisode déjà mis en scène.
+- 23 décembre 2026 : gros plan d'un personnage assis : si l'autre est derrière lui, la caméra vise là où son visage peut vraiment aller, au lieu de filmer sa nuque (vu dans le 377, ligne 42). Celui qui gêne sort du plan.
