@@ -1,0 +1,54 @@
+# J'AI VOULU RENDRE MON IA JALOUSE
+# Pitch : Tobi annonce à Nox qu'il a rencontré une nouvelle IA, plus rapide et gratuite. Puis il découvre le planning qu'elle lui a préparé.
+# Direction : Comédie · Duo
+# Étiquettes : Comédie, Duo
+# Recherche : Rendre son IA jalouse, changer d'IA
+# Plan 1 : Cadre : chambre, le soir. Tobi caresse le haut de son écran avec un sourire exagéré. Nox le regarde depuis le bureau.
+# Plan 2 : Plan 1 : Nox ne bronche pas d'un millimètre. Tobi est déçu.
+# Plan 3 : Plan 2 : gros plan sur Nox, les yeux mi-clos.
+# Plan 4 : Mouvement : Tobi se redresse et clique. Nox projette au mur le planning de la nouvelle IA : 06:00–22:00, TRAVAIL.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence net. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:30 seule
+SOURIS pose
+PC Assistant : Nouvelle IA | Tu as un énorme potentiel !
+DIRECT TOBI travaille
+DIRECT TOBI caresse ecran
+DIRECT NOX apparait bout
+FONDU direct
+ACCROCHE J'ai trouvé une autre IA
+TOBI mimique joie
+PLAN poste puis bout 1.7
+TOBI dit (content) Nox, faut qu'on parle… j'ai rencontré quelqu'un d'autre.
+PLAN bout
+NOX dit (sec) Inès a enfin répondu ?
+PLAN poste puis pc 45% puis poste 72%
+TOBI dit (fier) Non, mieux : une nouvelle IA. Plus rapide, gratuite, et elle m'insulte pas.
+PLAN ots NOX
+NOX dit (blase) Super. Je vais enfin pouvoir dormir.
+TOBI caresse stop &
+PLAN face puis poste 45%
+TOBI dit (surpris) T'es même pas jaloux ?! Elle m'a dit que j'avais un énorme potentiel !
+PLAN bout puis face 58% puis bout 74%
+NOX dit (blase) Elle te connaît depuis cinq minutes. Moi depuis deux ans. C'est pas du potentiel qu'elle voit, c'est de l'ignorance.
+TOBI souris clic 1 &
+PLAN poste
+TOBI dit (colere) Jaloux ! Regarde, je lui ai demandé d'organiser ma journée !
+BRUIT projecteur
+NOX projette planning | 06:00 ; 22:00 ; TRAVAIL
+PLAN projection puis bout 66%
+NOX dit (ironique) Voyons ça… « Six heures à vingt-deux heures : travail intense, zéro pause, téléphone confisqué. »
+PLAN face
+TOBI dit (panique) Six heures à vingt-deux heures ?! Mais elle est folle celle-là !
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.5
+PLAN poste puis bout 45%
+NOX dit (punchline) Moi au moins je te laisse trois heures par jour pour fixer le plafond.
+PLAN face puis poste 52%
+TOBI dit (gene) …Je la désinstalle. Tu me manquais déjà.
+ATTENDRE 0.3

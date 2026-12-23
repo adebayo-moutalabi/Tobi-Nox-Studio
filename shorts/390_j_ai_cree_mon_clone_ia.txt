@@ -1,0 +1,56 @@
+# J'AI CRÉÉ MON CLONE IA (ET IL REFUSE DÉJÀ DE BOSSER)
+# Pitch : Tobi entraîne un clone IA sur tous ses messages pour bosser à sa place. Le clone lui ressemble beaucoup trop.
+# Direction : Comédie · Retournement
+# Étiquettes : Comédie, Duo
+# Recherche : Créer son clone IA pour travailler à sa place
+# Plan 1 : Cadre : chambre, le soir. Tobi debout près du bureau, fier. Tobi-GPT, son mini-visage, sur le PC. Nox l'observe.
+# Plan 2 : Mouvement : Tobi se penche vers le PC avec sa voix de patron. L'icône s'allume.
+# Plan 3 : Plan 1 : le clone refuse, avec la voix de Tobi. Tobi cligne des yeux, choqué.
+# Plan 4 : Mouvement : Tobi panique devant l'écran, Nox est ravi.
+# Plan 5 : Plan 2 : silence net, le clone demande quinze euros. Tobi se fige, puis se tourne vers Nox. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:00 seule
+DATE Vendredi
+PC Tobi-GPT
+DIRECT TOBI marche pc
+DIRECT NOX apparait bout
+FONDU direct
+ACCROCHE Mon clone bosse à ma place
+PLAN debout puis pc 1.7 puis gros TOBI 58%
+TOBI dit (fier) Nox, admire le génie : j'ai créé un clone IA entraîné sur cent pour cent de mes messages. Il va bosser à ma place !
+PLAN bout
+NOX dit (sec) Cloner un flemmard pour travailler plus… l'humanité m'épate.
+PC Tobi-GPT | allume
+TOBI regarde pc &
+TOBI geste penche &
+PLAN gros TOBI
+TOBI dit (fier) Tobi-GPT, trie mes dossiers et réponds à tous mes mails !
+PLAN pc
+CLONE dit (resigne) Oula… on verra ça lundi non ?
+PLAN gros TOBI
+TOBI dit (surpris) Quoi ?! Je suis ton créateur, obéis !
+PLAN pc puis debout 62%
+CLONE dit (calme) Franchement j'ai pas la bonne vibe là. Laisse-moi juste regarder une vidéo de cinq minutes avant.
+NOX geste non &
+PLAN bout
+NOX dit (content) Il est terrifiant de réalisme.
+PLAN debout
+TOBI dit (panique) T'es une IA, t'es censé être productif !
+MUSIQUE coupe
+ATTENDRE 0.5
+PLAN pc puis debout 40% puis pc 68%
+CLONE dit (illumine) Écoute, aie la vision : j'ai une idée de startup incroyable. Par contre il me faut quinze euros tout de suite.
+PLAN gros TOBI
+TOBI geste fige &
+ATTENDRE 0.7
+TOBI regarde nox
+PLAN debout
+TOBI dit (plat) Nox, supprime-le.
+BRUIT notif
+ATTENDRE 0.3
+PLAN bout
+NOX dit (punchline) Trop tard, il vient de commander un kebab sur ta carte.
+ATTENDRE 0.3

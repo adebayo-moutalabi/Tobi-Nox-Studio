@@ -387,6 +387,11 @@ import A385 from '../shorts/385_3_mots_qui_grillent_ton_texte_chatgpt.txt';
 import A386 from '../shorts/386_la_phrase_qui_rend_ton_ia_plus_intelligente.txt';
 import A387 from '../shorts/387_comment_savoir_si_ton_ia_t_invente.txt';
 import A388 from '../shorts/388_lancer_ton_projet_a_0_euro.txt';
+import A389 from '../shorts/389_je_rate_le_test_robot_devant_mon_robot.txt';
+import A390 from '../shorts/390_j_ai_cree_mon_clone_ia.txt';
+import A391 from '../shorts/391_l_alibi_niveau_cia.txt';
+import A392 from '../shorts/392_mes_ia_se_sont_mises_en_greve.txt';
+import A393 from '../shorts/393_j_ai_voulu_rendre_mon_ia_jalouse.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -682,6 +687,11 @@ startViewer({
     "386. Ajoute cette seule phrase à la fin de tes prompts": A386,
     "387. Comment savoir si ton IA te ment droit dans les yeux": A387,
     "388. Arrête de payer 120 €/mois pour lancer ton projet": A388,
+    "389. Je rate le test « Je ne suis pas un robot » devant mon robot": A389,
+    "390. J'ai créé mon clone IA pour travailler à ma place": A390,
+    "391. Mes IA m'inventent une excuse pour esquiver un déménagement": A391,
+    "392. Mes IA se sont mises en grève": A392,
+    "393. J'ai voulu rendre mon IA jalouse": A393,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,

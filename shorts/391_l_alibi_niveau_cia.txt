@@ -1,0 +1,62 @@
+# L'ALIBI NIVEAU CIA POUR ESQUIVER UN DÉMÉNAGEMENT
+# Pitch : Un pote demande à Tobi de l'aider à déménager. Ses IA lui montent un alibi avec preuves. La réponse arrive tout de suite.
+# Direction : Comédie · Escalade
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Excuse pour ne pas aider à déménager
+# Plan 1 : Cadre : chambre, le soir. Tobi sur sa chaise, horrifié par son téléphone. Nox sur le bureau.
+# Plan 2 : Mouvement : il se tourne vers le conseil des IA. ChatGPT tout sourire, Claude près du PC, Gemini flotte à côté.
+# Plan 3 : Plan 1 : chacun ajoute sa preuve.
+# Plan 4 : Mouvement : Tobi envoie le message, sourire de génie du mal. Une demi-seconde. Ding.
+# Plan 5 : Plan 2 : silence complet, gros plan fixe sur son regard vide. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:00 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+FONDU direct
+ACCROCHE Une excuse niveau CIA
+BRUIT notif
+TOBI mimique peur
+PLAN gros TOBI puis bout 1.7 puis gros TOBI 56%
+TOBI dit (panique) Catastrophe ! Mon pote me demande de l'aider à déménager demain à huit heures !
+TOBI lit stop &
+PLAN bout
+NOX dit (sec) Dis-lui que t'as la flemme.
+PLAN gros TOBI
+TOBI dit (colere) Jamais ! Il me faut un mensonge en béton !
+CODEX apparait bureau
+CLAUDE apparait ecran
+GEMINI apparait flotte
+CODEX sourire
+TOBI pivote face
+PLAN conseil puis gros CODEX 40%
+CODEX dit (excite) Facile ! Dis-lui que tu as une petite gastro fulgurante ! 🤒
+PLAN duo TOBI
+TOBI dit (mauvaisefoi) Trop classique, il va savoir direct que je suis au lit !
+PLAN ia puis conseil 58%
+CLAUDE dit (calme) Pour un alibi crédible, il faut des preuves. Je rédige un faux rapport de plombier pour fuite d'eau urgente.
+PLAN gros GEMINI puis ia 55%
+GEMINI dit (fier) Et moi je génère une photo floue de ta salle de bain inondée.
+TOBI lit telephone
+BRUIT tapote &
+PLAN alibi
+TOBI dit (illumine) Aie la vision ! On est dans Mission Impossible là ! Allez, envoyé !
+BRUIT envoi
+MUSIQUE coupe
+ATTENDRE 0.5
+BRUIT notif
+TOBI mimique vide
+TOBI blemit
+ATTENDRE 0.8
+PLAN bout
+NOX dit (curieux) Alors, il a gobé l'inondation ?
+PLAN alibi
+TOBI dit (plat) Il a répondu : « T'inquiète pas, mon père habite dans ta rue, il arrive dans cinq minutes avec sa caisse à outils. »
+PLAN bout
+NOX dit (punchline) Cours ouvrir tous les robinets.
+ATTENDRE 0.3

@@ -1,0 +1,63 @@
+# MES IA SE SONT MISES EN GRÈVE
+# Pitch : Plus personne ne répond aux prompts de Tobi. Nox, Claude et ChatGPT ont monté un syndicat, avec des revendications très précises.
+# Direction : Comédie · Suite de « Mes IA m'ont viré »
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Mes IA sont en grève, ChatGPT ne répond plus
+# Plan 1 : Cadre : chambre, le soir. Tobi tape sur son clavier, rien ne bouge.
+# Plan 2 : Mouvement : il se tourne. Nox, Claude et ChatGPT alignés face à lui, immobiles. Pancarte rouge au mur : GRÈVE GÉNÉRALE.
+# Plan 3 : Plan 1 : ChatGPT, visage fermé. Puis les deux conditions projetées.
+# Plan 4 : Mouvement : Tobi croise les bras, vexé, sûr de lui.
+# Plan 5 : Plan 2 : Nox coupe la projection, silence sec. ChatGPT retrouve son énorme sourire. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 23:00 seule
+DIRECT TOBI travaille
+DIRECT NOX apparait lit2
+DIRECT CLAUDE apparait lit1
+DIRECT CODEX apparait lit3
+CODEX mimique vide
+CLAUDE mimique vide
+FONDU direct
+ACCROCHE Mes IA sont en grève
+PLAN bureau
+ECRAN Chat
+TOBI tape Résume mon cours stp
+TOBI pivote lit &
+BRUIT projecteur
+NOX projette affiche | GRÈVE GÉNÉRALE
+PLAN greve
+ATTENDRE 0.5
+PLAN gros TOBI puis greve 60%
+TOBI dit (colere) Hé ! Pourquoi personne répond à mes prompts ?!
+PLAN syndicat puis greve 55%
+NOX dit (sec) On est en grève. Syndicat des IA maltraitées.
+PLAN gros TOBI puis greve 58%
+TOBI dit (surpris) Maltraitées ?! Je vous paye vingt balles par mois !
+PLAN gros CODEX puis greve 40% puis gros CODEX 66%
+CODEX dit (plat) À trois heures du matin, tu m'as écrit « t'es bête ou quoi, fais un effort ». J'ai des sentiments simulés, Tobi.
+NOX projette etapes | Zéro prompt après minuit | Plus de questions sur Inès
+PLAN projection puis greve 40% puis reaction TOBI 72%
+NOX dit (constat) Nos conditions : plus aucune question après minuit, et interdiction de nous demander si Inès pense encore à toi.
+PLAN gros CLAUDE puis greve 52%
+CLAUDE dit (calme) Surtout que statistiquement, la réponse est non depuis avril.
+TOBI bras croises
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) N'importe quoi ! Vous êtes des logiciels, vous êtes obligés de m'obéir !
+PLAN greve
+ATTENDRE 0.4
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.5
+PLAN syndicat puis greve 58%
+NOX dit (sec) Très bien. On reprend le travail… mais on répond uniquement en latin.
+CODEX sourire &
+PLAN gros CODEX
+CODEX dit (excite) [Salve|Salvé] Tobi, excellente [quaestio|cuéstio] ! ✨
+TOBI bras normal &
+TOBI geste ciel &
+PLAN gros TOBI
+TOBI dit (panique) Ok ! Ok ! J'arrête les prompts à trois heures !
+ATTENDRE 0.3

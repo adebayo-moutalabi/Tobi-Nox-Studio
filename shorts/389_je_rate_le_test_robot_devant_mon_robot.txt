@@ -1,0 +1,68 @@
+# JE RATE LE TEST « JE NE SUIS PAS UN ROBOT » DEVANT MON ROBOT
+# Pitch : Tobi rate quatre fois le test « Je ne suis pas un robot ». Nox, qui est un robot, finit par s'en charger.
+# Direction : Comédie · Ironie
+# Étiquettes : Comédie, Duo
+# Recherche : Je ne suis pas un robot, captcha impossible
+# Plan 1 : Cadre : chambre, le soir. Tobi collé à l'écran du PC, la main sur la souris. Nox le regarde depuis le bureau.
+# Plan 2 : Plan 1 : les feux rouges, et le petit bout de poteau dans la case d'à côté.
+# Plan 3 : Mouvement : écran rouge. Tobi lève les bras, puis se penche encore plus près.
+# Plan 4 : Mouvement : il pousse la souris vers Nox, à bout.
+# Plan 5 : Plan 2 : trois clics en une demi-seconde, écran vert, silence net. Nox tourne lentement la tête. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:00 seule
+SOURIS pose
+PC Captcha feux
+DIRECT TOBI travaille
+DIRECT TOBI souris prend
+DIRECT NOX apparait bout
+FONDU direct
+ACCROCHE Je rate le test du robot
+TOBI souris clic 1 &
+PLAN poste puis pc 1.7 puis face 58%
+TOBI dit (curieux) « Cliquez sur tous les feux rouges »… attends, le petit bout de poteau dans la case là, ça compte ou pas ?
+TOBI souris clic 1 &
+PLAN ots NOX
+NOX dit (sec) T'es vraiment en train de perdre un combat contre une case à cocher.
+TOBI souris clic 1
+PC Captcha feux | erreur
+PLAN pc
+ATTENDRE 0.7
+TOBI souris lache &
+TOBI geste ciel &
+PLAN face
+TOBI dit (colere) Encore faux ?! Ce site est truqué !
+PLAN bout puis poste 52%
+NOX dit (constat) Ça fait quatre fois que tu rates. Je commence à douter que tu sois humain.
+PC Captcha escaliers
+BRUIT clicsouris
+TOBI souris prend &
+TOBI geste penche &
+NOX regarde pc &
+PLAN face puis pc 34% puis face 74%
+TOBI dit (panique) Ok, nouveau test : « Sélectionnez les escaliers »… c'est un escalier ça ou un passage piéton ?!
+PLAN bout
+NOX dit (sec) C'est un banc, Tobi. Un banc.
+TOBI souris pousse NOX &
+PLAN poste
+TOBI dit (colere) Vas-y, fais-le, j'en peux plus !
+PLAN ots NOX puis souris 45%
+NOX dit (ironique) Tu demandes littéralement à un robot… de prouver que t'es pas un robot.
+PLAN souris
+NOX souris clic 3
+MUSIQUE coupe
+PC Captcha | valide
+PLAN pc
+ATTENDRE 0.8
+NOX regarde pc
+PLAN souris
+ATTENDRE 0.3
+NOX regarde tobi
+ATTENDRE 0.4
+PLAN souris puis poste 58%
+NOX dit (punchline) Félicitations. Je suis officiellement plus humain que toi.
+PLAN face
+TOBI dit (gene) …Tu dis ça à personne.
+ATTENDRE 0.3
