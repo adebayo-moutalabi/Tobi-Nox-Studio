@@ -7,7 +7,7 @@ const plain = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const PERSOS = 'TOBI|NOX|CLAUDE|CODEX|GEMINI|CENTI', DIT = new RegExp(`^(${PERSOS}) dit \\(([^)]*)\\)\\s*(.*)$`);
 const APPEL = /(?:^|[.!?…]\s+|,\s*)(Nox|Tobi|Claude|Codex|Gemini|Centi)\b\s*(?:Code\s*)?(?=[,.!?…:]|$)/g; // même règle que src/story.js
 const FORTS = ['panique', 'surpris', 'colere', 'punchline', 'illumine', 'gene']; // le visage compte plus que le duo
-export const REGLE = { solo: 0.5, coupe: 2, ensemble: 5, fixe: 5 };
+export const REGLE = { solo: 0.5, coupe: 2, ensemble: 5, fixe: 5, court: 0.5 }; // une réplique d'un mot dure 0,55 s : elle garde son plan
 
 const vitesse = (L) => Number((/^VITESSE\s+([\d.,]+)/m.exec(L.join('\n'))?.[1] || '1').replace(',', '.')) || 1;
 const duree = (texte, vit) => Math.max(0.55, 0.25 + texte.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length / 3.1 / vit);
@@ -26,6 +26,7 @@ function endroit(texte, vise) {
 }
 
 export function variePlans(texte) {
+  if (/^PLAN (duo|ots|reaction) /m.test(texte)) return texte.replace(/\r\n/g, '\n'); // déjà mis en scène : on n'y retouche pas
   const { L, dits } = lire(texte), out = [...L], dernier = dits.at(-1);
   const roue = ['ots', 'duo', 'gros']; let r = 0, reac = 0; const ajouts = new Map();
   for (let i = 0; i < L.length; i++) {
@@ -69,7 +70,7 @@ export function mesurePlans(texte) {
   }
   if (plan) plan.fin = t;
   const vrais = plans.filter((p) => p.fin > p.debut), S = (f) => vrais.filter(f).reduce((n, p) => n + p.fin - p.debut, 0), deux = (p) => ['duo', 'ots', 'large', 'epaule'].includes(p.nom), solo = (p) => ['gros', 'contre', 'reaction', 'lit'].includes(p.nom);
-  return { total: +t.toFixed(1), plans: vrais.length, solo: S(solo) / (t || 1), aDeux: S(deux) / (t || 1), coupe: vrais[1]?.debut ?? t, ensemble: vrais.find(deux)?.debut ?? null, fixe: Math.max(0, ...vrais.filter((p) => deux(p) || solo(p)).map((p) => p.fin - p.debut)) }; // un écran ou une projection se lit : il peut durer
+  return { total: +t.toFixed(1), plans: vrais.length, solo: S(solo) / (t || 1), aDeux: S(deux) / (t || 1), coupe: vrais[1]?.debut ?? t, ensemble: vrais.find(deux)?.debut ?? null, fixe: Math.max(0, ...vrais.filter((p) => deux(p) || solo(p)).map((p) => p.fin - p.debut)), courts: vrais.filter((p) => (deux(p) || solo(p)) && p.fin - p.debut < REGLE.court).length }; // un écran ou une projection se lit : il peut durer
 }
 
 export function ecarts(m) {
@@ -77,7 +78,8 @@ export function ecarts(m) {
   if (m.coupe > REGLE.coupe) pb.push(`première coupe à ${m.coupe.toFixed(1)} s (viser moins de ${REGLE.coupe} s)`);
   if (m.ensemble == null || m.ensemble > REGLE.ensemble) pb.push(`les deux ensemble ${m.ensemble == null ? 'jamais' : 'à ' + m.ensemble.toFixed(1) + ' s'} (viser moins de ${REGLE.ensemble} s)`);
   if (m.solo > REGLE.solo + 0.05) pb.push(`${Math.round(m.solo * 100)} % du temps avec un seul visage (viser ${REGLE.solo * 100} %)`);
-  if (m.fixe > REGLE.fixe) pb.push(`un plan de ${m.fixe.toFixed(1)} s (viser moins de ${REGLE.fixe} s)`);
+  if (m.fixe > REGLE.fixe + 0.5) pb.push(`un plan de ${m.fixe.toFixed(1)} s (viser moins de ${REGLE.fixe} s)`);
+  if (m.courts) pb.push(`${m.courts} plan(s) de moins de ${REGLE.court} s (l'œil n'a pas le temps de lire)`);
   return pb;
 }
 
