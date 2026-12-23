@@ -74,7 +74,7 @@ const PLANS = {
   conseil: [[0.1, 1.5, -0.2], [0.98, 0.98, -0.88], 58], // Tobi face aux IA réunies sur le bureau
   bout: [[0.6, 1.17, -0.75], [0.965, 0.905, -0.32], 47], // Nox au bout du bureau, de près ; assez loin de Tobi assis, sinon la caméra entre dans sa joue
   // Le face-à-face au bureau (NOX apparait voisin, TOBI pivote) : la caméra reste toujours du même côté de leur ligne de regard, celui de la chambre.
-  devant: [[1.33, 1.38, -1.84], [0.75, 0.99, -0.79], 51], // par-dessus le PC : Tobi de face à son écran, Nox qui le fixe derrière
+  devant: [[1.33, 1.38, -1.84], [0.73, 0.99, -0.805], 55], // par-dessus le PC : Tobi de face à son écran, Nox qui le fixe derrière
   complice: [[1.36, 1.3, -1.62], [0.62, 1.0, -0.92], 43], // le même, plus serré sur Tobi
   champ: [[1.16, 1.24, -0.18], [0.62, 1.06, -1.0], 40], // Tobi de face, la tête de Nox en amorce en bas à droite
   contrechamp: [[0.1, 1.28, -0.78], [1.0, 0.97, -0.5], 32], // Nox en pied, vu depuis Tobi
@@ -82,6 +82,7 @@ const PLANS = {
   regard: [[0.56, 1.1, -0.72], [0.99, 0.97, -0.5], 32], // Nox en gros plan, dans l'axe de Tobi
   cote: [[-0.9, 1.35, 0.5], [0.69, 0.96, -0.77], 39], // les deux de profil, le bureau entre eux
   main: [[0.58, 1.16, -0.3], [0.92, 0.8, -0.85], 31], // la main sur la souris, l'écran au-dessus
+  clicnox: [[0.4, 1.2, -0.66], [0.94, 0.895, -0.5], 33], // la main de Nox sur la souris, devant lui (NOX apparait voisin)
   lecture: [[0.6, 0.99, -1.05], [1.08, 0.9, -1.05], 36], // le message affiché sur le PC, assez gros pour un téléphone
   attable: [[1.32, 1.27, -0.62], [0.55, 1.1, -0.9], 56], // Tobi assis face au bureau, redressé, qui répond aux IA
   ia: [[0.98, 1.34, -0.56], [1.02, 0.97, -1.34], 46], // Claude à gauche du PC, Gemini qui flotte au-dessus
@@ -1001,6 +1002,7 @@ export function createPlayer(v, ui) {
         if (!up && !LIEUX[k]) throw new Error(`place inconnue pour apparait : ${c.args[0]}`);
         a.follow = null; a.goal = null; // il est posé là : il ne suit plus personne
         if (up) a.hero.root.position.set(...up); else place(a, LIEUX[k]);
+        if (up) { const t = actor('tobi'), vers = a !== t && t.hero.root.visible ? v.pos(t) : { x: 0, z: 0 }; a.look = null; a.faceYaw = a.hero.root.rotation.y = Math.atan2(vers.x - up[0], vers.z - up[2]); } // tourné vers Tobi dès la première image, quel que soit l'épisode joué avant
         a.hero.root.visible = true; return undefined;
       }
       case 'entre': { // arrive par la porte
@@ -1021,7 +1023,7 @@ export function createPlayer(v, ui) {
       }
       case 'regarde': {
         const b = /^(pc|ecran)$/.test(plain(c.args[0] || '')) ? ecranPC : actor(plain(c.args[0] || ''));
-        a.look = b || null;
+        a.look = b || null; a.fixe = plain(c.args[1] || '') === 'tenu' ? b : null; // TOBI regarde pc tenu : il parle sans quitter l'écran des yeux, jusqu'au prochain regarde
         if (b && !a.hero.seat && !a.spot) v.face(a, b, true);
         return v.wait(0.4);
       }
