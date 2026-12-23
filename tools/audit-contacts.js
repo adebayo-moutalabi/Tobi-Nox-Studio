@@ -23,6 +23,7 @@ window.auditContacts = async (names, { seuil = 0.02, points = 900, pas = 1 / 12,
     if (!H.root.visible || H.seat === 'lie' || !chair.visible && !G.visible) return; p.scene.updateMatrixWorld(true);
     const P = idx.map((i) => corps.getVertexPosition(i, new T.Vector3()).applyMatrix4(corps.matrixWorld));
     for (const [nom, m, boites] of LIEUX) {
+      if (/^chaise/.test(nom) && !chair.visible) continue; // rangée pour ce plan : on ne la voit pas
       const inv = m().clone().invert(); let pire = 0, corpsPire = 0; P.forEach((q, i) => { l.copy(q).applyMatrix4(inv); for (const b of boites) if (b.containsPoint(l)) { const d = prof(b, l); if (d > pire) { pire = d; corpsPire = i; } } });
       if (pire < (nom === 'clavier' || nom === 'écran' ? 0.004 : seuil)) continue; const e = (bad[nom] ||= { cm: 0, images: 0, debut: line, pire: line, quand: H.seat ? 'assis' : tobi.goal ? 'en marche' : 'debout' }); e.images += 1; if (pire * 100 > e.cm) { e.cm = Math.round(pire * 1000) / 10; e.pire = line; e.quand = `${H.seat || (tobi.goal ? 'en marche' : 'debout')} ${H.motion.pose || H.gesture || H.motion.full || ''}`.trim(); e.ou = P[corpsPire].toArray().map((n) => Math.round(n * 100) / 100); }
     }

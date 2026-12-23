@@ -170,7 +170,8 @@ export function createPlayer(v, ui) {
   let running = false, stopped = false, auto = false, track = null, trackT = 0, drift = 0, closing = false, playT0 = 0;
   const subtitles = [], clips = [], sfxList = [], musicCuts = [];
   const look = createLook(v);
-  for (const x of v.actors) x.hero.avoid = [{ x0: 0.78, x1: 1.4, z0: -1.88, z1: -0.12, top: 0.745 }, ...(v.room.chair ? [{ objet: v.room.chair, x0: -0.17, x1: 0.17, z0: -0.29, z1: -0.2, top: 0.77, bas: 0.36, assis: () => !!x.hero.seat }] : [])]; // le bureau, puis le dossier de la chaise
+  const robot = v.actors.find((a) => a.id === 'nox'); // un geste de Tobi assis s'arrête avant Nox
+  for (const x of v.actors) x.hero.avoid = [{ x0: 0.78, x1: 1.4, z0: -1.88, z1: -0.12, top: 0.745 }, ...(v.room.chair ? [{ objet: v.room.chair, x0: -0.17, x1: 0.17, z0: -0.29, z1: -0.2, top: 0.77, bas: 0.36, assis: () => !!x.hero.seat }] : []), ...(x.id === 'tobi' && robot ? [{ objet: robot.hero.root, x0: -0.1, x1: 0.1, z0: -0.1, z1: 0.1, get top() { return robot.hero.root.position.y + 0.42; }, get bas() { return robot.hero.root.position.y; }, assis: () => !(x.hero.seat === 'chair' && x.hero.motion.bras) }] : [])]; // le bureau, puis le dossier de la chaise
   // Le soir est l'ambiance par défaut : ses effets sont préparés dès l'ouverture, pas pendant l'export.
   look.setMood('soir');
   look.warm();

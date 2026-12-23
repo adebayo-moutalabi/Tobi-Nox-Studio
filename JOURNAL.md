@@ -524,3 +524,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Tobi peut parler sans quitter l'écran des yeux (TOBI regarde pc tenu). Nouveau plan clicnox. Un personnage qui apparaît sur un perchoir se tourne tout de suite vers Tobi.
 - 23 décembre 2026 : 389 : nouveau découpage face à face au bureau, texte inchangé.
 - 23 décembre 2026 : 390 : on voit le visage de Tobi dès la première image. 391 : le long plan de fin est coupé par la réaction de Nox. Textes inchangés.
+- 23 décembre 2026 : Geste d'une seule main au bureau : l'autre reste posée sur le clavier au lieu de se croiser (vu au 382 et au 387). Un geste de Tobi assis s'arrête avant Nox. L'audit des contacts ignore la chaise quand elle est rangée pour le plan.

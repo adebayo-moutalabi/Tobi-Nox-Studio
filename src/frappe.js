@@ -10,6 +10,13 @@ const TEXTE = 'bonjour je vous envoie le document demain merci de votre retour i
 
 const LIBRES = /^(ciel|facepalm|cheer|poing|doigt|moi|supplie|shrug|stop|point|thumb|count|scratch|think|menton|frotte|tempes|wave|col|montre|clap|come)$/; // ces gestes demandent ses mains : il lâche le clavier, puis y revient
 
+const SERT = new Map(); // un geste d'une seule main laisse l'autre posée sur les touches : on regarde quel bras bouge vraiment dans l'animation
+const sert = (clip, n) => {
+  let r = SERT.get(clip); if (r) return r[n]; r = {}; SERT.set(clip, r);
+  for (const c of ['L', 'R']) { r[c] = false; for (const os of ['arm', 'forearm']) { const q = clip.tracks.find((k) => k.name === `${os}_${c}.quaternion`)?.values; if (q) for (let i = 4; i < q.length; i += 4) if (Math.abs(q[0] * q[i] + q[1] * q[i + 1] + q[2] * q[i + 2] + q[3] * q[i + 3]) < 0.985) r[c] = true; } }
+  return r[n];
+};
+
 export function createFrappe(v) {
   const pc = v.room.laptop, G = pc.group, tobi = v.actors.find((a) => a.id === 'tobi'); if (!tobi?.hero.mains || !G) return { update() {}, touche() {} };
   const main = () => ({ dx: 0, dz: 0, evs: [], doigts: [0, 1, 2, 3].map(() => ({ x: 0, z: 0, h: 0.02 })), pouce: { x: 0, z: 0, h: 0.02 }, bas: 0 });
@@ -34,9 +41,10 @@ export function createFrappe(v) {
     get actif() { return actif; },
     touche(k) { if (!actif) return; texte = t + 0.5; pousse(k, t + 0.05); }, // une lettre du script (TOBI tape)
     update(dt) {
-      t += dt; const h = tobi.hero, on = h.seat === 'chair' && h.motion.pose === 'type' && !h.gesture && !LIBRES.test(h.motion.bras || '') && G.visible;
-      for (const n of ['L', 'R']) { const tient = h.mains.prise(n); if (on && !tient) h.mains.pose(n, C[n]); else if (!on && tient === C[n]) h.mains.pose(n, null); }
-      if (!on) { actif = false; M.L.evs.length = M.R.evs.length = 0; suite = t + 0.35; return; }
+      t += dt; const h = tobi.hero, on = h.seat === 'chair' && h.motion.pose === 'type' && !h.gesture && G.visible, geste = on && LIBRES.test(h.motion.bras || '') ? h.motion.brasClip : null, pris = { L: !!geste && sert(geste, 'L'), R: !!geste && sert(geste, 'R') };
+      for (const n of ['L', 'R']) { const tient = h.mains.prise(n); const la = on && !pris[n]; if (la && !tient) h.mains.pose(n, C[n]); else if (!la && tient === C[n]) h.mains.pose(n, null); }
+      if (geste) suite = Math.max(suite, t + 0.35); // une main en l'air : il ne tape pas de l'autre
+      if (!on || pris.L && pris.R) { actif = false; M.L.evs.length = M.R.evs.length = 0; suite = t + 0.35; return; }
       actif = true; G.updateMatrixWorld(true);
       const parle = v.actors.some((a) => a.hero.root.visible && a.hero.talking);
       if (t > texte && t >= suite) { // sans texte du script, il écrit quand même, par petites phrases
