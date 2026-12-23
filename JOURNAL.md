@@ -520,3 +520,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Neuf plans de face-à-face au bureau (devant, complice, champ, contrechamp, visage, regard, cote, main, lecture), la place « voisin » pour Nox, et PENDANT 45% pour un mouvement au milieu d'une réplique.
 - 23 décembre 2026 : Épisode 393 redécoupé comme une scène de film : mêmes mots, Tobi se tourne vers Nox, plans qui se répondent, réaction de Tobi avant sa réplique.
 - 23 décembre 2026 : Assis au clavier, Tobi peut lâcher les touches pour un geste, puis ses mains y reviennent par-dessus le bureau. Le geste « ciel » se voit à l'image. Ses mains restent en place même quand il est hors champ.
+- 23 décembre 2026 : Nox se penche et pose vraiment la main sur la souris : son bras est trop court pour l'atteindre debout. La souris s'arrête juste sous sa main.
