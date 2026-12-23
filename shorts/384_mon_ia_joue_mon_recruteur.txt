@@ -20,26 +20,27 @@ DIRECT NOX apparait ecran
 FONDU direct
 ACCROCHE Mon IA joue mon recruteur
 TOBI geste col &
-PLAN gros TOBI
+PLAN duo TOBI puis gros TOBI 1.4
 TOBI dit (excite) Nox, j'ai un entretien de stage demain ! Mets-toi en mode recruteur bienveillant.
-PLAN gros NOX
+PLAN ots NOX puis gros NOX 50%
 NOX dit (sec) Non. Je mets le mode recruteur fatigué qui a lu quarante CV avant toi.
 ATTENDRE 0.5
+PLAN ots NOX
 NOX dit (sec) Quel est votre plus grand défaut ?
 TOBI mimique joie
-PLAN gros TOBI
+PLAN duo TOBI
 TOBI dit (fier) Je suis… trop perfectionniste.
 BRUIT projecteur
 NOX projette etapes | Trop perfectionniste ; barre | Vrai défaut + correction
 PLAN projection
 NOX dit (constat) Éliminé en deux secondes. Tout le monde dit ça. Donne un vrai défaut et explique comment tu le corriges déjà.
 CLAUDE apparait bout
-PLAN gros CLAUDE
+PLAN gros CLAUDE puis reaction NOX 40% puis duo CLAUDE 57%
 CLAUDE dit (calme) La vraie astuce : lance le mode vocal de ton IA avec ce prompt — « Joue un recruteur strict, coupe-moi dès que je fais du blabla et note chaque réponse sur dix. »
 BRUIT clic
 NOX projette stop
 TOBI geste penche &
-PLAN gros TOBI
+PLAN ots TOBI puis reaction NOX 66%
 TOBI dit (excite) Aie la vision ! Du coup, tu me mets combien sur mon perfectionnisme ?
 MUSIQUE coupe
 ATTENDRE 0.4

@@ -20,12 +20,12 @@ DIRECT TOBI prend carte
 DIRECT NOX apparait ecran
 FONDU direct
 ACCROCHE 120 €/mois pour rien
-PLAN gros TOBI
+PLAN duo TOBI puis gros TOBI 1.4 puis duo TOBI 55%
 TOBI dit (excite) Je passe en mode CEO : site pro à trente euros, design à vingt, outils à soixante-dix… cent vingt euros par mois !
-PLAN gros NOX
+PLAN ots NOX
 NOX dit (sec) T'as zéro client et déjà un loyer numérique.
 TOBI geste brandir &
-PLAN gros TOBI
+PLAN duo TOBI
 TOBI dit (fier) Il faut investir pour réussir ! Aie la vision !
 PLAN gros NOX
 NOX dit (sec) Non, tu payes juste pour te sentir entrepreneur.
@@ -34,11 +34,11 @@ NOX projette etapes | 120 €/mois ; barre | Carrd · Canva · Tally : 0 €
 PLAN projection
 NOX dit (constat) Pour commencer à zéro euro : ton site vitrine gratuit sur Carrd, tes visuels sur Canva gratuit, et tes formulaires clients sur Tally.
 CLAUDE apparait bout
-PLAN gros CLAUDE
+PLAN ots CLAUDE puis gros CLAUDE 50%
 CLAUDE dit (calme) Tu payes des outils pro uniquement quand tes premiers clients payent ta facture. Jamais avant.
 TOBI pose
 BRUIT pose
-PLAN gros TOBI
+PLAN gros TOBI puis reaction NOX 66%
 TOBI dit (surpris) Attends… je peux lancer mon projet ce soir sans dépenser un seul euro ?
 BRUIT clic
 NOX projette stop
