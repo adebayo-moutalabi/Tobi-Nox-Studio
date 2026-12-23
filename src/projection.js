@@ -91,7 +91,7 @@ export function createProjection(scene) {
     dir.set(0, 0, 1).applyQuaternion(S.who.hero.root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
     if (S.mur) dir.set(S.mur, 0, 0); // posé sur le bureau : l'image se plaque au mur, derrière lui
     panel.position.copy(head).addScaledVector(dir, S.mur ? -0.2 : 0.24); panel.position.y = head.y + (S.mur ? 0.5 : 0.56);
-    if (S.mur < 0 && panel.position.z > -0.5) { panel.position.z = -0.45; panel.position.x = head.x - 0.12; panel.position.y -= 0.04; } // au bout du bureau : l'armoire et l'étagère mangeaient la moitié de l'image
+    if (S.mur < 0 && panel.position.z > -0.62) { panel.position.z = Math.min(-0.45, head.z); panel.position.x = head.x - 0.12; panel.position.y -= 0.04; } // au bout du bureau : l'armoire et l'étagère mangeaient la moitié de l'image
     panel.rotation.set(0, Math.atan2(dir.x, dir.z), 0);
     glow.position.copy(head).addScaledVector(dir, 0.3); glow.position.y += 0.25;
   }
