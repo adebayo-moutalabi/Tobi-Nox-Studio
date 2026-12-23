@@ -114,6 +114,13 @@ function adresse(list) {
     const prev = lines.slice(0, i).reverse().find((x) => x.who !== c.who);
     c.to = names[names.length - 1] || prev?.who || lines.slice(i + 1).find((x) => x.who !== c.who)?.who || null;
   });
+  // Un plan à deux réunit celui qui parle ensuite et celui à qui il parle (à trois, c'était parfois le voisin).
+  list.forEach((c, i) => {
+    if (c.verb !== 'plan') return;
+    const k = plain(c.args[0] || ''), qui = plain(c.args[1] || ''), l = list.slice(i + 1).find((x) => x.verb === 'dit' && x.who);
+    if (!['duo', 'ots', 'reaction'].includes(k) || !l || l.tel) return;
+    c.avecId = !qui || qui === l.who || qui === 'puis' ? l.to : qui === l.to ? l.who : null;
+  });
 }
 
 export function createPlayer(v, ui) {
@@ -193,8 +200,8 @@ export function createPlayer(v, ui) {
   const camVec = new THREE.Vector3(), camUp = new THREE.Vector3(0, 1, 0);
   function moveShot(dt) {
     shot.t += dt;
-    const t = shot.t, land = 1 - (1 - Math.min(1, t / 0.32)) ** 3, slow = 1 - Math.exp(-t / 2.2);
-    camVec.copy(shot.pos).sub(shot.target).multiplyScalar(1 + 0.055 * (1 - land) - 0.07 * slow).applyAxisAngle(camUp, shot.side * (0.035 * (1 - land) + 0.05 * slow));
+    const t = shot.t, land = 1 - (1 - Math.min(1, t / 0.32)) ** 3, slow = 1 - Math.exp(-t / 2.2), arc = shot.calme ? 0.35 : 1; // à deux, un grand arc ferait sortir l'épaule du cadre
+    camVec.copy(shot.pos).sub(shot.target).multiplyScalar(1 + 0.055 * (1 - land) - (shot.calme ? 0.045 : 0.07) * slow).applyAxisAngle(camUp, arc * shot.side * (0.035 * (1 - land) + 0.05 * slow));
     const n = v.simTime, sway = (a, b) => Math.sin(n * a) + 0.5 * Math.sin(n * b + 0.7);
     v.camera.position.copy(shot.target).add(camVec);
     v.camera.position.x += 0.0035 * sway(1.3, 2.9); v.camera.position.y += 0.003 * sway(1.1, 2.3); v.camera.position.z += 0.0035 * sway(0.9, 2.1);
@@ -351,41 +358,108 @@ export function createPlayer(v, ui) {
       for (let i = 0; i < 16; i++) {
         const c = H.clone().addScaledVector(fwd.clone().normalize().applyAxisAngle(up, ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 8), dist); c.y = mid + 0.03;
         const edge = new THREE.Vector3(c.z - H.z, 0, H.x - c.x).normalize().multiplyScalar(0.16);
-        if (room2(c) && free(c, a) && clear(H, c) && seen(c, H) && seen(c, H.clone().add(edge)) && seen(c, H.clone().sub(edge)) && seen(c, H.clone().setY(H.y - 0.1)) && !(strict && others.some((x) => blocks(x, c, H)))) { aim(c, new THREE.Vector3(H.x, mid, H.z), fov / lens()); return; }
+        if (room2(c) && free(c, a) && clear(H, c) && seen(c, H) && seen(c, H.clone().add(edge)) && seen(c, H.clone().sub(edge)) && seen(c, H.clone().setY(H.y - 0.1)) && !(strict && others.some((x) => blocks(x, c, H)))) {
+          aim(c, new THREE.Vector3(H.x, mid, H.z), fov / lens());
+          if (!a.extra && !a.hero.seat && !a.spot && !a.goal) { a.faceYaw = Math.atan2(c.x - H.x, c.z - H.z); a.cheat = 0.65; } // debout, il se tourne vers nous plutôt que d'être filmé de dos
+          return;
+        }
       }
     }
     cut('large');
   }
   const closeUp = (a) => frame(a, true);
-  // Par-dessus l'épaule de celui qui écoute, vers celui qui parle.
-  function overShoulder(a) {
-    const b = partner(a), H = eyes(a), P = eyes(b), up = new THREE.Vector3(0, 1, 0);
-    const dir = H.clone().sub(P).setY(0).normalize(), side = new THREE.Vector3().crossVectors(dir, up).normalize();
-    if (!b.hero.root.visible || b.carried || a.carried || H.clone().setY(0).distanceTo(P.clone().setY(0)) > 1.7) return false; // trop loin : l'épaule ne sert à rien, on reste en gros plan
-    a.look = b; b.look = a;
-    const tries = []; for (const back of [0.7, 0.95, 1.2]) for (const off of [0.42, 0.58]) for (const s of [1, -1]) tries.push([back, off * s]);
-    for (const [back, off] of tries) {
-      const fov = 44; // l'épaule reste au bord du cadre, celui qui parle est entièrement visible
-      const c = P.clone().addScaledVector(dir, -back).addScaledVector(side, off); c.y = P.y - (b.id === 'tobi' ? 0.12 : 0.02); // à hauteur d'épaule
-      const tgt = H.clone().lerp(P, 0.18); tgt.y = H.y - 0.06;
-      if (room2(c) && eyes(b).distanceTo(c) > 0.3 && clear(H, c) && seen(c, H) && seen(c, H.clone().setY(H.y - 0.2)) && v.actors.every((x) => x === a || !x.hero.root.visible || !blocks(x, c, H))) {
-        aim(c, tgt, fov / lens()); a.cheat = 0.35; b.cheat = 0; return true;
+  // Plans à deux (23 décembre 2026) : large à deux et par-dessus l'épaule. On essaie des places tout autour d'eux et on garde la meilleure :
+  // les deux têtes dans la zone visible des Shorts, le visage de celui qui parle vers nous, la plus petite tête la plus grande possible.
+  const essai2 = new THREE.PerspectiveCamera();
+  const TETE = (x) => (x.id === 'tobi' ? { r: 0.17, haut: 0.24, bas: 0.2 } : { r: 0.13, haut: 0.17, bas: 0.14 });
+  const auSol = (p) => p.setY(0).normalize();
+  const versAutre = (x, y) => (x.hero.seat || x.spot ? auSol(new THREE.Vector3(0, 0, 1).applyQuaternion(x.hero.root.quaternion)) : auSol(eyes(y).sub(eyes(x)))); // assis, son corps ne tourne pas : seul son vrai côté compte
+  // Quand il finit de parler, sa tête avance ou recule de 10 cm : elle ne doit pas venir cacher l'autre.
+  const bouge = (x, c, p) => {
+    if (!x.hero.root.visible) return false;
+    const big = x.id === 'tobi', av = auSol(new THREE.Vector3(0, 0, 1).applyQuaternion(x.hero.root.quaternion)), l = new THREE.Line3(c, p), o = new THREE.Vector3(), e = eyes(x);
+    return [-0.12, 0, 0.12].some((d) => (big ? [0.05, -0.3, -0.55] : [0.02]).some((y) => { const q = e.clone().addScaledVector(av, big ? d : d * 0.4); q.y += y; l.closestPointToPoint(q, true, o); return o.distanceTo(q) < (big ? 0.28 : 0.17); }));
+  };
+  function place2(a, b, epaule) {
+    const H = eyes(a), P = eyes(b), up = new THREE.Vector3(0, 1, 0), dir = auSol(H.clone().sub(P)), cote = new THREE.Vector3().crossVectors(dir, up), m = H.clone().lerp(P, 0.5);
+    const fa = versAutre(a, b), fb = versAutre(b, a), tall = v.camera.aspect < 1, xMax = tall ? 0.7 : 0.92, hautMax = tall ? 0.62 : 0.8, basMin = tall ? -0.55 : -0.8;
+    const places = [], bas = Math.min(H.y, P.y), haut = Math.max(H.y, P.y);
+    if (epaule) for (const ray2 of [0.45, 0.6, 0.78, 0.98, 1.2, 1.45]) for (const an of [0.2, 0.38, 0.56, 0.78, 1.02, 1.28]) for (const s of [1, -1]) for (const y of [-0.06, 0.1, 0.26, 0.42]) places.push(P.clone().addScaledVector(dir, -ray2 * Math.cos(an)).addScaledVector(cote, ray2 * Math.sin(an) * s).setY(P.y + y));
+    else for (let n = 0; n < 24; n++) for (const d of [1.1, 1.4, 1.7, 2, 2.3, 2.7]) for (const y of [bas, m.y, haut, haut + 0.25]) places.push(m.clone().addScaledVector(dir.clone().applyAxisAngle(up, (n * Math.PI) / 12), d).setY(y + 0.02));
+    const bons = [], q = new THREE.Vector3(), droite = new THREE.Vector3(), hautCam = new THREE.Vector3(), devant = new THREE.Vector3();
+    essai2.aspect = v.camera.aspect;
+    for (const c of places) {
+      if (!room2(c) || !free(c, null)) continue;
+      const da = c.distanceTo(H), db = c.distanceTo(P), va = auSol(c.clone().sub(H)), vb = auSol(c.clone().sub(P)), ka = va.dot(fa), kb = vb.dot(fb);
+      if (ka < (a.hero.seat ? 0.15 : -0.1) || (!epaule && kb < -0.55 && (b.hero.seat || b.spot)) || (epaule && (db > da * 0.85 || db < 0.58))) continue;
+      for (const fov of epaule ? [42, 50, 58, 66] : [42, 50, 58, 66, 72]) {
+        const th = Math.tan((fov * Math.PI) / 360), tw = th * essai2.aspect, tgt = (epaule ? H : m).clone();
+        essai2.fov = fov; essai2.updateProjectionMatrix(); essai2.position.copy(c);
+        let boite = null, xa = 0, xb = 0, ya = 0, yb = 0;
+        for (let tour = 0; tour < 4; tour++) {
+          essai2.up.copy(up); essai2.lookAt(tgt); essai2.updateMatrixWorld(true);
+          essai2.matrixWorld.extractBasis(droite, hautCam, devant);
+          const L = c.distanceTo(tgt), B = { x0: 9, x1: -9, y0: 9, y1: -9 };
+          for (const x of [a, b]) {
+            const T = TETE(x), C = x === a ? H : P, d = x === a ? da : db;
+            q.copy(C).project(essai2); const X = q.x, Y = q.y, rx = T.r / (tw * d);
+            if (x === a) { xa = X; ya = Y; } else { xb = X; yb = Y; }
+            if (x === b && epaule) continue; // l'épaule peut sortir du cadre
+            B.x0 = Math.min(B.x0, X - rx); B.x1 = Math.max(B.x1, X + rx); B.y0 = Math.min(B.y0, Y - T.bas / (th * d)); B.y1 = Math.max(B.y1, Y + T.haut / (th * d));
+          }
+          boite = B; if (tour === 3) break;
+          const cx = (B.x0 + B.x1) / 2, but = epaule ? (xb > xa ? -0.28 : 0.2) : tall ? -0.1 : 0;
+          tgt.addScaledVector(droite, (cx - but) * tw * L).addScaledVector(hautCam, (B.y1 - hautMax) * th * L);
+        }
+        if (boite.x0 < -0.86 || boite.x1 > xMax + 0.12 || boite.y1 > hautMax + 0.06 || boite.y0 < basMin) continue;
+        const ta = TETE(a).r / (th * da), tb = TETE(b).r / (th * db), larg = (ta + tb) / essai2.aspect; // taille des têtes à l'image
+        if (epaule ? Math.abs(xb - xa) < 0.85 * larg || Math.abs(xb) < 0.42 || Math.abs(xb) > 0.82 || yb < -0.78 || yb > 0.8 || tb > 0.62 : Math.max(xa, xb) > xMax || (Math.abs(xb - xa) < larg + 0.05 && Math.abs(yb - ya) < 1.5 * (ta + tb))) continue; // les deux têtes ne se touchent pas // l'épaule : au moins la moitié de sa tête à l'image
+        const note = epaule ? 2.2 * Math.min(ta, 0.3) + 0.5 * ka - 0.35 * Math.abs(Math.abs(xb) - 0.72) - Math.max(0, tb - 0.4) : 3 * Math.min(ta, tb, 0.2) + Math.min(ta, 0.24) + 0.4 * Math.min(ka, 0.6) + 0.3 * Math.min(kb, 0.3) - (kb < -0.55 ? 0.2 : 0);
+        bons.push({ c, tgt, fov, note: note - 0.003 * (fov - 42) - 0.5 * Math.max(0, c.y - haut - 0.08) }); // une vue trop plongeante écrase les personnages
       }
     }
-    return false;
+    bons.sort((x, y) => y.note - x.note);
+    const autres = v.actors.filter((x) => x !== a && x !== b), gardes = [];
+    for (const x of bons) {
+      const c = x.c, pas = new THREE.Vector3(c.z - H.z, 0, H.x - c.x).normalize().multiplyScalar(0.09), larges = [1, -1].map((s) => c.clone().addScaledVector(pas, s));
+      if (larges.some((p) => !clear(c, p) || !clear(p, c) || !clear(H, p))) continue; // la caméra bouge un peu pendant le plan : elle garde de la place de chaque côté
+      const bord = (C, l) => new THREE.Vector3(c.z - C.z, 0, C.x - c.x).normalize().multiplyScalar(l), cache = (C, X) => { const e = bord(C, TETE(X).r + 0.03); return !seen(c, C) || !seen(c, C.clone().add(e)) || !seen(c, C.clone().sub(e)) || !seen(c, C.clone().setY(C.y - (X.id === 'tobi' ? 0.3 : 0.14))); };
+      if (!clear(H, c) || !clear(P, c) || cache(H, a) || (!epaule && cache(P, b)) || (epaule && !clear(c, P)) || blocks(b, c, H) || bouge(b, c, H) || (!epaule && (blocks(a, c, P) || bouge(a, c, P))) || autres.some((y) => blocks(y, c, H) || blocks(y, c, P))) continue;
+      x.note -= 0.05 * encombre(c, x.tgt, x.fov); gardes.push(x);
+      if (gardes.length >= 24) break; // les meilleures places dégagées suffisent
+    }
+    return gardes.sort((x, y) => y.note - x.note)[0] || null;
+  }
+  // Combien de meubles passent devant l'objectif, sur toute l'image ? (0 à 35)
+  function encombre(c, target, fov) {
+    const f = target.clone().sub(c), L = f.length(); f.normalize();
+    const right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(), upv = new THREE.Vector3().crossVectors(right, f), th = Math.tan((fov * Math.PI) / 360), tw = th * v.camera.aspect;
+    let n = 0;
+    for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) {
+      ray.set(c, f.clone().addScaledVector(right, (j / 2.1) * tw).addScaledVector(upv, (i / 3.2) * th).normalize()); ray.far = L * 0.5;
+      if (ray.intersectObjects(blockers, false).some((h) => h.point.y > 0.06)) n++;
+    }
+    return n;
+  }
+  // Ils se parlent, mais restent ouverts vers la caméra, comme au théâtre.
+  function ouvre(a, b) {
+    const c = v.camera.position;
+    for (const [x, y, k] of [[a, b, 0.5], [b, a, 0.3]]) {
+      x.look = y; x.cheat = x.id === 'tobi' ? (x === a ? 0.5 : 0.25) : x === a ? 0.6 : 0.4;
+      if (x.hero.seat || x.spot || x.goal) continue;
+      const vers = auSol(eyes(y).sub(eyes(x))), cam = auSol(c.clone().sub(eyes(x))), o = vers.clone().lerp(cam, vers.dot(cam) < -0.3 ? 0.78 : k); // dos à nous, il se retourne presque entièrement x.faceYaw = Math.atan2(o.x, o.z);
+    }
+  }
+  let plan2 = null; // les deux personnages du plan à deux en cours
+  function aDeux(a, b, epaule) {
+    if (!a || !b || a === b || !a.hero.root.visible || !b.hero.root.visible || a.carried || b.carried || a.hero.seat === 'lie' || b.hero.seat === 'lie') return false;
+    const x = place2(a, b, epaule); if (!x) return false;
+    aim(x.c, x.tgt, x.fov / lens()); shot.calme = true; plan2 = [a, b, epaule]; ouvre(a, b);
+    if (epaule) b.cheat = 0; // de dos : il regarde vraiment l'autre
+    if (!chairTaken() && (!chairClear(x.c) || chairAhead(x.c, v.pos(a)) || (!epaule && chairAhead(x.c, v.pos(b))))) room.chair.visible = false;
+    return true;
   }
   const talkShot = (a) => frame(a, false);
-  function duo() { // les deux dans le cadre
-    v.actors[0].look = v.actors[1]; v.actors[1].look = v.actors[0];
-    const [p, q] = v.actors.map((x) => eyes(x)), m = p.clone().lerp(q, 0.5);
-    const side = q.clone().sub(p).setY(0).normalize(), n = new THREE.Vector3(-side.z, 0, side.x);
-    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(v.actors[0].hero.root.quaternion);
-    for (const s of n.dot(fwd) > 0 ? [1, -1] : [-1, 1]) { // du côté où Tobi regarde
-      const c = m.clone().addScaledVector(n, 2.3 * s); c.y = 1.15;
-      if (room2(c) && seen(c, p) && seen(c, q)) { aim(c, new THREE.Vector3(m.x, 0.92, m.z), 38 / lens()); return; }
-    }
-    cut('large');
-  }
   // Un déplacement : la caméra suit celui qui bouge (jamais de plan vide sur la porte ou sur quelqu'un d'autre).
   // Un long trajet est raccourci comme au montage : on le voit partir, puis on coupe sur son arrivée.
   async function trajet(a, dest, run, free) {
@@ -507,7 +581,7 @@ export function createPlayer(v, ui) {
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
     v.tidy('pen'); v.tidy('baskets'); couette.range(); telephone.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
     for (const a of v.actors) { a.ralenti = 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
-    lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
+    lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; ensuite = null; plan2 = null; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
   }
   // Horloge de l'histoire, affichée sur le second ordinateur. Règles complètes : CHARTE_SCRIPTS.md, « Heure et date ».
@@ -548,6 +622,7 @@ export function createPlayer(v, ui) {
   }
   const limits = []; // bulles de limite encore affichées
   const clearLimits = () => { for (const sp of limits.splice(0)) sp.removeFromParent(); for (const a of v.actors) a.hero.root.traverse((m) => { if (m.material?.userData?.base) m.material.color.copy(m.material.userData.base); }); };
+  let ensuite = null; // coupe prévue pendant la prochaine réplique
   let drama = false, otsOf = null, lensNext = false; // contre-plongée tenue, plan par-dessus l'épaule tenu, regard caméra à la prochaine réplique
   let hookText = '', speaking = null; // la réplique en cours : un regard en retard ne vise jamais la suivante
   async function run(c) {
@@ -555,14 +630,22 @@ export function createPlayer(v, ui) {
     switch (c.verb) {
       case 'plan': {
         const k = { wide_room: 'large', desk_pc: 'pc', hallway_door: 'porte' }[plain(c.args[0] || 'large')] || plain(c.args[0] || 'large'); auto = k === 'auto'; track = null; otsOf = null; drama = false; fx.tilt = 0;
-        look.hideInsert(); fx.zoom = 0;
-        if (k === 'duo') { auto = false; duo(); return undefined; }
+        look.hideInsert(); fx.zoom = 0; plan2 = null;
+        const suite = c.args.findIndex((x) => plain(x) === 'puis'); // PLAN duo TOBI puis gros TOBI 1.4 : la coupe tombe pendant la réplique
+        if (suite > 0) { const s = c.args.slice(suite + 1), d = parseFloat(String(s[s.length - 1]).replace(',', '.')); if (!s.length || !(d > 0)) throw new Error(`coupe incomplète : ${c.raw}`); ensuite = { args: s.slice(0, -1), d }; } else if (!c.coupe) ensuite = null;
         grosOf = null;
         seulAvec = null; showHidden(); // ceux qu'on avait retirés du plan précédent
         drama = false; fx.tilt = 0;
+        const qui = plain(suite === 1 ? '' : c.args[1] || '');
+        if (k === 'duo') { // les deux à l'image, celui qui est nommé de face
+          auto = false; const a1 = actor(qui || lastTalk?.id || 'tobi'), b1 = c.avec || (c.avecId !== a1.id && actor(c.avecId)) || partner(a1);
+          if (!aDeux(a1, b1, false) && !aDeux(a1, b1, true)) { grosOf = a1; closeUp(a1); }
+          return undefined;
+        }
+        if (k === 'reaction') { auto = false; const x = actor(qui || 'nox'); talkTo = c.avec || (c.avecId !== x.id && actor(c.avecId)) || null; frame(x, true); talkTo = null; unblock(x); return undefined; } // celui qui écoute, pendant que l'autre parle
         if (k === 'gros' || k === 'closeup_tobi' || k === 'closeup_nox') { auto = false; grosOf = actor(k === 'closeup_nox' ? 'nox' : k === 'closeup_tobi' ? 'tobi' : plain(c.args[1] || 'tobi')); closeUp(grosOf); return undefined; }
         if (k === 'contre' || k === 'low_drama') { auto = false; grosOf = actor(plain(c.args[1] || 'tobi')); drama = true; lowShot = true; closeUp(grosOf); lowShot = false; fx.tilt = 0.07; return undefined; } // contre-plongée, inclinée de 4°
-        if (k === 'ots' || k === 'ots_tobi_to_nox' || k === 'ots_nox_to_tobi') { auto = false; const who = actor(k === 'ots_tobi_to_nox' ? 'nox' : k === 'ots_nox_to_tobi' ? 'tobi' : plain(c.args[1] || 'nox')); grosOf = null; otsOf = who; if (!overShoulder(who)) { grosOf = who; closeUp(who); } return undefined; }
+        if (k === 'ots' || k === 'ots_tobi_to_nox' || k === 'ots_nox_to_tobi') { auto = false; const who = actor(k === 'ots_tobi_to_nox' ? 'nox' : k === 'ots_nox_to_tobi' ? 'tobi' : plain(c.args[1] || 'nox')); otsOf = who; if (!aDeux(who, c.avec || (c.avecId !== who.id && actor(c.avecId)) || partner(who), true)) { otsOf = null; grosOf = who; closeUp(who); } return undefined; }
         if (!auto) cut(k);
         if (k === 'chevet') { const n = actor('nox'), c = v.camera.position; n.faceYaw = Math.atan2(c.x - v.pos(n).x, c.z - v.pos(n).z); }
         if (k === 'pc' || k === 'ecran' || k === 'clavier' || k === 'reveil') { // la caméra ne doit jamais se retrouver dans un personnage
@@ -708,7 +791,7 @@ export function createPlayer(v, ui) {
         shotN++;
         const fort = !!a.hero.seat || c.text.split(/\s+/).length <= 4 || ['panique', 'surpris', 'colere', 'punchline', 'illumine'].includes(c.tone);
         lowShot = (drama && grosOf === a) || (!fort && a.id === 'tobi' && shotN % 3 === 0);
-        talkTo = b; if (grosOf === a) frame(a, drama || fort); else if (otsOf === a) overShoulder(a); talkTo = null; lowShot = false; unblock(a);
+        talkTo = b; if (grosOf === a) frame(a, drama || fort); else if (otsOf === a && plan2 && plan2[1] !== b) aDeux(a, b, true); else if (plan2 && plan2.includes(a) && plan2.includes(b)) { ouvre(a, b); if (plan2[2]) (plan2[0] === a ? b : a).cheat = 0; } talkTo = null; lowShot = false; unblock(a);
         if (lensNext) { lensNext = false; a.lens = true; } // regard caméra sec, sur une chute // gros plan pour les temps forts, plan moyen ou bas sinon
         if (a.hero.motion.pose === 'call') a.look = null; // au téléphone, il écoute la personne au bout du fil
         if (before !== a.look && a.look) await v.wait(0.26); // il se tourne vers l'autre, puis il parle
@@ -731,6 +814,10 @@ export function createPlayer(v, ui) {
           voice.env ||= envelope(voice.buffer);
           clips.push({ buffer: voice.buffer, start: t0 - playT0, ...(slow ? { rate: slow, dur } : {}), ...(a.hero.off ? { faible: true } : {}) });
           if (!offline) { audioCtx ||= new AudioContext(); const src = audioCtx.createBufferSource(); src.buffer = voice.buffer; if (slow) { src.playbackRate.setValueAtTime(1, audioCtx.currentTime); src.playbackRate.linearRampToValueAtTime(slow, audioCtx.currentTime + dur); } src.connect(voie(audioCtx, audioCtx.destination, a.hero.off)); src.start(); }
+        }
+        if (ensuite) { // la coupe tombe pendant la réplique, sans couper la voix
+          const e = ensuite, me = c; ensuite = null;
+          v.wait(e.d).then(() => { if (speaking === me && running && !stopped && cap && cap.t0 === t0) run({ verb: 'plan', args: e.args, raw: 'PLAN ' + e.args.join(' '), coupe: true, avec: plain(e.args[1] || '') === a.id ? b : a }); });
         }
         cap = { ...chunk(c.text), t0, dur: dur || c.text.length * 0.078 + 0.1, color: { nox: '#8feaff', claude: '#f2a585', codex: '#b9b0ff', gemini: '#8fbaff', centi: '#a8ecc9' }[a.id] || '#f2b92e' };
         const essai = !voice && !offline && ui.trial?.() ? voixEssai.dit(a.id, prononce(c.spoken || c.text), a.hero.off) : null;

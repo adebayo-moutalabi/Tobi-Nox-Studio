@@ -277,7 +277,10 @@ NOX dit (resigne) J'appelle ta mère.
 **Plans :** `PLAN auto`, `PLAN gros TOBI`, `PLAN gros NOX`, `PLAN clavier`, `PLAN lit`, `PLAN large`. Changer de plan à presque chaque réplique.
 
 **Plans et effets ajoutés le 22 novembre 2026 (audit) :**
-- `PLAN ots NOX` : par-dessus l'épaule de celui qui écoute, vers Nox qui parle. `PLAN ots TOBI` filmé depuis Nox donne une contre-plongée vers Tobi. Seulement si les deux sont à moins de 1,7 m : sinon, le Studio garde le gros plan.
+- `PLAN duo TOBI` (23 décembre 2026) : Tobi et celui à qui il parle, tous les deux à l'image, Tobi de face. Le Studio essaie plusieurs centaines de places et garde la meilleure. S'il n'y en a aucune, il prend l'épaule, puis le gros plan.
+- `PLAN ots NOX` : par-dessus l'épaule de celui qui écoute, vers Nox qui parle. `PLAN ots TOBI` filmé depuis Nox donne une contre-plongée vers Tobi. Si la place manque, le Studio garde le gros plan.
+- `PLAN reaction NOX` : gros plan sur Nox qui écoute, pendant que l'autre parle. À mettre juste avant la réplique de l'autre.
+- `PLAN duo TOBI puis gros TOBI 1.4` : la caméra coupe 1,4 seconde après le début de la réplique, sans couper la voix. Marche avec tous les plans.
 - `PLAN contre TOBI` : contre-plongée penchée de 4°, pour la panique ou la colère. Tenue jusqu'au plan suivant.
 - Les noms de l'audit marchent aussi : `wide_room`, `closeup_tobi`, `closeup_nox`, `ots_tobi_to_nox`, `ots_nox_to_tobi`, `desk_pc`, `hallway_door`, `low_drama`.
 - `EFFET punch_in` juste avant une réplique : zoom sec de 7 % pendant cette réplique (révélation, chute).
