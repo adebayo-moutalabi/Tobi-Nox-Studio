@@ -61,7 +61,7 @@ function lisse(tr) {
 }
 
 export function createMotion(root, bones, clips) {
-  for (const c of clips) if (NATURAL.souple && c.name.startsWith('mx_') && !c.userData.lisse) { c.userData.lisse = true; for (const tr of c.tracks) if (tr.name.endsWith('.quaternion') && tr.values.length > 40) lisse(tr); }
+  for (const c of clips) if (NATURAL.souple && /^(mx|rk)_/.test(c.name) && !c.userData.lisse) { c.userData.lisse = true; for (const tr of c.tracks) if (tr.name.endsWith('.quaternion') && tr.values.length > 40) lisse(tr); }
   // Rythme de la série : les gestes et transitions sont joués plus vite que leur tracé d'origine.
   for (const c of clips) {
     if (c.userData.loop || c.userData.fast) continue;
@@ -83,7 +83,7 @@ export function createMotion(root, bones, clips) {
       c.userData.moved = [];
       for (const tr of c.tracks) {
         const name = tr.name.split('.')[0];
-        if (!tr.name.endsWith('.quaternion') || LOWER.test(name) || !rest[tr.name] || (c.name.startsWith('mx_') && /^(head|neck)$/.test(name))) continue; // la tête garde son regard et reste tournée vers l'autre
+        if (!tr.name.endsWith('.quaternion') || LOWER.test(name) || !rest[tr.name] || (/^(mx|rk)_/.test(c.name) && /^(head|neck)$/.test(name))) continue; // la tête garde son regard et reste tournée vers l'autre
         let max = 0;
         for (let i = 0; i < tr.values.length; i += 4) max = Math.max(max, a.fromArray(tr.values, i).angleTo(rest[tr.name]));
         if (max > 0.05) c.userData.moved.push({ bone: bones[name], it: tr.createInterpolant() });
@@ -123,6 +123,7 @@ export function createMotion(root, bones, clips) {
     get gesture() { return s.full; }, get avancee() { const a = s.full && actions[s.full]; return a ? a.time / a.getClip().duration : 0; },
     get pose() { return s.poseName; }, get brasClip() { const c = layers.gesture.clip; return c && layers.gesture.t < c.duration * 0.68 ? c : null; }, get bras() { return this.brasClip?.name || null; }, // le geste du haut du corps en cours ; un peu avant sa fin, les mains peuvent repartir vers le clavier sans redescendre le long du corps
     get handsFree() { return !s.full && !layers.gesture.clip && !layers.hold.clip && (!s.poseName || s.poseName.startsWith('talk')); }, // aucun geste voulu où les mains se touchent
+    auRepos(n) { const l = layers.pose, r = l.target > 0 && !layers.hold.clip && !layers.gesture.clip && l.clip?.userData.repos?.[n]; return !!r && r.some(([a, b]) => l.t >= a && l.t <= b); }, // pendant un geste filmé, cette main ne fait rien : elle peut se poser
     has: (name) => !!byName[name],
     get loco() { return s.loco; },
     setStride(k) { const a = actions[s.loco]; if (a && (s.loco === 'walk' || s.loco === 'run')) a.timeScale = Math.min(1.2, Math.max(0.4, k)); }, // pas plus courts quand il ralentit

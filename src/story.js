@@ -882,7 +882,7 @@ export function createPlayer(v, ui) {
         a.hero.energy = ENERGIE[c.tone] || 1;
         const t0 = v.simTime, voice = voices[lineIdx++], slow = a.ralenti || 0, k = slow ? 2 / (1 + slow) : 1, dur = voice ? voice.buffer.duration * k : slow ? c.text.length * 0.078 * k : undefined;
         a.ralenti = 0;
-        const talkClip = clipFor(a, a.hero.seat ? 'mx_parle_assis' : 'mx_parle'); // gestuelle enregistrée, si elle est activée
+        const talkClip = clipFor(a, !a.hero.seat ? 'mx_parle' : a.held || Math.sin(a.hero.root.rotation.y) > 0.8 && a.hero.root.position.x > 0.1 ? 'mx_parle_assis' : PARLE_ASSIS[lineIdx % PARLE_ASSIS.length]); // gestuelle enregistrée, si elle est activée ; un objet en main ou le bureau juste devant : il garde ses mains basses
         const ground = /^(prone_flat|pushups_fast)$/.test(a.hero.motion.loco) || /^(pushups|collapse)$/.test(a.hero.motion.gesture || ''); // au sol : les bras restent posés
         const geste = !a.ecrit && !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
         const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && a.hero.seat !== 'lie' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
@@ -1147,8 +1147,9 @@ const ENERGIE = { excite: 1.35, colere: 1.4, panique: 1.5, illumine: 1.3, fier: 
 
 // Les gestes mx_ viennent de src/mocap-mixamo.json, qui reste sur le poste de l'auteur (voir docs/GUIDE_TECHNIQUE.md).
 // Sans ce fichier, c'est le cas de la version publique, chaque geste retombe sur son équivalent d'origine.
-const REPLI = { mx_panique: 'emo_panique', mx_surpris: 'emo_surpris', mx_colere: 'emo_colere', mx_question: 'emo_fier', mx_triste: 'emo_triste', mx_doute: 'emo_doute', mx_montre: 'emo_idee', mx_gene: 'emo_gene', mx_epaules: 'emo_justifie', mx_parle: 'talk_stand', mx_parle_assis: 'talk_sit', mx_texto_debout: 'phone' };
-const clipFor = (a, name) => (!name || a.hero.motion.has(name) ? name : REPLI[name] || null);
+const REPLI = { mx_panique: 'emo_panique', mx_surpris: 'emo_surpris', mx_colere: 'emo_colere', mx_question: 'emo_fier', mx_triste: 'emo_triste', mx_doute: 'emo_doute', mx_montre: 'emo_idee', mx_gene: 'emo_gene', mx_epaules: 'emo_justifie', mx_parle: 'talk_stand', mx_parle_assis: 'talk_sit', rk_parle_assis_1: 'mx_parle_assis', rk_parle_assis_2: 'mx_parle_assis', rk_parle_assis_3: 'mx_parle_assis', rk_parle_assis_4: 'mx_parle_assis', mx_texto_debout: 'phone' };
+const clipFor = (a, name) => (!name || a.hero.motion.has(name) ? name : REPLI[name] ? clipFor(a, REPLI[name]) : null);
+const PARLE_ASSIS = ['rk_parle_assis_1', 'mx_parle_assis', 'rk_parle_assis_4', 'rk_parle_assis_2', 'rk_parle_assis_3']; // assis, il ne refait pas le même geste à chaque réplique
 const EMOTIONS = { panique: 'mx_panique', surpris: 'mx_surpris', colere: 'mx_colere', fier: 'mx_question', triste: 'mx_triste', curieux: 'mx_doute', illumine: 'mx_montre', gene: 'mx_gene', mauvaisefoi: 'mx_epaules', excite: 'mx_deux_mains', content: 'mx_rire', resigne: 'mx_decu' };
 
 

@@ -587,7 +587,7 @@ export function createCharacter() {
   const ecrase = createEcrase(root, { force: 0.2, max: 0.03 }); // un corps, pas un ballon : à peine 3 %
   const mains = createMains(root, bones, { angle: ARM_ANGLE }); // une main posée sur un vrai objet (src/mains.js)
   const assise = createAssise(root, bones); // les cuisses sur le siège, les pieds au sol (src/assise.js)
-  const posees = mainsPosees(root, bones, () => motion.seat === 'chair' && assise.poids > 0.5 && motion.handsFree && !motion.pose && !state.talk);
+  const posees = mainsPosees(root, bones, (n) => motion.seat === 'chair' && assise.poids > 0.5 && (motion.auRepos(n) || motion.handsFree && !motion.pose && !state.talk));
   const mixer = motion.mixer;
 
   // État animé
@@ -650,8 +650,8 @@ export function createCharacter() {
       if (motion.handsFree) handLife(state, bones);
       keepHandsOut(root, bones, api.avoid);
       ressorts.update(dt); // en dernier : gestes, parole et garde-fous passent tous par la même souplesse
-      const repos = motion.seat === 'chair' && assise.poids > 0.8 && motion.handsFree && !motion.pose && !state.talk; // assis sans rien faire : les mains se posent sur les cuisses
-      for (const n of ['L', 'R']) if (repos && !mains.tient(n)) mains.pose(n, posees[n]);
+      const repos = motion.seat === 'chair' && assise.poids > 0.8, inactif = motion.handsFree && !motion.pose && !state.talk; // assis sans rien faire : les mains se posent sur les cuisses
+      for (const n of ['L', 'R']) if (repos && (inactif || motion.auRepos(n)) && !mains.tient(n)) mains.pose(n, posees[n]);
       mains.update(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
       gardeMains(root, bones, api.avoid, (n) => !mains.tient(n) && motion.seat !== 'lie');
       for (const n of ['L', 'R']) { // chaque frappe se voit dans la main

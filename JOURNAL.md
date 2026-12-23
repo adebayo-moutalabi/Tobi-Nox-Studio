@@ -529,3 +529,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Tobi a un vrai poignet dans la manche : quand sa main se plie, on ne voit plus de trou entre la manche et la main.
 - 23 décembre 2026 : Épisode 393 : la caresse de l'écran est refaite (coude plié, poignet droit, paume posée qui glisse sur le bord). Signalé par l'auteur.
 - 23 décembre 2026 : Épisode 393 : le visage de Tobi s'ouvre toujours vers nous pendant la caresse. Avant, cela dépendait de la lecture précédente (réglage jamais remis à zéro).
+- 23 décembre 2026 : Quatre gestes filmés de conversation assise (pack « Everyday Actions 2 » d'Anderson Rohr), en privé comme Mixamo. Les mains se posent sur les cuisses entre deux gestes. Mains basses s'il tient un objet ou s'il est face au bureau.

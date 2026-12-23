@@ -138,6 +138,15 @@ Le navigateur range les données du Studio par adresse de site. Si l'adresse cha
 
 `NAMES`, dans `tools/mixamo/make.py`, fait le lien entre chaque fichier et son nom `mx_`.
 
+### Gestes du pack « Everyday Actions 2 » (23 décembre 2026)
+
+`node tools/pack/lancer.mjs dossier-des-fbx` lit les FBX « Rokoko Default » du pack d'Anderson Rohr et ajoute les gestes `rk_` dans `src/mocap-mixamo.json`. Blender n'est pas nécessaire. Même règle que Mixamo : ni les FBX ni les gestes adaptés ne vont en clair dans le dépôt. Pour les retirer, effacer les clés `rk_` du fichier privé : `clipFor` revient à `mx_parle_assis`, puis au geste d'origine.
+
+- `GESTES`, dans `tools/pack/convertir.mjs`, donne le fichier, le début, la fin et la hauteur de repos de la main.
+- `r`, dans les données, liste les moments où la main de l'acteur est au repos. Tobi pose alors la sienne sur sa cuisse (`motion.auRepos`, `mainsPosees`).
+- `PARLE_ASSIS`, dans `src/story.js`, alterne les gestes d'une réplique à l'autre. Un objet en main ou le bureau juste devant : il garde `mx_parle_assis`, mains basses.
+- Écartés après mesure : la frappe (le dos de l'acteur bouge de moins d'un degré) et le téléphone (l'acteur est affalé, une seule main). `mesure`, ajouté à la fin de la commande, affiche ces chiffres sans rien écrire.
+
 ## Mouvement des écrans
 
 Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'entrée dure `ENTER` (0,3 s), avec une courbe qui ralentit en arrivant et un léger rebond. La sortie dure `LEAVE` (0,16 s) et accélère en partant. Les éléments d'une carte arrivent avec un décalage de `STEP` (0,08 s). Le décalage total reste sous une demi-seconde. `look.hideInsert(true)` coupe net : on l'utilise au début et à la fin d'une lecture. Aucun mouvement n'est linéaire.
@@ -197,8 +206,8 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 | `src/assise.js` | Cuisses posées sur la chaise, pieds au sol, mains au repos sur les cuisses. |
 | `src/frappe.js` | Chaque frappe est faite par un doigt sur la vraie touche. `LIBRES` liste les gestes qui demandent une main ; `sert` regarde dans l'animation laquelle bouge, l'autre reste au clavier. |
 | `src/souris.js` | Souris tenue par contact. Nox se penche pour l'atteindre. |
-| `src/prises.js` | Téléphone tenu à une ou deux mains, pouces sur l'écran. |
-| `src/mains.js` | Le moteur commun : cible du poignet, doigts, et buste qui se penche si le bras est trop court. |
+| `src/prises.js` | Téléphone tenu à une ou deux mains, pouces sur l'écran. Caresse du haut de l'écran (`caresseEcran`). |
+| `src/mains.js` | Le moteur commun : cible du poignet, doigts, et buste qui se penche si le bras est trop court. `aise` : part de la longueur du bras à partir de laquelle il se penche (0,9 sinon). |
 | `gardeMains` dans `src/talk.js` | Dernier garde-fou : une main libre s'arrête avant le bureau, le dossier de la chaise et Nox. Les zones sont dans `hero.avoid` (`src/story.js`). |
 
 Contrôle : `tools/audit-contacts.js` suit la vraie surface du corps. Un ou deux centimètres sous les cuisses, c'est le poids du corps. Au-delà de 2,5 cm, regarder les images.

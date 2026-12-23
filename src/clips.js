@@ -842,7 +842,7 @@ export function buildClips(bones) {
     if (NATURAL.uprightIdle && r.name === 'idle') continue; // la pose de repos enregistrée est une garde de jeu vidéo : on garde la pose debout écrite en code
     const i = out.findIndex((c) => c.name === r.name);
     if (r.name.startsWith('talk_')) { r.userData.layer = 'upper'; r.userData.weight = 0.3; }
-    if (r.name.startsWith('mx_')) { r.userData.layer = 'upper'; r.userData.weight = 0.92; }
+    if (/^(mx|rk)_/.test(r.name)) { r.userData.layer = 'upper'; r.userData.weight = 0.92; }
     if (i >= 0) out[i] = r; else out.push(r);
   }
   return out;

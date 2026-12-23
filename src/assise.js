@@ -20,7 +20,7 @@ const mele = (a, b, k) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * k
 // Les mains au repos sur les cuisses : la paume posée, les doigts qui tombent vers le genou. Jamais à la même hauteur des deux côtés.
 export function mainsPosees(root, bones, libre) {
   const A = V(), B = V(), H = V(), droite = V();
-  const pose = (n, s, u, rentre) => { const c = { doigts: [0, 0, 0], pouce: [0, 0, 0], courbe: 0.34, penche: 0, coude: [0.55, -0.8, -0.5], tant: libre };
+  const pose = (n, s, u, rentre) => { const c = { doigts: [0, 0, 0], pouce: [0, 0, 0], courbe: 0.34, penche: 0, coude: [0.55, -0.8, -0.5], tant: () => libre(n) };
     c.p = (out) => { bones[`upleg_${n}`].getWorldPosition(A); bones[`leg_${n}`].getWorldPosition(B); H.set(0, 1, 0); droite.set(-s, 0, 0).applyQuaternion(root.getWorldQuaternion(q)); B.sub(A); const L = B.length(); B.divideScalar(L); H.addScaledVector(B, -H.dot(B)).normalize();
       for (let i = 0; i < 3; i++) { c.doigts[i] = B.getComponent(i) + droite.getComponent(i) * rentre - H.getComponent(i) * 0.16; c.pouce[i] = droite.getComponent(i) - H.getComponent(i) * 0.12; }
       return out.copy(A).addScaledVector(B, L * u).addScaledVector(H, 0.128).addScaledVector(droite, -0.012); };

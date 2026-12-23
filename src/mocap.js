@@ -41,7 +41,7 @@ function clipsFrom(DATA) {
     });
     tracks.push(new THREE.VectorKeyframeTrack('hips.position', times, Float32Array.from(c.p)));
     const clip = new THREE.AnimationClip(name, c.d, tracks);
-    clip.userData = { loop: true };
+    clip.userData = { loop: true, repos: c.r }; // r : les moments où chaque main de l'acteur est au repos
     return clip;
   });
 }

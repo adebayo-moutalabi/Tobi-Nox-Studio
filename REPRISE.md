@@ -68,6 +68,7 @@ Pour tester, ouvrir `studio.html` en local ou via un petit serveur. L'export vid
 | `src/config.js` | Interrupteurs du projet. |
 | `shorts/` | Un fichier par épisode. |
 | `tools/mocap.mjs` | Transpose des animations externes sur Tobi. |
+| `tools/pack/` | Transpose les gestes filmés d'un pack FBX « Rokoko » (données privées, comme Mixamo). |
 
 ## Ce qui vient de l'extérieur
 
