@@ -17,52 +17,56 @@ SOURIS pose
 PC Captcha feux
 DIRECT TOBI travaille
 DIRECT TOBI souris prend
-DIRECT NOX apparait bout
+DIRECT NOX apparait voisin
+DIRECT TOBI regarde pc tenu
 FONDU direct
 ACCROCHE Je rate le test du robot
 TOBI souris clic 1 &
-PLAN poste puis pc 1.7 puis face 58%
+PLAN complice puis pc 1.4 puis devant 60%
 TOBI dit (curieux) « Cliquez sur tous les feux rouges »… attends, le petit bout de poteau dans la case là, ça compte ou pas ?
 TOBI souris clic 1 &
-PLAN ots NOX
+PLAN contrechamp puis regard 52%
 NOX dit (sec) T'es vraiment en train de perdre un combat contre une case à cocher.
+PLAN main
 TOBI souris clic 1
 PC Captcha feux | erreur
 PLAN pc
 ATTENDRE 0.7
 TOBI souris lache &
 TOBI geste ciel &
-PLAN face
+PLAN devant
 TOBI dit (colere) Encore faux ?! Ce site est truqué !
-PLAN bout puis poste 52%
+PLAN regard puis cote 50%
 NOX dit (constat) Ça fait quatre fois que tu rates. Je commence à douter que tu sois humain.
 PC Captcha escaliers
 BRUIT clicsouris
 TOBI souris prend &
 TOBI geste penche &
 NOX regarde pc &
-PLAN face puis pc 34% puis face 74%
+PLAN complice puis pc 34% puis devant 74%
 TOBI dit (panique) Ok, nouveau test : « Sélectionnez les escaliers »… c'est un escalier ça ou un passage piéton ?!
-PLAN bout
+PLAN regard
 NOX dit (sec) C'est un banc, Tobi. Un banc.
+TOBI regarde nox &
 TOBI souris pousse NOX &
-PLAN poste
+PLAN devant puis champ 56%
+PENDANT 50% TOBI pivote
 TOBI dit (colere) Vas-y, fais-le, j'en peux plus !
-PLAN ots NOX puis souris 45%
+PLAN contrechamp puis visage 42% puis regard 66%
 NOX dit (ironique) Tu demandes littéralement à un robot… de prouver que t'es pas un robot.
-PLAN souris
+PLAN clicnox
 NOX souris clic 3
 MUSIQUE coupe
 PC Captcha | valide
 PLAN pc
 ATTENDRE 0.8
 NOX regarde pc
-PLAN souris
+PLAN cote
 ATTENDRE 0.3
 NOX regarde tobi
 ATTENDRE 0.4
-PLAN souris puis poste 58%
+PLAN contrechamp puis regard 40%
 NOX dit (punchline) Félicitations. Je suis officiellement plus humain que toi.
-PLAN face
+PLAN visage
 TOBI dit (gene) …Tu dis ça à personne.
-ATTENDRE 0.3
+ATTENDRE 0.4
