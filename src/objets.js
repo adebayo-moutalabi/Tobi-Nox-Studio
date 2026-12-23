@@ -265,6 +265,7 @@ export function casseroles() {
 }
 
 // ---- Objets tenus en main (mêmes prises que props.js) -------------------------
+export const ASSISE = 0.365; // hauteur du siège : la longueur du mollet de Tobi
 export const JOLIS = {
   phone() {
     const o = new Objet(), debout = (w, h, e, r, m, z, b) => o.add(plaque(w, h, e, r, b), m, -0.03, 0.05, z, Math.PI / 2);
@@ -285,7 +286,7 @@ export const JOLIS = {
     o.add(bloc(0.141, 0.2, 0.0295, 0.001, 1), MAT.papier, -0.0775, 0.08, 0); const d = new THREE.CylinderGeometry(0.0185, 0.0185, 0.21, 16, 1, false, 0, Math.PI); d.scale(0.5, 1, 1); o.add(net(d, 0.7), m, -0.003, 0.08, 0);
     o.add(bloc(0.09, 0.022, 0.0012, 0.0005, 1), MAT.bambou, -0.075, 0.13, 0.0189); o.add(bloc(0.06, 0.008, 0.0012, 0.0005, 1), MAT.creme, -0.075, 0.105, 0.0189); return o.mesh('book');
   },
-  chair() { // coque moulée d'une seule pièce, bords roulés, pieds en tube ; assise à 42 cm comme avant
+  chair() { // coque moulée d'une seule pièce, bords roulés, pieds en tube ; dessinée à 42 cm puis mise à la hauteur ASSISE
     const o = new Objet(), nu = 14, nv = 22, coque = std('#f4f2ed', 0.38, { side: THREE.DoubleSide }), pt = (u, v, e) => { // e : dessus (0) ou dessous (1)
       const bord = Math.abs(u) ** 3, w = v < 0.45 ? 0.222 - 0.016 * (1 - v / 0.45) ** 3 : 0.2 * (1 - 0.2 * Math.max(0, (v - 0.8) / 0.2) ** 2), t = Math.max(0, Math.min(1, (v - 0.36) / 0.2)), s = t * t * (3 - 2 * t);
       const as = { y: 0.414 + 0.016 * bord - 0.01 * Math.cos(u * 1.4) * Math.sin(Math.min(1, v / 0.45) * Math.PI), z: 0.215 - v * 0.9 }, dz = v - 0.42, dos = { y: 0.415 + dz * 0.83, z: -0.19 - dz * 0.1 + 0.028 * bord };
@@ -296,6 +297,6 @@ export const JOLIS = {
     o.add(net(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(B, true), 140, 0.0062, 8, true), 1.4), coque);
     for (const [x, z, tx, tz] of [[-0.21, 0.2, -0.15, 0.12], [0.21, 0.2, 0.15, 0.12], [-0.2, -0.22, -0.14, -0.12], [0.2, -0.22, 0.14, -0.12]]) { o.add(tube([[x, 0.004, z], [(x + tx) / 2, 0.21, (z + tz) / 2], [tx, 0.398, tz]], 0.0095, 6, 12), MAT.alu); o.add(cyl(0.013, 0.012, 0.012, 14), MAT.sombre, x, 0.006, z); }
     for (const z of [0.12, -0.12]) o.add(tube([[-0.15, 0.396, z], [0, 0.392, z], [0.15, 0.396, z]], 0.008, 8, 10), MAT.alu);
-    return o.mesh('chair');
+    const m = o.mesh('chair'); m.geometry.scale(1, ASSISE / 0.42, 1); m.geometry.computeVertexNormals?.(); return m; // à la hauteur de ses jambes : ses cuisses se posent dessus, ses pieds touchent le sol
   },
 };

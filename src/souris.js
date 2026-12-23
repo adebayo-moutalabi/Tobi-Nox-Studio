@@ -3,12 +3,18 @@
 import * as THREE from 'three';
 import { souris } from './objets.js';
 
-const REPOS = new THREE.Vector3(0.885, 0.745, -0.79), CAP = Math.PI / 2;
+const REPOS = new THREE.Vector3(0.925, 0.745, -0.785), CAP = Math.PI / 2;
 export function createSouris(v) {
   const m = souris(); m.name = 'souris_pc'; m.visible = false; m.scale.setScalar(1.3); v.room.group.add(m); // un peu plus grosse que nature : la main de Tobi ne la cache pas
   const S = { t: 0, qui: null, main: 'R', glisse: null, clic: 0, bouge: 1 };
   const poignet = (recul, haut) => (out) => out.set(0, haut, -recul).applyQuaternion(m.quaternion).add(m.position);
-  const cible = (a) => (a.id === 'tobi' ? { p: poignet(0.104, 0.062), doigts: [1, -0.22, 0], pouce: [0, 0, -1], courbe: 0.12, clic: 0 } : { p: poignet(-0.012, 0.058), penche: 2.2, courbe: null, clic: 0 });
+  // La paume posée sur la coque, l'index et le majeur sur les deux boutons, le pouce et les deux derniers doigts sur les flancs.
+  const coque = (x, z) => { const X = Math.min(0.98, Math.abs(x) / 0.031) ** 1.16, Z = Math.min(0.98, Math.abs(z) / 0.052) ** 1.11; return 0.004 + Math.sqrt(Math.max(0, 1 - X * X - Z * Z)) ** 0.8 * (0.031 - 0.007 * (z / 0.052)); };
+  const POINTS = [[0.0125, 0.03], [-0.0105, 0.033], [-0.0325, 0.012], [-0.036, -0.01]];
+  const cible = (a) => { if (a.id !== 'tobi') return { p: poignet(-0.012, 0.058), penche: 2.2, courbe: null, clic: 0 };
+    const c = { doigts: [1, 0.1, 0], pouce: [0, 0.2, -1], courbe: 0.3, clic: 0, penche: 0.5, coude: [0.5, -1, -0.4], poucePole: [0, 0.3, 1], p: (out) => { m.updateWorldMatrix(true, false); return out.set(-0.0135, 0.041, -0.084).applyMatrix4(m.matrixWorld); } };
+    c.bouts = (i, out) => { const [x, z] = POINTS[i], y = i < 2 ? coque(x, z) + 0.005 - (i === 0 ? 0.0035 * c.clic : 0) : i === 2 ? 0.012 : 0.006; out.set(x, y, z).applyMatrix4(m.matrixWorld); return true; };
+    c.pouceBout = (out) => { out.set(0.0345, 0.011, 0.006).applyMatrix4(m.matrixWorld); return true; }; return c; };
   const prend = (a) => { S.qui = a; S.main = a.id === 'tobi' ? 'R' : 'L'; S.c = cible(a); a.hero.mains.pose(S.main, S.c); };
   const lache = () => { S.qui?.hero.mains.pose(S.main, null); S.qui = null; };
   return {

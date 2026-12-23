@@ -373,7 +373,7 @@ export function startViewer(cfg) {
     b.hero.bones.head.getWorldPosition(lq.t); lq.t.y += b.eyeUp;
     if (a.lens) lq.t.copy(camera.position); // regard caméra sec, comme dans les sitcoms filmées en documentaire
     lq.t.sub(lq.h);
-    { const flat = Math.hypot(lq.t.x, lq.t.z), lim = Math.max(flat, 0.3) * 0.7; lq.t.y = Math.max(-lim * 0.4, Math.min(lim, lq.t.y)); } // ne casse pas la nuque, et le visage reste visible quand il parle à quelqu'un de plus bas
+    { const flat = Math.hypot(lq.t.x, lq.t.z), lim = Math.max(flat, 0.3) * 0.7; lq.t.y = Math.max(-lim * (b.baisse || 0.4), Math.min(lim, lq.t.y)); } // ne casse pas la nuque, et le visage reste visible quand il parle à quelqu'un de plus bas
     lq.t.normalize();
     // Un vrai regard ne saute pas d'une personne à l'autre : on cligne, les yeux partent, puis la tête suit et se pose.
     if (NATURAL.gaze && a.lookAt !== b) {
@@ -414,7 +414,7 @@ export function startViewer(cfg) {
     if (Math.abs(y) > 2 && N.y * y < 0) y = -y; // la cible passe dans son dos : il ne fait pas le tour par l'autre côté
     const most = a.hero.motion.pose === 'type' ? 0.5 : a.id === 'tobi' ? (a.hero.seat ? 1.2 : 1.15) : 1; // quand il tape, il regarde surtout son écran
     y = Math.max(-most, Math.min(most, y));
-    const p = Math.max(-0.3, Math.min(0.36, Math.asin(Math.max(-1, Math.min(1, lq.t.y)))));
+    const p = Math.max((a.look || a.lastLook)?.baisse ? -0.42 : -0.3, Math.min(0.36, Math.asin(Math.max(-1, Math.min(1, lq.t.y)))));
     if (a.lookW < 0.08) { N.y = 0; N.p = 0; N.vy = N.vp = 0; }
     const n = Math.ceil(dt / 0.012), h = dt / n; // pas fixes : même mouvement à 15 ou 60 images par seconde
     for (let i = 0; i < n; i++) for (const [k, v, to] of [['y', 'vy', y], ['p', 'vp', p]]) { // ressort amorti : il démarre, tourne, se pose

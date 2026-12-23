@@ -120,7 +120,7 @@ export function createMotion(root, bones, clips) {
     mixer, onGestureEnd: null,
     get seat() { return s.seat; },
     get sitting() { return !!s.seat && !s.full; },
-    get gesture() { return s.full; },
+    get gesture() { return s.full; }, get avancee() { const a = s.full && actions[s.full]; return a ? a.time / a.getClip().duration : 0; },
     get pose() { return s.poseName; },
     get handsFree() { return !s.full && !layers.gesture.clip && !layers.hold.clip && (!s.poseName || s.poseName.startsWith('talk')); }, // aucun geste voulu où les mains se touchent
     has: (name) => !!byName[name],

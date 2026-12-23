@@ -8,6 +8,7 @@ import { V, clamp, lerp, smooth, hash, Part, jit, ring, ringOn, blendSkin } from
 import { NATURAL } from './config.js';
 import { createRessorts, createEcrase } from './souplesse.js';
 import { createMains } from './mains.js';
+import { createAssise, mainsPosees } from './assise.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot, keepHandsApart, keepHandsOut, handLife } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -229,6 +230,10 @@ function buildBody(body, tails) {
         return p.clone().add(V(0, 0, 0.012 * Math.exp(-a * a * 9) - 0.012 * Math.exp(-((Math.abs(a) - Math.PI) ** 2) * 9) * 0 ));
       });
     }), { color: 'pants', skin: legSkin, capEnd: 'pantsIn', vary: 0.07 });
+    if (s > 0) { // les fesses : cachées debout sous le sweat, elles se posent sur le siège quand il s'assoit
+      const F = []; for (let j = 0; j <= 6; j++) { const u = -1 + (j / 6) * 2, k = Math.sqrt(Math.max(0.02, 1 - u * u)); F.push(ring(V(0, 0.735 + u * 0.1, -0.028), 0.16 * k, 0.1 * k, 14, 0.9, 0.2, 0.004)); }
+      body.loft(F, { color: 'pants', skin: 'hips', capStart: true, capEnd: true, vary: 0.05 });
+    }
     // Cheville
     body.loft([ring(V(s * 0.097, 0.19, -0.012), 0.03, 0.032, 7), ring(V(s * 0.097, 0.09, -0.012), 0.033, 0.036, 7)], {
       color: 'neck', skin: (p) => blendSkin([`foot_${n}`, `leg_${n}`], [0.125], p.y, 0.02), vary: 0.04,
@@ -579,6 +584,8 @@ export function createCharacter() {
   const ressorts = createRessorts(bones, { spine: [4.4, 0.62, 0.2], chest: [4.2, 0.6, 0.2], ...bras('L'), ...bras('R') });
   const ecrase = createEcrase(root, { force: 0.2, max: 0.03 }); // un corps, pas un ballon : à peine 3 %
   const mains = createMains(root, bones, { angle: ARM_ANGLE }); // une main posée sur un vrai objet (src/mains.js)
+  const assise = createAssise(root, bones); // les cuisses sur le siège, les pieds au sol (src/assise.js)
+  const posees = mainsPosees(root, bones, () => motion.seat === 'chair' && assise.poids > 0.5 && motion.handsFree && !motion.pose && !state.talk);
   const mixer = motion.mixer;
 
   // État animé
@@ -635,11 +642,14 @@ export function createCharacter() {
         const k = (state.lift / 0.09) * state.liftLegs;
         for (const n of ['L', 'R']) { addRot(bones[`upleg_${n}`], 0.24 * k, 0, 0); addRot(bones[`leg_${n}`], -0.28 * k, 0, 0); }
       }
+      assise.update(dt, { assis: motion.seat === 'chair' && (!motion.gesture || motion.gesture === 'sit_down' && motion.avancee > 0.5), pose: motion.pose, haut: state.lift });
       talkBody(state, dt, bones.head, bones.chest, api.energy || 1, motion.handsFree ? [bones.forearm_L, bones.forearm_R, bones.arm_L, bones.arm_R] : null, motion.seat);
       if (motion.handsFree) keepHandsApart(root, bones);
       if (motion.handsFree) handLife(state, bones);
       keepHandsOut(root, bones, api.avoid);
       ressorts.update(dt); // en dernier : gestes, parole et garde-fous passent tous par la même souplesse
+      const repos = motion.seat === 'chair' && assise.poids > 0.8 && motion.handsFree && !motion.pose && !state.talk; // assis sans rien faire : les mains se posent sur les cuisses
+      for (const n of ['L', 'R']) if (repos && !mains.tient(n)) mains.pose(n, posees[n]);
       mains.update(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
       for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
         const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);

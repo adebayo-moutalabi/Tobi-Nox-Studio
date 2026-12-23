@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 const P = (x, z) => new THREE.Vector3(x, 0, z);
 const LYING = 0.1; // couché, le corps repose sur le matelas
-const ROOM = 0.42, EAST = Math.PI / 2, WEST = -Math.PI / 2, NORTH = Math.PI;
+const AVANCE = 0.05, ROOM = 0.42, EAST = Math.PI / 2, WEST = -Math.PI / 2, NORTH = Math.PI;
 
 export function roomActions(v, room) {
   const big = (a) => a.id === 'tobi';
@@ -13,6 +13,7 @@ export function roomActions(v, room) {
   // Chaise pivotante : Tobi se tourne vers la pièce pour parler, comme sur un plateau de sitcom.
   function swivel(a, yaw, now) {
     const C = room.chair.position, set = (y) => {
+      C.x = 0.42 + AVANCE * Math.max(0, Math.min(1, (Math.cos(y - EAST) - 0.5) / 0.5)); // face au bureau, il rapproche sa chaise ; tourné vers la pièce, il recule
       room.chair.rotation.y = y; a.hero.root.rotation.y = y;
       a.hero.root.position.set(C.x + 0.3 * Math.sin(y), 0, C.z + 0.3 * Math.cos(y));
     };
@@ -36,7 +37,7 @@ export function roomActions(v, room) {
       a.spot = { exit: async () => { // il se lève, puis avance d'un pas : debout, ses jambes ne restent pas dans l'assise
         swivel(a, ROOM, true); a.hero.motion.clearPose(); await v.stand(a);
         await v.glide(a, P(0.42, -0.46), ROOM, 0.45);
-        room.chair.rotation.y = EAST;
+        room.chair.rotation.y = EAST; room.chair.position.x = 0.42;
       } };
       await v.sit(a, 'chair', true);
       await swivel(a, EAST);

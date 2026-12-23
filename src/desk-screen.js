@@ -317,16 +317,17 @@ export function createLaptop() {
     scr.material = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
     draw();
   }
-  return {
-    group,
+  const api = {
+    group, derniere: 0,
     type(ch) {
       S.board = null;
       if (ch === '\b') S.text = S.text.slice(0, -1); else S.text += ch;
       const i = keyOf(ch);
       heat[i] = 1;
       S.caret = 0; draw();
-      return base[i][0] < 0 ? 'L' : 'R';
+      api.derniere = i; return base[i][0] < 0 ? 'L' : 'R';
     },
+    toucheDe: keyOf, presse(i, force = 0.45) { heat[i] = Math.max(heat[i], force); }, // une touche s'enfonce sans rien écrire
     clear(title) { S.text = ''; S.board = null; if (title) S.title = title; draw(); },
     show(lines) { S.board = lines; S.boardT = 0; if (/^captcha/i.test(lines[0])) { captcha.pose(/feux|escaliers/i.exec(lines[0])?.[0].toLowerCase()); if (/^erreur/i.test(lines[1] || '')) captcha.recommence(); } draw(); },
     clic() { captcha.clic(); }, parle(dur, env) { clone.parle(dur, env); }, ecran: scr,
@@ -340,6 +341,7 @@ export function createLaptop() {
       if ((c < 0.5) !== (S.caret < 0.5)) draw();
     },
   };
+  return api;
 }
 
 export function createBoard() {

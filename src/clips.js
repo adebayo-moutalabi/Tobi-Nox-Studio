@@ -675,7 +675,8 @@ Object.assign(gestures, {
 POSES.type = [2.4, (t) => {
   const P = base(t), f = Math.sin(t * TAU * 2), g = Math.sin(t * TAU * 2 + 2);
   const dx = 0.014 * Math.sin(t * TAU), dz = 0.01 * Math.sin(t * TAU * 2 + 1); // les mains glissent sur le clavier
-  add(P, 'spine', 0.16); add(P, 'chest', 0.06); // penché vers l'écran : les mains arrivent sur le clavier, pas en l'air devant le bureau
+  void f; void g; add(P, 'spine', 0.1 + 0.008 * Math.sin(t * TAU)); add(P, 'chest', 0.1); // penché vers l'écran, dos un peu rond ; les mains et les doigts viennent ensuite de src/frappe.js
+  for (const [n, s] of SIDES) add(P, `shoulder_${n}`, 0, -s * 0.12, s * 0.03); // les épaules partent vers l'avant
   reach(P, 'R', -1, [0.4 + dx, 1.17 + 0.004 * f, 0.6 + dz], [-0.9, -0.5, -0.3]);
   reach(P, 'L', 1, [-0.22 + dx, 1.17 + 0.004 * g, 0.6 - dz], [0.9, -0.5, -0.3]);
   aim(P, 'R', -1, [1, 0.12, 0], [0.1, -0.3, 1]); aim(P, 'L', 1, [-1, 0.12, 0], [-0.1, -0.3, 1]);
