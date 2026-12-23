@@ -17,38 +17,46 @@ SOURIS pose
 PC Assistant : Nouvelle IA | Tu as un énorme potentiel !
 DIRECT TOBI travaille
 DIRECT TOBI caresse ecran
-DIRECT NOX apparait bout
+DIRECT NOX apparait voisin
+DIRECT NOX regarde tobi
 FONDU direct
 ACCROCHE J'ai trouvé une autre IA
 TOBI mimique joie
-PLAN poste puis bout 1.7
+PLAN devant puis complice 46%
 TOBI dit (content) Nox, faut qu'on parle… j'ai rencontré quelqu'un d'autre.
-PLAN bout
+PLAN regard
 NOX dit (sec) Inès a enfin répondu ?
-PLAN poste puis pc 45% puis poste 72%
+PLAN devant puis lecture 40% puis complice 72%
 TOBI dit (fier) Non, mieux : une nouvelle IA. Plus rapide, gratuite, et elle m'insulte pas.
-PLAN ots NOX
+PLAN contrechamp
 NOX dit (blase) Super. Je vais enfin pouvoir dormir.
+PLAN cote puis champ 26%
 TOBI caresse stop &
-PLAN face puis poste 45%
+TOBI pivote &
 TOBI dit (surpris) T'es même pas jaloux ?! Elle m'a dit que j'avais un énorme potentiel !
-PLAN bout puis face 58% puis bout 74%
+PLAN regard puis visage 36% puis contrechamp 62%
 NOX dit (blase) Elle te connaît depuis cinq minutes. Moi depuis deux ans. C'est pas du potentiel qu'elle voit, c'est de l'ignorance.
-TOBI souris clic 1 &
-PLAN poste
+PLAN champ puis main 50%
+PENDANT 22% TOBI pivote bureau
+PENDANT 40% TOBI souris clic 1
 TOBI dit (colere) Jaloux ! Regarde, je lui ai demandé d'organiser ma journée !
+PLAN contrechamp
 BRUIT projecteur
+TOBI souris lache &
 NOX projette planning | 06:00 ; 22:00 ; TRAVAIL
-PLAN projection puis bout 66%
+TOBI pivote &
+PLAN projection puis visage 68%
+PENDANT 66% TOBI mimique surprise
 NOX dit (ironique) Voyons ça… « Six heures à vingt-deux heures : travail intense, zéro pause, téléphone confisqué. »
-PLAN face
+PLAN visage
 TOBI dit (panique) Six heures à vingt-deux heures ?! Mais elle est folle celle-là !
 BRUIT clic
 NOX projette stop
 MUSIQUE coupe
-ATTENDRE 0.5
-PLAN poste puis bout 45%
+PLAN cote
+ATTENDRE 0.6
+PLAN contrechamp puis regard 45%
 NOX dit (punchline) Moi au moins je te laisse trois heures par jour pour fixer le plafond.
-PLAN face puis poste 52%
+PLAN visage puis champ 48%
 TOBI dit (gene) …Je la désinstalle. Tu me manquais déjà.
-ATTENDRE 0.3
+ATTENDRE 0.4

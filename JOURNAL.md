@@ -518,3 +518,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : La corbeille est au fond du bureau : les pieds de Tobi assis passaient dedans.
 - 23 décembre 2026 : L'image projetée par Nox se centre au-dessus de lui quand il est près du PC, au lieu de passer derrière l'étagère.
 - 23 décembre 2026 : Neuf plans de face-à-face au bureau (devant, complice, champ, contrechamp, visage, regard, cote, main, lecture), la place « voisin » pour Nox, et PENDANT 45% pour un mouvement au milieu d'une réplique.
+- 23 décembre 2026 : Épisode 393 redécoupé comme une scène de film : mêmes mots, Tobi se tourne vers Nox, plans qui se répondent, réaction de Tobi avant sa réplique.
