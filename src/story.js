@@ -40,7 +40,7 @@ const LIEUX = {
   frigo: [0.5, 1.24], tableau: [0.12, -1.38], miroir: [-0.42, -1.5], couloir: [0, 1.9], porte: [0, 2.72], chevet: [-0.2, 0.62],
 };
 // Places en hauteur pour les Aînés, avec apparait : x, y, z
-const PERCHOIRS = { bureau: [0.96, 0.745, -0.6], chaise: [0.42, 0.5, -1.05], lit: [-0.72, 0.63, 0.72], rebord: [0.22, 1.1, -1.72], bout: [0.98, 0.745, -0.28], ecran: [0.95, 0.745, -1.42] };
+const PERCHOIRS = { bureau: [0.96, 0.745, -0.6], chaise: [0.42, 0.42, -1.05], lit: [-0.72, 0.63, 0.72], rebord: [-0.05, 0.9, -1.85], bout: [0.98, 0.745, -0.28], ecran: [0.93, 0.745, -1.38] }; // posés sur la vraie hauteur du meuble, à côté des objets (contrôle : tools/audit-traverse.js)
 // position caméra, cible, focale
 const PLANS = {
   large: [[0.05, 1.55, 2.75], [0, 0.9, -1.9], 58],
@@ -62,7 +62,7 @@ const PLANS = {
   projection: [[0.6, 1.2, 0.7], [-0.7, 1.1, 0.7], 42], // Nox et ce qu'il projette, cadrés selon sa place
   bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
   telephone: [[0.56, 1.08, -0.4], [0.785, 0.754, -0.4], 32], // le téléphone posé sur le bureau, lu d'au-dessus (TELEPHONE)
-  reveil: [[0.78, 1.16, -1.3], [1.25, 1.07, -1.66], 34], // l'heure sur le second ordinateur
+  reveil: [[0.8, 1.17, -1.6], [1.31, 1.015, -1.71], 34], // l'heure sur le second ordinateur
   chevet: [[0.6, 0.78, 0.12], [-0.55, 0.5, 0.62], 52], // Nox au pied du lit, Tobi sous la couette derrière lui
   chaussettes: [[0.3, 0.6, 1.5], [0.1, 0.42, -0.3], 44], // Tobi debout, des pieds à la main
   ardoise: [[0.76, 1.5, -0.32], [0.29, 1.2, -1.8], 49], // Tobi qui écrit au tableau, vu par-dessus son épaule droite
@@ -790,7 +790,7 @@ export function createPlayer(v, ui) {
       }
       case 'titre': ui.card(c.text); await v.wait(2.2); ui.card(''); return undefined;
       case 'volet': return room.setShutter(plain(c.args[0] || '') === 'ouvert');
-      case 'lampe': room.lamp.intensity = plain(c.args[0] || '') === 'allumee' ? 2.2 : 0; return undefined;
+      case 'lampe': { const on = plain(c.args[0] || '') === 'allumee'; room.lamp.intensity = on ? 2.2 : 0; room.lampe?.(on); return undefined; }
       case 'porte': return v.swing(room.entryDoor, plain(c.args[0] || '') === 'ouverte' ? -1.5 : 0, 0.8);
       case 'dit': {
         speaking = c; showHidden(); isole();

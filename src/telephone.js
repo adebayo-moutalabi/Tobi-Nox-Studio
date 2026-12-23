@@ -1,12 +1,13 @@
 // Le téléphone de Tobi posé sur le bureau : écran allumé, messages lisibles, appel entrant, vibration sur le bois.
 import * as THREE from 'three';
+import { plaque, MAT } from './objets.js';
 const W = 512, H = 1040, F = '"Inter", "Segoe UI", sans-serif';
 export function createTelephone(scene) {
   const g = new THREE.Group(); g.name = 'telephone_bureau'; g.visible = false; g.position.set(0.77, 0.754, -0.4); scene.add(g);
-  const corps = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.012, 0.162), new THREE.MeshStandardMaterial({ color: '#1f2126', roughness: 0.45 })); corps.castShadow = true;
+  const corps = new THREE.Mesh(plaque(0.08, 0.162, 0.012, 0.012, 0.0032), MAT.sombre); corps.castShadow = true;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const ecran = new THREE.Mesh(new THREE.PlaneGeometry(0.074, 0.15), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); ecran.rotation.x = -Math.PI / 2; ecran.position.y = 0.0066;
+  const ecran = new THREE.Mesh(new THREE.PlaneGeometry(0.074, 0.15), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); ecran.rotation.x = -Math.PI / 2; ecran.position.y = 0.0066; corps.position.y = -0.006;
   const bloc = new THREE.Group(); bloc.rotation.y = -Math.PI / 2; bloc.add(corps, ecran); g.add(bloc); // le haut du téléphone vers le mur : Tobi le lit depuis sa chaise
   const S = { nom: '', lignes: [], appel: false, t: 9, tours: 0 };
   const coupe = (txt, max) => { const out = []; let l = ''; for (const m of txt.split(' ')) { if (l && x.measureText(`${l} ${m}`).width > max) { out.push(l); l = m; } else l = l ? `${l} ${m}` : m; } out.push(l); return out; };

@@ -309,6 +309,7 @@ export function createLook(v) {
       exposure = on ? 1.02 : 0.9; v.renderer.toneMappingExposure = exposure;
       v.room?.sky.material.color.set(nuit ? '#0b1026' : aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4');
       v.room?.setShutter(on ? false : true);
+      v.room?.lampe?.(on && !aube);
       const L = lights;
       scene.background = on ? new THREE.Color(NIGHT) : day.bg;
       L.hemi.intensity = nuit ? 0.42 : aube ? 0.8 : on ? 0.72 : day.hemi * 0.9;

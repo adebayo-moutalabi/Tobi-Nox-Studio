@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { Part } from './lowpoly.js';
 import { box, mesh } from './props.js';
+import { portableBase, portableEcran } from './objets.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { dessineSite, dessineMail, dessineFrappe } from './sites.js';
 
 const hasDom = typeof document !== 'undefined';
@@ -41,15 +43,11 @@ export function createLockScreen() {
 
 export function createLaptop() {
   const group = new THREE.Group(); group.name = 'ordinateur';
-  const p = new Part({});
-  box(p, [0, 0.008, 0], [0.34, 0.016, 0.24], '#bdbcb9');
-  box(p, [0, 0.0168, 0.078], [0.1, 0.0012, 0.06], '#a9a8a5', { vary: 0 }); // pavé tactile
-  box(p, [0, 0.0165, -0.03], [0.31, 0.001, 0.125], '#2c2d30', { vary: 0 });
-  group.add(mesh(p, 'base'));
+  group.add(portableBase());
 
   // Touches
   const cols = 13, rows = 4, kw = 0.0205, gap = 0.0029;
-  const geo = new THREE.BoxGeometry(kw, 0.005, kw);
+  const geo = new RoundedBoxGeometry(kw, 0.005, kw, 2, 0.0018);
   const keys = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.5 }), cols * rows + 1);
   keys.name = 'touches'; keys.castShadow = false;
   const base = [], m = new THREE.Matrix4(), col = new THREE.Color();
@@ -76,9 +74,7 @@ export function createLaptop() {
 
   // Écran
   const hinge = new THREE.Group(); hinge.position.set(0, 0.012, -0.115); hinge.rotation.x = -0.3;
-  const sp = new Part({});
-  box(sp, [0, 0.115, 0], [0.34, 0.23, 0.01], '#bdbcb9');
-  hinge.add(mesh(sp, 'capot'));
+  hinge.add(portableEcran());
   let canvas = null, ctx = null, tex = null;
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.312, 0.2), new THREE.MeshBasicMaterial({ color: '#20242f', toneMapped: false }));
   scr.name = 'ecran_pc'; scr.position.set(0, 0.115, 0.0056);

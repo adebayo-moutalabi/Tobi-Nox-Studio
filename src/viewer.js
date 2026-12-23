@@ -4,6 +4,7 @@ import { NATURAL } from './config.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createProp, PROPS } from './props.js';
+import { refletObjets } from './objets.js';
 
 export function startViewer(cfg) {
   const stage = document.getElementById('stage');
@@ -22,6 +23,8 @@ export function startViewer(cfg) {
   };
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  refletObjets(scene); // métal et verre reflètent la pièce, même le soir
 
   const camera = new THREE.PerspectiveCamera(26, 1, 0.02, 80);
   const controls = new OrbitControls(camera, renderer.domElement);

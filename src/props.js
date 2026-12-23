@@ -1,6 +1,7 @@
 // Objets low-poly à taille réelle (mètres). Origine = point de prise, +Y = haut de l'objet.
 import * as THREE from 'three';
 import { V, Part, jit, ring } from './lowpoly.js';
+import { JOLIS } from './objets.js';
 
 const MAT = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.68, metalness: 0, side: THREE.DoubleSide });
 MAT.name = 'objet';
@@ -8,7 +9,18 @@ MAT.name = 'objet';
 export function box(p, c, s, color, o = {}) { // centre, tailles
   const [x, y, z] = c, [w, h, d] = s.map((v) => v / 2);
   const P = [[-w, -h, -d], [w, -h, -d], [w, h, -d], [-w, h, -d], [-w, -h, d], [w, -h, d], [w, h, d], [-w, h, d]].map(([a, b, e]) => V(x + a, y + b, z + e));
-  const ref = V(x, y, z), op = { color, skin: 'x', vary: 0.04, ...o };
+  const ref = V(x, y, z), op = { color, skin: 'x', vary: 0.04, perQuad: true, ...o }, mince = Math.min(...s);
+  if (mince >= 0.006 && o.b !== 0) { // arêtes cassées : un petit biseau accroche la lumière, comme sur un vrai meuble
+    const b = Math.min(o.b ?? 0.0045, mince * 0.28), q = (k, i, j, l) => { const v = V(x + i * (k === 0 ? w : w - b), y + j * (k === 1 ? h : h - b), z + l * (k === 2 ? d : d - b)); return o.m ? v.applyMatrix4(o.m) : v; }, S = [-1, 1];
+    if (o.m) ref.applyMatrix4(o.m);
+    const face = (...a) => p.quad(...a, op, ref);
+    for (const i of S) { face(q(0, i, -1, -1), q(0, i, 1, -1), q(0, i, 1, 1), q(0, i, -1, 1)); face(q(1, -1, i, -1), q(1, 1, i, -1), q(1, 1, i, 1), q(1, -1, i, 1)); face(q(2, -1, -1, i), q(2, 1, -1, i), q(2, 1, 1, i), q(2, -1, 1, i)); }
+    for (const i of S) for (const j of S) {
+      face(q(0, i, j, -1), q(0, i, j, 1), q(1, i, j, 1), q(1, i, j, -1)); face(q(0, i, -1, j), q(0, i, 1, j), q(2, i, 1, j), q(2, i, -1, j)); face(q(1, -1, i, j), q(1, 1, i, j), q(2, 1, i, j), q(2, -1, i, j));
+      for (const l of S) p.tri(q(0, i, j, l), q(1, i, j, l), q(2, i, j, l), op, ref);
+    }
+    return;
+  }
   if (o.m) { P.forEach((v) => v.applyMatrix4(o.m)); ref.applyMatrix4(o.m); }
   for (const [a, b, e, f] of [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]]) p.quad(P[a], P[b], P[e], P[f], op, ref);
 }
@@ -123,9 +135,8 @@ export const PROPS = {
 };
 
 export function createProp(name, opts = {}) {
-  const p = new Part({});
-  BUILD[name](p, opts);
-  const m = mesh(p, name);
+  let m;
+  if (JOLIS[name]) m = JOLIS[name](opts); else { const p = new Part({}); BUILD[name](p, opts); m = mesh(p, name); }
   const g = new THREE.Group(); g.name = `objet_${name}`; g.add(m);
   return g;
 }

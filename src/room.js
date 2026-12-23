@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { V, Part, jit, hash, ring } from './lowpoly.js';
 import { box as rawBox, mesh, yLoft, createProp } from './props.js';
 import { createLaptop, createBoard, createLockScreen } from './desk-screen.js';
+import * as O from './objets.js';
 
 export const C = {
   wall: '#f1e9dc', wallSoft: '#ebe2d4', red: '#b8222a', floor: '#b5aca2', rug: '#5a5b61', white: '#f1eee8',
@@ -22,7 +23,7 @@ const wood = (p, c, s, { cut = 'x', n = 4, color = C.wood } = {}) => { // pannea
     const cc = [...c], ss = [...s];
     ss[i] = L / n; cc[i] = c[i] - L / 2 + (k + 0.5) * (L / n);
     const col = new THREE.Color(color).multiplyScalar(0.94 + hash(c[0] * 7 + k, c[1] * 5, c[2] * 3) * 0.12);
-    rawBox(WOOD, cc, ss, col, { vary: 0.012 });
+    rawBox(WOOD, cc, ss, col, { vary: 0.012, b: 0.0022 }); // fine rainure entre deux lames
   }
 };
 // Surfaces subdivisées : l'ombre douce des angles et la lumière de la fenêtre sont cuites dans les couleurs
@@ -147,8 +148,6 @@ function buildStatic(p) {
     wood(p, [1.04, 2.02, cc + s * cl / 4], [0.016, 0.38, cl / 2 - 0.02], { cut: 'z', n: 4 });
     box(p, [1.025, 1.88, cc + s * 0.045], [0.02, 0.022, 0.022], C.metal);
   }
-  shelfBooks(p, 1.2, 1.432, cz0 + 0.03, 'z', 0.4, 2);
-  shelfBooks(p, 1.2, 1.432, cc + 0.03, 'z', 0.34, 5);
 
   // Niche kitchenette
   ZONE = 'kitchenette';
@@ -208,8 +207,6 @@ function buildStatic(p) {
     wood(p, [-1.05, 1.91, uc + s * ul / 4], [0.016, 0.44, ul / 2 - 0.02], { cut: 'z', n: 4 });
     box(p, [-1.035, 1.75, uc + s * 0.05], [0.02, 0.022, 0.022], C.metal);
   }
-  box(p, [-1.22, 1.35, -0.8], [0.24, 0.08, 0.34], '#2b3657', { vary: 0.08 }); box(p, [-1.22, 1.42, -0.78], [0.2, 0.06, 0.26], '#e8e4dc', { vary: 0.08 });
-  box(p, [-1.22, 1.34, -0.15], [0.25, 0.06, 0.36], '#7d2230', { vary: 0.08 }); box(p, [-1.22, 1.39, -0.15], [0.22, 0.04, 0.3], '#3b3d41', { vary: 0.08 });
 
   // Applique sur le mur rouge
   ZONE = 'applique';
@@ -234,19 +231,6 @@ function buildStatic(p) {
   for (const x of [-0.53, 0.43]) box(p, [x, 1.05, 2.985], [0.06, 2.1, 0.05], C.white);
   box(p, [-0.05, 2.08, 2.985], [1.0, 0.06, 0.05], C.white);
 
-  // Objets du bureau et de la chambre
-  ZONE = 'objets';
-  buildDeskItems(p);
-}
-function shelfBooks(p, x, y, z, axis, len, seed) {
-  const cols = ['#2f8f9d', '#d6702a', '#6a8f3c', '#3b4fa0', '#e0c14f', '#b5232b', '#7a5aa8'];
-  let o = 0, i = seed;
-  while (o < len) {
-    const w = 0.02 + hash(i, 1, 2) * 0.022, h = 0.17 + hash(i, 3, 4) * 0.1;
-    box(p, [x, y + h / 2, z + o + w / 2], [0.2, h, w], cols[i % cols.length], { vary: 0.05 });
-    o += w + 0.002; i += 1;
-    if (hash(i, 5, 6) > 0.8) o += 0.05;
-  }
 }
 function buildBedding(p, bx, bz, bl) {
   // Drap facetté : grille déformée qui retombe à droite et au pied
@@ -270,46 +254,27 @@ function buildBedding(p, bx, bz, bl) {
   const pil = new THREE.IcosahedronGeometry(1, 1); pil.scale(0.3, 0.075, 0.2); pil.translate(bx, 0.6, bz + bl / 2 - 0.23);
   p.geo(pil, { color: '#faf8f3', skin: 'x', vary: 0.04 });
 }
-let LID = null; // position de l'écran du second ordinateur
-function buildDeskItems(p) {
-  const y = 0.745, x = 1.1;
-  // Imprimante sans marque
-  const TURN = 0.445, turned = new THREE.Matrix4().makeTranslation(x, y, -1.58).multiply(new THREE.Matrix4().makeRotationY(TURN)); // tournée vers la pièce
-  box(p, [0, 0.085, 0], [0.34, 0.17, 0.42], '#e9e7e2', { m: turned }); box(p, [0, 0.178, -0.02], [0.3, 0.02, 0.38], '#dcdad5', { m: turned });
-  box(p, [-0.2, 0.03, 0], [0.14, 0.012, 0.26], '#d4d2cc', { m: turned });
-  // Ordinateurs : l'un sur l'imprimante, l'autre devant la chaise
-  const laptop = (cx, cy, cz, yaw) => {
-    const m = new THREE.Matrix4().makeRotationY(yaw), t = new THREE.Matrix4().makeTranslation(cx, cy, cz);
-    box(p, [0, 0.008, 0], [0.34, 0.016, 0.24], '#bdbcb9', { m: t.clone().multiply(m) });
-    box(p, [0, 0.018, 0.02], [0.3, 0.003, 0.12], '#3a3b3e', { m: t.clone().multiply(m) });
-    const h = t.clone().multiply(m).multiply(new THREE.Matrix4().makeTranslation(0, 0.012, -0.115)).multiply(new THREE.Matrix4().makeRotationX(-0.28));
-    box(p, [0, 0.115, 0], [0.34, 0.23, 0.01], '#bdbcb9', { m: h });
-    box(p, [0, 0.115, 0.0055], [0.31, 0.2, 0.002], '#2a2c30', { m: h, vary: 0 });
-    LID = h;
-  };
-  laptop(x + 0.02, y + 0.19, -1.6, -Math.PI / 2 + TURN);
-  // Gourde, bouteille, mouchoirs, biscuits
-  const small = new Part({});
-  yLoft(small, [[0, 0.033], [0.17, 0.033], [0.2, 0.024], [0.235, 0.024]], 10, '#efece6');
-  const m = new THREE.Matrix4().makeTranslation(1.26, y, -0.72);
-  for (let i = 0; i < small.p.length; i += 3) { const v = V(small.p[i], small.p[i + 1], small.p[i + 2]).applyMatrix4(m); p.p.push(v.x, v.y, v.z); }
-  p.c.push(...small.c);
-  const b2 = new Part({});
-  yLoft(b2, [[0, 0.033], [0.16, 0.033], [0.22, 0.016], [0.255, 0.016]], 8, '#a9cfdb');
-  const m2 = new THREE.Matrix4().makeTranslation(1.28, y, -1.27);
-  for (let i = 0; i < b2.p.length; i += 3) { const v = V(b2.p[i], b2.p[i + 1], b2.p[i + 2]).applyMatrix4(m2); p.p.push(v.x, v.y, v.z); }
-  p.c.push(...b2.c);
-  box(p, [1.2, y + 0.045, -0.45], [0.13, 0.09, 0.24], '#c9dfe0'); box(p, [1.2, y + 0.11, -0.45], [0.05, 0.05, 0.09], '#faf8f3');
-  // Post-it
-  for (const [z, yy] of [[-1.2, 1.1], [-1.1, 1.1], [-0.88, 1.11], [-0.78, 1.11], [-0.8, 0.99]]) box(p, [1.367, yy, z], [0.004, 0.075, 0.075], '#f0d84c', { vary: 0.05 });
-  // Détecteur de fumée
-  const d = new THREE.CylinderGeometry(0.07, 0.075, 0.035, 10); d.translate(0.96, y + 0.018, -1.82); p.geo(d, { color: '#e9e7e2', skin: 'x', vary: 0.02 });
-  // Corbeille
-  const c = new Part({});
-  c.loft([ring(V(1.15, 0, -1.25), 0.1, 0.1, 10), ring(V(1.15, 0.3, -1.25), 0.135, 0.135, 10)], { color: '#2d2e31', skin: 'x', capStart: true, vary: 0.05 });
-  p.p.push(...c.p); p.c.push(...c.c);
-  // Claquettes devant la kitchenette
-  for (const s of [-1, 1]) { box(p, [0.66, 0.012, 0.86 + s * 0.06], [0.24, 0.024, 0.09], '#4b4e6a'); box(p, [0.62, 0.05, 0.86 + s * 0.06], [0.09, 0.05, 0.09], '#3a3d55'); }
+// Objets posés dans la chambre (src/objets.js). Nox se tient devant l'imprimante : elle est au fond du bureau, contre le mur, et ne touche à aucune place de personnage.
+export const BUREAU = 0.745;
+function poseObjets(group) {
+  const y = BUREAU, met = (m, x, yy, z, ry = 0, k = 1, nom = '', boites = null) => { if (nom) m.userData.nom = nom; if (boites) m.userData.boites = boites; m.position.set(x, yy, z); // nom et boîtes : pour tools/audit-traverse.js
+    m.rotation.y = ry; m.scale.setScalar(k); group.add(m); group.userData.solid.push(m); return m; };
+  const TURN = -Math.PI / 2 + 0.2;
+  met(O.imprimante(), 1.19, y, -1.685, TURN, 1, 'imprimante', [[[-0.18, 0, -0.135], [0.18, 0.143, 0.137]], [[-0.14, 0.02, 0.137], [0.084, 0.045, 0.235]]]);
+  // Second ordinateur, posé sur l'imprimante : il donne l'heure de l'histoire
+  const pc = new THREE.Group(), dalle = new THREE.Group(); pc.name = 'second_ordinateur'; pc.position.set(1.165, y + O.IMPRIMANTE.haut, -1.68); pc.rotation.y = TURN;
+  const socle = O.portableBase({ touches: true }), capot = O.portableEcran(); socle.name = capot.name = 'mobilier_objets'; socle.userData.nom = capot.userData.nom = 'horloge';
+  dalle.position.set(0, 0.012, -0.115); dalle.rotation.x = -0.28; dalle.add(capot); pc.add(socle, dalle); group.add(pc); group.userData.solid.push(socle, capot);
+  met(O.gourde(), 1.27, y, -0.72, 0, 1, 'gourde'); met(O.bouteille(), 1.29, y, -1.29, 0, 1, 'bouteille'); met(O.mouchoirs(), 1.295, y, -0.49, 0, 1, 'mouchoirs');
+  met(O.potACrayons(), 1.315, y, -1.42, 0.6, 1, 'pot à crayons', [[[-0.034, 0, -0.034], [0.034, 0.09, 0.034]]]);
+  met(O.lampeBureau(), 1.315, y, -0.215, -0.3, 1, 'lampe', [[[-0.055, 0, -0.055], [0.055, 0.02, 0.055]], [[-0.012, 0, -0.012], [0.02, 0.3, 0.012]], [[-0.18, 0.35, -0.05], [-0.08, 0.41, 0.05]]]);
+  met(O.postits([[-1.2, 1.1, 0.03], [-1.1, 1.095, -0.05], [-0.88, 1.11, 0.02], [-0.78, 1.108, 0.06, 'rose'], [-0.8, 0.99, -0.03]]), 1.3695, 0, 0, -Math.PI / 2);
+  met(O.cable([[1.0, y + 0.008, -1.222], [1.04, y + 0.003, -1.232], [1.17, y + 0.003, -1.2], [1.32, y + 0.004, -1.19], [1.358, y + 0.03, -1.13], [1.362, y + 0.115, -1.1]]), 0, 0, 0);
+  met(O.detecteur(), 0.1, H - 0.034, 0.1); met(O.corbeille(), 1.15, 0, -1.25, 0, 1, 'corbeille'); met(O.claquettes(), 0.65, 0, 0.86, 0, 1, 'claquettes');
+  met(O.livres({ x: 1.2, y: 1.4315, z: -1.055, len: 0.33, seed: 2 }), 0, 0, 0); met(O.livres({ x: 1.2, y: 1.4315, z: -0.585, len: 0.2, seed: 11 }), 0, 0, 0);
+  met(O.plante(O.MAT.creme), 1.2, 1.4315, -0.225, 0.4, 0.68); met(O.plante(), -1.2, 1.3115, 0.06, 1.1, 0.9);
+  met(O.linge([['#2b3657', 0.055], ['#e8e4dc', 0.045], ['#6d7f94', 0.05]], 0.25, 0.33), -1.21, 1.3115, -0.8); met(O.linge([['#7d2230', 0.055], ['#3b3d41', 0.045]], 0.25, 0.26), -1.21, 1.3115, -0.28);
+  return { dalle };
 }
 
 function woodMaterial() { // veinage calculé dans le shader : aucune texture à charger
@@ -353,6 +318,7 @@ export function createRoom({ Reflector } = {}) {
     if (part.w.p.length) { const m = mesh(part.w, `bois_${z}`); m.material = woodMat; group.add(m); group.userData.solid.push(m); }
   }
   group.userData.solid.push(wm);
+  const { dalle } = poseObjets(group);
 
   // Vue extérieure et volet roulant
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.3), new THREE.MeshBasicMaterial({ color: '#fffdf4', toneMapped: false }));
@@ -394,7 +360,7 @@ export function createRoom({ Reflector } = {}) {
 
   // Second ordinateur : écran verrouillé, avec l'heure et le jour de l'histoire
   const lock = createLockScreen();
-  lock.mesh.applyMatrix4(LID.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.115, 0.0075))); group.add(lock.mesh);
+  lock.mesh.position.set(0, 0.115, 0.0056); dalle.add(lock.mesh);
 
   // Porte d'entrée, articulée, avec ses affiches (contenu neutre)
   const ed = new Part(C);
@@ -429,6 +395,7 @@ export function createRoom({ Reflector } = {}) {
       q.x = best[0]; q.z = best[1]; return q;
     },
     mirrorLive(on) { if (Reflector) { mirror.visible = on; plainMirror.visible = !on; } },
+    lampe(on) { O.MAT.ampoule.color.set(on ? '#ffe3b0' : '#cfc9bb'); }, // la lampe du bureau s'allume le soir
     setShutter(open) { shutter.userData.open = open; shutter.scale.y = open ? 0.12 : 1; },
   };
   room.setShutter(false);
