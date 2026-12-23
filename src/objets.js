@@ -208,6 +208,14 @@ export function linge(couleurs, w, d) { // vêtements pliés, empilés
   const o = new Objet(); let y = 0; couleurs.forEach(([c, h], i) => { const m = std(c, 0.95); o.add(bloc(w - i * 0.012, h, d - i * 0.02, h * 0.42, 4), m, (hash(i, 2, 2) - 0.5) * 0.01, y + h / 2, (hash(i, 3, 5) - 0.5) * 0.015, 0, (hash(i, 6, 1) - 0.5) * 0.06); y += h * 0.96; }); return o.mesh('mobilier_objets');
 }
 
+// ---- Souris du PC -----------------------------------------------------------
+export function souris() { // une coque bombée, la molette, la fente entre les deux boutons ; l'avant est en +z
+  const o = new Objet(), g = new THREE.SphereGeometry(1, 36, 24, 0, Math.PI * 2, 0, Math.PI / 2), P = g.attributes.position;
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), l = 0.031 * (1 - 0.13 * Math.exp(-((z - 0.1) ** 2) * 9)); P.setXYZ(i, Math.sign(x) * Math.abs(x) ** 0.86 * l, 0.004 + (y ** 0.8) * (0.031 - 0.007 * z), Math.sign(z) * Math.abs(z) ** 0.9 * 0.052); }
+  o.add(net(g, 1.2), MAT.blanc); o.add(plaque(0.056, 0.098, 0.005, 0.026, 0.0015), MAT.sombre);
+  o.add(cyl(0.0062, 0.0062, 0.0052, 20), MAT.puits, 0, 0.0305, 0.026, 0, 0, Math.PI / 2); o.add(bloc(0.0011, 0.004, 0.03, 0.0004, 1), MAT.gris, 0, 0.0287, 0.036, 0.42); return o.mesh('souris');
+}
+
 // ---- Lit, tapis et petites pièces de la chambre --------------------------------
 const plis = (x, z) => 0.0055 * Math.sin(z * 7.3 + 2.1 * Math.sin(x * 5.1) + x * 4) + 0.0035 * Math.sin(z * 15 - x * 9 + 1.3) + 0.0045 * Math.max(0, Math.sin(z * 4.1 + x * 11 + 0.6)) ** 3;
 function drape(bx, bz, bl) { // le drap : posé sur le matelas, il arrondit le bord puis retombe en ondulant

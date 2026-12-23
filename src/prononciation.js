@@ -12,7 +12,8 @@ export const changeAie = (son) => {
 };
 
 const SONS = [
-  [/\bAie la vision\b/g, () => `${aie} la vision`],
+  [/\baie la vision\b/gi, (m) => `${m[0] === 'a' ? aie.toLowerCase() : aie} la vision`], [/\bTobi-GPT\b/g, 'Tobi ji-pi-ti'],
+  [/\s*[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+/gu, ''], // un émoji se lit à l'écran, jamais à voix haute
   [/\bCEO\b/g, 'si-i-o'], [/\bIA\b/g, 'i-a'], [/\bAPL\b/g, 'a-pé-elle'], [/\bCROUS\b/g, 'crousse'],
   [/\bJT\b/g, 'ji-té'], [/\bTD\b/g, 'té-dé'], [/\bL2\b/g, 'elle deux'], [/\bL3\b/g, 'elle trois'], [/\bPC\b/g, 'pé-cé'],
   [/\bChatGPT\b/g, 'tchatte ji-pi-ti'], [/\bBaguetteGPT\b/g, 'Baguette ji-pi-ti'], [/\bHead of Growth\b/g, 'Hèd ove Grôsse'],

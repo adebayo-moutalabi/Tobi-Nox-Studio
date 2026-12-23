@@ -4,7 +4,7 @@
 // La règle : les deux personnages ensemble à l'image tôt, une première coupe avant 2 s, au plus la moitié du temps avec un seul visage, aucun plan fixe de plus de 5 s.
 import { readFileSync, writeFileSync, readdirSync } from 'fs';
 const plain = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const PERSOS = 'TOBI|NOX|CLAUDE|CODEX|GEMINI|CENTI', DIT = new RegExp(`^(${PERSOS}) dit \\(([^)]*)\\)\\s*(.*)$`);
+const PERSOS = 'TOBI|NOX|CLAUDE|CODEX|GEMINI|CENTI', DIT = new RegExp(`^(${PERSOS}|CLONE) dit \\(([^)]*)\\)\\s*(.*)$`);
 const APPEL = /(?:^|[.!?…]\s+|,\s*)(Nox|Tobi|Claude|Codex|Gemini|Centi)\b\s*(?:Code\s*)?(?=[,.!?…:]|$)/g; // même règle que src/story.js
 const FORTS = ['panique', 'surpris', 'colere', 'punchline', 'illumine', 'gene']; // le visage compte plus que le duo
 export const REGLE = { solo: 0.5, coupe: 2, ensemble: 5, fixe: 5, court: 0.5 }; // une réplique d'un mot dure 0,55 s : elle garde son plan
@@ -69,7 +69,7 @@ export function mesurePlans(texte) {
     else if (d) { for (const s of suites) { const m = /^(.+?)\s+([\d.,]+)(%)?$/.exec(s), n = Number(m[2].replace(',', '.')), a = m[3] ? (d.s * n) / 100 : n; if (a < d.s) pose(m[1], t + a); } suites = []; t += d.s; }
   }
   if (plan) plan.fin = t;
-  const vrais = plans.filter((p) => p.fin > p.debut), S = (f) => vrais.filter(f).reduce((n, p) => n + p.fin - p.debut, 0), deux = (p) => ['duo', 'ots', 'large', 'epaule'].includes(p.nom), solo = (p) => ['gros', 'contre', 'reaction', 'lit'].includes(p.nom);
+  const vrais = plans.filter((p) => p.fin > p.debut), S = (f) => vrais.filter(f).reduce((n, p) => n + p.fin - p.debut, 0), deux = (p) => ['duo', 'ots', 'large', 'epaule', 'poste', 'greve', 'conseil', 'syndicat', 'debout'].includes(p.nom), solo = (p) => ['gros', 'contre', 'reaction', 'lit', 'face', 'bout', 'alibi'].includes(p.nom);
   return { total: +t.toFixed(1), plans: vrais.length, solo: S(solo) / (t || 1), aDeux: S(deux) / (t || 1), coupe: vrais[1]?.debut ?? t, ensemble: vrais.find(deux)?.debut ?? null, fixe: Math.max(0, ...vrais.filter((p) => deux(p) || solo(p)).map((p) => p.fin - p.debut)), courts: vrais.filter((p) => (deux(p) || solo(p)) && p.fin - p.debut < REGLE.court).length }; // un écran ou une projection se lit : il peut durer
 }
 

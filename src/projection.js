@@ -41,6 +41,19 @@ export function createProjection(scene) {
         icone(nom, 160, y + hh / 2, hh * 0.3); x.textAlign = 'left'; x.fillStyle = '#ffffff'; fit(nom, 74, 700, 400); x.fillText(nom, 262, y + hh / 2); x.textAlign = 'right'; x.fillStyle = '#ffd24a'; fit(prix, 104, 800, 230); x.fillText(prix, w - 76, y + hh / 2 + 4); });
       x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
     }
+    if (S.mode === 'affiche') { // NOX projette affiche | GRÈVE GÉNÉRALE : une pancarte rouge, un mot par ligne, énorme
+      const mots = S.items[0][0].split(/\s+/), n = mots.length, k = e(0.05), c = 1 + 0.03 * Math.sin(S.t * 5) * Math.max(0, 1 - S.t / 1.4); x.fillStyle = '#b3120f'; x.fillRect(0, 0, w, h); x.fillStyle = '#e2231c'; x.fillRect(26, 26, w - 52, h - 52);
+      x.save(); x.beginPath(); x.rect(26, 26, w - 52, h - 52); x.clip(); x.fillStyle = 'rgba(120,6,4,.30)'; for (let i = -2; i < 14; i++) { x.beginPath(); x.moveTo(i * 120, h); x.lineTo(i * 120 + 60, h); x.lineTo(i * 120 + 60 + h, 0); x.lineTo(i * 120 + h, 0); x.fill(); } x.restore();
+      x.strokeStyle = '#ffffff'; x.lineWidth = 13; x.strokeRect(50, 50, w - 100, h - 100); x.fillStyle = '#ffffff'; mots.forEach((m, i) => { fit(m, 300, 900, w - 170); x.save(); x.translate(w / 2, h / 2 + (i - (n - 1) / 2) * 250); x.scale(k * c, k * c); x.fillText(m, 0, 8); x.restore(); });
+      x.fillStyle = 'rgba(0,0,0,.05)'; for (let y = 0; y < h; y += 8) x.fillRect(0, y, w, 3); tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'planning') { // NOX projette planning | 06:00 ; 22:00 ; TRAVAIL : la journée entière, et un seul bloc rouge
+      const min = (s) => { const m = /(\d+)\s*[:h]\s*(\d*)/.exec(s); return Number(m[1]) + Number(m[2] || 0) / 60; }, X = 190, L = w - X - 46, Y0 = 44, H1 = h - 88, yy = (u) => Y0 + (u / 24) * H1;
+      x.textAlign = 'right'; for (const u of [0, 6, 12, 18, 24]) { x.strokeStyle = 'rgba(143,234,255,.4)'; x.lineWidth = 3; x.beginPath(); x.moveTo(X, yy(u)); x.lineTo(X + L, yy(u)); x.stroke(); x.fillStyle = '#a8e6f5'; x.font = '700 46px Inter, "Segoe UI", Arial, sans-serif'; x.fillText(`${u} h`, X - 22, Math.max(Y0 + 14, Math.min(Y0 + H1 - 14, yy(u)))); }
+      x.textAlign = 'center'; S.items.forEach(([a, b, t], i) => { const k = e(0.15 + i * 0.3), y = yy(min(a)), H2 = (yy(min(b)) - y) * k; x.fillStyle = '#e5362c'; x.beginPath(); x.roundRect(X + 10, y, L - 20, H2, 26); x.fill(); x.save(); x.beginPath(); x.rect(X + 10, y, L - 20, H2); x.clip(); x.fillStyle = '#ffffff';
+        const m = (yy(min(a)) + yy(min(b))) / 2; fit(`${a}–${b}`, 128, 800, L - 80); x.fillText(`${a}–${b}`, X + L / 2, m - 92); fit(t, 190, 900, L - 80); x.fillText(t, X + L / 2, m + 66); x.restore(); });
+      tex.needsUpdate = true; return;
+    }
     if (S.mode === 'etapes') { // NOX projette etapes | Améliorer des puces ; barre | 15 000 messages | … : une suite numérotée, lisible, une ligne barrée si besoin
       const n = S.items.length, hh = (h - 70) / n;
       S.items.forEach(([t = '', f = ''], i) => { const y = 35 + i * hh, a = e(i * 0.35) * net(i), vu = S.vise === i + 1, r = Math.min(hh * 0.3, 70); x.globalAlpha = a;
@@ -76,8 +89,9 @@ export function createProjection(scene) {
   function pose() { // devant lui et au-dessus, tournée comme lui
     S.who.hero.bones.head.getWorldPosition(head);
     dir.set(0, 0, 1).applyQuaternion(S.who.hero.root.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
-    if (S.mur) dir.set(-1, 0, 0); // posé sur le bureau : l'image se plaque au mur, derrière lui
+    if (S.mur) dir.set(S.mur, 0, 0); // posé sur le bureau : l'image se plaque au mur, derrière lui
     panel.position.copy(head).addScaledVector(dir, S.mur ? -0.2 : 0.24); panel.position.y = head.y + (S.mur ? 0.5 : 0.56);
+    if (S.mur < 0 && panel.position.z > -0.5) { panel.position.z = -0.45; panel.position.x = head.x - 0.12; panel.position.y -= 0.04; } // au bout du bureau : l'armoire et l'étagère mangeaient la moitié de l'image
     panel.rotation.set(0, Math.atan2(dir.x, dir.z), 0);
     glow.position.copy(head).addScaledVector(dir, 0.3); glow.position.y += 0.25;
   }
@@ -85,10 +99,10 @@ export function createProjection(scene) {
     get on() { return S.on; },
     vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
     show(who, [titre = '', gros = '', bas = '', ...suite]) {
-      const mode = /^(panier|liste|camembert|etapes)$/i.exec(titre)?.[1].toLowerCase() || '';
+      const mode = /^(panier|liste|camembert|etapes|affiche|planning)$/i.exec(titre)?.[1].toLowerCase() || '';
       S.mode = mode; S.vise = 0; S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
-      Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.x > 0.8 && who.hero.root.position.y > 0.5, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
+      Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.y > 0.5 ? (who.hero.root.position.x > 0.8 ? -1 : who.hero.root.position.x < -0.5 ? 1 : 0) : 0, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
       g.visible = true; pose(); this.update(0);
     },
     stop() { S.on = false; g.visible = false; glow.intensity = 0; },
@@ -104,9 +118,9 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.2))) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
-      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = f * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
+      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);
       a.copy(head).addScaledVector(dir, 0.02); a.y += 0.235; // la boule de l'antenne sert de projecteur : son visage reste net
       p.setXYZ(0, a.x, a.y, a.z);

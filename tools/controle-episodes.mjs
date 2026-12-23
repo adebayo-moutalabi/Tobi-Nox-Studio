@@ -11,8 +11,8 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   const lines = readFileSync('shorts/' + f, 'utf8').split(/\r?\n/), pb = [];
   let words = 0, pcs = 0, last = null, prev = '';
   // Places connues du Studio (LIEUX et PERCHOIRS de src/story.js) : une faute ne passe plus en silence.
-  const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau', 'chevet'];
-  const PERCH = ['bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran'];
+  const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'pc', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau', 'chevet'];
+  const PERCH = ['lit1', 'lit2', 'lit3', 'flotte', 'bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran'];
   let suit = false;
   for (const l of lines) {
     const p = /^(?:DIRECT )?(\w+) (apparait|marche|court|entre) (\S+)/.exec(l);
@@ -49,7 +49,7 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   for (const l of lines) {
     const m = /^(\w+) dit \(([^)]+)\) (.*)$/.exec(l);
     if (m) {
-      if (!['TOBI', 'NOX', 'CLAUDE', 'CODEX', 'GEMINI', 'CENTI'].includes(m[1])) pb.push('personnage ' + m[1]);
+      if (!['TOBI', 'CLONE', 'NOX', 'CLAUDE', 'CODEX', 'GEMINI', 'CENTI'].includes(m[1])) pb.push('personnage ' + m[1]);
       if (!TONS[plain(m[2])]) pb.push('ton ' + m[2]);
       if (m[1] !== last && !prev.startsWith('PLAN')) pb.push('PLAN manquant avant ' + m[3].slice(0, 30));
       last = m[1]; words += m[3].split(/\s+/).length;

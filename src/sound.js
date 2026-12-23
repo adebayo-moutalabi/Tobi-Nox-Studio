@@ -47,6 +47,12 @@ const DOUX = {
 // Une voix éteinte (Nox sans Wi-Fi) reste compréhensible, mais plus basse et étouffée.
 export function voie(ctx, dest, faible) {
   if (!faible) return dest;
+  if (faible === 'radio') { // la voix du clone sort du PC : sans graves ni aigus, un léger grain, un tout petit écho de haut-parleur
+    const h = ctx.createBiquadFilter(), l = ctx.createBiquadFilter(), m = ctx.createBiquadFilter(), w = ctx.createWaveShaper(), g = ctx.createGain(), d = ctx.createDelay(0.05), e = ctx.createGain();
+    h.type = 'highpass'; h.frequency.value = 320; l.type = 'lowpass'; l.frequency.value = 3600; m.type = 'peaking'; m.frequency.value = 1700; m.gain.value = 5; m.Q.value = 0.9;
+    w.curve = Float32Array.from({ length: 257 }, (_, i) => Math.tanh(((i - 128) / 128) * 1.9) / Math.tanh(1.9)); g.gain.value = 0.86; d.delayTime.value = 0.013; e.gain.value = 0.28;
+    h.connect(l); l.connect(m); m.connect(w); w.connect(g); w.connect(d); d.connect(e); e.connect(g); g.connect(dest); return h;
+  }
   const f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 2100; g.gain.value = 0.447; /* -7 dB */
   f.connect(g); g.connect(dest); return f;
 }
@@ -63,6 +69,9 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'bouchon') { burst(ctx, dest, t, 0.16, 0.05, 'bandpass', 3400, 1.4); burst(ctx, dest, t + 0.07, 0.6, 0.016, 'bandpass', 1500, 1.6); burst(ctx, dest, t + 0.075, 0.3, 0.035, 'lowpass', 600); } // le feutre qu'on débouche
   if (type === 'reconnexion') { tone(ctx, dest, t, 740, 0.09, 0.07); burst(ctx, dest, t, 0.2, 0.012, 'bandpass', 2600, 1.2); } // notification courte et sèche
   if (type === 'trait') burst(ctx, dest, t, 0.3, 0.2, 'bandpass', 2300, 2.2, 3400);
+  if (type === 'clicsouris') { burst(ctx, dest, t, 0.46, 0.012, 'bandpass', 2700, 1.3); burst(ctx, dest, t + 0.06, 0.24, 0.01, 'bandpass', 3300, 1.3); } // un seul clic de souris
+  if (type === 'envoi') { burst(ctx, dest, t, 0.3, 0.012, 'bandpass', 1700, 1.4); burst(ctx, dest, t + 0.03, 0.2, 0.11, 'bandpass', 900, 1.2, 2900); } // message envoyé : sec et court
+  if (type === 'glisse') { burst(ctx, dest, t, 0.26, 0.5, 'bandpass', 1250, 0.8, 520); burst(ctx, dest, t + 0.03, 0.2, 0.44, 'lowpass', 340); burst(ctx, dest, t + 0.5, 0.26, 0.02, 'bandpass', 900, 1.4); } // la souris glisse sur le bureau, puis s'arrête
   if (type === 'souris') for (const d of [0, 0.34]) { burst(ctx, dest, t + d, 0.42, 0.012, 'bandpass', 2700, 1.3); burst(ctx, dest, t + d + 0.075, 0.24, 0.01, 'bandpass', 3300, 1.3); } // deux clics de souris
   if (type === 'chaise') { burst(ctx, dest, t, 0.34, 0.3, 'bandpass', 420, 2.4, 610); burst(ctx, dest, t + 0.05, 0.16, 0.22, 'bandpass', 1250, 3, 1500); burst(ctx, dest, t + 0.32, 0.3, 0.05, 'lowpass', 300); } // pieds de chaise sur le sol
   if (type === 'drap') { burst(ctx, dest, t, 0.22, 0.35, 'bandpass', 900, 0.7, 500); burst(ctx, dest, t + 0.16, 0.14, 0.3, 'bandpass', 1400, 0.8, 700); } // la couverture bouge

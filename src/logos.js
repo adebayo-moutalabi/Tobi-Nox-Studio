@@ -150,6 +150,11 @@ export const CODEX = {
     const b = box(cursor), at = b.getCenter(new THREE.Vector2()), bar = ink('#ffffff');
     const mouth = bandMouth((b.max.x - b.min.x) / 2, (b.max.y - b.min.y) / 2, bar, 0.36);
     mouth.position.set(at.x, at.y, front); logo.add(mouth);
+    // CODEX sourire : le curseur monte et devient le deuxième œil, et un sourire beaucoup trop grand s'ouvre dessous.
+    const rire = new THREE.Group(), oeil2 = new THREE.Mesh(eye.geometry, eye.material), demi = new THREE.Shape(); let sourit = 0, veut = 0;
+    demi.moveTo(-0.225, 0.05); demi.quadraticCurveTo(0, -0.018, 0.225, 0.05); demi.bezierCurveTo(0.19, -0.16, -0.19, -0.16, -0.225, 0.05);
+    const dents = new THREE.Mesh(new THREE.ShapeGeometry(demi, 24), eye.material), trait = new THREE.Mesh(new THREE.PlaneGeometry(0.37, 0.009), new THREE.MeshBasicMaterial({ color: '#5a6bf0' }));
+    trait.position.set(0, -0.034, 0.002); rire.add(dents, trait); rire.position.set(0, -0.1, front); oeil2.position.set(-cen.x, cen.y, front); oeil2.visible = rire.visible = false; logo.add(rire, oeil2);
 
     const hand = new THREE.MeshStandardMaterial({ color: '#7a9dff', roughness: 0.42 }), foot = new THREE.MeshStandardMaterial({ color: '#3941ff', roughness: 0.5 });
     hand.name = 'codex-mains'; foot.name = 'codex-pieds';
@@ -165,9 +170,13 @@ export const CODEX = {
         eye.scale.set(big, big * (1 - 0.9 * Math.max(w.blinkL, w.blinkR)), 1);
         eye.position.x = cen.x + (w.lookL - w.lookR) * 0.03;
         eye.position.y = cen.y + (w.lookU - w.lookD) * 0.025;
+        if (sourit > 0.01) { const k = sourit * sourit * (3 - 2 * sourit); eye.position.y += 0.1 * k; eye.scale.multiplyScalar(1 - 0.3 * k); oeil2.position.y = eye.position.y; oeil2.rotation.z = -eye.rotation.z; oeil2.scale.set(-eye.scale.x * k, eye.scale.y * k, 1); rire.scale.set(0.55 + 0.45 * k, k * (1 + 0.35 * w.open), 1); }
+        rire.visible = oeil2.visible = sourit > 0.01; mouth.visible = sourit < 0.5;
         mouth.draw(w);
       },
+      sourire(on) { veut = on ? 1 : 0; },
       update(dt, s) {
+        sourit += (veut - sourit) * (1 - Math.exp(-dt * 16)); if (Math.abs(veut - sourit) < 0.004) sourit = veut;
         const puff = 0.012 * Math.sin(s.time * 1.9) + 0.05 * s.level;
         logo.scale.set(1 + puff, 1 - puff * 0.8, 1 + puff * 0.5);
         logo.position.y = HOME + 0.008 * Math.sin(s.time * 1.3);

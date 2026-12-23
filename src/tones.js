@@ -20,6 +20,7 @@ export const TONS = {
   surpris: { voix: 'gasps, surprised', visage: 'surprise' },
   panique: { voix: 'panicking, breathless', visage: 'peur', ecoute: 'surprise' },
   plat: { voix: 'flat, monotone, emotionless', visage: 'vide', ecoute: 'surprise' }, // le sourire a disparu
+  blase: { voix: 'bored, deadpan, slow', visage: 'blase', ecoute: 'doute' }, // yeux mi-clos
   chuchote: { voix: 'whispers', visage: 'doute' },
 };
 

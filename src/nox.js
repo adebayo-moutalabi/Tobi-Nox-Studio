@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { V, clamp, lerp, Part, jit, ring, ringOn, blendSkin } from './lowpoly.js';
 import { buildNoxClips } from './nox-clips.js';
 import { createRessorts, createEcrase } from './souplesse.js';
+import { createMains } from './mains.js';
 import { createMotion } from './motion.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -240,6 +241,7 @@ const EXPRESSIONS = {
   sommeil: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
   dort: { blinkL: 0.96, blinkR: 0.96, flat: 0.5 },
   vide: { flat: 0.75, blinkL: 0.22, blinkR: 0.22 }, // regard vide, bouche droite
+  blase: { blinkL: 0.52, blinkR: 0.52, flat: 0.5 }, // yeux mi-clos, rien ne l'impressionne
   veille: { blinkL: 0.68, blinkR: 0.68, flat: 0.4 }, // batterie faible : les yeux mi-clos
   oeil: { blinkL: 0.96, flat: 0.4 }, // batterie vide : il n'ouvre plus qu'un œil
 };
@@ -277,6 +279,7 @@ export function createNox({ scale = 1, form = null } = {}) {
   const motion = createMotion(root, bones, clips);
   const bras = (n) => ({ [`arm_${n}`]: [4.2, 0.5, 0.4], [`forearm_${n}`]: [3.6, 0.45, 0.45], [`hand_${n}`]: [3.2, 0.42, 0.5] });
   const ressorts = createRessorts(bones, { spine: [4, 0.52, 0.22], chest: [3.8, 0.5, 0.22], ...bras('L'), ...bras('R') });
+  const mains = createMains(root, bones, { angle: ARM_ANGLE, hz: 12 }); // une main posée sur un vrai objet (src/mains.js)
   let ecrase = null;
   const mixer = motion.mixer;
   const rig = form?.build({ bones, dir: ARM_DIR });
@@ -356,13 +359,14 @@ export function createNox({ scale = 1, form = null } = {}) {
   const api = {
     root, bones, skeleton, clips, mixer, morphCount: NOX_MORPHS.length, meshes: { body: bodyMesh, face },
     motion,
+    sourire(on) { rig?.sourire?.(on); }, // seul Codex en a un
     get seat() { return motion.seat; },
     get gesture() { return motion.gesture; },
     get expression() { return state.exprName; },
     get talking() { return !!state.talk; },
     blink() { if (!state.blinkDir) state.blinkDir = 1; }, // on cligne en changeant de regard, comme tout le monde
     eyes(x, y) { state.glance = { lookL: Math.max(0, x), lookR: Math.max(0, -x), lookU: Math.max(0, y), lookD: Math.max(0, -y) }; state.glanceT = 0.5; }, // les yeux partent avant la tête
-    setLocomotion: motion.setLocomotion,
+    setLocomotion: motion.setLocomotion, mains,
     play: motion.play,
     off: false, peek: false, veille: false, // éteint : tête et buste tombent ; peek : il rouvre un œil le temps d'une réplique
     setExpression(name) { if (api.off) name = api.veille ? 'veille' : api.peek ? 'oeil' : 'sommeil'; if (name !== state.exprName && SURSAUT[name]) ecrase.elan(SURSAUT[name]); state.exprName = name; state.expr = EXPRESSIONS[name] || {}; },
@@ -390,6 +394,7 @@ export function createNox({ scale = 1, form = null } = {}) {
       state.off = (state.off || 0) + ((api.off ? (api.veille ? 0.5 : api.peek ? 0.45 : 1) : 0) - (state.off || 0)) * (1 - Math.exp(-dt * 3.2));
       if (state.off > 0.004) { addRot(bones.chest, 0.22 * state.off, 0, 0.1 * state.off); addRot(bones.head, 0.3 * state.off, 0, 0.2 * state.off); }
       ressorts.update(dt); // en dernier : gestes et parole passent par la même souplesse
+      if (!rig) mains.update(dt);
       state.time += dt;
       state.blinkT -= dt;
       if (state.blinkT <= 0 && !state.blinkDir) { state.blinkDir = 1; state.blinkT = 2.4 + Math.random() * 3.4; }

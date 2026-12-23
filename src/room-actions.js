@@ -24,7 +24,7 @@ export function roomActions(v, room) {
   async function turn(a, toRoom) {
     if (big(a)) {
       if (toRoom) a.hero.motion.clearPose();
-      await swivel(a, toRoom ? ROOM : EAST);
+      await swivel(a, typeof toRoom === 'number' ? toRoom : toRoom ? ROOM : EAST);
       if (!toRoom) a.hero.motion.togglePose('type');
     } else a.hero.root.rotation.y = toRoom ? -1.75 : Math.atan2(0.06, -0.33);
   }

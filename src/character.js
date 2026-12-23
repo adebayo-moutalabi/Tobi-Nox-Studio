@@ -7,6 +7,7 @@ import { createMotion } from './motion.js';
 import { V, clamp, lerp, smooth, hash, Part, jit, ring, ringOn, blendSkin } from './lowpoly.js';
 import { NATURAL } from './config.js';
 import { createRessorts, createEcrase } from './souplesse.js';
+import { createMains } from './mains.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot, keepHandsApart, keepHandsOut, handLife } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -516,6 +517,7 @@ export const EXPRESSIONS = {
   clin: { blinkR: 1, smileL: 0.9, smileR: 0.4, browUpL: 0.4 },
   degout: { frown: 0.8, sneer: 1, browAngry: 0.6, blinkL: 0.3, blinkR: 0.3 },
   dort: { blinkL: 1, blinkR: 1, press: 0.3 },
+  vide: { browUpL: 0.3, browUpR: 0.3, frown: 0.25, wide: 0.1 }, // regard vide
   peur: { browSad: 0.9, browUpL: 0.5, browUpR: 0.5, wide: 0.5, jawOpen: 0.3, frown: 0.4 },
 };
 const VISEMES = {
@@ -576,6 +578,7 @@ export function createCharacter() {
   const bras = (n) => ({ [`shoulder_${n}`]: [6.5, 0.7, 0.2], [`arm_${n}`]: [4.6, 0.62, 0.3], [`forearm_${n}`]: [3.9, 0.56, 0.36], [`hand_${n}`]: [3.4, 0.5, 0.42] });
   const ressorts = createRessorts(bones, { spine: [4.4, 0.62, 0.2], chest: [4.2, 0.6, 0.2], ...bras('L'), ...bras('R') });
   const ecrase = createEcrase(root, { force: 0.2, max: 0.03 }); // un corps, pas un ballon : à peine 3 %
+  const mains = createMains(root, bones, { angle: ARM_ANGLE }); // une main posée sur un vrai objet (src/mains.js)
   const mixer = motion.mixer;
 
   // État animé
@@ -598,7 +601,7 @@ export function createCharacter() {
     get talking() { return !!state.talk; },
     blink() { if (!state.blinkDir) state.blinkDir = 1; }, // on cligne en changeant de regard, comme tout le monde
     eyes(x, y) { state.glance = { lookL: Math.max(0, x), lookR: Math.max(0, -x), lookU: Math.max(0, y), lookD: Math.max(0, -y) }; state.glanceT = 0.5; }, // les yeux partent avant la tête
-    setLocomotion: motion.setLocomotion,
+    setLocomotion: motion.setLocomotion, mains,
     play: motion.play,
     setExpression(name) {
       state.exprName = name;
@@ -637,6 +640,7 @@ export function createCharacter() {
       if (motion.handsFree) handLife(state, bones);
       keepHandsOut(root, bones, api.avoid);
       ressorts.update(dt); // en dernier : gestes, parole et garde-fous passent tous par la même souplesse
+      mains.update(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
       for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
         const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);
         if (p > 0) {
