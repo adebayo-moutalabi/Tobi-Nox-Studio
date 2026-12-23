@@ -56,7 +56,7 @@ export function createMains(root, bones, { angle, hz = 7 }) {
       for (const m of Object.values(M)) if (m.but?.tant && !m.but.tant()) m.but = null; // la posture est finie : le bras redescend
       if (!M.L.c && !M.R.c && penche < 0.002) return;
       let loin = 0; // trop loin pour son bras : il se penche, comme tout le monde
-      for (const n of ['L', 'R']) { const m = M[n]; if (!m.but) continue; root.updateMatrixWorld(true); bones[`arm_${n}`].getWorldPosition(S); bones[`forearm_${n}`].getWorldPosition(E); bones[`hand_${n}`].getWorldPosition(W); m.c.p(T); const bras = S.distanceTo(E) + E.distanceTo(W); loin = Math.max(loin, (S.distanceTo(T) / bras - 0.9) * (m.c.penche ?? 1.1)); }
+      for (const n of ['L', 'R']) { const m = M[n]; if (!m.but) continue; root.updateMatrixWorld(true); bones[`arm_${n}`].getWorldPosition(S); bones[`forearm_${n}`].getWorldPosition(E); bones[`hand_${n}`].getWorldPosition(W); m.c.p(T); const bras = S.distanceTo(E) + E.distanceTo(W); loin = Math.max(loin, (S.distanceTo(T) / bras - (m.c.aise ?? 0.9)) * (m.c.penche ?? 1.1)); }
       penche += (Math.min(0.62, loin) - penche) * (1 - Math.exp(-dt * hz * 0.7));
       if (penche > 0.002 && !bones.spine) { addRot(bones.chest, penche, 0, 0); addRot(bones.head, -penche * 0.55, 0, 0); } // Nox : un seul os pour le buste, il se plie d'un bloc et garde la tête levée
       else if (penche > 0.002) { addRot(bones.spine, penche * 0.6, 0, 0); addRot(bones.chest, penche * 0.4, 0, 0); if (bones.neck) addRot(bones.neck, -penche * 0.45, 0, 0); }

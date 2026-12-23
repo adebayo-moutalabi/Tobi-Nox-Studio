@@ -21,7 +21,7 @@ import { createCouette } from './couette.js';
 import { createTelephone } from './telephone.js';
 import { createSouris } from './souris.js';
 import { createFrappe } from './frappe.js';
-import { createPrises } from './prises.js';
+import { createPrises, caresseEcran } from './prises.js';
 import { createPaleur } from './paleur.js';
 import { devant } from './mains.js';
 import { GUIDES } from './guides.js';
@@ -921,8 +921,8 @@ export function createPlayer(v, ui) {
       case 'blemit': paleur.met(plain(c.args[0] || '') !== 'non'); return undefined; // TOBI blemit : il perd toutes ses couleurs
       case 'caresse': { // TOBI caresse ecran | stop : sa main va et vient sur le haut du PC
         if (plain(c.args[0] || 'ecran') === 'stop') { a.fixe = null; a.hero.mains.pose('R', null); return v.wait(0.35); }
-        const t0 = v.simTime; a.look = a.fixe = ecranPC; // il parle sans quitter son écran des yeux
-        a.hero.mains.pose('R', { p: (out) => { const t = v.simTime - t0; room.laptop.haut(out, 0.03 - 0.07 * Math.cos(t * 2.1)); out.x -= 0.062; out.y += 0.036 + 0.006 * Math.sin(t * 4.2); return out; }, doigts: [1, -0.42, 0], pouce: [0, 0.1, -1], courbe: 0.3 });
+        a.look = a.fixe = ecranPC; // il parle sans quitter son écran des yeux
+        a.hero.mains.pose('R', caresseEcran(v));
         return v.wait(0.5);
       }
       case 'tape': { // les lettres apparaissent à l'écran, au rythme des doigts

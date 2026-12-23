@@ -67,3 +67,16 @@ export function createPrises(v) {
     },
   };
 }
+
+// Caresser le haut de l'écran, comme la tête d'un chat : la main vient du côté, coude plié, et suit la direction de l'avant-bras.
+// La paume glisse le long du bord, se soulève un peu, puis revient. Il se penche vers l'écran au lieu de tendre le bras.
+export function caresseEcran(v) {
+  const pc = v.room.laptop, t0 = v.simTime, lisse = (u) => u * u * (3 - 2 * u), f = new THREE.Vector3(0.74, -0.2, -0.64).normalize();
+  const c = { doigts: f.toArray(), pouce: [-0.64, 0, -0.76], courbe: 0.3, coude: [0.95, -0.7, -0.35], aise: 0.8, penche: 1.35 };
+  c.p = (out) => {
+    const u = ((v.simTime - t0) % 2.7) / 2.7, va = u < 0.62, k = lisse(va ? u / 0.62 : 1 - (u - 0.62) / 0.38), leve = va ? 0 : Math.sin(((u - 0.62) / 0.38) * Math.PI);
+    c.courbe = 0.34 - 0.2 * leve;
+    pc.haut(out, -0.02 + 0.115 * k); out.y += 0.026 + 0.022 * leve; return out.addScaledVector(f, -0.075); // le milieu de la paume est sur le bord
+  };
+  return c;
+}

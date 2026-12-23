@@ -527,3 +527,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Geste d'une seule main au bureau : l'autre reste posée sur le clavier au lieu de se croiser (vu au 382 et au 387). Un geste de Tobi assis s'arrête avant Nox. L'audit des contacts ignore la chaise quand elle est rangée pour le plan.
 - 23 décembre 2026 : Notes à jour : retours de l'auteur (gestes réels, plans professionnels, visage de Codex, chaise), charte et skill (découper comme une scène de film, relire les plans avant de publier), guide technique (corps posé sur les objets), reprise.
 - 23 décembre 2026 : Tobi a un vrai poignet dans la manche : quand sa main se plie, on ne voit plus de trou entre la manche et la main.
+- 23 décembre 2026 : Épisode 393 : la caresse de l'écran est refaite (coude plié, poignet droit, paume posée qui glisse sur le bord). Signalé par l'auteur.
