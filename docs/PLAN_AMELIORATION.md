@@ -2,60 +2,63 @@
 
 Ce plan complète `docs/STRATEGIE.md` (le but et la façon de produire) : il dit quoi améliorer en priorité.
 
-Écrit le 22 décembre 2026. Ce document propose des pistes et un ordre pour les mener. Rien n'est lancé sans l'accord de l'auteur.
+Écrit le 22 décembre 2026, revu le 23 décembre après une étude complète. Les statistiques privées de la chaîne ne sont pas ici : le dépôt est public. Rien n'est lancé sans l'accord de l'auteur.
 
-## 1. Ce que disent les chiffres
+## 1. La direction
 
-Ces chiffres portent sur les 29 shorts publiés sur YouTube (relevé de décembre 2026, médiane de 1 414 vues par vidéo).
+1. **Montrer Tobi et Nox ensemble.** C'est une série sur un duo, mais quatre plans sur cinq des épisodes récents sont un gros plan d'un seul personnage (590 sur 727).
+2. **Lancer le problème dans la première seconde.** La première coupe arrive aujourd'hui à 3,65 s (médiane).
+3. **Relier les épisodes** par une histoire qui avance, pour donner une raison de revenir.
 
-| Constat | Chiffres | Ce qu'on en tire |
+**Correction du 23 décembre.** La première version disait que les 7 vidéos les plus vues étaient toutes « Nox ado, Tobi parent ». C'est faux : « pari » et « en cours à ma place » n'en font pas partie. De plus, les 7 épisodes « ado » sont sortis la même semaine, un par jour : on ne peut pas séparer l'effet du format de celui de la semaine ou du rythme. À tester sur deux épisodes, sans changer la règle de la charte.
+
+## 2. Les plans de base
+
+| Plan | Quand | Dans le Studio |
 |---|---|---|
-| **Les vidéos courtes font plus de vues** | Moins de 42 s : médiane de 1 680 vues. De 43 à 55 s : 1 193 vues. | Viser **30 à 40 s**. Ses derniers scripts durent 49 à 60 s. |
-| **Les vidéos longues font plus de « j'aime »** | 2,3 « j'aime » pour 100 vues au-delà de 43 s, contre 1,4 en dessous | Les fans aiment les histoires plus longues, mais le fil YouTube les pousse moins. |
-| **Le « duo parent-enfant » est en tête** | Les 7 vidéos les plus vues : jour de congé, animal, pari, tatouage, crise d'ado, argent de poche, en cours à ma place | ⚠️ **Contradiction à trancher.** La charte (`CHARTE_SCRIPTS.md`, skill d'écriture) refuse le format « Nox enfant, Tobi parent ». C'est pourtant celui qui marche le mieux. |
-| **Le « conseil des IA » et la tech pure font moins** | Réunion, start-up, Claude Code gratuit, insulter Claude : 950 à 1 240 vues | À garder pour la variété, mais pas comme base. |
+| Large à deux | Au début, puis après un déplacement | À régler : `PLAN large` montre la chambre, pas le duo |
+| Par-dessus l'épaule | L'un parle à l'autre | Existe, presque jamais utilisé |
+| Gros plan | Une émotion, la chute | Existe |
+| Réaction | Celui qui écoute | À ajouter aux réflexes d'écriture |
+| Détail d'objet | Un indice, un prix, un écran | À créer selon l'épisode |
 
-**Décision demandée à l'auteur :** réautoriser le duo parent-enfant (par exemple un épisode sur trois) ou garder la règle actuelle.
+**Règle proposée, contrôlée par un outil :** au plus la moitié de gros plans d'un seul personnage, les deux ensemble dans les 5 premières secondes, première coupe avant 2 s, aucun plan fixe de plus de 5 s.
 
-## 2. Écriture des épisodes
+## 3. Chantiers, dans l'ordre proposé
 
-| Piste | Ce que ça change | Effort |
-|---|---|---|
-| **A. Durée cible 30 à 40 s** | Le contrôle des épisodes avertit au-delà de 40 s (aujourd'hui : 60 s). Ses scripts restent joués mot pour mot ; on lui propose des coupes, avec leurs raisons, quand ils dépassent. | Petit |
-| **B. Fiche épisode unique** | Une seule fiche par épisode : situation en une phrase, attente cassée, chute, durée, miniature (le moment qui intrigue), légende TikTok, question épinglée. Le Studio la remplit et la contrôle. | Moyen |
-| **C. Banque de situations éprouvées** | Liste des mécanismes qui ont marché : l'IA qui veut quelque chose comme un ado, Tobi qui joue le parent puis subit sa propre règle, le pari, la phrase répétée devant le prof. Chaque nouvel épisode en part, avec un angle neuf. | Petit |
-| **D. Miniature pensée dès l'écriture** | Chaque script marque la réplique qui servira de miniature (`MINIATURE` sur la ligne). Le Studio en exporte l'image, prête pour TikTok et YouTube. | Moyen |
-| **E. Mesure après publication** | L'espace Publications garde les vues à 48 h et à 7 jours. Tous les 10 épisodes, un bilan compare les formats (duo, conseil des IA, hybride, « Nox t'explique »). | Moyen |
+| Ordre | Chantier | Contenu | Effort |
+|---|---|---|---|
+| 1 | **Plans à deux** | Les cinq plans ci-dessus, avec le contrôle automatique | Moyen |
+| 2 | **Début et fin** | Enjeu dit tout de suite, première image noire supprimée (`ui.curtain(true, true)` dans `src/story.js`), fin qui reboucle, son réglé à l'export | Petit |
+| 3 | **Fil rouge** | Le tableau de la chambre affiche la dette de Tobi envers Nox, qui change à chaque épisode | Petit |
+| 4 | **Image** | Lumière principale chaude le jour, objectif plus long pour les visages, flou d'arrière-plan léger, un peu de grain | Moyen |
+| 5 | **Jeu d'acteur** | Élan avant un grand geste, réactions de celui qui écoute, poids du corps, expressions plus riches | Gros |
+| 6 | **Bouche** | Sons mesurés dans l'audio au lieu d'être devinés à partir du texte (`src/talk.js`) | Moyen |
+| 7 | **Lieux et objets** | Utiliser d'abord laverie, kebab, BU, amphi, couloir et rue (4 épisodes récents sur 55), puis en créer avec Blender | Gros |
 
-## 3. Mouvements et 3D
+Restent valables depuis la première version : durée cible de 30 à 40 s (à décider par l'auteur), miniature choisie dès l'écriture, relevé à 48 h et à 7 jours, gestes libres de droits à la place de Mixamo, une seule commande de vérification, export sans surveillance, visages recentrés, défauts connus (pied dans le matelas, avant-bras dans le sweat, Tobi qui passe dans Nox).
 
-Les gestes les plus vivants viennent de Mixamo et ne sont visibles qu'avec son mot de passe. Les pages publiques et les autres appareils jouent les anciens gestes.
+## 4. Dépôts vérifiés le 23 décembre 2026
 
-| Piste | Ce que ça change | Effort |
-|---|---|---|
-| **F. Jeu d'acteur : anticipation et poids** | Avant un grand geste, un petit mouvement inverse ; en parlant, le poids passe d'une jambe à l'autre, pieds ancrés. Celui qui écoute réagit (hoche la tête, sourcils, recul). C'est sur la liste depuis le 13 novembre. | Moyen |
-| **G. Visage de Tobi** | Plus d'expressions (sourcils, paupières, coin de la bouche) et des transitions douces entre elles. C'est ce qui porte le plus la comédie en gros plan. | Moyen |
-| **H. Gestes libres de droits** | Remplacer peu à peu les gestes Mixamo par des animations libres (CC0) transposées sur Tobi avec `tools/mocap.mjs`. Tout le monde voit alors les mêmes gestes, sans mot de passe. | Gros |
-| **I. Visages recentrés automatiquement** | Le cadrage déplace seul la caméra quand un visage tombe sous les boutons de TikTok ou de YouTube. Aujourd'hui, l'audit le signale seulement. | Moyen |
-| **J. Défauts connus** | Pied qui entre dans le matelas, avant-bras dans le sweat (`mx_colere`), Tobi qui passe dans Nox, épaule trop grande dans les plans de Codex. | Petit à moyen |
-| **K. Matières** | Tissu du sweat, peau, objets du bureau, placards qui s'ouvrent. Utile, mais moins important que le visage et le jeu d'acteur. | Gros |
+| Dépôt | Usage | Licence | Avis |
+|---|---|---|---|
+| [threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) | Objectifs, flou, grain, lumière | MIT | Prendre ses recettes. Vise Three.js r187, le Studio est en 0.170 |
+| [threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Fiches Three.js | MIT | Prendre après lecture |
+| [n8ao](https://github.com/N8python/n8ao) | Ombres de contact | CC0 | Essayer |
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Formes de bouche tirées de l'audio | MIT | Essayer en mode `phonetic` (hors anglais, moins précis) |
+| [Quaternius](https://quaternius.com/) | Gestes 3D | CC0 | Prendre |
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Gestes sur un personnage | CC0 | Essayer |
+| [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | Claude pilote Blender | GPL-3.0 | Essayer pour les décors, comme outil séparé |
+| [kimodo](https://github.com/nv-tlabs/kimodo) | Texte vers geste | Code Apache-2.0, modèle sous licences NVIDIA | Plus tard |
+| [HY-Motion](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) | Texte vers geste | Tencent | **Ne pas utiliser** : la licence exclut l'Union européenne |
+| [realism-effects](https://github.com/0beqz/realism-effects) | Flou de mouvement | MIT | Éviter : plus de mise à jour depuis février 2024 |
 
-## 4. Outils du Studio
+**Logiciels :** le montage reste dans le Studio. DaVinci Resolve (version gratuite) pour une bande-annonce ou une compilation, Blender pour les objets et les décors.
 
-| Piste | Ce que ça change | Effort |
-|---|---|---|
-| **L. Une seule commande de vérification** | `node tools/verifier.mjs 389` lance tous les contrôles (temps, cadrage, meubles, gestes) dans un navigateur sans fenêtre, puis rend un rapport et une planche d'images. Aujourd'hui, il faut coller trois scripts dans la console. | Moyen |
-| **M. Export plus rapide et sans surveillance** | Lancer l'export depuis la ligne de commande, onglet au premier plan géré par l'outil, plusieurs épisodes à la suite pendant la nuit. | Moyen |
-| **N. Envoi TikTok préparé** | Le Studio prépare la vidéo en 720p (moins de 10 Mo), la légende, les hashtags, le moment de la miniature et l'horaire. L'envoi reste fait sur TikTok Studio. | Petit |
-| **O. Documentation rangée** | Un seul point d'entrée court pour une IA ou une personne, `TACHES.md` mis à jour (plusieurs points y sont déjà faits), puis le Studio réutilisable pour une autre série. | Moyen |
+## 5. La méthode par épisode
 
-## 5. Ordre proposé
+Idée en une phrase, trois débuts dont un gardé, découpage avec les cinq plans, texte de l'auteur mot pour mot, Studio, contrôle avec planche d'images, export, bilan à 48 h et à 7 jours.
 
-1. **Trancher les deux décisions :** le duo parent-enfant (section 1) et la durée cible.
-2. **Pistes A, C et N** : rapides, effet direct sur les vues.
-3. **Pistes F et G** : le jeu d'acteur et le visage, ce que le public voit le plus.
-4. **Piste L** : vérifier plus vite et plus sûrement chaque épisode.
-5. **Pistes D, E et I**.
-6. **Pistes H, K, M et O** : les gros chantiers, un par un.
+**Test avant de généraliser :** 12 épisodes en trois semaines, un sur deux avec la nouvelle mise en scène. On la garde si elle gagne au moins 5 points de spectateurs qui restent.
 
-Chaque piste se fait en commits séparés, avec une ligne dans `JOURNAL.md`, des images regardées pour tout ce qui touche à la caméra ou aux gestes, et la sortie validée par l'auteur.
+Chaque chantier se fait en commits séparés, avec une ligne dans `JOURNAL.md` et des images regardées pour tout ce qui touche à la caméra ou aux gestes.
