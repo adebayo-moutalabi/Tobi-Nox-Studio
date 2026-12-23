@@ -1,4 +1,5 @@
 // Image du film : ambiance du soir, vignettage et écrans plein cadre (factures, chiffres).
+import { LISERE } from './relief.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -44,11 +45,13 @@ function createPost(v) {
   const cache = ao.overrideVisibility.bind(ao); // la lumière projetée par Nox n'a pas d'épaisseur : elle ne fait pas d'ombre de contact
   ao.overrideVisibility = () => { cache(); scene.traverse((o) => { if (o.userData.lumiere) o.visible = false; }); };
   composer.addPass(ao);
-  composer.addPass(new UnrealBloomPass(size.clone(), 0.14, 0.5, 0.94));
+  const halo = new UnrealBloomPass(size.clone(), 0.14, 0.5, 0.94); composer.addPass(halo);
   composer.addPass(new OutputPass());
 
   v.composer = composer;
   return () => {
+    halo.enabled = v.mood !== 'jour'; // de jour, la fenêtre blanche ferait baver toute l'image
+
     renderer.getDrawingBufferSize(now);
     if (!now.equals(size)) { size.copy(now); composer.setPixelRatio(1); composer.setSize(size.x, size.y); }
     composer.render();
@@ -305,11 +308,13 @@ export function createLook(v) {
     setLight(name) { v.renderer.toneMappingExposure = exposure * ({ vive: 1.2, douce: 0.85 }[name] || 1); },
     setMood(name) {
       const nuit = name === 'nuit', aube = name === 'aube' || nuit, on = name === 'soir' || aube; // aube : le matin, volet fermé, aucune lampe allumée
-      soir.visible = on && !aube; vignette.visible = on; face.visible = true; face.intensity = faceBase = nuit ? 1.15 : aube ? 1.5 : on ? 3 : 0.45; lueur.visible = nuit; v.mood = name; polish = on; // la lumière de face garde le visage lisible, de jour comme de nuit
+      soir.visible = on && !aube; vignette.visible = on; face.visible = true; face.intensity = faceBase = nuit ? 1.15 : aube ? 1.5 : on ? 3 : 0.45; lueur.visible = nuit; v.mood = name; polish = true; // de jour aussi, les objets gardent leur ombre de contact
+      // la lumière de face garde le visage lisible, de jour comme de nuit
       exposure = on ? 1.02 : 0.9; v.renderer.toneMappingExposure = exposure;
-      v.room?.sky.material.color.set(nuit ? '#0b1026' : aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4');
+      v.room?.sky.material.color.set(nuit ? '#0b1026' : aube ? '#5b6c97' : on ? '#141a3a' : '#fffdf4').multiplyScalar(on ? 1 : 3); // de jour, le ciel est plus lumineux que la pièce
       v.room?.setShutter(on ? false : true);
       v.room?.lampe?.(on && !aube);
+      LISERE.force.value = nuit ? 0.16 : aube ? 0.22 : on ? 0.3 : 0.24; LISERE.teinte.value.set(nuit ? '#8fa6e8' : aube ? '#c9d6ff' : on ? '#d9ccff' : '#fff1dc'); // le bord des personnages accroche la lumière de l'heure
       const L = lights;
       scene.background = on ? new THREE.Color(NIGHT) : day.bg;
       L.hemi.intensity = nuit ? 0.42 : aube ? 0.8 : on ? 0.72 : day.hemi * 0.9;

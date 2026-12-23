@@ -5,6 +5,7 @@ import { V, Part, jit, hash, ring } from './lowpoly.js';
 import { box as rawBox, mesh, yLoft, createProp } from './props.js';
 import { createLaptop, createBoard, createLockScreen } from './desk-screen.js';
 import * as O from './objets.js';
+import { matMurs, matTapis } from './relief.js';
 
 export const C = {
   wall: '#f1e9dc', wallSoft: '#ebe2d4', red: '#b8222a', floor: '#b5aca2', rug: '#5a5b61', white: '#f1eee8',
@@ -23,7 +24,7 @@ const wood = (p, c, s, { cut = 'x', n = 4, color = C.wood } = {}) => { // pannea
     const cc = [...c], ss = [...s];
     ss[i] = L / n; cc[i] = c[i] - L / 2 + (k + 0.5) * (L / n);
     const col = new THREE.Color(color).multiplyScalar(0.94 + hash(c[0] * 7 + k, c[1] * 5, c[2] * 3) * 0.12);
-    rawBox(WOOD, cc, ss, col, { vary: 0.012, b: 0.0022 }); // fine rainure entre deux lames
+    rawBox(WOOD, cc, ss, col, { vary: 0.012, b: 0.0013 }); // fine rainure entre deux lames
   }
 };
 // Surfaces subdivisées : l'ombre douce des angles et la lumière de la fenêtre sont cuites dans les couleurs
@@ -74,10 +75,6 @@ function buildShell(w) {
   wall(w, [-2.4, 5.2], [2.4, 5.2], 0, 2.4, hc, hall); wall(w, [-2.4, 3], [-2.4, 5.2], 0, 2.4, hc, hall); wall(w, [2.4, 3], [2.4, 5.2], 0, 2.4, hc, hall);
   wall(w, [-2.4, 3], [-0.53, 3], 0, 2.4, hc, hall); wall(w, [0.43, 3], [2.4, 3], 0, 2.4, hc, hall); wall(w, [-0.53, 3], [0.43, 3], 2.08, 2.4, hc, hall);
   wall(w, [-0.6, 1.6], [0.5, 1.6], 2.12, H, C.wallSoft, main);
-  // Interrupteurs et prises, plaqués sur les murs
-  for (const x of [-0.72, -0.85]) wall(w, [x - 0.04, 0.944], [x + 0.04, 0.944], 1.06, 1.14, C.white, main, [0, 0, 0, 0]);
-  wall(w, [-1.394, 0.24], [-1.394, 0.36], 1.09, 1.17, C.white, main, [0, 0, 0, 0]);
-  wall(w, [-0.594, 1.16], [-0.594, 1.24], 1.06, 1.14, C.white, cor, [0, 0, 0, 0]);
   // Embrasure de la fenêtre
   for (const [a, b] of [[[-0.76, -1.9], [-0.76, -2.05]], [[0.76, -2.05], [0.76, -1.9]]]) wall(w, a, b, 0.9, 2.2, '#f6f1e6', V(0, 1.5, -1.98), [0, 0, 0, 0]);
   surface(w, V(-0.76, 2.2, -2.05), V(1.52, 0, 0), V(0, 0, 0.15), 0, 0, '#f0eadd', V(0, -1, 0), [0, 0, 0, 0]);
@@ -90,10 +87,6 @@ function buildStatic(p) {
   ZONE = 'sol';
   for (const [c, s] of [[[-1.39, 0.04, -0.5], [0.02, 0.08, 2.8]], [[-0.59, 0.04, 2], [0.02, 0.08, 2]], [[0.49, 0.04, 2.3], [0.02, 0.08, 1.4]], [[0, 0.04, -1.89], [2.8, 0.08, 0.02]]]) box(p, c, s, C.white);
 
-  // Tapis
-  ZONE = 'sol';
-  box(p, [0.12, 0.006, -0.3], [1.15, 0.012, 1.9], C.rug, { vary: 0.03 });
-
   // Fenêtre
   ZONE = 'fenetre';
   const fx = 0.73, y0 = 0.9, y1 = 2.2, fz = -2.02;
@@ -101,12 +94,6 @@ function buildStatic(p) {
   for (const [c, s] of [[[0, y1 - 0.03, fz], [1.52, 0.07, 0.06]], [[0, y0 + 0.03, fz], [1.52, 0.06, 0.06]], [[-fx, 1.55, fz], [0.07, 1.3, 0.06]], [[fx, 1.55, fz], [0.07, 1.3, 0.06]], [[0, 1.55, fz], [0.08, 1.3, 0.06]]]) box(p, c, s, C.frame);
   box(p, [0.03, 1.32, -1.98], [0.03, 0.13, 0.03], C.white);
   box(p, [0, 2.32, -1.885], [0.44, 0.02, 0.012], C.white); // aération
-  // Radiateur sous la fenêtre
-  ZONE = 'fenetre';
-  box(p, [0, 0.46, -1.86], [1.25, 0.56, 0.05], C.white);
-  for (let i = 0; i < 16; i++) box(p, [-0.58 + i * 0.077, 0.46, -1.825], [0.036, 0.52, 0.03], C.frame);
-  box(p, [0.66, 0.68, -1.83], [0.05, 0.08, 0.07], C.frame);
-
   // Bureau (mur est)
   ZONE = 'bureau';
   const dz0 = -1.88, dz1 = -0.12, dc = (dz0 + dz1) / 2, dl = dz1 - dz0, dx = 1.09;
@@ -131,7 +118,6 @@ function buildStatic(p) {
   box(p, [1.09, 2.04, az], [0.62, 0.03, 1.03], C.woodDark); box(p, [1.09, 0.05, az], [0.62, 0.1, 1.03], C.woodDark);
   for (const s of [-1, 1]) {
     wood(p, [0.78, 1.07, az + s * 0.245], [0.02, 1.92, 0.48], { cut: 'z', n: 5 });
-    box(p, [0.76, 1.08, az + s * 0.04], [0.014, 0.22, 0.016], C.metal);
   }
   // Valise
   ZONE = 'armoire';
@@ -146,7 +132,6 @@ function buildStatic(p) {
   box(p, [1.38, 1.62, cc], [0.015, 0.4, cl], C.woodIn);
   for (const s of [-1, 1]) {
     wood(p, [1.04, 2.02, cc + s * cl / 4], [0.016, 0.38, cl / 2 - 0.02], { cut: 'z', n: 4 });
-    box(p, [1.025, 1.88, cc + s * 0.045], [0.02, 0.022, 0.022], C.metal);
   }
 
   // Niche kitchenette
@@ -158,15 +143,6 @@ function buildStatic(p) {
   wood(p, [1.09, 0.885, kz], [0.62, 0.035, 0.64], { cut: 'z', n: 3 });
   box(p, [1.14, 0.908, kz], [0.4, 0.008, 0.52], '#27282b');
   wood(p, [1.17, 1.72, kz], [0.36, 0.66, 0.62], { cut: 'z', n: 3 });
-  box(p, [0.98, 1.5, kz + 0.2], [0.014, 0.18, 0.016], C.metal);
-  for (const [z, r, h] of [[1.08, 0.095, 0.1], [1.4, 0.07, 0.085]]) {
-    const q = new Part({});
-    q.loft([ring(V(1.14, 0.915, z), r * 0.95, r * 0.95, 10), ring(V(1.14, 0.915 + h, z), r, r, 10), ring(V(1.14, 0.925 + h, z), r * 0.5, r * 0.5, 10)], { color: '#303136', skin: 'x', capEnd: true, vary: 0.04 });
-    p.p.push(...q.p); p.c.push(...q.c);
-    box(p, [1.14, 0.935 + h, z], [0.03, 0.02, 0.03], '#111');
-    box(p, [1.14 - r - 0.07, 0.915 + h * 0.8, z], [0.14, 0.012, 0.024], '#1e1f22');
-  }
-  box(p, [1.38, 1.0, 1.24], [0.01, 0.075, 0.075], C.white);
 
   // Armoire miroir (près de la fenêtre, côté lit)
   ZONE = 'armoire_miroir';
@@ -174,7 +150,6 @@ function buildStatic(p) {
   wood(p, [-1.1, 1.1, -1.875], [0.6, 2.2, 0.03], { cut: 'y', n: 6 }); wood(p, [-1.1, 1.1, -1.13], [0.6, 2.2, 0.03], { cut: 'y', n: 6 });
   box(p, [-1.1, 2.2, mz], [0.6, 0.03, 0.75], C.woodDark);
   wood(p, [-0.805, 1.1, mz], [0.02, 2.14, 0.72], { cut: 'z', n: 6 });
-  box(p, [-0.79, 1.02, -1.2], [0.022, 0.022, 0.022], C.metal);
 
   // Lit
   ZONE = 'lit';
@@ -195,7 +170,6 @@ function buildStatic(p) {
     WOOD.quad(V(x, hb(t0), z0), V(x, hb(t1), z1), V(x - 0.02, hb(t1), z1), V(x - 0.02, hb(t0), z0), o, V(-1.38, 0, z0));
   }
   wood(p, [-1.2, 1.0, 0.72], [0.34, 0.025, 0.42], { cut: 'z', n: 3 });
-  buildBedding(p, bx, bz, bl);
 
   // Placard mural au-dessus du lit
   ZONE = 'placard_lit';
@@ -205,16 +179,8 @@ function buildStatic(p) {
   box(p, [-1.385, 1.49, uc], [0.015, 0.38, ul], C.woodIn);
   for (const s of [-1, 1]) {
     wood(p, [-1.05, 1.91, uc + s * ul / 4], [0.016, 0.44, ul / 2 - 0.02], { cut: 'z', n: 4 });
-    box(p, [-1.035, 1.75, uc + s * 0.05], [0.02, 0.022, 0.022], C.metal);
   }
 
-  // Applique sur le mur rouge
-  ZONE = 'applique';
-  box(p, [-0.95, 1.5, 0.94], [0.06, 0.1, 0.02], C.metal);
-  box(p, [-0.95, 1.5, 0.87], [0.012, 0.012, 0.14], C.metal);
-  const lamp = new Part({});
-  lamp.loft([ring(V(-0.95, 1.46, 0.8), 0.06, 0.06, 10), ring(V(-0.95, 1.55, 0.8), 0.028, 0.028, 10)], { color: '#d8d6d0', skin: 'x', capEnd: true, vary: 0.03 });
-  p.p.push(...lamp.p); p.c.push(...lamp.c);
   // Interrupteurs, prises
   ZONE = 'divers';
 
@@ -231,28 +197,6 @@ function buildStatic(p) {
   for (const x of [-0.53, 0.43]) box(p, [x, 1.05, 2.985], [0.06, 2.1, 0.05], C.white);
   box(p, [-0.05, 2.08, 2.985], [1.0, 0.06, 0.05], C.white);
 
-}
-function buildBedding(p, bx, bz, bl) {
-  // Drap facetté : grille déformée qui retombe à droite et au pied
-  const nx = 7, nz = 12, top = 0.52, pts = [];
-  for (let i = 0; i <= nx; i++) {
-    pts[i] = [];
-    for (let j = 0; j <= nz; j++) {
-      const u = i / nx, v = j / nz;
-      let x = bx - 0.45 + u * 1.0, z = bz - bl / 2 - 0.04 + v * (bl - 0.45), y = top;
-      if (u > 0.9) { y = top - (u - 0.9) * 2.6; x = bx + 0.47; }
-      if (v < 0.08) { y -= (0.08 - v) * 3.2; z = bz - bl / 2 - 0.035; }
-      y = Math.max(y, 0.3);
-      const q = jit(V(x, y + (u > 0.88 || v < 0.1 ? 0 : (hash(i, j, 1) - 0.5) * 0.024 + 0.012), z), u > 0.88 || v < 0.1 ? 0.006 : 0.016);
-      pts[i][j] = q;
-    }
-  }
-  const o = { color: C.sheet, skin: 'x', vary: 0.035 };
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) p.quad(pts[i][j], pts[i + 1][j], pts[i + 1][j + 1], pts[i][j + 1], o, V(bx, 0, bz));
-  box(p, [bx, 0.425, bz], [0.88, 0.16, bl - 0.04], '#e6e3dc'); // matelas
-  box(p, [bx + 0.0, 0.535, bz + bl / 2 - 0.5], [0.9, 0.03, 0.26], '#faf8f3', { vary: 0.03 }); // drap replié
-  const pil = new THREE.IcosahedronGeometry(1, 1); pil.scale(0.3, 0.075, 0.2); pil.translate(bx, 0.6, bz + bl / 2 - 0.23);
-  p.geo(pil, { color: '#faf8f3', skin: 'x', vary: 0.04 });
 }
 // Objets posés dans la chambre (src/objets.js). Nox se tient devant l'imprimante : elle est au fond du bureau, contre le mur, et ne touche à aucune place de personnage.
 export const BUREAU = 0.745;
@@ -274,6 +218,11 @@ function poseObjets(group) {
   met(O.livres({ x: 1.2, y: 1.4315, z: -1.055, len: 0.33, seed: 2 }), 0, 0, 0); met(O.livres({ x: 1.2, y: 1.4315, z: -0.585, len: 0.2, seed: 11 }), 0, 0, 0);
   met(O.plante(O.MAT.creme), 1.2, 1.4315, -0.225, 0.4, 0.68); met(O.plante(), -1.2, 1.3115, 0.06, 1.1, 0.9);
   met(O.linge([['#2b3657', 0.055], ['#e8e4dc', 0.045], ['#6d7f94', 0.05]], 0.25, 0.33), -1.21, 1.3115, -0.8); met(O.linge([['#7d2230', 0.055], ['#3b3d41', 0.045]], 0.25, 0.26), -1.21, 1.3115, -0.28);
+  // Lit, tapis et quincaillerie
+  met(O.lit(-0.95, -0.075, 2.05), 0, 0, 0); met(O.tapis(matTapis('#5b5d63')), 0.12, 0, -0.3); met(O.radiateur(), 0, 0, 0); met(O.applique(), 0, 0, 0); met(O.casseroles(), 0, 0, 0);
+  met(O.poignees([[0.77, 1.08, 0.35, 0.22, 'y', -0.024], [0.77, 1.08, 0.43, 0.22, 'y', -0.024], [0.99, 1.5, 1.44, 0.18, 'y', -0.022]]), 0, 0, 0);
+  met(O.boutons([[1.032, 1.88, -0.65, -1], [1.032, 1.88, -0.56, -1], [-1.042, 1.75, -0.5, 1], [-1.042, 1.75, -0.4, 1], [-0.795, 1.02, -1.2, 1]]), 0, 0, 0);
+  met(O.interrupteurs([[-0.72, 1.1, 0.944, Math.PI], [-0.85, 1.1, 0.944, Math.PI, 1], [-1.394, 1.13, 0.3, Math.PI / 2, 1], [-0.594, 1.1, 1.2, Math.PI / 2], [1.374, 1.0, 1.24, -Math.PI / 2, 1]]), 0, 0, 0);
   return { dalle };
 }
 
@@ -308,7 +257,7 @@ export function createRoom({ Reflector } = {}) {
   buildStatic(viaZone('p'));
   ZONE = 'divers';
   const wm = mesh(shell, 'murs');
-  wm.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, side: THREE.FrontSide, shadowSide: THREE.DoubleSide, name: 'murs' });
+  wm.material = matMurs();
   wm.castShadow = true;
   group.userData.solid = [];
   const woodMat = woodMaterial();

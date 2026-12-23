@@ -208,6 +208,54 @@ export function linge(couleurs, w, d) { // vêtements pliés, empilés
   const o = new Objet(); let y = 0; couleurs.forEach(([c, h], i) => { const m = std(c, 0.95); o.add(bloc(w - i * 0.012, h, d - i * 0.02, h * 0.42, 4), m, (hash(i, 2, 2) - 0.5) * 0.01, y + h / 2, (hash(i, 3, 5) - 0.5) * 0.015, 0, (hash(i, 6, 1) - 0.5) * 0.06); y += h * 0.96; }); return o.mesh('mobilier_objets');
 }
 
+// ---- Lit, tapis et petites pièces de la chambre --------------------------------
+const plis = (x, z) => 0.0055 * Math.sin(z * 7.3 + 2.1 * Math.sin(x * 5.1) + x * 4) + 0.0035 * Math.sin(z * 15 - x * 9 + 1.3) + 0.0045 * Math.max(0, Math.sin(z * 4.1 + x * 11 + 0.6)) ** 3;
+function drape(bx, bz, bl) { // le drap : posé sur le matelas, il arrondit le bord puis retombe en ondulant
+  const nu = 46, nv = 78, top = 0.523, r = 0.034, P = [], I = [], bord = bx + 0.425, pied = bz - bl / 2 + 0.012, q = (r * Math.PI) / 2;
+  const tombe = (e) => (e <= 0 ? [0, 0] : e < q ? [r * Math.sin(e / r), r * (1 - Math.cos(e / r))] : [r, r + e - q]);
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const a = bx - 0.45 + (i / nu) * 1.16, b = pied - 0.2 + (j / nv) * (bl - 0.27), ex = Math.max(0, a - bord), ez = Math.max(0, pied - b), [ox, dx] = tombe(ex), [oz, dz] = tombe(ez);
+    const bas = Math.min(1, dx / 0.18), k = bas * bas; let x = Math.min(a, bord) + ox, z = Math.max(b, pied) - oz, y = top - dx - dz;
+    if (!ex && !ez) y += plis(x, z); else x += k * (0.008 * Math.sin(z * 21 + 0.8 * Math.sin(z * 6)) + 0.004 * Math.sin(z * 47)) + 0.004;
+    if (ex) y += k * 0.02 * Math.sin(z * 5.2 + 1); P.push(x, Math.max(0.29, y), z);
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, c = a + nu + 1; I.push(a, c, a + 1, a + 1, c, c + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); return net(g, 1.2);
+}
+function oreiller(L, l, e) { // deux faces bombées cousues au bord
+  const n = 28, P = [], I = []; for (const s of [1, -1]) { const d = P.length / 3; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const u = (i / n) * 2 - 1, v = (j / n) * 2 - 1, m = ((1 - u ** 4) * (1 - v ** 4)) ** 0.42, c = 1 - 0.07 * (1 - Math.abs(u * v)) * (Math.max(Math.abs(u), Math.abs(v)) ** 6);
+    P.push(u * L * c, s * e * m * (s > 0 ? 1 - 0.16 * Math.exp(-(u * u * 3 + v * v * 4)) : 0.7) + s * 0.002 * Math.sin(u * 14 + v * 5) * m, v * l * c); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = d + j * (n + 1) + i, b = a + n + 1; if (s > 0) I.push(a, b, a + 1, a + 1, b, b + 1); else I.push(a, a + 1, b, a + 1, b + 1, b); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); return net(g, 1.1);
+}
+const DRAP = std('#eceae4', 0.92, { side: THREE.DoubleSide }), TAIE = std('#faf8f3', 0.9), MATELAS = std('#dcd9d1', 0.95);
+export function lit(bx, bz, bl) {
+  const o = new Objet(); o.add(bloc(0.885, 0.165, bl - 0.03, 0.035, 5), MATELAS, bx, 0.427, bz); o.add(drape(bx, bz, bl), DRAP);
+  o.add(bloc(0.91, 0.03, 0.27, 0.014, 4), TAIE, bx + 0.004, 0.537, bz + bl / 2 - 0.5); o.add(oreiller(0.31, 0.2, 0.078), TAIE, bx, 0.592, bz + bl / 2 - 0.225, 0.05, 0.03, 0); return o.mesh('mobilier_lit');
+}
+export function tapis(mat) { const o = new Objet(); o.add(plaque(1.15, 1.9, 0.013, 0.02, 0.005), mat); const m = o.mesh('mobilier_sol'); m.castShadow = false; return m; }
+export function radiateur() {
+  const o = new Objet(), b = MAT.blanc; o.add(bloc(1.25, 0.54, 0.02, 0.008), b, 0, 0.46, -1.868);
+  for (let i = 0; i < 16; i++) o.add(bloc(0.056, 0.545, 0.042, 0.019, 4), b, -0.5775 + i * 0.077, 0.46, -1.838); // ailettes bombées
+  o.add(bloc(1.27, 0.02, 0.066, 0.008), b, 0, 0.744, -1.845); for (let i = 0; i < 22; i++) o.add(bloc(0.036, 0.002, 0.034, 0.0009, 1), MAT.puits, -0.577 + i * 0.055, 0.7545, -1.845);
+  o.add(cyl(0.011, 0.011, 0.16, 14), MAT.alu, 0.655, 0.1, -1.845); o.add(cyl(0.02, 0.023, 0.062, 20), b, 0.665, 0.66, -1.845, 0, 0, Math.PI / 2); for (let i = 0; i < 4; i++) o.add(cyl(0.0235, 0.0235, 0.003, 20), MAT.gris, 0.655 + i * 0.012, 0.66, -1.845, 0, 0, Math.PI / 2);
+  return o.mesh('mobilier_fenetre');
+}
+export function poignees(liste) { // barres rondes sur deux plots : [x, y, z, longueur, axe, profondeur vers -X ou +X]
+  const o = new Objet(); for (const [x, y, z, L, axe, d] of liste) { const v = axe === 'y'; o.add(net(new THREE.CapsuleGeometry(0.0062, L - 0.012, 6, 14)), MAT.alu, x + d, y, z, v ? 0 : Math.PI / 2);
+    for (const s of [-1, 1]) o.add(cyl(0.0042, 0.0042, Math.abs(d), 12), MAT.alu, x + d / 2, v ? y + s * L * 0.36 : y, v ? z : z + s * L * 0.36, 0, 0, Math.PI / 2); } return o.mesh('mobilier_objets');
+}
+export function boutons(liste) { const o = new Objet(), b = tour([[0, 0], [0.006, 0], [0.006, 0.012], [0.0125, 0.017], [0.0135, 0.022], [0.0115, 0.026], [0, 0.027]], 20); for (const [x, y, z, s] of liste) o.add(b, MAT.alu, x, y, z, 0, 0, (s * -Math.PI) / 2); return o.mesh('mobilier_objets'); }
+export function interrupteurs(liste) { const o = new Objet(); for (const [x, y, z, ry, prise] of liste) { const p = (g, m, a, b, c, rx = 0) => { const k = g.clone(); if (rx) k.rotateX(rx); k.translate(a, b, c); o.add(k, m, x, y, z, 0, ry); }; p(bloc(0.082, 0.082, 0.009, 0.004), MAT.blanc, 0, 0, 0.0045); if (prise) { p(cyl(0.021, 0.021, 0.003, 24), MAT.gris, 0, 0, 0.0085, Math.PI / 2); for (const s of [-1, 1]) p(cyl(0.0026, 0.0026, 0.002, 10), MAT.puits, s * 0.0095, 0, 0.0106, Math.PI / 2); } else p(bloc(0.044, 0.052, 0.006, 0.0025), MAT.blanc, 0, 0, 0.0095, 0.09); } return o.mesh('mobilier_objets'); }
+export function applique() {
+  const o = new Objet(); o.add(plaque(0.07, 0.11, 0.014, 0.018, 0.004), MAT.laiton, -0.95, 1.5, 0.948, -Math.PI / 2); o.add(tube([[-0.95, 1.5, 0.94], [-0.95, 1.5, 0.86], [-0.95, 1.525, 0.81], [-0.95, 1.555, 0.8]], 0.0055, 20, 10), MAT.laiton);
+  o.add(tour([[0.0265, 0.094], [0.03, 0.094], [0.066, 0], [0.0635, 0], [0.0275, 0.09]], 32), MAT.creme, -0.95, 1.456, 0.8); o.add(net(new THREE.SphereGeometry(0.02, 18, 14)), MAT.ampoule, -0.95, 1.49, 0.8); return o.mesh('mobilier_applique');
+}
+export function casseroles() {
+  const o = new Objet(), y = 0.913; for (const [z, r, h] of [[1.08, 0.095, 0.1], [1.4, 0.07, 0.085]]) { o.add(tour([[0, 0], [r * 0.9, 0], [r * 0.97, 0.006], [r, h], [r * 1.03, h + 0.003], [r, h + 0.005], [0, h + 0.004]], 36), MAT.sombre, 1.14, y, z); o.add(tour([[0, 0.02], [r * 0.5, 0.017], [r * 0.93, 0.004], [r * 0.96, 0], [0, 0]], 36), MAT.aluFonce, 1.14, y + h + 0.004, z); o.add(net(new THREE.SphereGeometry(0.013, 16, 12)), MAT.puits, 1.14, y + h + 0.034, z);
+    const m = new THREE.CapsuleGeometry(0.009, 0.12, 6, 12); m.scale(1, 1, 1.5); o.add(net(m), MAT.puits, 1.14 - r - 0.068, y + h * 0.8, z, 0, 0, Math.PI / 2); } return o.mesh('mobilier_kitchenette');
+}
+
 // ---- Objets tenus en main (mêmes prises que props.js) -------------------------
 export const JOLIS = {
   phone() {
