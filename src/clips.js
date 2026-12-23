@@ -631,9 +631,12 @@ function blend(A, B, w) {
   }
   return P;
 }
+// Au lit, les mollets ne se plient qu'une fois passé le bord : on tend d'abord les jambes pour se coucher, on pivote jambes tendues pour se lever.
+function genoux(P, A, B, w) { for (const k of ['leg_L', 'leg_R', 'foot_L', 'foot_R']) { const a = A[k] || [0, 0, 0], b = B[k] || [0, 0, 0]; if (A[k] || B[k]) P[k] = a.map((v, i) => v + (b[i] - v) * w); } return P; }
+const part = (t, a, b) => ease(Math.max(0, Math.min(1, (t - a) / (b - a))));
 Object.assign(gestures, {
-  seat_to_lie: [1.5, (t) => { const P = blend(seatedPose(), lyingPose(), ease(t)); add(P, 'spine', 0.12 * Math.sin(t * Math.PI)); return P; }],
-  lie_to_seat: [1.7, (t) => { const P = blend(lyingPose(), seatedPose(), ease(t)); add(P, 'spine', 0.34 * Math.sin(t * Math.PI)); add(P, 'chest', 0.2 * Math.sin(t * Math.PI)); add(P, 'head', 0.12 * Math.sin(t * Math.PI)); return P; }],
+  seat_to_lie: [1.5, (t) => { const P = genoux(blend(seatedPose(), lyingPose(), part(t, 0.34, 1)), seatedPose(), lyingPose(), part(t, 0, 0.36)); add(P, 'spine', 0.12 * Math.sin(t * Math.PI)); return P; }],
+  lie_to_seat: [1.7, (t) => { const P = genoux(blend(lyingPose(), seatedPose(), part(t, 0, 0.8)), lyingPose(), seatedPose(), part(t, 0.6, 1)); add(P, 'spine', 0.34 * Math.sin(t * Math.PI)); add(P, 'chest', 0.2 * Math.sin(t * Math.PI)); add(P, 'head', 0.12 * Math.sin(t * Math.PI)); return P; }],
   fridge_open: [2.0, (t) => { // main sur la poignée, tire la porte
     const P = base(t), w = bell(t, 0.02, 0.32, 0.72, 0.98), pull = seg(t, 0.34, 0.68);
     crouch(P, 0.5 * w); add(P, 'spine', 0.26 * w); add(P, 'chest', 0.1 * w); add(P, 'head', -0.08 * w, 0.2 * w);

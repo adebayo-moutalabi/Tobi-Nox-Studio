@@ -64,7 +64,8 @@ export function createMains(root, bones, { angle, hz = 7 }) {
         if (!m.c) continue; if (!m.but && m.w < 0.01) { m.c = null; m.w = 0; continue; }
         const k = m.w > 0.995 ? 1 : m.w * m.w * (3 - 2 * m.w), arm = bones[`arm_${n}`], fore = bones[`forearm_${n}`], hand = bones[`hand_${n}`];
         root.updateMatrixWorld(true); arm.getWorldPosition(S); fore.getWorldPosition(E); hand.getWorldPosition(W);
-        const L1 = S.distanceTo(E), L2 = E.distanceTo(W); m.c.p(T); T.lerpVectors(W, T, k);
+        const L1 = S.distanceTo(E), L2 = E.distanceTo(W); m.c.p(T); const fy = T.y, fx = T.x; T.lerpVectors(W, T, k);
+        if (fx > 0.68 && fy > 0.74 && fy < 1 && T.y < fy) T.y += (Math.min(fy, 0.83) - Math.min(fy, T.y)) * THREE.MathUtils.smoothstep(T.x, 0.58, 0.7); // vers le bureau, la main passe au-dessus du bord, jamais à travers
         dir.subVectors(T, S); const d = Math.max(Math.abs(L1 - L2) * 1.05, Math.min((L1 + L2) * 0.992, dir.length())); dir.normalize();
         if (m.c.coude) pole.set(s * m.c.coude[0], m.c.coude[1], m.c.coude[2]).applyQuaternion(root.quaternion); else { pole.subVectors(E, S).addScaledVector(X.set(s, 0, 0).applyQuaternion(root.quaternion), L1 * 0.25); pole.y -= L1 * 0.3; } pole.addScaledVector(dir, -pole.dot(dir)).normalize(); // le coude reste vers le bas et vers l'extérieur
         const a = (L1 * L1 + d * d - L2 * L2) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));

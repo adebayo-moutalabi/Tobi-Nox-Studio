@@ -9,7 +9,7 @@ import { NATURAL } from './config.js';
 import { createRessorts, createEcrase } from './souplesse.js';
 import { createMains } from './mains.js';
 import { createAssise, mainsPosees } from './assise.js';
-import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot, keepHandsApart, keepHandsOut, handLife } from './talk.js';
+import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot, keepHandsApart, keepHandsOut, gardeMains, handLife } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const PALETTE = {
@@ -651,6 +651,7 @@ export function createCharacter() {
       const repos = motion.seat === 'chair' && assise.poids > 0.8 && motion.handsFree && !motion.pose && !state.talk; // assis sans rien faire : les mains se posent sur les cuisses
       for (const n of ['L', 'R']) if (repos && !mains.tient(n)) mains.pose(n, posees[n]);
       mains.update(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
+      gardeMains(root, bones, api.avoid, (n) => !mains.tient(n) && motion.seat !== 'lie');
       for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
         const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);
         if (p > 0) {

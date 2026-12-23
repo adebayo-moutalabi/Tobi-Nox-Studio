@@ -169,7 +169,7 @@ export function startViewer(cfg) {
     return clampP(new THREE.Vector3(C.x, 0, C.z).addScaledVector(n, r + 0.04));
   }
   // Grille de marche de la chambre : le sol des meubles est interdit, avec une marge. Rectangles x0, x1, z0, z1 (mètres).
-  const NAV = [[-1.4, -0.5, -1.1, 0.95], [0.78, 1.4, -1.88, -0.12], [0.78, 1.4, -0.125, 0.905], [0.86, 1.4, 0.98, 1.5], [-1.4, -0.8, -1.875, -1.125], [0.17, 0.67, -1.3, -0.8]]; // lit, bureau, armoire, frigo, armoire miroir, chaise
+  const NAV = [[-1.4, -0.5, -1.1, 0.95], [0.78, 1.4, -1.88, -0.12], [0.78, 1.4, -0.125, 0.905], [0.86, 1.4, 0.98, 1.5], [-1.4, -0.8, -1.875, -1.125], [0.1, 0.67, -1.3, -0.8]]; // lit, bureau, armoire, frigo, armoire miroir, chaise
   const CELL = 0.1, NX0 = -1.34, NZ0 = -1.84, NW = 27, NH = 48;
   function navPath(a, from, to) {
     if (!room || api.navOn === false || a.extra) return null;

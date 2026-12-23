@@ -17,9 +17,9 @@ export function roomActions(v, room) {
       room.chair.rotation.y = y; a.hero.root.rotation.y = y;
       a.hero.root.position.set(C.x + 0.3 * Math.sin(y), 0, C.z + 0.3 * Math.cos(y));
     };
-    const from = a.hero.root.rotation.y;
+    const tour = Math.PI * 2, brut = a.hero.root.rotation.y, from = yaw - ((((yaw - brut + Math.PI) % tour) + tour) % tour - Math.PI); // toujours par le plus court : il faisait parfois plus d'un tour complet, à travers la chaise
     if (now) { set(yaw); return undefined; }
-    return (async () => { for (let k = 1; k <= 7; k++) { const u = k / 7; set(from + (yaw - from) * u * (2 - u)); await v.wait(1 / 30); } })();
+    return (async () => { const n = Math.max(5, Math.round(Math.abs(yaw - from) * 9)); for (let k = 1; k <= n; k++) { const u = k / n; set(from + (yaw - from) * u * u * (3 - 2 * u)); await v.wait(1 / 30); } })();
   }
   v.turn = turn;
   async function turn(a, toRoom) {
@@ -29,15 +29,20 @@ export function roomActions(v, room) {
       if (!toRoom) a.hero.motion.togglePose('type');
     } else a.hero.root.rotation.y = toRoom ? -1.75 : Math.atan2(0.06, -0.33);
   }
+  async function tourneChaise(y) { // il la tire vers lui en arrivant ; hors champ, c'est immédiat
+    const c = room.chair, d = Math.atan2(Math.sin(y - c.rotation.y), Math.cos(y - c.rotation.y)), y0 = y - d; if (Math.abs(d) < 0.02) { c.rotation.y = y; return; }
+    for (let k = 1; k <= 12; k++) { const u = k / 12; c.rotation.y = y0 + d * u * u * (3 - 2 * u); await v.wait(1 / 30); }
+  }
   async function desk(a) {
     if (big(a)) {
       // Il arrive devant la chaise tournée vers lui, s'assoit, puis pivote vers le bureau : il ne traverse rien.
-      room.chair.rotation.y = ROOM;
+      tourneChaise(ROOM);
       await arrive(a, P(0.42 + 0.3 * Math.sin(ROOM), -1.05 + 0.3 * Math.cos(ROOM)), ROOM);
       a.spot = { exit: async () => { // il se lève, puis avance d'un pas : debout, ses jambes ne restent pas dans l'assise
-        swivel(a, ROOM, true); a.hero.motion.clearPose(); await v.stand(a);
+        a.hero.motion.clearPose(); if (Math.abs(Math.sin((a.hero.root.rotation.y - ROOM) / 2)) > 0.05) await swivel(a, ROOM); else swivel(a, ROOM, true); // face au bureau, il pivote d'abord : plus de saut
+        await v.stand(a);
         await v.glide(a, P(0.42, -0.46), ROOM, 0.45);
-        room.chair.rotation.y = EAST; room.chair.position.x = 0.42;
+        room.chair.position.x = 0.42; // la chaise reste comme il l'a laissée : elle se retournait toute seule
       } };
       await v.sit(a, 'chair', true);
       await swivel(a, EAST);
@@ -72,12 +77,12 @@ export function roomActions(v, room) {
       a.hero.setLift(0.15); // comme au bord du lit : sur le matelas, pas dedans
       await v.sit(a, 'chair', true);
       a.hero.setLift(LYING, true);
-      v.wait(0.4).then(() => v.glide(a, new THREE.Vector3(-0.95, 0, -0.05), NORTH, 1.2)); // les jambes montent d'abord, puis il glisse sur le matelas
+      v.wait(0.2).then(() => v.glide(a, new THREE.Vector3(-0.95, 0, -0.05), NORTH, 1.05)); // il lève les jambes, pivote sur les fesses, puis s'allonge une fois sur le matelas
       await a.hero.motion.transition('seat_to_lie', 'lying', 'lie');
       a.spot = { exit: async () => {
         a.hero.setExpression(expr);
-        a.hero.setLift(0.15);
-        v.glide(a, out, EAST, 1.7);
+        a.hero.setLift(0.21, true); v.wait(0.85).then(() => { if (a.hero.motion.gesture === 'lie_to_seat') a.hero.setLift(0.15); }); // il pousse sur ses bras, ses jambes passent au-dessus du matelas
+        v.glide(a, out, EAST, 1.25); // il pivote et glisse vers le bord, puis ses mollets tombent
         await a.hero.motion.transition('lie_to_seat', 'sitting', 'chair');
         a.hero.setLift(0);
         await v.stand(a);

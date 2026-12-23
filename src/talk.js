@@ -165,19 +165,46 @@ export function keepHandsApart(root, bones) {
 }
 
 // Les mains ne traversent pas les meubles : le bras remonte juste au-dessus du plateau.
+const DOIGTS = 0.05, boutDoigt = new THREE.Vector3(); // les doigts dépassent du poignet
 export function keepHandsOut(root, bones, zones) {
   if (!zones) return;
   root.updateMatrixWorld(true);
   for (const n of ['L', 'R']) {
     const arm = bones[`arm_${n}`], parent = arm.parent;
     bones[`hand_${n}`].getWorldPosition(hand);
-    const z = zones.find((a) => hand.x > a.x0 && hand.x < a.x1 && hand.z > a.z0 && hand.z < a.z1 && hand.y < a.top + 0.05 && hand.y > a.top - 0.4);
+    let marge = DOIGTS; const tip = bones[`f1c_${n}`]; if (tip) marge = Math.max(marge, tip.getWorldPosition(boutDoigt).x + 0.025 - hand.x); // jusqu'au bout du majeur
+    const z = zones.find((a) => !a.objet && hand.x > a.x0 - marge && hand.x < a.x1 && hand.z > a.z0 && hand.z < a.z1 && hand.y < a.top + 0.05 && hand.y > a.top - 0.4);
     if (!z) continue;
     arm.getWorldPosition(shoulder);
-    to.copy(hand).setY(z.top + 0.06); from.copy(hand);
+    const haut = hand.x < z.x0 ? 0 : THREE.MathUtils.smoothstep(hand.y, z.top - 0.16, z.top - 0.04); // presque à hauteur du plateau, la main passe dessus ; plus bas, elle reste devant le bord
+    to.copy(hand); from.copy(hand); to.x += (z.x0 - marge - to.x) * (1 - haut); to.y += (z.top + 0.06 - to.y) * haut;
     parent.worldToLocal(to); parent.worldToLocal(from); parent.worldToLocal(shoulder);
     from.sub(shoulder).normalize(); to.sub(shoulder).normalize();
     arm.quaternion.premultiply(turnBy.setFromUnitVectors(from, to));
+  }
+}
+
+// Dernier garde-fou, après les ressorts : une main libre qui pend ne traverse ni le bord du bureau ni le dossier de la chaise.
+// Elle se rapproche du corps juste assez, à l'horizontale : la correction part de zéro, elle ne se voit pas.
+const G1 = new THREE.Vector3(), G2 = new THREE.Vector3(), G3 = new THREE.Vector3(), G4 = new THREE.Vector3();
+export function gardeMains(root, bones, zones, libre) {
+  if (!zones) return;
+  for (const n of ['L', 'R']) {
+    if (!libre(n)) continue; const arm = bones[`arm_${n}`], tip = bones[`f1c_${n}`]; if (!tip) continue;
+    root.updateMatrixWorld(true); bones[`hand_${n}`].getWorldPosition(hand); tip.getWorldPosition(G1); arm.getWorldPosition(shoulder);
+    G2.set(shoulder.x - hand.x, 0, shoulder.z - hand.z); let pousse = 0;
+    for (const z of zones) {
+      if (z.objet && (!z.objet.visible || z.assis && z.assis())) continue;
+      for (const P of [G1, hand]) {
+        const bas = Math.min(P.y, G1.y); if (bas > z.top || P.y < (z.bas ?? z.top - 0.42)) continue;
+        const dedans = (u) => { G3.copy(P).addScaledVector(G2, u); if (z.objet) z.objet.worldToLocal(G3); return G3.x > z.x0 - 0.03 && G3.x < z.x1 + 0.03 && G3.z > z.z0 - 0.03 && G3.z < z.z1 + 0.03; };
+        if (!dedans(0)) continue; let a = 0, b = 1.35; if (dedans(b)) continue; for (let i = 0; i < 9; i++) { const m = (a + b) / 2; if (dedans(m)) a = m; else b = m; }
+        pousse = Math.max(pousse, b * THREE.MathUtils.smoothstep(z.top - bas, 0, 0.05));
+      }
+    }
+    if (pousse < 0.002) continue; const parent = arm.parent;
+    G4.copy(hand).addScaledVector(G2, pousse); parent.worldToLocal(from.copy(hand)); parent.worldToLocal(to.copy(G4)); parent.worldToLocal(shoulder);
+    arm.quaternion.premultiply(turnBy.setFromUnitVectors(from.sub(shoulder).normalize(), to.sub(shoulder).normalize()));
   }
 }
 
