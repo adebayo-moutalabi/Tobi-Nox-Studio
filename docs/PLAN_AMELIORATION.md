@@ -16,20 +16,20 @@ Ce plan complète `docs/STRATEGIE.md` (le but et la façon de produire) : il dit
 
 | Plan | Quand | Dans le Studio |
 |---|---|---|
-| Large à deux | Au début, puis après un déplacement | À régler : `PLAN large` montre la chambre, pas le duo |
-| Par-dessus l'épaule | L'un parle à l'autre | Existe, presque jamais utilisé |
+| À deux | Au début, puis après un déplacement | Fait : `PLAN duo TOBI` |
+| Par-dessus l'épaule | L'un parle à l'autre | Fait : `PLAN ots NOX` |
 | Gros plan | Une émotion, la chute | Existe |
-| Réaction | Celui qui écoute | À ajouter aux réflexes d'écriture |
+| Réaction | Celui qui écoute | Fait : `PLAN reaction NOX`, ou `puis reaction NOX 60%` pendant la réplique |
 | Détail d'objet | Un indice, un prix, un écran | À créer selon l'épisode |
 
-**Règle proposée, contrôlée par un outil :** au plus la moitié de gros plans d'un seul personnage, les deux ensemble dans les 5 premières secondes, première coupe avant 2 s, aucun plan fixe de plus de 5 s.
+**Règle contrôlée par `tools/plans.mjs` et `tools/audit-plans.js` :** au plus la moitié de gros plans d'un seul personnage, les deux ensemble dans les 5 premières secondes, première coupe avant 2 s, aucun plan fixe de plus de 5 s.
 
 ## 3. Chantiers, dans l'ordre proposé
 
 | Ordre | Chantier | Contenu | Effort |
 |---|---|---|---|
-| 1 | **Plans à deux** | Les cinq plans ci-dessus, avec le contrôle automatique | Moyen |
-| 2 | **Début et fin** | Enjeu dit tout de suite, première image noire supprimée (`ui.curtain(true, true)` dans `src/story.js`), fin qui reboucle, son réglé à l'export | Petit |
+| 1 | **Plans à deux** | Fait le 23 décembre 2026, avec le contrôle automatique. Appliqué aux épisodes 384 et 388 ; les nouveaux lots le reçoivent à l'import. Reste : les autres épisodes pas encore publiés, si l'auteur le veut | Moyen |
+| 2 | **Début et fin** | Fait le 23 décembre 2026 : plus d'image noire au début ni à la fin, première coupe avant 2 s, volume réglé à -14 LUFS. Reste à l'écriture : enjeu dit tout de suite, fin qui reboucle | Petit |
 | 3 | **Fil rouge** | Le tableau de la chambre affiche la dette de Tobi envers Nox, qui change à chaque épisode | Petit |
 | 4 | **Image** | Lumière principale chaude le jour, objectif plus long pour les visages, flou d'arrière-plan léger, un peu de grain | Moyen |
 | 5 | **Jeu d'acteur** | Élan avant un grand geste, réactions de celui qui écoute, poids du corps, expressions plus riches | Gros |

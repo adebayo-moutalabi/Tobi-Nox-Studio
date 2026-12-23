@@ -502,3 +502,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : volume de l'export réglé tout seul à -14 LUFS, le niveau de YouTube et TikTok (la dernière vidéo exportée était à -15,9). Mesure comparée à ffmpeg : identique.
 - 23 décembre 2026 : skill des épisodes : règle des plans, nouvelles commandes de caméra et mesures ajoutées. `tools/plans.mjs` ne retouche jamais un épisode déjà mis en scène.
 - 23 décembre 2026 : gros plan d'un personnage assis : si l'autre est derrière lui, la caméra vise là où son visage peut vraiment aller, au lieu de filmer sa nuque (vu dans le 377, ligne 42). Celui qui gêne sort du plan.
+- 23 décembre 2026 : plan d'amélioration mis à jour (chantiers 1 et 2 faits) et demande de l'auteur notée : des sauvegardes régulières. Comparaison avant et après sur 20 épisodes (340 à 359) : 12 défauts de cadrage avant, 2 après, aucun nouveau.
