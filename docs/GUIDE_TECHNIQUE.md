@@ -190,6 +190,21 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 | Objets traversés | `tools/audit-traverse.js`, puis `await auditTraverse(['389.'])` | Un personnage dans un objet ou dans un autre |
 | Fluidité | `tools/mesure-fluidite.js`, puis `await mesureFluidite(['384.'])` | Les à-coups des bras et du corps, avant et après |
 
+## Corps posé sur les objets (23 décembre 2026)
+
+| Fichier | Rôle |
+|---|---|
+| `src/assise.js` | Cuisses posées sur la chaise, pieds au sol, mains au repos sur les cuisses. |
+| `src/frappe.js` | Chaque frappe est faite par un doigt sur la vraie touche. `LIBRES` liste les gestes qui demandent une main ; `sert` regarde dans l'animation laquelle bouge, l'autre reste au clavier. |
+| `src/souris.js` | Souris tenue par contact. Nox se penche pour l'atteindre. |
+| `src/prises.js` | Téléphone tenu à une ou deux mains, pouces sur l'écran. |
+| `src/mains.js` | Le moteur commun : cible du poignet, doigts, et buste qui se penche si le bras est trop court. |
+| `gardeMains` dans `src/talk.js` | Dernier garde-fou : une main libre s'arrête avant le bureau, le dossier de la chaise et Nox. Les zones sont dans `hero.avoid` (`src/story.js`). |
+
+Contrôle : `tools/audit-contacts.js` suit la vraie surface du corps. Un ou deux centimètres sous les cuisses, c'est le poids du corps. Au-delà de 2,5 cm, regarder les images.
+
+Les plans du bureau sont dans `PLANS` (`src/story.js`) : position de la caméra, point visé, angle.
+
 ## Pièges connus
 
 - **Places de `apparait` :** les perchoirs (en hauteur) sont `bureau`, `chaise`, `lit` et `rebord`. Les autres noms (`frigo`, `fenetre`, `porte`…) posent le personnage **au sol**. Une place inconnue arrête l'épisode avec une erreur.

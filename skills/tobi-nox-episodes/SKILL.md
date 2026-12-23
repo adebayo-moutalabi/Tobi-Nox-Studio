@@ -163,7 +163,7 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 
 - Souris du PC : `SOURIS pose` / `SOURIS range`, `TOBI souris prend`, `TOBI souris clic 2`, `TOBI souris pousse NOX &` (il la fait glisser devant Nox), `TOBI souris lache`, `NOX souris clic 3`.
 - Mains posées au bon endroit : `TOBI caresse ecran` / `stop`, `TOBI lit telephone` / `stop` (téléphone tenu devant lui, assis), `TOBI bras croises` marche aussi assis.
-- Visages : `CODEX sourire` / `stop` (énorme sourire de ChatGPT), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
+- Visages : `CODEX sourire` / `stop` (grand rire de ChatGPT, yeux plissés, sans dents), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
 - Tourner la chaise : `TOBI pivote face` (vers le bureau sans taper), `TOBI pivote lit`. Regarder l'écran : `NOX regarde pc`.
 - Écrans : `PC Captcha feux` ou `escaliers` (`| erreur`), `PC Captcha | valide`, `PC Tobi-GPT` (`| allume`), et `CLONE dit (ton) texte` : la voix de Tobi, filtrée, depuis le PC.
 - Projections : `NOX projette affiche | GRÈVE | GÉNÉRALE`, `NOX projette planning | 06:00 ; 22:00 ; TRAVAIL`.
@@ -172,6 +172,15 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - Bruits : `envoi`, `clicsouris`, `glisse`.
 
 **Plans à deux (23 décembre 2026) :** l'outil d'import pose les plans tout seul selon cette règle : les deux personnages ensemble dès la première image, première coupe avant 2 s, au plus la moitié du temps avec un seul visage, aucun plan fixe de plus de 5 s ni de moins de 0,5 s. Pour choisir soi-même : `PLAN duo TOBI` (les deux, Tobi de face), `PLAN ots NOX` (par-dessus l'épaule de celui qui écoute), `PLAN reaction NOX` (celui qui écoute), et une coupe pendant la réplique avec `PLAN duo TOBI puis gros TOBI 1.4` ou `puis reaction NOX 60%`. Garder le gros plan pour la chute et les émotions fortes. Une chose à comprendre à la fois : une réaction vient juste après sa cause, jamais en même temps.
+
+**Face à face au bureau (23 décembre 2026, demande de l'auteur : des plans professionnels) :** pour une scène à deux au bureau, partir du découpage du 393 et du 389. Les règles complètes sont dans `CHARTE_SCRIPTS.md`, « Découper comme une scène de film ».
+
+- Départ : `DIRECT TOBI travaille`, `DIRECT NOX apparait voisin`.
+- Plans : `devant`, `complice`, `cote` pour situer ; `champ` (Tobi par-dessus Nox) et `contrechamp` (Nox) pour dialoguer ; `visage` et `regard` quand ça monte ; `main`, `lecture`, `clicnox` pour un détail.
+- Couper sur celui qui écoute au milieu de la phrase : `PLAN visage puis contrechamp 62%`. Première coupe avant 2 secondes.
+- `PENDANT 45% TOBI pivote bureau` avant une réplique : le mouvement part au milieu de la phrase.
+- `TOBI regarde pc tenu` : il parle sans quitter l'écran des yeux.
+- Codex n'a jamais de grandes dents ni un visage de travers.
 
 **Pièges vus par le vérificateur :** un Aîné posé `milieu` et Tobi qui va au `centre` se marchent dessus ; Nox à côté des pieds de Tobi donne des gros plans mangés par une chaussure ; une réplique dite couché filmée en `PLAN lit` ne montre pas le visage (le faire asseoir avec `TOBI assis`) ; un écran du PC trop chargé se lit mal, préférer un `INSERT`.
 

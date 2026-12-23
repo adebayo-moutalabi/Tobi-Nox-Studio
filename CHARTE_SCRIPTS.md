@@ -313,13 +313,34 @@ NOX dit (resigne) J'appelle ta mère.
 
 - Souris du PC : `SOURIS pose` / `SOURIS range`, `TOBI souris prend`, `TOBI souris clic 2`, `TOBI souris pousse NOX &` (il la fait glisser devant Nox), `TOBI souris lache`, `NOX souris clic 3`.
 - Mains posées au bon endroit : `TOBI caresse ecran` / `stop`, `TOBI lit telephone` / `stop` (téléphone tenu devant lui, assis), `TOBI bras croises` marche aussi assis.
-- Visages : `CODEX sourire` / `stop` (énorme sourire de ChatGPT), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
+- Visages : `CODEX sourire` / `stop` (grand rire de ChatGPT, yeux plissés, sans dents), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
 - Tourner la chaise : `TOBI pivote face` (vers le bureau sans taper), `TOBI pivote lit`. Regarder l'écran : `NOX regarde pc`.
 - Écrans : `PC Captcha feux` ou `escaliers` (`| erreur`), `PC Captcha | valide`, `PC Tobi-GPT` (`| allume`), et `CLONE dit (ton) texte` : la voix de Tobi, filtrée, depuis le PC.
 - Projections : `NOX projette affiche | GRÈVE | GÉNÉRALE`, `NOX projette planning | 06:00 ; 22:00 ; TRAVAIL`.
 - Places : perchoirs `bout` (bout du bureau), `ecran` (près du PC), `lit1`, `lit2`, `lit3` (alignés sur le lit), `flotte` (Gemini au-dessus du PC) ; `TOBI marche pc` (debout devant le PC).
 - Plans fixes : `poste` (Tobi au PC et Nox), `debout` (Tobi debout et Nox), `face`, `alibi` et `attable` (Tobi seul au bureau), `bout` et `souris` (Nox seul), `conseil` et `ia` (les IA sur le bureau), `greve` et `syndicat` (les IA alignées sur le lit).
 - Bruits : `envoi`, `clicsouris`, `glisse`.
+
+**Découper comme une scène de film (23 décembre 2026) :**
+
+- La ligne : Tobi et Nox se font face, et la caméra reste toujours du même côté d'eux (celui de la chambre).
+- La grammaire : un plan pour situer, puis Tobi vu par-dessus Nox (`champ`), puis Nox seul (`contrechamp`). Quand ça monte, on se rapproche des deux de la même façon (`visage`, `regard`). Un détail pour l'action (`main`, `lecture`, `clicnox`).
+- La réaction compte autant que la réplique : couper sur celui qui écoute au milieu de la phrase, `PLAN visage puis contrechamp 62%`.
+- Première coupe avant 2 secondes. Pas de plan fixe de plus de 5 secondes sans raison.
+- Un plan large est court et sert à respirer ou à montrer un mouvement.
+- Plans du bureau : `devant` (Tobi au PC, Nox au fond), `complice` (Tobi de près), `cote` (les deux de profil), `champ`, `visage`, `contrechamp`, `regard`, `main`, `lecture`, `clicnox`.
+- Place de Nox pour ces plans : `DIRECT NOX apparait voisin`. Tobi se tourne vers Nox avec `TOBI pivote`, et vers l'écran avec `TOBI pivote bureau`.
+- `PENDANT 45% TOBI pivote bureau`, juste avant une réplique : le mouvement part au milieu de la phrase (en pourcentage ou en secondes).
+- `TOBI regarde pc tenu` : il parle sans quitter l'écran des yeux, jusqu'au prochain `TOBI regarde`.
+
+**Relire les plans avant de publier :** regarder la planche d'images sans le son.
+
+- [ ] On comprend qui parle à qui, et de quoi, sans lire le texte.
+- [ ] Le visage de celui qui parle se voit, et ses yeux vont vers l'autre ou vers l'objet dont il parle.
+- [ ] La caméra n'a jamais changé de côté.
+- [ ] Deux plans qui se suivent sont vraiment différents, en taille ou en sujet.
+- [ ] Les mains touchent ce qu'elles tiennent, et rien ne traverse rien.
+- [ ] La chute a son plan à elle, et on voit la réaction.
 
 **Écran du PC :** `PC Titre | Ligne 1 | Ligne 2`, puis `PLAN pc`, `ATTENDRE 1.6` et un retour sur celui qui parle. Pour ouvrir une application : `PC Word : Memoire.docx | Titre | Ligne`. Choisir l'outil que le personnage utiliserait vraiment : `Word`, `PowerPoint`, `Excel`, `Canva`, `Safari` ou `Chrome` (le nom devient l'adresse), `Banque`, `Terminal`, `Code`, `Notes`, `Finder`, `Stats`, `Discord` ou `Slack`, `Camera`, `Agenda`. Dans `Excel`, `Banque` et `Agenda`, écrire `Nom : valeur`. Dans `Stats`, écrire `Libellé | Chiffre`.
 
