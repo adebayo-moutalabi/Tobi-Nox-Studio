@@ -532,3 +532,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Quatre gestes filmés de conversation assise (pack « Everyday Actions 2 » d'Anderson Rohr), en privé comme Mixamo. Les mains se posent sur les cuisses entre deux gestes. Mains basses s'il tient un objet ou s'il est face au bureau.
 - 23 décembre 2026 : Notes : retour de l'auteur sur la main du 393 et essai du pack de gestes filmés.
 - 23 décembre 2026 : Le visage de Tobi est ouvert vers nous dès la première lecture (382, 387 et 393 : il n'est plus filmé de dos).
+- 23 décembre 2026 : Coffre `gestes.chiffre` refait par l'auteur avec son mot de passe : les quatre gestes de conversation assise arrivent aussi sur le site, chiffrés.

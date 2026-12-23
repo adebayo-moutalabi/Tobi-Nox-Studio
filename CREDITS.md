@@ -5,7 +5,7 @@ Tout ce qui n'est pas listé ici est écrit en code dans ce dépôt : personnage
 | Élément | Source | Licence | Où |
 |---|---|---|---|
 | Mouvements de Tobi (repos, marche, assis, parole) | Quaternius | CC0 | `src/mocap.json` |
-| Gestes de conversation assise de Tobi (`rk_`) | Anderson Rohr, pack « Everyday Actions 2 » | Gratuit, usage commercial permis, pack non redistribuable | Hors dépôt, avec les gestes Mixamo |
+| Gestes de conversation assise de Tobi (`rk_`) | Anderson Rohr, pack « Everyday Actions 2 » | Gratuit, usage commercial permis, pack non redistribuable | Hors dépôt, coffre `gestes.chiffre` |
 | Gestes Mixamo de Tobi | Adobe Mixamo | Compte de l'auteur, non redistribués | Hors dépôt, coffre `gestes.chiffre` |
 | three | three.js | MIT | npm |
 | three-mesh-bvh | Garrett Johnson | MIT | npm |
