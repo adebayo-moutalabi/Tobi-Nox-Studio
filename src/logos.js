@@ -144,17 +144,20 @@ export const CODEX = {
     const logo = new THREE.Group(); logo.position.y = HOME; bones.head.add(logo);
     logo.add(solid(new THREE.Mesh(volume(outer, CODEX_DEPTH, tint), glossy('codex'))));
     const box = (pts) => new THREE.Box2().setFromPoints(pts), [chevron, cursor] = [...holes].sort((a, b) => box(a).min.x - box(b).min.x);
-    const front = CODEX_DEPTH + 0.003, cen = box(chevron).getCenter(new THREE.Vector2());
-    const eye = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(chevron.map((q) => q.clone().sub(cen)))), ink('#ffffff'));
-    eye.position.set(cen.x, cen.y, front); logo.add(eye);
-    const b = box(cursor), at = b.getCenter(new THREE.Vector2()), bar = ink('#ffffff');
-    const mouth = bandMouth((b.max.x - b.min.x) / 2, (b.max.y - b.min.y) / 2, bar, 0.36);
-    mouth.position.set(at.x, at.y, front); logo.add(mouth);
-    // CODEX sourire : le curseur monte et devient le deuxième œil, et un sourire beaucoup trop grand s'ouvre dessous.
-    const rire = new THREE.Group(), oeil2 = new THREE.Mesh(eye.geometry, eye.material), demi = new THREE.Shape(); let sourit = 0, veut = 0;
-    demi.moveTo(-0.225, 0.05); demi.quadraticCurveTo(0, -0.018, 0.225, 0.05); demi.bezierCurveTo(0.19, -0.16, -0.19, -0.16, -0.225, 0.05);
-    const dents = new THREE.Mesh(new THREE.ShapeGeometry(demi, 24), eye.material), trait = new THREE.Mesh(new THREE.PlaneGeometry(0.37, 0.009), new THREE.MeshBasicMaterial({ color: '#5a6bf0' }));
-    trait.position.set(0, -0.034, 0.002); rire.add(dents, trait); rire.position.set(0, -0.1, front); oeil2.position.set(-cen.x, cen.y, front); oeil2.visible = rire.visible = false; logo.add(rire, oeil2);
+    // Un vrai visage, centré : deux yeux ronds et droits, et le curseur « _ » du logo pour bouche. Le chevron « > » et son miroir reviennent quand il rit : > <.
+    // L'ancien visage reprenait le logo tel quel, un œil à gauche et la bouche à droite : il paraissait décalé et faisait peur.
+    const front = CODEX_DEPTH + 0.003, blanc = ink('#ffffff'), cen = box(chevron).getCenter(new THREE.Vector2()), b = box(cursor), YX = 0.12, YY = 0.045, BY = -0.072;
+    const gelule = (w, h) => { const r = w / 2, k = h / 2 - r, f = new THREE.Shape(); f.moveTo(-r, -k); f.absarc(0, k, r, Math.PI, 0, true); f.lineTo(r, -k); f.absarc(0, -k, r, 0, Math.PI, true); return new THREE.ShapeGeometry(f, 14); };
+    const rond = gelule(0.074, 0.126), angle = new THREE.ShapeGeometry(new THREE.Shape(chevron.map((q) => q.clone().sub(cen))));
+    const yeux = [1, -1].map((s) => { const g = new THREE.Group(), o = new THREE.Mesh(rond, blanc), v = new THREE.Mesh(angle, blanc); v.scale.set(-s * 0.62, 0.62, 1); g.add(o, v); g.position.z = front; g.userData = { s, o, v }; logo.add(g); return g; }); // s : +1 à sa gauche
+    const mouth = bandMouth((b.max.x - b.min.x) / 2 * 0.62, (b.max.y - b.min.y) / 2 * 0.72, blanc, 0.74); mouth.position.set(0, BY, front); logo.add(mouth);
+    const creux = bandMouth((b.max.x - b.min.x) / 2 * 0.62 - 0.012, 0.0001, ink('#232a7a'), 0.74); creux.position.set(0, BY - 0.001, front + 0.0015); logo.add(creux); // l'intérieur de la bouche, quand il parle
+    // CODEX sourire : un grand sourire ouvert, arrondi, avec la langue. Il reste franc et un peu forcé, sans dents.
+    const rire = new THREE.Group(), demi = new THREE.Shape(), langue = new THREE.Shape(); let sourit = 0, veut = 0;
+    demi.moveTo(-0.118, 0.034); demi.quadraticCurveTo(0, 0.014, 0.118, 0.034); demi.bezierCurveTo(0.142, 0.036, 0.13, -0.004, 0.118, -0.022); demi.bezierCurveTo(0.078, -0.096, -0.078, -0.096, -0.118, -0.022); demi.bezierCurveTo(-0.13, -0.004, -0.142, 0.036, -0.118, 0.034);
+    langue.moveTo(-0.066, -0.062); langue.bezierCurveTo(-0.045, -0.022, 0.045, -0.022, 0.066, -0.062); langue.bezierCurveTo(0.03, -0.083, -0.03, -0.083, -0.066, -0.062);
+    const fond = new THREE.Mesh(new THREE.ShapeGeometry(demi, 24), ink('#232a7a')), lang = new THREE.Mesh(new THREE.ShapeGeometry(langue, 16), ink('#ff8fa3')); lang.position.z = 0.002; rire.add(fond, lang); rire.position.set(0, BY - 0.004, front); rire.visible = false; logo.add(rire);
+    const trait = {};
 
     const hand = new THREE.MeshStandardMaterial({ color: '#7a9dff', roughness: 0.42 }), foot = new THREE.MeshStandardMaterial({ color: '#3941ff', roughness: 0.5 });
     hand.name = 'codex-mains'; foot.name = 'codex-pieds';
@@ -165,14 +168,17 @@ export const CODEX = {
     }
     return {
       face(w) {
-        const big = 1 + 0.28 * w.wide;
-        eye.rotation.z = w.happy * 0.16 - w.sad * 0.3 + w.angry * 0.16; // le chevron reste lisible : il bascule sans perdre la forme du logo
-        eye.scale.set(big, big * (1 - 0.9 * Math.max(w.blinkL, w.blinkR)), 1);
-        eye.position.x = cen.x + (w.lookL - w.lookR) * 0.03;
-        eye.position.y = cen.y + (w.lookU - w.lookD) * 0.025;
-        if (sourit > 0.01) { const k = sourit * sourit * (3 - 2 * sourit); eye.position.y += 0.1 * k; eye.scale.multiplyScalar(1 - 0.3 * k); oeil2.position.y = eye.position.y; oeil2.rotation.z = -eye.rotation.z; oeil2.scale.set(-eye.scale.x * k, eye.scale.y * k, 1); rire.scale.set(0.55 + 0.45 * k, k * (1 + 0.35 * w.open), 1); }
-        rire.visible = oeil2.visible = sourit > 0.01; mouth.visible = sourit < 0.5;
-        mouth.draw(w);
+        const k = sourit * sourit * (3 - 2 * sourit), plisse = Math.max(k, smooth(0.72, 0.95, w.happy));
+        for (const g of yeux) {
+          const { s, o, v } = g.userData, cligne = s > 0 ? w.blinkL : w.blinkR, grand = 1 + 0.2 * w.wide;
+          g.position.x = s * YX + (w.lookL - w.lookR) * 0.03; g.position.y = YY + (w.lookU - w.lookD) * 0.024 + 0.03 * k;
+          o.visible = plisse < 0.5; v.visible = !o.visible;
+          o.scale.set(grand * (1 + 0.12 * cligne), Math.max(0.1, grand * (1 - 0.92 * cligne) * (1 - 0.3 * w.happy) * (1 - 0.22 * w.angry)), 1);
+          o.rotation.z = s * (w.sad * 0.34 - w.angry * 0.34);
+        }
+        rire.visible = k > 0.02; mouth.visible = k < 0.5; rire.scale.set(0.6 + 0.4 * k, k * (1 + 0.22 * w.open), 1);
+        Object.assign(trait, w); trait.smile = Math.max(w.smile, 0.55 * (1 - Math.min(1, w.frown + w.sad + w.angry))); // au repos, un air aimable
+        mouth.draw(trait); creux.visible = mouth.visible && w.open + w.round > 0.12; if (creux.visible) creux.draw(trait);
       },
       sourire(on) { veut = on ? 1 : 0; },
       update(dt, s) {
@@ -181,7 +187,6 @@ export const CODEX = {
         logo.scale.set(1 + puff, 1 - puff * 0.8, 1 + puff * 0.5);
         logo.position.y = HOME + 0.008 * Math.sin(s.time * 1.3);
         logo.rotation.z = 0.025 * Math.sin(s.time * 0.8);
-        bar.opacity = s.talking || s.time % 1.1 < 0.68 ? 1 : 0.25; // le curseur clignote quand il attend
       },
     };
   },
