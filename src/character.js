@@ -197,6 +197,8 @@ function buildBody(body, tails) {
     const palm = [[-0.005, 0.016, 0.03], [-0.03, 0.021, 0.04], [-0.07, 0.019, 0.047], [-0.095, 0.012, 0.046]];
     const palmRing = (y, t, w) => [P(t, y, -w), P(t, y, 0), P(t, y, w), P(0, y, w * 1.08), P(-t, y, w), P(-t, y, 0), P(-t, y, -w), P(0, y, -w * 1.08)];
     body.loft(palm.map(([y, t, w]) => palmRing(y, t, w)), { color: 'skin', skin: `hand_${n}`, capEnd: true, vary: 0.08 });
+    const poignet = [[0.075, 0.024, 0.027], [0.03, 0.023, 0.028], [0.012, 0.022, 0.029], [-0.006, 0.0215, 0.031], [-0.022, 0.0205, 0.035], [-0.036, 0.019, 0.038]]; // un vrai poignet, du fond de la manche jusqu'à la paume : la main peut se plier sans ouvrir de trou
+    body.loft(poignet.map(([y, t, w]) => palmRing(y, t, w)), { color: 'skin', skin: (p) => blendSkin([`forearm_${n}`, `hand_${n}`], [0.52], p.clone().sub(S).dot(d), 0.05), capStart: true, vary: 0.05 });
     const prism = (c, r, sides = 5) => {
       const out = [];
       for (let j = 0; j < sides; j++) { const a = (j / sides) * Math.PI * 2 + 0.4; out.push(c.clone().add(V(Math.cos(a) * r, 0, Math.sin(a) * r))); }
