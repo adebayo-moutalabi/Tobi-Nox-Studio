@@ -517,3 +517,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Nouveau visage de Codex, centré : deux yeux ronds, une petite bouche au milieu qui s'ouvre vraiment quand il parle, et un grand rire > < sans dents pour « CODEX sourire ». L'ancien avait un seul œil à gauche et la bouche à droite : l'auteur trouvait qu'il faisait peur.
 - 23 décembre 2026 : La corbeille est au fond du bureau : les pieds de Tobi assis passaient dedans.
 - 23 décembre 2026 : L'image projetée par Nox se centre au-dessus de lui quand il est près du PC, au lieu de passer derrière l'étagère.
+- 23 décembre 2026 : Neuf plans de face-à-face au bureau (devant, complice, champ, contrechamp, visage, regard, cote, main, lecture), la place « voisin » pour Nox, et PENDANT 45% pour un mouvement au milieu d'une réplique.
