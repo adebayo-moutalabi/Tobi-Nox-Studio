@@ -499,3 +499,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : plus d'image noire au début ni à la fin de la vidéo exportée. La première image est déjà dans la scène. Nouvel outil `tools/bande-video.js` : il fabrique la vraie vidéo en petit et en montre des images.
 - 23 décembre 2026 : règle des plans et ses outils. `tools/plans.mjs` varie les plans d'un épisode sans toucher aux répliques, `tools/audit-plans.js` mesure à l'image (temps avec un seul visage, première coupe, plan le plus long). Le contrôle des épisodes et l'import d'un lot appliquent la règle aux nouveaux épisodes. Une question s'adresse maintenant à celui qui va répondre.
 - 23 décembre 2026 : épisodes 384 et 388 passés aux plans à deux (seules les lignes PLAN changent, aucune réplique).
+- 23 décembre 2026 : volume de l'export réglé tout seul à -14 LUFS, le niveau de YouTube et TikTok (la dernière vidéo exportée était à -15,9). Mesure comparée à ffmpeg : identique.

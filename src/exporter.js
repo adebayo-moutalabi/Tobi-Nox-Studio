@@ -2,6 +2,7 @@
 // donc la vidéo est parfaitement fluide, même sur un ordinateur lent.
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 import { playSfx, addMusic, voie } from './sound.js';
+import { regleVolume } from './volume.js';
 import { dessinePastille, dessineFin } from './serie.js';
 
 const RATE = 48000;
@@ -111,6 +112,7 @@ async function encodeAudio(muxer, player, seconds, music) {
   const enc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: (e) => { fail = e; } });
   enc.configure({ codec: 'mp4a.40.2', sampleRate: RATE, numberOfChannels: 2, bitrate: 192000 });
   const L = mix.getChannelData(0), R = mix.getChannelData(1), n = 4800;
+  if (clips.length) regleVolume(L, R, RATE); // -14 LUFS, le niveau de YouTube et TikTok
   for (let p = 0; p < L.length; p += n) {
     const m = Math.min(n, L.length - p), d = new Float32Array(m * 2);
     d.set(L.subarray(p, p + m), 0); d.set(R.subarray(p, p + m), m);
