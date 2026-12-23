@@ -36,7 +36,7 @@ CODEX sourire
 TOBI pivote face
 PLAN conseil puis gros CODEX 40%
 CODEX dit (excite) Facile ! Dis-lui que tu as une petite gastro fulgurante ! 🤒
-PLAN duo TOBI
+PLAN attable
 TOBI dit (mauvaisefoi) Trop classique, il va savoir direct que je suis au lit !
 PLAN ia puis conseil 58%
 CLAUDE dit (calme) Pour un alibi crédible, il faut des preuves. Je rédige un faux rapport de plombier pour fuite d'eau urgente.

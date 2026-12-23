@@ -69,7 +69,7 @@ export function mesurePlans(texte) {
     else if (d) { for (const s of suites) { const m = /^(.+?)\s+([\d.,]+)(%)?$/.exec(s), n = Number(m[2].replace(',', '.')), a = m[3] ? (d.s * n) / 100 : n; if (a < d.s) pose(m[1], t + a); } suites = []; t += d.s; }
   }
   if (plan) plan.fin = t;
-  const vrais = plans.filter((p) => p.fin > p.debut), S = (f) => vrais.filter(f).reduce((n, p) => n + p.fin - p.debut, 0), deux = (p) => ['duo', 'ots', 'large', 'epaule', 'poste', 'greve', 'conseil', 'syndicat', 'debout'].includes(p.nom), solo = (p) => ['gros', 'contre', 'reaction', 'lit', 'face', 'bout', 'alibi'].includes(p.nom);
+  const vrais = plans.filter((p) => p.fin > p.debut), S = (f) => vrais.filter(f).reduce((n, p) => n + p.fin - p.debut, 0), deux = (p) => ['duo', 'ots', 'large', 'epaule', 'poste', 'greve', 'conseil', 'syndicat', 'debout'].includes(p.nom), solo = (p) => ['gros', 'contre', 'reaction', 'lit', 'face', 'bout', 'alibi', 'attable', 'souris'].includes(p.nom);
   return { total: +t.toFixed(1), plans: vrais.length, solo: S(solo) / (t || 1), aDeux: S(deux) / (t || 1), coupe: vrais[1]?.debut ?? t, ensemble: vrais.find(deux)?.debut ?? null, fixe: Math.max(0, ...vrais.filter((p) => deux(p) || solo(p)).map((p) => p.fin - p.debut)), courts: vrais.filter((p) => (deux(p) || solo(p)) && p.fin - p.debut < REGLE.court).length }; // un écran ou une projection se lit : il peut durer
 }
 

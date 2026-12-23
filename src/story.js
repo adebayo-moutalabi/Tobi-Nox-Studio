@@ -66,11 +66,12 @@ const PLANS = {
   bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
   telephone: [[0.56, 1.08, -0.4], [0.785, 0.754, -0.4], 32], // le téléphone posé sur le bureau, lu d'au-dessus (TELEPHONE)
   reveil: [[0.8, 1.17, -1.6], [1.31, 1.015, -1.71], 34], // l'heure sur le second ordinateur
-  souris: [[0.52, 1.12, -0.86], [0.95, 0.83, -0.36], 40], // la souris poussée devant Nox
+  souris: [[0.6, 1.16, -0.76], [0.95, 0.88, -0.36], 48], // la souris poussée devant Nox
   face: [[1.36, 1.24, -1.36], [0.5, 1.02, -1.0], 50], // Tobi à son bureau, vu de face par-dessus le PC
   poste: [[1.3, 1.46, -1.8], [0.65, 0.95, -0.7], 66], // depuis la fenêtre : Tobi au PC à droite, Nox au bout du bureau à gauche
   conseil: [[0.1, 1.5, -0.2], [0.98, 0.98, -0.88], 58], // Tobi face aux IA réunies sur le bureau
-  bout: [[0.52, 1.12, -0.86], [0.96, 0.84, -0.34], 40], // Nox au bout du bureau, de près
+  bout: [[0.6, 1.17, -0.75], [0.965, 0.905, -0.32], 47], // Nox au bout du bureau, de près ; assez loin de Tobi assis, sinon la caméra entre dans sa joue
+  attable: [[1.32, 1.27, -0.62], [0.55, 1.1, -0.9], 56], // Tobi assis face au bureau, redressé, qui répond aux IA
   ia: [[0.98, 1.34, -0.56], [1.02, 0.97, -1.34], 46], // Claude à gauche du PC, Gemini qui flotte au-dessus
   alibi: [[1.32, 1.36, -0.62], [0.66, 1.07, -1.03], 53], // Tobi face au bureau, téléphone en main
   debout: [[0.95, 1.5, -1.87], [0.62, 1.01, -0.4], 58], // Tobi debout devant le PC (TOBI marche pc), Nox au bout du bureau, l'écran au premier plan

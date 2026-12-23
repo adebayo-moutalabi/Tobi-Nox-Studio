@@ -27,7 +27,7 @@ window.auditPlans = async (names) => {
     for (let g = 0; p.story.busy && g < 600; g++) { p.step(DT, true); await tick(); }
     const texte = document.getElementById('storyText').value, T0 = texte.split(/\r?\n/).map((x) => x.trim()), remet = window.voixMuettes(texte);
     p.story.play(texte); await tick();
-    let t = 0, seul = 0, deux = 0, vide = 0, ensemble = null, coupe = null, debut = 0, fixe = [0, ''], pos = null, dir = null, plan = '', nom = '', lu = false, ligne = '', L = null; const lignes = [], D = new T.Vector3();
+    let dedans = 0, ouDedans = '', t = 0, seul = 0, deux = 0, vide = 0, ensemble = null, coupe = null, debut = 0, fixe = [0, ''], pos = null, dir = null, plan = '', nom = '', lu = false, ligne = '', L = null; const lignes = [], D = new T.Vector3();
     const range = () => { if (L && L.n > 6) { L.part = L.face / L.n; lignes.push(L); } };
     while (p.story.running) {
       if (p.story.ffing) { await tick(); continue; }
@@ -38,6 +38,7 @@ window.auditPlans = async (names) => {
       const c = p.camera.position; p.camera.getWorldDirection(D);
       if (pos && (pos.distanceTo(c) > 0.2 || dir.angleTo(D) > 0.2)) { if (coupe === null && t > 0.2) coupe = t; if (!lu && t - debut > fixe[0]) fixe = [t - debut, nom]; debut = t; nom = plan; lu = false; }
       pos = c.clone(); dir = D.clone();
+      for (const a of p.actors) if (a.hero.root.visible && yeux(a).distanceTo(c) < (a.id === 'tobi' ? 0.24 : 0.12)) { dedans += DT; ouDedans ||= `${a.id.toUpperCase()}, ${plan}`; } // la caméra entre dans la tête : image sombre ou bouchée
       const ecran = !!p.scene.getObjectByName('insert')?.visible || /^PLAN (pc|tableau|projection|insert|hublot|agent|file)/.test(plan);
       const etats = p.actors.map((a) => [a.id, vu(a)]), nb = etats.filter((e) => e[1]).length;
       if (ecran) lu = true; // un écran se lit : il peut durer
@@ -52,6 +53,7 @@ window.auditPlans = async (names) => {
     if (coupe === null || coupe > 2) alertes.push(`première coupe à ${(coupe ?? t).toFixed(1)} s (viser moins de 2 s)`);
     if (ensemble === null || ensemble > 5) alertes.push(`les deux ensemble ${ensemble === null ? 'jamais' : 'à ' + ensemble.toFixed(1) + ' s'}`);
     if (pc(seul) > 55) alertes.push(`${pc(seul)} % du temps avec un seul personnage`);
+    if (dedans > 0.05) alertes.push(`caméra dans la tête de ${ouDedans} pendant ${dedans.toFixed(1)} s`);
     if (vide > 0.8) alertes.push(`${vide.toFixed(1)} s sans aucun personnage visible`);
     if (fixe[0] > 5.5) alertes.push(`un plan de ${fixe[0].toFixed(1)} s (${fixe[1]})`);
     for (const x of lignes) if (!x.reaction && x.part < 0.35) alertes.push(`ligne ${x.l} : on voit ${x.who.toUpperCase()} de face ${Math.round(x.part * 100)} % de sa réplique`);
