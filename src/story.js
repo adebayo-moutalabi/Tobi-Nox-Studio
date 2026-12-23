@@ -162,6 +162,7 @@ export function createPlayer(v, ui) {
   // Tout objet de la chambre peut cacher un personnage : tableau, portes, chaise, frigo, volet...
   let blockers = [];
   function findBlockers() { // relevé au début de chaque lecture : les objets posés au sol comptent aussi
+    v.scene.updateMatrixWorld(true); // un décor qui vient d'être posé n'a pas encore ses vraies places : la caméra passait à travers ses meubles au premier plan
     unfadeAll(true); // les meubles estompés pendant la lecture précédente reviennent
     const skip = new Set(v.actors.map((x) => x.hero.root)); skip.add(v.camera);
     blockers = [];
