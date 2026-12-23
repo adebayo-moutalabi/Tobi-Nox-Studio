@@ -340,7 +340,10 @@ export function startViewer(cfg) {
       if (a.aim && !a.extra) { head.getWorldQuaternion(lq.w); lq.f.copy(lq.t).applyQuaternion(lq.w.invert()); a.hero.eyes?.(Math.max(-0.8, Math.min(0.8, lq.f.x * 1.4)), Math.max(-0.5, Math.min(0.5, lq.f.y * 1.4))); }
     }
     if (NATURAL.gaze) { if (!a.aim) a.aim = lq.t.clone(); a.aim.lerp(lq.t, 1 - Math.exp(-dt * (a.extra ? 9 : 5.5))).normalize(); lq.t.copy(a.aim); }
-    if (a.cheat && !a.lens) { head.getWorldPosition(lq.f); lq.f.subVectors(camera.position, lq.f).normalize(); lq.t.lerp(lq.f, a.cheat).normalize(); } // il parle à l'autre, mais son visage reste ouvert vers nous
+    if (a.cheat && !a.lens) { head.getWorldPosition(lq.f); lq.f.subVectors(camera.position, lq.f).normalize(); lq.t.lerp(lq.f, a.cheat).normalize(); // il parle à l'autre, mais son visage reste ouvert vers nous
+      const cam = Math.atan2(lq.f.x, lq.f.z), e = Math.atan2(Math.sin(Math.atan2(lq.t.x, lq.t.z) - cam), Math.cos(Math.atan2(lq.t.x, lq.t.z) - cam)), lim = a.cheat >= 0.5 ? 0.8 : 1.2; // règle du trois quarts : celui qui parle ne se voit jamais de pur profil
+      if (Math.abs(e) > lim) { const r = Math.hypot(lq.t.x, lq.t.z), y = cam + Math.sign(e) * lim; lq.t.x = Math.sin(y) * r; lq.t.z = Math.cos(y) * r; }
+    }
     if (!a.extra && a.hero.seat !== 'lie' && a.hero.bones.chest) { cou(a, head, dt); if (NATURAL.gaze && !a.lens && b !== a) listen(a, b, head, dt); return; }
     head.getWorldQuaternion(lq.w);
     lq.f.set(0, 0, 1).applyQuaternion(lq.w);
