@@ -238,14 +238,15 @@ export function createPlayer(v, ui) {
       for (const m of mats(o)) { m.transparent = true; m.depthWrite = false; m.userData.op0 = m.opacity; }
       o.userData.fadeK = 1;
     }
-    o.userData.fadeTo = FADE; o.userData.faded = true; o.castShadow = false;
+    o.userData.fadeTo = FADE; if (!o.userData.faded) o.userData.ombre = o.castShadow; o.userData.faded = true; o.castShadow = false;
+    const zone = /^(?:mobilier|bois)_(.+)$/.exec(o.name)?.[1], poignees = zone && o.parent?.children.find((x) => x.name === 'quinc_' + zone); if (poignees && !poignees.userData.faded) fadeProp(poignees); // les poignées partent avec leur meuble
     if (!propsHidden.includes(o)) propsHidden.push(o);
   }
   function unfadeAll(now) {
     for (const o of propsHidden) { o.userData.fadeTo = 1; o.userData.faded = false; if (now) { o.userData.fadeK = 1; restoreProp(o); } }
     if (now) propsHidden = [];
   }
-  function restoreProp(o) { if (o.userData.fadeBase) { o.material = o.userData.fadeBase; o.userData.fadeBase = null; o.castShadow = true; } }
+  function restoreProp(o) { if (o.userData.fadeBase) { o.material = o.userData.fadeBase; o.userData.fadeBase = null; o.castShadow = o.userData.ombre ?? true; } }
   function fadeStep(dt) {
     propsHidden = propsHidden.filter((o) => {
       const u = o.userData; if (!u.fadeBase) return false;
@@ -1097,7 +1098,7 @@ export function mountStory(v, stories) {
   panel.dataset.tab = 'film';
   el('nav').querySelector('button').setAttribute('aria-current', 'true');
   // Les réglages de la vidéo restent les mêmes d'une fois à l'autre
-  const REGLAGES = 'tobinox.reglages', CHOIX = ['storyFormat', 'storyQuality', 'storyFps', 'storyCaps', 'storyMusic', 'storyTrial', 'storySafe'];
+  const REGLAGES = 'tobinox.reglages', CHOIX = ['storyFormat', 'storyQuality', 'storyFps', 'storyCaps', 'storyMusic', 'storyTrial', 'storySafe', 'storySerie'];
   let reglages = {};
   try { reglages = JSON.parse(localStorage.getItem(REGLAGES) || '{}'); } catch { /* réglages illisibles */ }
   for (const id of CHOIX) {
@@ -1251,13 +1252,14 @@ export function mountStory(v, stories) {
       box.replaceChildren(...c.words.flatMap((w, i) => { const n = document.createElement(i === c.active ? 'b' : 'span'); n.textContent = w; return [n, ' ']; }));
     },
     counter: (t) => { st.counter = t; el('counter').textContent = t; el('counter').hidden = !t; },
-    serie: (t) => { st.serie = t; if (t) document.fonts?.load('700 20px Quicksand'); dessineSerie(); },
+    serie: (t) => { st.type = t; t = st.serie = el('storySerie').checked ? t : null; if (t) document.fonts?.load('700 20px Quicksand'); dessineSerie(); },
     fin: (g) => { st.fin = g; st.finT = 0; dessineSerie(); },
     card: (t) => { st.card = t; el('card').textContent = t; el('card').hidden = !t; },
     line: (t) => { const n = el('storyNow'); n.dataset.line = t; if (!/^(Ligne|Fin de|Lecture)/.test(t)) n.textContent = t; }, // pas de jargon à l'écran
     state: (on) => { el('storyPlay').disabled = on; el('storyStop').disabled = !on; el('storyExport').disabled = exporting; },
     tick: (dt) => { if (st.fin) { st.finT += dt; if (st.finT < 0.6) dessineSerie(); } const d = st.target - st.alpha; if (d) { st.alpha += Math.sign(d) * Math.min(Math.abs(d), dt / 0.7); el('curtain').style.opacity = st.alpha; } },
   };
+  el('storySerie').addEventListener('change', () => ui.serie(st.type || null)); // éteinte par défaut (choix de l'auteur, 23 décembre 2026) ; elle s'allume même pendant la lecture
   ui.trial = () => el('storyTrial').checked;
   const player = createPlayer(v, ui);
   el('storyPlay').addEventListener('click', replay);

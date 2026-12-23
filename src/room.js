@@ -220,8 +220,9 @@ function poseObjets(group) {
   met(O.linge([['#2b3657', 0.055], ['#e8e4dc', 0.045], ['#6d7f94', 0.05]], 0.25, 0.33), -1.21, 1.3115, -0.8); met(O.linge([['#7d2230', 0.055], ['#3b3d41', 0.045]], 0.25, 0.26), -1.21, 1.3115, -0.28);
   // Lit, tapis et quincaillerie
   met(O.lit(-0.95, -0.075, 2.05), 0, 0, 0); met(O.tapis(matTapis('#5b5d63')), 0.12, 0, -0.3); met(O.radiateur(), 0, 0, 0); met(O.applique(), 0, 0, 0); met(O.casseroles(), 0, 0, 0);
-  met(O.poignees([[0.77, 1.08, 0.35, 0.22, 'y', -0.024], [0.77, 1.08, 0.43, 0.22, 'y', -0.024], [0.99, 1.5, 1.44, 0.18, 'y', -0.022]]), 0, 0, 0);
-  met(O.boutons([[1.032, 1.88, -0.65, -1], [1.032, 1.88, -0.56, -1], [-1.042, 1.75, -0.5, 1], [-1.042, 1.75, -0.4, 1], [-0.795, 1.02, -1.2, 1]]), 0, 0, 0);
+  // Les poignées portent le nom de leur meuble : elles s'effacent avec lui quand il passe devant la caméra
+  for (const m of [O.poignees([[0.77, 1.08, 0.35, 0.22, 'y', -0.024], [0.77, 1.08, 0.43, 0.22, 'y', -0.024]], 'armoire'), O.poignees([[0.99, 1.5, 1.44, 0.18, 'y', -0.022]], 'kitchenette'), O.boutons([[1.032, 1.88, -0.65, -1], [1.032, 1.88, -0.56, -1]], 'placard_bureau'),
+    O.boutons([[-1.042, 1.75, -0.5, 1], [-1.042, 1.75, -0.4, 1]], 'placard_lit'), O.boutons([[-0.795, 1.02, -1.2, 1]], 'armoire_miroir')]) met(m, 0, 0, 0);
   met(O.interrupteurs([[-0.72, 1.1, 0.944, Math.PI], [-0.85, 1.1, 0.944, Math.PI, 1], [-1.394, 1.13, 0.3, Math.PI / 2, 1], [-0.594, 1.1, 1.2, Math.PI / 2], [1.374, 1.0, 1.24, -Math.PI / 2, 1]]), 0, 0, 0);
   return { dalle };
 }
