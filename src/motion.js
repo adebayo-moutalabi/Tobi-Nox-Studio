@@ -121,7 +121,7 @@ export function createMotion(root, bones, clips) {
     get seat() { return s.seat; },
     get sitting() { return !!s.seat && !s.full; },
     get gesture() { return s.full; }, get avancee() { const a = s.full && actions[s.full]; return a ? a.time / a.getClip().duration : 0; },
-    get pose() { return s.poseName; },
+    get pose() { return s.poseName; }, get bras() { return layers.gesture.clip && layers.gesture.t < layers.gesture.clip.duration * 0.68 ? layers.gesture.clip.name : null; }, // le geste du haut du corps en cours ; un peu avant sa fin, les mains peuvent repartir vers le clavier sans redescendre le long du corps
     get handsFree() { return !s.full && !layers.gesture.clip && !layers.hold.clip && (!s.poseName || s.poseName.startsWith('talk')); }, // aucun geste voulu où les mains se touchent
     has: (name) => !!byName[name],
     get loco() { return s.loco; },

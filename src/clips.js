@@ -746,8 +746,8 @@ Object.assign(MORE, {
   }],
   ciel: [2.2, (t) => { // les bras au ciel : « mais pourquoi ? »
     const P = base(t), w = bell(t, 0, 0.2, 0.75, 1);
-    for (const [n, s] of SIDES) { mix(P, `arm_${n}`, [-0.25, 0, s * 2.35], w); mix(P, `forearm_${n}`, [-0.35, 0, 0], w); mixHand(P, n, s, 0.05, w, 0.1); }
-    add(P, 'head', -0.25 * w); add(P, 'chest', -0.08 * w);
+    for (const [n, s] of SIDES) { mix(P, `arm_${n}`, [-1.05, 0, s * 0.72], w); mix(P, `forearm_${n}`, [-1.15, 0, s * 0.25], w); mixHand(P, n, s, 0.05, w, 0.1); } // coudes devant, mains ouvertes à hauteur du visage : on les voit sous tous les angles
+    add(P, 'head', -0.12 * w); add(P, 'chest', -0.08 * w);
     return P;
   }],
   moi: [1.9, (t) => { // la main sur la poitrine : « moi ? »

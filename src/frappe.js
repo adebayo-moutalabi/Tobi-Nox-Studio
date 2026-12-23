@@ -8,6 +8,8 @@ const MAISON = { L: [4, 3, 2, 1], R: [7, 8, 9, 10] }; // colonnes de repos, de l
 const colX = (c) => (c - 6) * PAS, rangZ = (r) => -0.08 + r * PAS;
 const TEXTE = 'bonjour je vous envoie le document demain merci de votre retour il manque juste la derniere partie du rapport je relis et je corrige tout ce soir ';
 
+const LIBRES = /^(ciel|facepalm|cheer|poing|doigt|moi|supplie|shrug|stop|point|thumb|count|scratch|think|menton|frotte|tempes|wave|col|montre|clap|come)$/; // ces gestes demandent ses mains : il lâche le clavier, puis y revient
+
 export function createFrappe(v) {
   const pc = v.room.laptop, G = pc.group, tobi = v.actors.find((a) => a.id === 'tobi'); if (!tobi?.hero.mains || !G) return { update() {}, touche() {} };
   const main = () => ({ dx: 0, dz: 0, evs: [], doigts: [0, 1, 2, 3].map(() => ({ x: 0, z: 0, h: 0.02 })), pouce: { x: 0, z: 0, h: 0.02 }, bas: 0 });
@@ -32,7 +34,7 @@ export function createFrappe(v) {
     get actif() { return actif; },
     touche(k) { if (!actif) return; texte = t + 0.5; pousse(k, t + 0.05); }, // une lettre du script (TOBI tape)
     update(dt) {
-      t += dt; const h = tobi.hero, on = h.root.visible && h.seat === 'chair' && h.motion.pose === 'type' && !h.gesture && G.visible;
+      t += dt; const h = tobi.hero, on = h.seat === 'chair' && h.motion.pose === 'type' && !h.gesture && !LIBRES.test(h.motion.bras || '') && G.visible;
       for (const n of ['L', 'R']) { const tient = h.mains.prise(n); if (on && !tient) h.mains.pose(n, C[n]); else if (!on && tient === C[n]) h.mains.pose(n, null); }
       if (!on) { actif = false; M.L.evs.length = M.R.evs.length = 0; suite = t + 0.35; return; }
       actif = true; G.updateMatrixWorld(true);

@@ -43,7 +43,7 @@ export function createPrises(v) {
     regard(out) { cadre(); return out.copy(C); },
     range() { if (tobi.look === ecran) tobi.look = null; S.mode = null; S.ecrit = 0; S.evs.length = 0; },
     update(dt) {
-      const it = tobi.held, pose = H.motion.pose, tel = it?.name === 'phone' && it.obj && pose !== 'call' && H.root.visible;
+      const it = tobi.held, pose = H.motion.pose, tel = it?.name === 'phone' && it.obj && pose !== 'call'; // même hors champ : au retour du plan, ses mains sont déjà en place
       const avant = S.mode; S.mode = !tel ? null : pose === 'phone' || /texto/.test(pose || '') ? 'deux' : !H.gesture && !H.talking && H.seat ? 'une' : null;
       silence = v.actors.some((a) => a.hero.talking && a.hero.root.visible) ? 0 : silence + dt;
       if (S.mode === 'deux') { cadre(); oeil.position.copy(C); oeil.updateMatrixWorld(true); if (silence > 0.45 && !tobi.lens) tobi.look = ecran; } else if (tobi.look === ecran) tobi.look = null; // quand personne ne parle, ses yeux reviennent à l'écran
