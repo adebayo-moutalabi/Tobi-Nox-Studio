@@ -6,6 +6,7 @@ import { buildClips } from './clips.js';
 import { createMotion } from './motion.js';
 import { V, clamp, lerp, smooth, hash, Part, jit, ring, ringOn, blendSkin } from './lowpoly.js';
 import { NATURAL } from './config.js';
+import { createRessorts, createEcrase } from './souplesse.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot, keepHandsApart, keepHandsOut, handLife } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -571,6 +572,10 @@ export function createCharacter() {
 
   const clips = buildClips(bones);
   const motion = createMotion(root, bones, clips);
+  // Plus on va vers la main, plus c'est lent et souple : le geste se déroule de l'épaule aux doigts.
+  const bras = (n) => ({ [`shoulder_${n}`]: [6.5, 0.7, 0.2], [`arm_${n}`]: [4.6, 0.62, 0.3], [`forearm_${n}`]: [3.9, 0.56, 0.36], [`hand_${n}`]: [3.4, 0.5, 0.42] });
+  const ressorts = createRessorts(bones, { spine: [4.4, 0.62, 0.2], chest: [4.2, 0.6, 0.2], ...bras('L'), ...bras('R') });
+  const ecrase = createEcrase(root, { force: 0.2, max: 0.03 }); // un corps, pas un ballon : à peine 3 %
   const mixer = motion.mixer;
 
   // État animé
@@ -616,6 +621,8 @@ export function createCharacter() {
     update(dt) {
       clearRot(tapBones); clearRot([bones.hips]);
       motion.update(dt);
+      if (state.placeX !== undefined && Math.hypot(root.position.x - state.placeX, root.position.z - state.placeZ) > 0.35) ressorts.pose(); // changé de place d'un coup (coupe au montage)
+      state.placeX = root.position.x; state.placeZ = root.position.z;
       lifeBody(state, dt, { chest: bones.chest, spine: bones.spine, neck: bones.neck, armL: bones.arm_L, armR: bones.arm_R, ...(NATURAL.weight ? { hips: bones.hips, legL: bones.upleg_L, legR: bones.upleg_R, still: !motion.seat && !motion.gesture && motion.loco === 'idle' } : {}) });
       if (state.lift || state.liftTo) { // assis plus haut : le bassin monte, les pieds restent au sol
         state.lift += (state.liftTo - state.lift) * (1 - Math.exp(-dt * 7));
@@ -629,6 +636,7 @@ export function createCharacter() {
       if (motion.handsFree) keepHandsApart(root, bones);
       if (motion.handsFree) handLife(state, bones);
       keepHandsOut(root, bones, api.avoid);
+      ressorts.update(dt); // en dernier : gestes, parole et garde-fous passent tous par la même souplesse
       for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
         const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);
         if (p > 0) {
@@ -677,6 +685,7 @@ export function createCharacter() {
       const vel = pos.clone().sub(sp.lastPos).multiplyScalar(1 / Math.max(dt, 1e-3));
       sp.lastPos.copy(pos);
       const hip = bones.hips.position.y;
+      ecrase.update(dt, pos.y + bones.hips.position.y);
       const acc = (vel.length() - sp.lastVel.length()) * 0.6 + (hip - (sp.h ?? hip)) / Math.max(dt, 1e-3) * 0.9;
       sp.h = hip; sp.lastVel.copy(vel);
       const steps = Math.ceil(dt / 0.008), h = dt / steps; // pas fixes : stable même à faible cadence

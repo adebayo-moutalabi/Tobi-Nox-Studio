@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createProp, PROPS } from './props.js';
 import { refletObjets } from './objets.js';
+import { tourne } from './souplesse.js';
 
 export function startViewer(cfg) {
   const stage = document.getElementById('stage');
@@ -218,9 +219,15 @@ export function startViewer(cfg) {
   function moveActor(a, dt) {
     if (a.carried) return;
     if (a.tween) {
-      const w = a.tween; w.t = Math.min(1, w.t + dt / w.dur);
-      const e = w.t * w.t * (3 - 2 * w.t), r = a.hero.root;
-      r.position.lerpVectors(w.from, w.to, e); r.position.y += w.arc * Math.sin(Math.PI * w.t);
+      const w = a.tween; w.t = Math.min(1, w.t + dt / w.dur); a.vTour = 0;
+      const t = w.t, doux = NATURAL.souple ? t * t * t * (t * (t * 6 - 15) + 10) : t * t * (3 - 2 * t), r = a.hero.root;
+      let e = doux, y = w.from.y + (w.to.y - w.from.y) * doux;
+      if (w.arc && NATURAL.souple) { // un saut suit une vraie courbe de chute : il passe au-dessus du bord du meuble au lieu de le traverser
+        const haut = Math.max(w.from.y, w.to.y) + w.arc, m = haut - w.from.y, d = haut - w.to.y, s = Math.sqrt(m) / (Math.sqrt(m) + Math.sqrt(d)), k = w.to.y - w.from.y, L = 0.32 * Math.min(1, Math.abs(k) / 0.3);
+        y = t < s ? haut - m * ((s - t) / s) ** 2 : haut - d * ((t - s) / (1 - s)) ** 2;
+        const u = Math.min(1, Math.max(0, k > 0 ? (t - L) / (1 - L) : t / (1 - L))); e = (u + u * u * (3 - 2 * u)) / 2; // il monte d'abord, avance ensuite ; et l'inverse pour descendre
+      } else if (w.arc) y += w.arc * Math.sin(Math.PI * t);
+      r.position.lerpVectors(w.from, w.to, e); r.position.y = y;
       r.rotation.y = turn(w.yaw0, w.yaw1, e);
       if (w.t >= 1) { a.tween = null; w.res(); }
       return;
@@ -263,21 +270,51 @@ export function startViewer(cfg) {
       if (a.leaving) return;
       if (hero.seat) { if (!hero.gesture) stand(a); return; }
       const speed0 = run ? a.speed[1] : a.speed[0];
-      const brake = NATURAL.softStop && !manual && a.goal ? Math.min(1, Math.max(0.32, a.dGoal / 0.4)) : 1; // il ralentit en arrivant
-      a.spd = (a.spd || 0) + (speed0 * brake - (a.spd || 0)) * (1 - Math.exp(-dt * 6)); // démarrage progressif
+      const brake = NATURAL.softStop && !manual && a.goal ? Math.min(1, NATURAL.souple ? Math.max(0.22, Math.sqrt(a.dGoal / 0.45)) : Math.max(0.32, a.dGoal / 0.4)) : 1; // il ralentit en arrivant
+      a.spd = (a.spd || 0) + (speed0 * brake - (a.spd || 0)) * (1 - Math.exp(-dt * (NATURAL.souple && speed0 * brake < (a.spd || 0) ? 16 : 6))); // démarrage progressif, freinage qui suit la distance
       const speed = a.spd;
       hero.setLocomotion(run ? 'run' : 'walk');
       if (NATURAL.stride) hero.motion.setStride?.(speed / speed0);
       a.walking = true;
-      const step = moveDir.clone().multiplyScalar(speed * dt);
+      const step = moveDir.clone().multiplyScalar(!manual && a.goal ? Math.min(speed * dt, a.dGoal) : speed * dt);
       hero.root.position.add(step); clampP(hero.root.position);
       if (a === A && !api.locked) { camera.position.add(step); controls.target.add(step); camTween = null; }
-      hero.root.rotation.y = turn(hero.root.rotation.y, Math.atan2(moveDir.x, moveDir.z), 1 - Math.exp(-dt * 7));
+      hero.root.rotation.y = NATURAL.souple ? tourne(a, hero.root.rotation.y, Math.atan2(moveDir.x, moveDir.z), 1.9, dt) : turn(hero.root.rotation.y, Math.atan2(moveDir.x, moveDir.z), 1 - Math.exp(-dt * 7));
     } else {
       a.spd = 0;
       if (a.walking) a.rest = 0;
       if (a.walking) { a.walking = false; hero.setLocomotion(a.baseLoco || 'idle'); }
-      if (a.faceYaw !== null && !hero.seat) hero.root.rotation.y = turn(hero.root.rotation.y, a.faceYaw, 1 - Math.exp(-dt * 5));
+      if (a.faceYaw !== null && !hero.seat) hero.root.rotation.y = NATURAL.souple ? tourne(a, hero.root.rotation.y, a.faceYaw, 1.5, dt) : turn(hero.root.rotation.y, a.faceYaw, 1 - Math.exp(-dt * 5)); else a.vTour = 0;
+    }
+  }
+  // Personne ne se marche dessus : une petite IA posée au sol fait un pas de côté quand un autre arrive sur elle.
+  const ecartV = new THREE.Vector3(), pas = new THREE.Vector3(), OS_BAS = ['foot_L', 'foot_R', 'leg_L', 'leg_R', 'hips', 'chest', 'head', 'hand_L', 'hand_R'];
+  function ecarte(dt) {
+    if (!NATURAL.souple) return;
+    const libre = (a) => a.hero.root.visible && !a.carried && !a.tween && !a.hero.seat && pos(a).y < 0.06 && !a.glitch;
+    const occupe = (b) => { // ce que ce personnage prend comme place près du sol : ses pieds, ou tout son corps quand il s'est effondré
+      const L = [];
+      if (b.id === 'tobi') for (const n of OS_BAS) { const o = b.hero.bones[n]; if (!o) continue; const q = o.getWorldPosition(new THREE.Vector3()); if (q.y < 0.6) L.push([q, /foot|leg|hand/.test(n) ? 0.29 : 0.4]); }
+      else L.push([pos(b), 0.33]);
+      if (b.walking && b.spd) { const y = b.hero.root.rotation.y, k = b.spd * 0.45; L.push([new THREE.Vector3(pos(b).x + Math.sin(y) * k, 0, pos(b).z + Math.cos(y) * k), b.id === 'tobi' ? 0.34 : 0.3]); } // et là où il va poser le pied
+      return L;
+    };
+    for (const s of actors) {
+      if (s.id === 'tobi' || !libre(s)) continue;
+      for (const b of actors) {
+        if (b === s || !b.hero.root.visible || b.carried || pos(b).y > 0.06 || (b.id !== 'tobi' && (!libre(b) || (b.walking && !s.walking ? false : actors.indexOf(b) > actors.indexOf(s))))) continue;
+        if (pos(b).distanceTo(pos(s)) > 2.4) continue;
+        let fort = 0; pas.set(0, 0, 0);
+        for (const [q, R] of occupe(b)) {
+          ecartV.subVectors(pos(s), q).setY(0); const d = ecartV.length(); if (d >= R) continue;
+          if (d < 0.02) ecartV.set(Math.cos(b.hero.root.rotation.y), 0, -Math.sin(b.hero.root.rotation.y));
+          pas.addScaledVector(ecartV.normalize(), R - d); fort = Math.max(fort, R - d);
+        }
+        if (!fort) continue;
+        if (b.walking || pas.lengthSq() < 1e-6 || b.hero.bones.head.getWorldPosition(ecartV).y < 0.6) { const y = b.hero.root.rotation.y, cx = Math.cos(y), cz = -Math.sin(y), dx = pos(s).x - pos(b).x, dz = pos(s).z - pos(b).z, cote = Math.sign(dx * cx + dz * cz) || 1; pas.normalize(); pas.x += cx * cote * 1.2; pas.z += cz * cote * 1.2; } // il s'écarte du chemin, sur le côté
+        pos(s).addScaledVector(pas.normalize(), Math.min(fort, dt * (0.7 + 8 * fort))); clampP(pos(s));
+        if (!s.walking && fort > 0.03) { s.hero.setLocomotion('walk'); s.walking = true; }
+      }
     }
   }
   // Nox penche vers l'avant en marchant et se redresse avec un petit balancement : il a du poids.
@@ -449,7 +486,7 @@ export function startViewer(cfg) {
     a.tween = { from: pos(a).clone(), to: to.clone(), yaw0: a.hero.root.rotation.y, yaw1: yaw, t: 0, dur, arc, res };
   });
   const sink = (obj, y, dur) => new Promise((res) => { const y0 = obj.position.y; tweens.push({ obj: { rotation: { set y(v) { obj.position.y = v; }, get y() { return y0; } } }, a0: y0, a1: y, t: 0, dur, res }); });
-  const hop = (a, to, yaw) => { a.hero.play('jump'); return wait(0.35).then(() => glide(a, to, yaw, 0.55, 0.14)); };
+  const hop = (a, to, yaw) => { a.hero.play('jump'); return wait(0.35).then(() => glide(a, to, yaw, 0.6, 0.14)); };
   async function leave(a) { // quitte le meuble où il se trouve
     const s = a.spot;
     if (!s || a.leaving) return;
@@ -729,6 +766,7 @@ export function startViewer(cfg) {
     tickTime(dt);
     room?.update(dt);
     api.onFrame?.(dt);
+    ecarte(dt);
     for (const a of actors) { moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt); breathe(a); applyLook(a, dt); }
     if (camTween) {
       camTween.t = Math.min(1, camTween.t + dt / 0.7);
@@ -781,7 +819,7 @@ export function startViewer(cfg) {
   }
 
   // Accès de test et de capture
-  window.__perso = {
+  window.__perso = { NATURAL,
     ...api, THREE, renderer, camera, controls, frame, hero: A.hero,
     freeze(hero, clip, t, morphs = {}, layered) { // pose figée : contrôle d'un instant précis
       paused = true;

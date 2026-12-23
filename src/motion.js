@@ -3,6 +3,7 @@
 // Haut du corps : trois couches appliquées par-dessus (objet tenu, posture, geste),
 // ce qui permet de boire en marchant ou de lire assis.
 import * as THREE from 'three';
+import { NATURAL } from './config.js';
 
 const LOWER = /^(hips|upleg|leg|foot|toe)/;
 const SEATS = {
@@ -13,6 +14,7 @@ const SEATS = {
 
 const PACE = 1.45;
 
+const FIN = new THREE.Quaternion();
 class Layer {
   constructor(bones) { this.bones = bones; this.clip = null; this.w = 0; this.target = 0; this.t = 0; this.q = new THREE.Quaternion(); }
   play(clip) {
@@ -26,19 +28,40 @@ class Layer {
     if (!this.clip) return;
     this.t += dt;
     const d = this.clip.duration;
-    if (this.loop) this.t %= d;
+    const F = this.loop ? this.clip.userData.couture || 0 : 0; // boucle filmée dont la fin ne rejoint pas le début
+    if (this.loop) this.t %= d - F;
     else if (this.t >= d - 0.2) this.target = 0;
-    this.w += (this.target - this.w) * (1 - Math.exp(-dt * 6.5));
-    if (this.target === 0 && this.w < 0.004) { this.clip = null; this.w = 0; return; }
+    if (NATURAL.souple) { // le geste s'installe et se retire en douceur, sans départ brusque
+      const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n; this.vw ||= 0;
+      for (let i = 0; i < n; i++) { this.vw += ((this.target - this.w) * 144 - 24 * this.vw) * h; this.w += this.vw * h; }
+      this.w = Math.min(1, Math.max(0, this.w));
+    } else this.w += (this.target - this.w) * (1 - Math.exp(-dt * 6.5));
+    if (this.target === 0 && this.w < 0.004) { this.vw = 0; this.clip = null; this.w = 0; return; }
     const t = Math.min(this.t, d);
     for (const { bone, it } of this.tracks) {
       this.q.fromArray(it.evaluate(t));
+      if (t < F) { const k = t / F; this.q.slerp(FIN.fromArray(it.evaluate(t + d - F)), 1 - k * k * (3 - 2 * k)); } // la fin se fond dans le début : plus de saut à chaque tour
       bone.quaternion.slerp(this.q, this.w);
     }
   }
 }
 
+// Un geste filmé tremble un peu, et le capteur retourne parfois l'avant-bras d'un coup : on lisse la courbe, plus large autour de ces sauts.
+function lisse(tr) {
+  const v = tr.values, n = v.length / 4, A = Float32Array.from(v), saut = new Float32Array(n), q = new THREE.Quaternion(), p = new THREE.Quaternion();
+  for (let i = 1; i < n; i++) {
+    if (A[i * 4] * A[i * 4 - 4] + A[i * 4 + 1] * A[i * 4 - 3] + A[i * 4 + 2] * A[i * 4 - 2] + A[i * 4 + 3] * A[i * 4 - 1] < 0) for (let k = 0; k < 4; k++) A[i * 4 + k] *= -1;
+    if (q.fromArray(A, i * 4).angleTo(p.fromArray(A, i * 4 - 4)) > 0.3) for (let k = Math.max(0, i - 14); k < Math.min(n, i + 14); k++) saut[k] = Math.max(saut[k], 1 - Math.abs(k - i) / 14);
+  }
+  for (let i = 0; i < n; i++) {
+    const s = 1.8 + 4.5 * saut[i], R = Math.ceil(s * 2.5), S = [0, 0, 0, 0];
+    for (let j = -R; j <= R; j++) { const k = Math.min(n - 1, Math.max(0, i + j)), w = Math.exp((-j * j) / (2 * s * s)); for (let m = 0; m < 4; m++) S[m] += A[k * 4 + m] * w; }
+    const L = Math.hypot(...S) || 1; for (let m = 0; m < 4; m++) v[i * 4 + m] = S[m] / L;
+  }
+}
+
 export function createMotion(root, bones, clips) {
+  for (const c of clips) if (NATURAL.souple && c.name.startsWith('mx_') && !c.userData.lisse) { c.userData.lisse = true; for (const tr of c.tracks) if (tr.name.endsWith('.quaternion') && tr.values.length > 40) lisse(tr); }
   // Rythme de la série : les gestes et transitions sont joués plus vite que leur tracé d'origine.
   for (const c of clips) {
     if (c.userData.loop || c.userData.fast) continue;
@@ -64,6 +87,7 @@ export function createMotion(root, bones, clips) {
         let max = 0;
         for (let i = 0; i < tr.values.length; i += 4) max = Math.max(max, a.fromArray(tr.values, i).angleTo(rest[tr.name]));
         if (max > 0.05) c.userData.moved.push({ bone: bones[name], it: tr.createInterpolant() });
+        if (c.userData.loop && a.fromArray(tr.values, 0).angleTo(FIN.fromArray(tr.values, tr.values.length - 4)) > 0.05) c.userData.couture = Math.min(0.6, c.duration * 0.25);
       }
     } else actions[c.name] = mixer.clipAction(c);
   }

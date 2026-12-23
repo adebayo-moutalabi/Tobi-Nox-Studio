@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { V, clamp, lerp, Part, jit, ring, ringOn, blendSkin } from './lowpoly.js';
 import { buildNoxClips } from './nox-clips.js';
+import { createRessorts, createEcrase } from './souplesse.js';
 import { createMotion } from './motion.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot } from './talk.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -245,6 +246,8 @@ const EXPRESSIONS = {
 // Part de l'expression gardée sur la bouche pendant la parole
 const TALK_EASE = { smirk: 0.1, smile: 0.35, frown: 0.3 };
 // Le doute et la tristesse passent par la tête : les yeux restent ronds.
+// Changer d'émotion se voit dans tout le corps : il se tasse, puis s'étire (une « prise » de dessin animé).
+const SURSAUT = { surprise: -3.2, peur: -2.6, joie: -2.2, colere: -1.8, amour: -1.8 };
 const TILT = { doute: [0.03, 0, 0.15], tristesse: [0.14, 0, -0.05], peur: [-0.06, 0, 0] };
 const VISEMES = {
   a: { open: 0.72 }, e: { open: 0.32, flat: 0.5 }, i: { open: 0.14, flat: 0.8 }, o: { round: 0.9, open: 0.15 }, u: { round: 0.65 },
@@ -272,6 +275,9 @@ export function createNox({ scale = 1, form = null } = {}) {
 
   const clips = buildNoxClips(bones);
   const motion = createMotion(root, bones, clips);
+  const bras = (n) => ({ [`arm_${n}`]: [4.2, 0.5, 0.4], [`forearm_${n}`]: [3.6, 0.45, 0.45], [`hand_${n}`]: [3.2, 0.42, 0.5] });
+  const ressorts = createRessorts(bones, { spine: [4, 0.52, 0.22], chest: [3.8, 0.5, 0.22], ...bras('L'), ...bras('R') });
+  let ecrase = null;
   const mixer = motion.mixer;
   const rig = form?.build({ bones, dir: ARM_DIR });
 
@@ -359,7 +365,7 @@ export function createNox({ scale = 1, form = null } = {}) {
     setLocomotion: motion.setLocomotion,
     play: motion.play,
     off: false, peek: false, veille: false, // éteint : tête et buste tombent ; peek : il rouvre un œil le temps d'une réplique
-    setExpression(name) { if (api.off) name = api.veille ? 'veille' : api.peek ? 'oeil' : 'sommeil'; state.exprName = name; state.expr = EXPRESSIONS[name] || {}; },
+    setExpression(name) { if (api.off) name = api.veille ? 'veille' : api.peek ? 'oeil' : 'sommeil'; if (name !== state.exprName && SURSAUT[name]) ecrase.elan(SURSAUT[name]); state.exprName = name; state.expr = EXPRESSIONS[name] || {}; },
     say(text, onEnd, duration, env) {
       const seq = [];
       for (const ch of text) {
@@ -373,6 +379,9 @@ export function createNox({ scale = 1, form = null } = {}) {
     update(dt) {
       clearRot([bones.head, bones.chest, bones.spine, bones.arm_L, bones.arm_R, bones.forearm_L, bones.forearm_R]);
       motion.update(dt);
+      if (state.placeX !== undefined && Math.hypot(root.position.x - state.placeX, root.position.z - state.placeZ) > 0.35) ressorts.pose(); // changé de place d'un coup (coupe au montage)
+      state.placeX = root.position.x; state.placeZ = root.position.z;
+      ecrase.update(dt, root.position.y + bones.hips.position.y * NOX_HEIGHT, api.off ? 0 : 0.007 * Math.sin((state.time || 0) * 1.9) + (state.talk ? 0.02 * (state.beat || 0) : 0));
       lifeBody(state, dt, { chest: bones.chest, spine: bones.spine, neck: bones.head });
       talkBody(state, dt, bones.head, null, 1.5 * (api.energy || 1), !rig && motion.handsFree ? [bones.forearm_L, bones.forearm_R, bones.arm_L, bones.arm_R] : null);
       const tilt = TILT[state.exprName] || [0, 0, 0], kt = 1 - Math.exp(-dt * 7);
@@ -380,6 +389,7 @@ export function createNox({ scale = 1, form = null } = {}) {
       addRot(bones.head, ...state.tilt);
       state.off = (state.off || 0) + ((api.off ? (api.veille ? 0.5 : api.peek ? 0.45 : 1) : 0) - (state.off || 0)) * (1 - Math.exp(-dt * 3.2));
       if (state.off > 0.004) { addRot(bones.chest, 0.22 * state.off, 0, 0.1 * state.off); addRot(bones.head, 0.3 * state.off, 0, 0.2 * state.off); }
+      ressorts.update(dt); // en dernier : gestes et parole passent par la même souplesse
       state.time += dt;
       state.blinkT -= dt;
       if (state.blinkT <= 0 && !state.blinkDir) { state.blinkDir = 1; state.blinkT = 2.4 + Math.random() * 3.4; }
@@ -446,6 +456,7 @@ export function createNox({ scale = 1, form = null } = {}) {
     },
   };
   root.scale.setScalar(NOX_HEIGHT * scale);
+  ecrase = createEcrase(root); // la taille de base est connue : il peut se tasser et s'étirer autour d'elle
   // Points d'attache des objets (échelle compensée : objets réduits à 62 % dans ses mains)
   const holder = (bone, pos, rot, scale = 1) => { const g = new THREE.Group(); g.position.copy(pos); g.quaternion.copy(rot); g.scale.setScalar(scale); bones[bone].add(g); return g; };
   const handRot = (s) => new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), s * ARM_ANGLE).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), Math.PI / 2));
