@@ -61,6 +61,9 @@ Pour tester, ouvrir `studio.html` en local ou via un petit serveur. L'export vid
 | `src/room.js`, `src/room-actions.js` | La chambre, et ce qu'on y fait (bureau, lit, frigo, miroir). |
 | `src/desk-screen.js` | Ordinateur, clavier, tableau. |
 | `src/props.js`, `src/lowpoly.js` | Objets et outils de modélisation. |
+| `src/objets.js`, `src/relief.js` | Objets du bureau en volume, matières et relief de la chambre. |
+| `src/souplesse.js`, `src/mains.js` | Mouvements façon dessin animé, et mains posées sur les objets. |
+| `src/souris.js`, `src/ecrans-pc.js`, `src/paleur.js` | Souris du PC, écrans animés (captcha, Tobi-GPT), Tobi qui pâlit. |
 | `src/config.js` | Interrupteurs du projet. |
 | `shorts/` | Un fichier par épisode. |
 | `tools/mocap.mjs` | Transpose des animations externes sur Tobi. |

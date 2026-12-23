@@ -32,9 +32,9 @@ Ce plan complète `docs/STRATEGIE.md` (le but et la façon de produire) : il dit
 | 2 | **Début et fin** | Fait le 23 décembre 2026 : plus d'image noire au début ni à la fin, première coupe avant 2 s, volume réglé à -14 LUFS. Reste à l'écriture : enjeu dit tout de suite, fin qui reboucle | Petit |
 | 3 | **Fil rouge** | Le tableau de la chambre affiche la dette de Tobi envers Nox, qui change à chaque épisode | Petit |
 | 4 | **Image** | Lumière principale chaude le jour, objectif plus long pour les visages, flou d'arrière-plan léger, un peu de grain | Moyen |
-| 5 | **Jeu d'acteur** | Élan avant un grand geste, réactions de celui qui écoute, poids du corps, expressions plus riches | Gros |
+| 5 | **Jeu d'acteur** | Commencé le 23 décembre 2026 : bras et mains qui suivent en souplesse, sauts en courbe, corps qui se tasse et s'étire, mains posées sur les objets. Reste : élan avant un grand geste, réactions de celui qui écoute, expressions plus riches | Gros |
 | 6 | **Bouche** | Sons mesurés dans l'audio au lieu d'être devinés à partir du texte (`src/talk.js`) | Moyen |
-| 7 | **Lieux et objets** | Utiliser d'abord laverie, kebab, BU, amphi, couloir et rue (4 épisodes récents sur 55), puis en créer avec Blender | Gros |
+| 7 | **Lieux et objets** | Objets du bureau et relief de la chambre refaits le 23 décembre 2026. Reste : utiliser d'abord laverie, kebab, BU, amphi, couloir et rue (4 épisodes récents sur 55), puis en créer avec Blender | Gros |
 
 Restent valables depuis la première version : durée cible de 30 à 40 s (à décider par l'auteur), miniature choisie dès l'écriture, relevé à 48 h et à 7 jours, gestes libres de droits à la place de Mixamo, une seule commande de vérification, export sans surveillance, visages recentrés, défauts connus (pied dans le matelas, avant-bras dans le sweat, Tobi qui passe dans Nox).
 

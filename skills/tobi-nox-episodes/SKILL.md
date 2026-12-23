@@ -140,7 +140,7 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - `NOX projette Titre | +50 | légende` puis `PLAN projection` : l'image sort de son antenne et flotte au-dessus de lui. `NOX projette stop` l'éteint. Nox lit toujours le contenu à voix haute, pour ceux qui ne lisent pas l'écran.
 - `CLAUDE eteint` / `CLAUDE repare` : un Aîné s'endort et se réveille. Un personnage éteint parle tout bas, d'une voix étouffée.
 - `PLAN bureauduo` : Tobi debout au bureau et l'Aîné posé dessus, dans la même image.
-- Bruits d'objets réels : `feutre`, `projecteur`, `vibre`. Éviter `ding`, `buzzer`, `fanfare`, `caisse`, `whoosh`, `larsen`, `disque` : l'auteur les trouve classiques. Deux bruits au plus par épisode, seulement pour un objet qu'on voit ; sinon, couper la musique.
+- Bruits d'objets réels : `feutre`, `projecteur`, `vibre`. Éviter `ding`, `buzzer`, `fanfare`, `caisse`, `whoosh`, `larsen`, `disque` : l'auteur les trouve classiques. Exception voulue par lui le 23 décembre 2026 : `NOX projette` joue un petit twing doux (déjà dans la commande, ne rien ajouter). Deux bruits au plus par épisode, seulement pour un objet qu'on voit ; sinon, couper la musique.
 
 - `NOX veille` : batterie faible, yeux mi-clos, voix faible jusqu'à `NOX repare`. Son texte peut passer sur un plan de Tobi (`PLAN fenetre`, `PLAN gros TOBI`).
 - `TOBI ecrit lentement C-O-R…`, `TOBI barre` (raye le mot), `TOBI ecrit 17 + 28 = > 45 entouré` (résultat en grand, encerclé), `TOBI geste brandir`.
@@ -158,6 +158,18 @@ Pièges vus en images : un personnage qui marche vers un meuble lui tourne le do
 - **Projections :** `NOX projette panier | Nom ; prix | …`, `NOX projette liste | 11 projets abandonnés | …` (liste floue), `NOX projette camembert | rouge ; 4 h 10 | orange ; 2 h 30 | vert ; 12 min`, puis `NOX projette vise 2` pour en montrer un seul.
 - `AMBIANCE nuit` (seul le PC éclaire), `TABLEAU schema` (croquis de la startup), `TOBI bras croises` / `TOBI bras normal`, `TOBI pose stylo` devant le tableau (il le repose sur le rebord). Bruits : `tapote`, `notif`, `vibrecourt`, `pose`.
 - **Places :** quand Tobi est assis au bureau et tourné vers la chambre, il cache la place `ecran`. Celui qui parle se met en `bureau` ou en `bout`.
+
+**Ajouts du 23 décembre 2026 (lot 389-393) :**
+
+- Souris du PC : `SOURIS pose` / `SOURIS range`, `TOBI souris prend`, `TOBI souris clic 2`, `TOBI souris pousse NOX &` (il la fait glisser devant Nox), `TOBI souris lache`, `NOX souris clic 3`.
+- Mains posées au bon endroit : `TOBI caresse ecran` / `stop`, `TOBI lit telephone` / `stop` (téléphone tenu devant lui, assis), `TOBI bras croises` marche aussi assis.
+- Visages : `CODEX sourire` / `stop` (énorme sourire de ChatGPT), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
+- Tourner la chaise : `TOBI pivote face` (vers le bureau sans taper), `TOBI pivote lit`. Regarder l'écran : `NOX regarde pc`.
+- Écrans : `PC Captcha feux` ou `escaliers` (`| erreur`), `PC Captcha | valide`, `PC Tobi-GPT` (`| allume`), et `CLONE dit (ton) texte` : la voix de Tobi, filtrée, depuis le PC.
+- Projections : `NOX projette affiche | GRÈVE | GÉNÉRALE`, `NOX projette planning | 06:00 ; 22:00 ; TRAVAIL`.
+- Places : perchoirs `bout` (bout du bureau), `ecran` (près du PC), `lit1`, `lit2`, `lit3` (alignés sur le lit), `flotte` (Gemini au-dessus du PC) ; `TOBI marche pc` (debout devant le PC).
+- Plans fixes : `poste` (Tobi au PC et Nox), `debout` (Tobi debout et Nox), `face`, `alibi` et `attable` (Tobi seul au bureau), `bout` et `souris` (Nox seul), `conseil` et `ia` (les IA sur le bureau), `greve` et `syndicat` (les IA alignées sur le lit).
+- Bruits : `envoi`, `clicsouris`, `glisse`.
 
 **Plans à deux (23 décembre 2026) :** l'outil d'import pose les plans tout seul selon cette règle : les deux personnages ensemble dès la première image, première coupe avant 2 s, au plus la moitié du temps avec un seul visage, aucun plan fixe de plus de 5 s ni de moins de 0,5 s. Pour choisir soi-même : `PLAN duo TOBI` (les deux, Tobi de face), `PLAN ots NOX` (par-dessus l'épaule de celui qui écoute), `PLAN reaction NOX` (celui qui écoute), et une coupe pendant la réplique avec `PLAN duo TOBI puis gros TOBI 1.4` ou `puis reaction NOX 60%`. Garder le gros plan pour la chute et les émotions fortes. Une chose à comprendre à la fois : une réaction vient juste après sa cause, jamais en même temps.
 
@@ -238,6 +250,7 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 5. Regarder la planche d'images de chaque épisode : `eval(await (await fetch('/tools/planche-images.js')).text()); await plancheImages('N.')`. Vérifier que chacun est là où le découpage le dit, de face quand il parle, sans objet qui n'a rien à faire là.
 5 bis. Regarder la pellicule (une image toutes les 0,5 s) : `await plancheImages('N.', 150, 0.5)` puis `montrePlanche(debut, fin, 5)`. Chercher les plans vides, trop longs, ce qu'on ne comprend pas entre deux plans. Puis lancer le sous-agent de `VERIFICATEUR.md` et corriger jusqu'à zéro anomalie bloquante.
 5 ter. Mesurer les plans : `node tools/plans.mjs N` (texte), puis `eval(await (await fetch('/tools/audit-plans.js')).text()); await auditPlans(['N.'])` (image). « alertes » doit être vide. `await bandeVideo('N.')` (tools/bande-video.js) montre des images de la vraie vidéo exportée.
+5 quater. Chercher les objets traversés et les gestes tordus : `auditTraverse(['N.'])` (tools/audit-traverse.js) et `auditGestes(['N.'])` (tools/audit-gestes.js). `{}` veut dire que tout va bien.
 6. Lancer l'audit de cadrage dans le Studio : `eval(await (await fetch('/tools/audit-cadrage.js')).text()); await auditCadrage(['N.'])`. `{}` veut dire que tout va bien. Pour une réplique où Tobi est « caché », raccourcir la réplique ; s'il est « hors du cadre » après `effondre`, ajouter `TOBI geste releve`.
 7. Une ligne dans `JOURNAL.md`, un commit par lot, puis `git branch -f fable-v2 main && git push origin main fable-v2`.
 8. Répondre à l'auteur en français simple, avec un tableau : numéro, titre, piste, chute. Signaler les épisodes à ne pas publier côte à côte et ce qui n'a pas été vérifié en images.
@@ -258,7 +271,7 @@ Les hashtags, la description complète et les textes TikTok et Instagram sont g�
 
 ## 12. La série cousine « Nox t'explique » (21 décembre 2026)
 
-- Mêmes personnages et même chambre, mais `SERIE astuce` ou `SERIE actu` en première ligne : la pastille reste à l'écran toute la vidéo. La sitcom ne la porte jamais.
+- Mêmes personnages et même chambre, mais `SERIE astuce` ou `SERIE actu` en première ligne : ces lignes servent au classement. Depuis le 23 décembre 2026, la pastille est éteinte par défaut : l'auteur l'allume lui-même avec une case dans les réglages de la vidéo.
 - **Actu :** une vraie info étonnante, vérifiée dans deux sources au moins, décryptée en 35 à 45 s, chute sur la vie de Tobi, question débat épinglée. Pas de promesse de guide.
 - **Astuce :** un vrai outil ou conseil gratuit, le piège dit honnêtement par un Aîné, puis `GUIDE MOT &` juste avant « Commente MOT ». Le guide existe avant la vidéo (`src/guides.js`, `guides/`), sinon le contrôle refuse.
 - Chiffres et noms d'outils vérifiés le jour même (les produits changent de nom : NotebookLM est devenu Gemini Notebook).

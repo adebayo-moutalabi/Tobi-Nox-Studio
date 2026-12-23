@@ -169,12 +169,26 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 
 ## Série « Nox t'explique » (21 décembre 2026)
 
-- `SERIE astuce` ou `SERIE actu` en tête du script : la pastille de `src/serie.js` reste en haut à gauche, dans l'aperçu (canvas `#serie`) et dans l'export (`src/exporter.js`).
+- `SERIE astuce` ou `SERIE actu` en tête du script : classe l'épisode dans la série. La pastille de `src/serie.js` est éteinte par défaut ; la case `#storySerie` (réglages de la vidéo) l'allume, dans l'aperçu (canvas `#serie`) et dans l'export (`src/exporter.js`).
 - `GUIDE MOT &` : la carte de fin du guide `MOT` défini dans `src/guides.js`, en bas de l'image pendant 3,4 s, puis elle s'efface. Avec `&`, la réplique suivante se joue en même temps.
 - Les guides sont des pages HTML dans `guides/` (charte : `guides/guide.css`, une page = 1080 × 1350). Pour les images du carrousel : imprimer la page en PDF avec Edge ou Chrome (`--headless --print-to-pdf`).
 - `NOX projette etapes | Texte ; barre | Texte | …` : suite numérotée lisible, `barre` raye la ligne, `NOX projette vise N` en met une en avant.
 - `PC Safari : actu-tech.fr | Titre | …` : écran d'article d'actualité (genre `info` de `src/sites.js`).
 - `tools/controle-episodes.mjs` refuse « Commente MOT » sans guide, sans page publiée, sans sources ou sans la carte `GUIDE MOT`.
+
+## Objets, relief et mouvements souples (23 décembre 2026)
+
+- **Objets du bureau (`src/objets.js`) :** chaque objet est une fonction qui assemble des volumes arrondis (`plaque`, `tour`, `tube`) dans un `Objet`. Les matières communes sont dans `MAT`.
+- **Relief (`src/relief.js`) :** grain des murs, tapis, tissu, et `lisere(root)`, la lumière qui détache un personnage du fond.
+- **Mouvements souples (`src/souplesse.js`) :** des ressorts font suivre le bras, puis la main (`createRessorts`), et `createEcrase` tasse puis étire un personnage qui se pose. Réglage : `NATURAL.souple`.
+- **Mains (`src/mains.js`) :** `hero.mains.pose('R', { p, doigts, pouce, courbe, penche })` amène la main sur un point de la chambre, `null` la rend à son geste. `devant(hero, x, y, z)` donne un point devant la poitrine.
+- **Souris, écrans animés, pâleur :** `src/souris.js`, `src/ecrans-pc.js` (captcha, Tobi-GPT), `src/paleur.js`.
+- **Plans fixes :** dans `PLANS` (`src/story.js`), une ligne `nom: [[caméra], [cible], ouverture]`. La caméra reste à plus de 24 cm de la tête de Tobi, sinon elle entre dans sa joue : `tools/audit-plans.js` le signale.
+
+| Contrôle | Dans la console | Ce qu'il cherche |
+|---|---|---|
+| Objets traversés | `tools/audit-traverse.js`, puis `await auditTraverse(['389.'])` | Un personnage dans un objet ou dans un autre |
+| Fluidité | `tools/mesure-fluidite.js`, puis `await mesureFluidite(['384.'])` | Les à-coups des bras et du corps, avant et après |
 
 ## Pièges connus
 

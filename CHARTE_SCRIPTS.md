@@ -309,6 +309,18 @@ NOX dit (resigne) J'appelle ta mère.
 - `BRUIT marteau` (tribunal), `BRUIT alarme`, `BRUIT sonnerie`.
 - Salle d'examen : `DECOR amphi` + `LUMIERE froide`. Tribunal : Claude sur le bureau, `BRUIT marteau` et `INSERT Tribunal de la chambre | Affaire n°404 | Tobi`.
 
+**Ajouts du 23 décembre 2026 (lot 389-393) :**
+
+- Souris du PC : `SOURIS pose` / `SOURIS range`, `TOBI souris prend`, `TOBI souris clic 2`, `TOBI souris pousse NOX &` (il la fait glisser devant Nox), `TOBI souris lache`, `NOX souris clic 3`.
+- Mains posées au bon endroit : `TOBI caresse ecran` / `stop`, `TOBI lit telephone` / `stop` (téléphone tenu devant lui, assis), `TOBI bras croises` marche aussi assis.
+- Visages : `CODEX sourire` / `stop` (énorme sourire de ChatGPT), `TOBI blemit` / `non` (il perd ses couleurs), mimique `vide`, ton `blase` (Nox, yeux mi-clos).
+- Tourner la chaise : `TOBI pivote face` (vers le bureau sans taper), `TOBI pivote lit`. Regarder l'écran : `NOX regarde pc`.
+- Écrans : `PC Captcha feux` ou `escaliers` (`| erreur`), `PC Captcha | valide`, `PC Tobi-GPT` (`| allume`), et `CLONE dit (ton) texte` : la voix de Tobi, filtrée, depuis le PC.
+- Projections : `NOX projette affiche | GRÈVE | GÉNÉRALE`, `NOX projette planning | 06:00 ; 22:00 ; TRAVAIL`.
+- Places : perchoirs `bout` (bout du bureau), `ecran` (près du PC), `lit1`, `lit2`, `lit3` (alignés sur le lit), `flotte` (Gemini au-dessus du PC) ; `TOBI marche pc` (debout devant le PC).
+- Plans fixes : `poste` (Tobi au PC et Nox), `debout` (Tobi debout et Nox), `face`, `alibi` et `attable` (Tobi seul au bureau), `bout` et `souris` (Nox seul), `conseil` et `ia` (les IA sur le bureau), `greve` et `syndicat` (les IA alignées sur le lit).
+- Bruits : `envoi`, `clicsouris`, `glisse`.
+
 **Écran du PC :** `PC Titre | Ligne 1 | Ligne 2`, puis `PLAN pc`, `ATTENDRE 1.6` et un retour sur celui qui parle. Pour ouvrir une application : `PC Word : Memoire.docx | Titre | Ligne`. Choisir l'outil que le personnage utiliserait vraiment : `Word`, `PowerPoint`, `Excel`, `Canva`, `Safari` ou `Chrome` (le nom devient l'adresse), `Banque`, `Terminal`, `Code`, `Notes`, `Finder`, `Stats`, `Discord` ou `Slack`, `Camera`, `Agenda`. Dans `Excel`, `Banque` et `Agenda`, écrire `Nom : valeur`. Dans `Stats`, écrire `Libellé | Chiffre`.
 
 **Trois premières secondes :** elles décident si le spectateur reste. Commencer par le conflit, jamais par un bonjour ou une explication. La première réplique doit être courte et poser une question. `ACCROCHE Viré de ma propre start-up` affiche une phrase forte pendant trois secondes, juste après `FONDU direct`. Ne pas l'utiliser si un `COMPTEUR` joue déjà ce rôle.
