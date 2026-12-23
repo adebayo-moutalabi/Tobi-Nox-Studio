@@ -30,6 +30,20 @@ function burst(ctx, dest, t, peak, release, filter, freq, q = 1, to = 0) {
   s.start(t, (t * 7.31) % 0.8, release + 0.05);
 }
 
+// Petite cloche douce : la note, puis deux harmoniques qui s'éteignent vite, comme une lame de métal frappée avec une baguette en feutre.
+function cloche(ctx, dest, t, freq, peak, release, brillance = 0.22) {
+  for (const [k, p, r] of [[1, 1, 1], [2.756, brillance, 0.34], [5.404, brillance * 0.3, 0.14]]) {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq * k, t);
+    o.connect(env(ctx, dest, t, peak * p, 0.007, release * r)); o.start(t); o.stop(t + release * r + 0.06);
+  }
+}
+// Sons doux d'apparition. « projecteur » (l'image qui sort de Nox) joue le premier.
+const DOUX = {
+  twing(ctx, dest, t) { cloche(ctx, dest, t, 1318.5, 0.12, 0.55); cloche(ctx, dest, t + 0.07, 1975.5, 0.11, 0.85); },
+  kalimba(ctx, dest, t) { [523.25, 784, 1318.5].forEach((f, i) => cloche(ctx, dest, t + i * 0.06, f, 0.15 - i * 0.02, 0.6 + i * 0.12, 0.1)); },
+  bulle(ctx, dest, t) { tone(ctx, dest, t, 520, 0.16, 0.11, 'sine', 1040); cloche(ctx, dest, t + 0.09, 1568, 0.09, 0.6, 0.12); },
+};
+
 // Une voix éteinte (Nox sans Wi-Fi) reste compréhensible, mais plus basse et étouffée.
 export function voie(ctx, dest, faible) {
   if (!faible) return dest;
@@ -38,6 +52,7 @@ export function voie(ctx, dest, faible) {
 }
 
 export function playSfx(ctx, dest, type, t) {
+  const doux = DOUX[type === 'projecteur' ? 'twing' : type]; if (doux) { doux(ctx, dest, t); return; }
   // Bruits d'objets qu'on voit : discrets, irréguliers, sans note de musique.
   if (type === 'vibrecourt') for (let i = 0; i < 9; i++) burst(ctx, dest, t + i * 0.028, 1, 0.026, 'bandpass', 175, 1.6);
   if (type === 'tapote') { for (const d of [0, 0.21, 0.4]) burst(ctx, dest, t + d, 0.3, 0.012, 'bandpass', 1500, 1.4); burst(ctx, dest, t + 0.72, 0.1, 0.16, 'bandpass', 900, 1.1, 2400); } // trois appuis sur l'écran, puis l'envoi
@@ -53,7 +68,6 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'drap') { burst(ctx, dest, t, 0.22, 0.35, 'bandpass', 900, 0.7, 500); burst(ctx, dest, t + 0.16, 0.14, 0.3, 'bandpass', 1400, 0.8, 700); } // la couverture bouge
   if (type === 'drapsec') { burst(ctx, dest, t, 0.55, 0.16, 'bandpass', 700, 0.7, 2200); burst(ctx, dest, t + 0.12, 0.3, 0.07, 'lowpass', 500); } // elle s'envole
   if (type === 'pas') for (let i = 0; i < 4; i++) { burst(ctx, dest, t + i * 0.19, 0.5, 0.05, 'lowpass', 260 + 40 * (i % 2)); burst(ctx, dest, t + i * 0.19 + 0.01, 0.1, 0.03, 'bandpass', 1100, 1); } // pas rapides, en chaussettes
-  if (type === 'projecteur') { burst(ctx, dest, t, 0.75, 0.03, 'bandpass', 1300, 1.5); burst(ctx, dest, t + 0.09, 0.45, 0.035, 'lowpass', 500); burst(ctx, dest, t + 0.12, 0.1, 0.8, 'bandpass', 260, 0.8, 620); }
   if (type === 'vibre') for (const d of [0, 0.42]) for (let i = 0; i < 9; i++) burst(ctx, dest, t + d + i * 0.028, 1, 0.026, 'bandpass', 175, 1.6);
   if (type === 'key') { burst(ctx, dest, t, 0.16, 0.028, 'highpass', 2200); tone(ctx, dest, t, 190, 0.08, 0.03); }
   if (type === 'pop') { tone(ctx, dest, t, 420, 0.2, 0.09, 'sine', 900); burst(ctx, dest, t, 0.05, 0.05, 'highpass', 3000); }

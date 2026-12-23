@@ -148,6 +148,7 @@ export function createPlayer(v, ui) {
   const autoSfx = (type) => { if (!discret) sfx(type); else if (type === 'bip') sfx('vibre'); };
   const sfx = (type) => {
     if (ffing) return;
+    if (sfxList.some((x) => x.type === type && Math.abs(x.start - (v.simTime - playT0)) < 0.35)) return; // le même bruit deux fois d'affilée (BRUIT projecteur puis NOX projette) : un seul suffit
     sfxList.push({ type, start: v.simTime - playT0 });
     if (!offline) { audioCtx ||= new AudioContext(); playSfx(audioCtx, audioCtx.destination, type, audioCtx.currentTime + 0.005); }
   };
