@@ -77,6 +77,14 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'trait') burst(ctx, dest, t, 0.3, 0.2, 'bandpass', 2300, 2.2, 3400);
   if (type === 'clicsouris') { burst(ctx, dest, t, 0.46, 0.012, 'bandpass', 2700, 1.3); burst(ctx, dest, t + 0.06, 0.24, 0.01, 'bandpass', 3300, 1.3); } // un seul clic de souris
   if (type === 'envoi') { burst(ctx, dest, t, 0.3, 0.012, 'bandpass', 1700, 1.4); burst(ctx, dest, t + 0.03, 0.2, 0.11, 'bandpass', 900, 1.2, 2900); } // message envoyé : sec et court
+  if (type === 'craquement') { // un craquement de bois dans le couloir : de petits à-coups secs qui se serrent, puis un dernier, plus grave
+    for (let i = 0, d = 0; i < 13; i++) { d += 0.052 - i * 0.0024 + 0.014 * Math.abs(Math.sin(i * 5.7)); burst(ctx, dest, t + d, 0.1 + 0.2 * Math.sin(((i + 1) / 14) * Math.PI), 0.011, 'bandpass', 640 + 34 * i + 130 * Math.sin(i * 3.1), 5.5); burst(ctx, dest, t + d, 0.16, 0.014, 'bandpass', 230 + 9 * i, 3.2); }
+    burst(ctx, dest, t + 0.72, 0.4, 0.05, 'lowpass', 210); burst(ctx, dest, t + 0.725, 0.12, 0.016, 'bandpass', 520, 4);
+  }
+  if (type === 'gargouillis') { // un ventre vide : des bulles graves qui montent et redescendent, étouffées
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.connect(dest);
+    [[0, 92, 138, 0.2], [0.13, 128, 84, 0.17], [0.27, 96, 176, 0.15], [0.37, 168, 104, 0.2], [0.55, 88, 122, 0.24], [0.74, 132, 70, 0.3], [0.98, 78, 104, 0.16]].forEach(([d, a, b, l], i) => { tone(ctx, lp, t + d, a, 0.3 - 0.02 * i, l, 'triangle', b); burst(ctx, lp, t + d + 0.02, 0.34, l * 0.7, 'bandpass', a * 2.3, 6, b * 2.3); });
+  }
   if (type === 'glisse') { burst(ctx, dest, t, 0.26, 0.5, 'bandpass', 1250, 0.8, 520); burst(ctx, dest, t + 0.03, 0.2, 0.44, 'lowpass', 340); burst(ctx, dest, t + 0.5, 0.26, 0.02, 'bandpass', 900, 1.4); } // la souris glisse sur le bureau, puis s'arrête
   if (type === 'souris') for (const d of [0, 0.34]) { burst(ctx, dest, t + d, 0.42, 0.012, 'bandpass', 2700, 1.3); burst(ctx, dest, t + d + 0.075, 0.24, 0.01, 'bandpass', 3300, 1.3); } // deux clics de souris
   if (type === 'chaise') { burst(ctx, dest, t, 0.34, 0.3, 'bandpass', 420, 2.4, 610); burst(ctx, dest, t + 0.05, 0.16, 0.22, 'bandpass', 1250, 3, 1500); burst(ctx, dest, t + 0.32, 0.3, 0.05, 'lowpass', 300); } // pieds de chaise sur le sol

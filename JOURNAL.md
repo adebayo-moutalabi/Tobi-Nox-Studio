@@ -554,3 +554,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Lampe de bureau seule la nuit et lueur douce de Codex
 - 24 décembre 2026 : Codex garde la bouche fermée quand il se tait
 - 24 décembre 2026 : Nox projette le dressing, les futurs et les paroles de la nuit
+- 24 décembre 2026 : Bruits discrets : craquement et gargouillis
