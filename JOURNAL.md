@@ -551,3 +551,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Le stylo : pris, serré, brandi, reposé
 - 24 décembre 2026 : Mains sur les yeux, à plat sur le bureau, sur le ventre, au bord de la capuche
 - 24 décembre 2026 : Téléphone en selfie, posé, tendu à Nox, et notification sur l'écran
+- 24 décembre 2026 : Lampe de bureau seule la nuit et lueur douce de Codex
