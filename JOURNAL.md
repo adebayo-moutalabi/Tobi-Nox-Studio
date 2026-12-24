@@ -546,3 +546,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Épisode 396 : Mes IA m'aident à tuer un moustique à 3 h du matin
 - 23 décembre 2026 : Les épisodes 394 à 396 dans la liste, avec titres, descriptions, tags et questions épinglées
 - 23 décembre 2026 : Notes : charte, guide technique et retours de l'auteur pour le lot 394-396
+- 23 décembre 2026 : Studio reconstruit avec les épisodes 394 à 396
