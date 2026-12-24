@@ -39,6 +39,24 @@ ORAL: {
     page: 'guides/zero.html',
     verifie: '22 décembre 2026',
   },
+  VIDEO: {
+    titre: 'Résumer une vidéo YouTube avec les minutes exactes',
+    points: ['Coller le lien dans Gemini', 'Le prompt en 4 lignes', 'Les 2 passages à vérifier'],
+    page: 'guides/video.html',
+    verifie: '25 décembre 2026',
+  },
+  VOCAL: {
+    titre: 'Écrire en parlant : le nettoyeur de dictée',
+    points: ['Dicter en vrac', 'Le prompt qui garde ton ton', 'Variantes mail pro et plan'],
+    page: 'guides/vocal.html',
+    verifie: '25 décembre 2026',
+  },
+  CHECK: {
+    titre: 'Reconnaître un faux SMS avant de cliquer',
+    points: ['Les 4 réflexes', 'Le prompt pour ta capture', 'Colis, impôts, Ameli, banque', 'Que faire si tu as cliqué'],
+    page: 'guides/check.html',
+    verifie: '25 décembre 2026',
+  },
 };
 
 // Ce que doit contenir un guide pour être publié (vérifié par tools/controle-episodes.mjs) :

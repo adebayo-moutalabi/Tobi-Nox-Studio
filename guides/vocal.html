@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écrire en parlant : le nettoyeur de dictée · Nox t'explique</title>
+<meta name="description" content="Le guide promis dans la vidéo : dicter ses idées en vrac, puis les nettoyer avec l&#x27;IA sans perdre son ton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 6</span></header>
+  <p class="pastille">Astuce · Page blanche</p>
+  <h1>Parle. <mark>L'IA nettoie.</mark></h1>
+  <p class="sous">Le prompt de nettoyage qui <b>garde ton ton</b>, et deux variantes.</p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 6</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>ÉTAPE 1 / 3</small><h2>Dicte en vrac, 40 secondes</h2></div></div>
+  <p class="explique">Ouvre une note sur ton téléphone, touche le micro du clavier et parle sans te corriger. Les « euh » ne gênent pas.</p>
+  <div class="liste"><div><b>Android (Gboard)</b><span>le micro est en haut du clavier : parle quand « Parlez maintenant » s'affiche</span></div><div><b>iPhone</b><span>le micro du clavier, dans n'importe quelle appli de texte</span></div><div><b>Pas de micro ?</b><span>vérifie que le clavier a le droit d'utiliser le micro</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 6</span></header>
+  <div class="titre-etape"><span class="ico">2</span><div><small>ÉTAPE 2 / 3</small><h2>Colle ce prompt</h2></div></div>
+  <p class="explique">Dans l'IA de ton choix : ChatGPT, Claude ou Gemini, version gratuite comprise.</p>
+  <div class="carte prompt"><small>LE NETTOYEUR DE DICTÉE</small><p id="vocal">Voici une dictée vocale brute. Nettoie-la : garde mon vocabulaire simple et mes tournures, supprime les répétitions, les « euh » et les hésitations, remets la ponctuation. N'ajoute aucune idée, aucun mot corporate, aucun emoji. Si une phrase n'est pas claire, laisse-la et mets [à préciser]. Texte : [colle ta dictée]</p><button type="button" onclick="copie('vocal', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 6</span></header>
+  <div class="titre-etape"><span class="ico">3</span><div><small>ÉTAPE 3 / 3</small><h2>Relis à voix haute</h2></div></div>
+  <p class="explique">Si une phrase ne sonne pas comme toi, dis à l'IA laquelle : « Garde ma phrase d'origine pour celle-là. »</p>
+  <div class="liste"><div><b>Un mot que tu ne dis jamais ?</b><span>remplace-le par le tien</span></div><div><b>Une idée que tu n'as pas dite ?</b><span>supprime-la</span></div><div><b>[à préciser]</b><span>réponds, puis redemande la version finale</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 6</span></header>
+  <p class="pastille">2 variantes</p>
+  <h2>Mail pro <mark>ou plan.</mark></h2>
+  <div class="carte prompt"><small>VARIANTE MAIL PRO</small><p id="mailpro">Même nettoyage, puis transforme ce texte en mail professionnel court : un objet clair, 5 phrases maximum, une seule demande, un ton poli mais naturel. Vouvoie. N'invente aucune information. Texte : [colle ta dictée]</p><button type="button" onclick="copie('mailpro', this)">Copier</button></div>
+  <div class="carte prompt"><small>VARIANTE PLAN STRUCTURÉ</small><p id="plan">Même nettoyage, puis range mes idées dans un plan : un titre, 3 parties, 2 ou 3 points par partie, avec mes mots. Termine par la liste des informations qui manquent. Texte : [colle ta dictée]</p><button type="button" onclick="copie('plan', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">6 / 6</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>L'IA range tes idées.<br><mark>Elle n'en a pas à ta place.</mark></h2>
+  <p class="explique">La dictée de Gboard envoie ta voix à Google pour la transcrire, et le texte collé part chez l'IA choisie. Ne dicte ni mot de passe, ni information privée sur quelqu'un.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>« N'ajoute aucune idée » : garde toujours cette consigne.</p><em>Sans elle, l'IA remplit les trous avec des phrases vides.</em></div></div>
+  <p class="sources">Vérifié le 25 décembre 2026. Sources : Aide Gboard « Dicter du texte » (support.google.com/gboard/answer/2781851), Android et iPhone.</p>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VOCAL</span></footer>
+</section>
+
+</main>
+<script>
+function copie(id, b) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => { b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600); }); }
+</script>
+</body>
+</html>

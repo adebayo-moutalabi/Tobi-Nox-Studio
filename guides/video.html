@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumer une vidéo YouTube avec les minutes exactes · Nox t'explique</title>
+<meta name="description" content="Le guide promis dans la vidéo : le prompt en 4 lignes pour résumer une vidéo YouTube sans rien rater.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main class="pile">
+
+<section class="page couverture">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">1 / 6</span></header>
+  <p class="pastille">Astuce · Vidéo longue</p>
+  <h1>2 h de vidéo, <mark>5 idées utiles.</mark></h1>
+  <p class="sous">Le prompt exact, avec <b>les minutes</b> pour vérifier toi-même.</p>
+  <img class="nox" src="nox.png" alt="Nox, le robot jaune de Tobi">
+  <span class="glisse">Glisse →</span>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">2 / 6</span></header>
+  <div class="titre-etape"><span class="ico">1</span><div><small>ÉTAPE 1 / 3</small><h2>Colle le lien dans Gemini</h2></div></div>
+  <p class="explique">Gemini lit les informations publiques de YouTube et peut répondre sur le contenu d'une vidéo.</p>
+  <div class="liste"><div><b>Où ?</b><span>gemini.google.com, ou l'appli Gemini</span></div><div><b>Il faut être connecté</b><span>avec un compte Google ; l'aide officielle ne cite aucun abonnement obligatoire</span></div><div><b>Réglage à laisser activé</b><span>« Conserver l'activité » : sans lui, la fonction YouTube ne marche pas</span></div><div><b>Quelle vidéo ?</b><span>une vidéo publique : pas une vidéo privée ou non répertoriée</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">3 / 6</span></header>
+  <div class="titre-etape"><span class="ico">2</span><div><small>ÉTAPE 2 / 3</small><h2>Ajoute ce prompt</h2></div></div>
+  <p class="explique">Remplace juste le lien entre crochets.</p>
+  <div class="carte prompt"><small>LE PROMPT PRÊT À COPIER</small><p id="video">Regarde cette vidéo : [colle le lien]. Donne-moi les 5 idées les plus concrètes, celles que je peux appliquer cette semaine, avec la minute exacte où chacune est expliquée (mm:ss). Ajoute les 2 meilleurs contre-arguments ou limites, et une citation courte mot pour mot avec sa minute. Si tu n'as pas accès à la vidéo ou si tu n'es pas sûr d'une minute, dis-le au lieu d'inventer.</p><button type="button" onclick="copie('video', this)">Copier</button></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">4 / 6</span></header>
+  <div class="titre-etape"><span class="ico">3</span><div><small>ÉTAPE 3 / 3</small><h2>Ouvre 2 passages, pas plus</h2></div></div>
+  <p class="explique">Choisis les deux idées qui comptent le plus pour toi et va les écouter à la minute indiquée. Trois minutes suffisent.</p>
+  <div class="liste"><div><b>Le ton</b><span>sérieux, ironique, exemple exagéré : un résumé ne le dit pas</span></div><div><b>La minute</b><span>si le passage ne parle pas de ça, le résumé s'est trompé</span></div><div><b>La citation</b><span>vérifie-la avant de la recopier dans un devoir</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+<section class="page">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">5 / 6</span></header>
+  <p class="pastille">Pour aller plus loin</p>
+  <h2>3 suites <mark>à demander.</mark></h2>
+  <div class="liste"><div><b>Pour réviser</b><span>« Pose-moi 5 questions sur cette vidéo, une par une, et corrige-moi. »</span></div><div><b>Pour décider</b><span>« Est-ce que ça vaut le coup que je la regarde en entier si mon but est [ton but] ? »</span></div><div><b>Pour partager</b><span>« Résume-la en 3 phrases pour quelqu'un qui ne connaît pas le sujet. »</span></div></div>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+<section class="page fin">
+  <header><span class="marque"><img src="nox.png" alt=""><b>Tobi &amp; Nox</b><small>Nox t'explique</small></span><span class="num">6 / 6</span></header>
+  <p class="pastille">Soyons honnêtes</p>
+  <h2>Un résumé t'aide à choisir.<br><mark>Il ne remplace pas la vidéo.</mark></h2>
+  <p class="explique">Google ne donne pas de limite précise pour le compte gratuit dans l'appli : si Gemini refuse, réessaie plus tard ou avec une vidéo plus courte.</p>
+  <div class="reflexe"><span>✓</span><div><small>LE RÉFLEXE</small><p>Demande toujours la minute exacte.</p><em>C'est ce qui te permet de vérifier en deux clics.</em></div></div>
+  <p class="sources">Vérifié le 25 décembre 2026. Sources : Aide Gemini « Trouver des contenus YouTube et poser des questions » (support.google.com/gemini/answer/16622858) ; documentation Gemini « Video understanding » (vidéos publiques uniquement).</p>
+  <footer><span>Nox t'explique</span><span>Guide du commentaire VIDEO</span></footer>
+</section>
+
+</main>
+<script>
+function copie(id, b) { navigator.clipboard?.writeText(document.getElementById(id).textContent).then(() => { b.textContent = 'Copié'; setTimeout(() => { b.textContent = 'Copier'; }, 1600); }); }
+</script>
+</body>
+</html>
