@@ -1,0 +1,70 @@
+# MON IA JUGE MA TENUE AVANT DE VOIR MON CRUSH
+# Pitch : Tobi veut un nouveau style pour croiser Inès ce soir. Ses IA regardent son armoire. Le problème est jaune.
+# Direction : Comédie · Méta
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Comment s'habiller pour voir son crush
+# Plan 1 : Cadre : chambre, début de soirée. Tobi debout, capuche sur la tête, se regarde dans la caméra de son téléphone et ajuste son sweat.
+# Plan 2 : Mouvement : il regarde son sweat, puis relève la tête, vexé. ChatGPT, Claude et Gemini donnent leur avis.
+# Plan 3 : Mouvement : Nox projette le dressing de Tobi au mur : un sweat jaune, un cintre vide.
+# Plan 4 : Mouvement : Nox coupe sa projection. Silence net.
+# Plan 5 : Plan 1 : le conseil de Nox. Tobi garde le sweat. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 19:30 seule
+TOBI capuche mise
+DIRECT TOBI marche tapis
+DIRECT TOBI regarde nox
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+TOBI selfie
+TOBI regarde nox
+TOBI main capuche
+ATTENDRE 0.8
+FONDU direct
+ACCROCHE Mon nouveau style
+PLAN reflet puis garde 38%
+PENDANT 46% TOBI regarde nox
+TOBI dit (fier) Nox, je croise Inès ce soir. Il me faut un nouveau style, un truc mystérieux.
+PLAN bout puis garde 66%
+PENDANT 30% TOBI selfie stop
+PENDANT 30% TOBI main stop
+PENDANT 60% TOBI regarde sweat
+NOX dit (blase) Tobi… tu portes ce même sweat jaune depuis le début de la chaîne.
+ATTENDRE 0.4
+TOBI regarde nox &
+PLAN garde puis gros TOBI 42%
+TOBI dit (mauvaisefoi) C'est ma signature visuelle ! Steve Jobs avait un col roulé noir, moi j'ai ça !
+CODEX sourire
+PLAN star
+CODEX dit (excite) Et le jaune attire la joie et la réussite ! ☀️✨
+CODEX sourire stop &
+PLAN dossier puis joue 58%
+CLAUDE dit (calme) Objectivement, elle risque surtout de penser que tu ne fais jamais de lessive.
+PLAN ia puis garde 62%
+GEMINI dit (plat) D'après tes photos, t'as porté ce sweat à la fac, à la plage, et au mariage de ton cousin.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'était un mariage décontracté !
+NOX projette dressing | Dressing de Tobi | 1 ; sweat jaune | 0 ; plan B
+PLAN projection puis panneau 44%
+TOBI regarde radar tenu &
+NOX dit (constat) J'ai scanné ton armoire. T'as littéralement un sweat jaune et zéro plan B.
+TOBI regarde nox &
+PLAN garde puis gros TOBI 40%
+TOBI dit (resigne) Bon ok… je fais quoi pour changer de tête en deux minutes ?
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN bout
+ATTENDRE 0.7
+PLAN bout puis joue 62%
+NOX dit (sec) Enlève juste la capuche. Avec un peu de chance, elle te reconnaîtra pas.
+TOBI mimique vide
+ATTENDRE 0.6
+TOBI main capuche &
+PLAN garde
+TOBI dit (plat) …Je garde le sweat.
+ATTENDRE 0.4
