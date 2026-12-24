@@ -606,6 +606,7 @@ export function createCharacter() {
   };
 
   const api = {
+    paupieres: 0, // 1 : yeux fermés, quoi que dise l'expression (il se frotte les yeux)
     root, bones, skeleton, clips, mixer, glasses, meshes: { body: bodyMesh, head: headMesh, eyes: eyeMesh },
     motion,
     get seat() { return motion.seat; },
@@ -698,7 +699,7 @@ export function createCharacter() {
         weights[m] += (target - weights[m]) * (state.talk ? kv : k);
       }
       const out = { ...weights };
-      out.blinkL = Math.max(out.blinkL, state.blink); out.blinkR = Math.max(out.blinkR, state.blink);
+      const ferme = Math.max(state.blink, api.paupieres); out.blinkL = Math.max(out.blinkL, ferme); out.blinkR = Math.max(out.blinkR, ferme);
       faceApply(out);
       // Inertie : cordons et mèches
       const sp = state.spring;
