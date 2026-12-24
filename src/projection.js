@@ -14,7 +14,8 @@ export function createProjection(scene) {
   const beam = light(new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })));
   beam.frustumCulled = false;
   const glow = new THREE.PointLight('#6fe3ff', 0, 1.6, 1.6); g.add(glow);
-  const S = { on: false, t: 0, titre: '', gros: '', bas: '', num: null, who: null, vu: '', courbe: false, mur: false, mode: '', items: [], vise: 0 };
+  const S = { on: false, t: 0, titre: '', gros: '', bas: '', num: null, who: null, vu: '', courbe: false, mur: false, mode: '', items: [], vise: 0, carte: -1, descend: -1 };
+  const CYAN = [0.55, 0.95, 1, 0.05, 0.16, 0.2, 0.05, 0.16, 0.2], teinte = (c, l) => { beamGeo.attributes.color.array.set(c); beamGeo.attributes.color.needsUpdate = true; glow.color.set(l); };
   const fit = (txt, size, weight, max) => { let k = size; do { x.font = `${weight} ${k}px Inter, "Segoe UI", Arial, sans-serif`; k -= 4; } while (k > 34 && x.measureText(txt).width > max); };
   function draw(gros) {
     const w = cv.width, h = cv.height, bad = /^[-−]/.test(S.gros);
@@ -40,6 +41,24 @@ export function createProjection(scene) {
       S.items.forEach(([nom = '', prix = ''], i) => { const y = 35 + i * hh, a = e(i * 0.16) * net(i), vu = S.vise === i + 1; x.globalAlpha = a; x.fillStyle = vu ? 'rgba(255,210,74,.2)' : 'rgba(143,234,255,.08)'; x.strokeStyle = vu ? '#ffd24a' : 'rgba(143,234,255,.5)'; x.lineWidth = vu ? 9 : 4; x.beginPath(); x.roundRect(46, y + 10, w - 92, hh - 20, 24); x.fill(); x.stroke();
         icone(nom, 160, y + hh / 2, hh * 0.3); x.textAlign = 'left'; x.fillStyle = '#ffffff'; fit(nom, 74, 700, 400); x.fillText(nom, 262, y + hh / 2); x.textAlign = 'right'; x.fillStyle = '#ffd24a'; fit(prix, 104, 800, 230); x.fillText(prix, w - 76, y + hh / 2 + 4); });
       x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'radar') { // NOX projette radar, puis NOX projette radar descend : un écran vert, un balayage, un point rouge qui bouge
+      const cx = w / 2, cy = h / 2, R = 340, a = S.t * 2.6; x.fillStyle = '#02120a'; x.fillRect(0, 0, w, h);
+      x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.clip(); x.fillStyle = '#052a17'; x.fillRect(0, 0, w, h);
+      const g = x.createConicGradient(a - 1.25, cx, cy); g.addColorStop(0, 'rgba(70,255,140,0)'); g.addColorStop(0.198, 'rgba(70,255,140,.55)'); g.addColorStop(0.2, 'rgba(70,255,140,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.restore();
+      x.strokeStyle = 'rgba(80,255,150,.75)'; x.lineWidth = 6; for (const r of [R, R * 0.66, R * 0.33]) { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); } x.lineWidth = 3; x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
+      x.strokeStyle = '#7dffb0'; x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); x.stroke();
+      const d = S.descend < 0 ? 0 : Math.min(1, (S.t - S.descend) / 1.5), k = d * d * (3 - 2 * d), px = cx + (1 - k) * (120 * Math.sin(S.t * 1.7) + 40 * Math.sin(S.t * 4.3)) - 70 * k, py = cy - 235 + (1 - k) * 34 * Math.sin(S.t * 3.1) + 355 * k, p = (S.t * 1.6) % 1;
+      x.strokeStyle = `rgba(255,70,60,${0.9 * (1 - p)})`; x.lineWidth = 9; x.beginPath(); x.arc(px, py, 26 + 62 * p, 0, 7); x.stroke(); x.fillStyle = '#ff3b30'; x.beginPath(); x.arc(px, py, 27, 0, 7); x.fill(); x.fillStyle = '#ffd0cc'; x.beginPath(); x.arc(px - 7, py - 8, 8, 0, 7); x.fill(); tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'wrapped') { // NOX projette wrapped | 14 projets | 0 € : une carte de couleur par statistique, un mot fort par ligne
+      const PAL = [['#5a2be2', '#f2b92e', '#ff5d8f', '#ffffff'], ['#f2b92e', '#e4572e', '#ffffff', '#1b1430'], ['#0b7a5e', '#f2b92e', '#7ff0c4', '#ffffff'], ['#e23b76', '#5a2be2', '#ffd1df', '#ffffff']], [fond, c1, c2, encre] = PAL[S.carte % 4], avant = S.carte ? PAL[(S.carte - 1) % 4][0] : '#160b33', b = 1 - (1 - Math.min(1, S.t / 0.42)) ** 3, t = S.t;
+      x.fillStyle = avant; x.fillRect(0, 0, w, h); x.save(); x.beginPath(); x.arc(w * 0.12, h * 0.95, 20 + 1320 * b, 0, 7); x.clip(); x.fillStyle = fond; x.fillRect(0, 0, w, h);
+      x.lineWidth = 46; for (let i = 0; i < 3; i++) { x.strokeStyle = i % 2 ? c2 : c1; x.globalAlpha = 0.95; x.beginPath(); for (let q = 0; q <= 40; q++) { const X = w * 0.46 + q * 16 + i * 74, Y = -30 + q * 7.4 + 46 * Math.sin(q * 0.26 + t * 1.5 + i * 0.7) - i * 58; q ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
+      x.globalAlpha = 1; x.fillStyle = c1; x.beginPath(); for (let q = 0; q <= 72; q++) { const an = (q / 72) * 6.2832, r = 150 + 22 * Math.sin(an * 7 + t * 2); q ? x.lineTo(70 + r * Math.cos(an), h - 36 + r * Math.sin(an)) : x.moveTo(70 + r, h - 36); } x.fill(); x.fillStyle = c2; x.beginPath(); x.arc(70, h - 36, 66 + 5 * Math.sin(t * 3), 0, 7); x.fill();
+      const L = S.items.map(([l]) => l), n = L.length, tailles = L.map((l) => { fit(l, n > 2 ? 218 : 270, 900, w - 150); return Math.min(n > 2 ? 218 : 270, parseFloat(/(\d+)px/.exec(x.font)[1])); }), tot = tailles.reduce((s, q) => s + q * 1.04, 0); let y = (h - tot) / 2; x.textAlign = 'left'; x.fillStyle = encre;
+      L.forEach((l, i) => { const k = e(0.12 + i * 0.13), m = /^(\d+)(.*)$/.exec(l), txt = m && Number(m[1]) > 9 && !/^20\d\d$/.test(m[1]) ? `${Math.round(Number(m[1]) * (1 - (1 - Math.min(1, Math.max(0, S.t - 0.12 - i * 0.13) / 0.8)) ** 3))}${m[2]}` : l; y += tailles[i] * 1.04; x.globalAlpha = k; x.font = `900 ${tailles[i]}px Inter, "Segoe UI", Arial, sans-serif`; x.fillText(txt, 78 - 90 * (1 - k), y - tailles[i] * 0.5); });
+      x.restore(); x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
     }
     if (S.mode === 'affiche') { // NOX projette affiche | GRÈVE GÉNÉRALE : une pancarte rouge, un mot par ligne, énorme
       const mots = S.items[0][0].split(/\s+/), n = mots.length, k = e(0.05), c = 1 + 0.03 * Math.sin(S.t * 5) * Math.max(0, 1 - S.t / 1.4); x.fillStyle = '#b3120f'; x.fillRect(0, 0, w, h); x.fillStyle = '#e2231c'; x.fillRect(26, 26, w - 52, h - 52);
@@ -99,13 +118,15 @@ export function createProjection(scene) {
     get on() { return S.on; },
     vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
     show(who, [titre = '', gros = '', bas = '', ...suite]) {
-      const mode = /^(panier|liste|camembert|etapes|affiche|planning)$/i.exec(titre)?.[1].toLowerCase() || '';
-      S.mode = mode; S.vise = 0; S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
+      const mode = /^(panier|liste|camembert|etapes|affiche|planning|wrapped|radar)$/i.exec(titre)?.[1].toLowerCase() || '';
+      S.mode = mode; S.vise = 0; S.descend = -1; S.carte = mode === 'wrapped' ? S.carte + 1 : -1;
+      if (mode === 'radar') teinte([0.3, 1, 0.55, 0.03, 0.2, 0.09, 0.03, 0.2, 0.09], '#3dff8a'); else if (mode === 'wrapped') teinte([1, 0.92, 0.75, 0.2, 0.15, 0.14, 0.2, 0.15, 0.14], ['#8a5cff', '#ffc84a', '#3fd9a6', '#ff6a9c'][S.carte % 4]); else teinte(CYAN, '#6fe3ff'); S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
       Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.y > 0.5 ? (who.hero.root.position.x > 0.8 ? -1 : who.hero.root.position.x < -0.5 ? 1 : 0) : 0, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
       g.visible = true; pose(); this.update(0);
     },
-    stop() { S.on = false; g.visible = false; glow.intensity = 0; },
+    descend() { S.descend = S.t; }, // le point rouge du radar plonge
+    stop() { S.on = false; S.carte = -1; g.visible = false; glow.intensity = 0; },
     cadre() { // Nox en bas, son image au-dessus
       if (!S.who) return null;
       pose(); const c = panel.position.clone(); c.y = (panel.position.y + H / 2 + head.y - 0.22) / 2;
@@ -118,9 +139,9 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || /^(radar|wrapped)$/.test(S.mode) || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
-      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
+      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning|wrapped)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);
       a.copy(head).addScaledVector(dir, 0.02); a.y += 0.235; // la boule de l'antenne sert de projecteur : son visage reste net
       p.setXYZ(0, a.x, a.y, a.z);
