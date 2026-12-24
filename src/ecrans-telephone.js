@@ -6,6 +6,9 @@
 //   TELEPHONE ecran photo                                  l'appareil photo au-dessus de la feuille ; « photo | prise » : la photo est prise
 //   TELEPHONE ecran groupe | Resto samedi | 187 | …        un groupe et ses messages non lus
 //   TELEPHONE ecran rappel | Anniversaire de Léo | dans 20 minutes | 18:40
+//   TELEPHONE ecran capture | Inès                         la conversation, où part une capture de cette même conversation
+//   TELEPHONE ecran verrou | 22:45 | Mardi                 l'écran verrouillé : l'heure et le jour
+//   TELEPHONE ecran aime | Resto samedi | texte | 4        le message envoyé au groupe, et les cœurs qui tombent un par un
 //   TELEPHONE ecran pub | Grille-pain | 29,90 €            une publicité dans un fil de vidéos
 import { dessineFacture } from './feuille.js';
 const F = '"Inter", "Segoe UI", sans-serif', doux = (u) => 1 - (1 - Math.max(0, Math.min(1, u))) ** 3;
@@ -54,6 +57,18 @@ export function dessineEcranTel(x, W, H, genre, L, t) {
   if (genre === 'rappel') {
     const [quoi = '', quand = '', heure = '18:40'] = L, k = doux(t / 0.3); degrade('#2b3a67', '#7a4a78'); mot(heure, W / 2, 220, 150, '#fff', 700, 'center'); const y = 400 - 40 * (1 - k); x.globalAlpha = k; boite(22, y, W - 44, 330, 38, 'rgba(255,255,255,.96)'); boite(50, y + 34, 96, 96, 22, '#fff', '#d9dce3', 4); x.fillStyle = '#e5383b'; x.fillRect(52, y + 36, 92, 30); mot('25', 98, y + 98, 48, '#17191f', 800, 'center'); mot('Rappel', 172, y + 82, 44, '#6b707b', 700);
     plie(quoi, 54, 800, W - 110).forEach((q, i) => mot(q, 50, y + 176 + i * 58, 54, '#17191f', 800)); mot(quand, 50, y + 290, 46, '#c0302a', 800); x.globalAlpha = 1; return;
+  }
+  if (genre === 'verrou') { const [heure = '', jour = ''] = L; degrade('#24305a', '#0e1226'); mot(jour, W / 2, 210, 86, '#ffffff', 800, 'center', W - 60); mot(heure, W / 2, 360, 168, '#fff', 700, 'center', W - 40); boite(W / 2 - 90, H - 44, 180, 12, 6, 'rgba(255,255,255,.7)'); return; }
+  if (genre === 'capture' || genre === 'aime') { // deux conversations : la capture partie chez la mauvaise personne ; le message que tout le groupe aime
+    const [nom = '', texte = '', nb = '4'] = L, k = doux(t / 0.35); x.fillStyle = '#efe7dc'; x.fillRect(0, 0, W, H); x.fillStyle = '#1d7a68'; x.fillRect(0, 0, W, 150); rond(80, 82, 40, '#d9a27e'); mot(nom, 144, 80, 56, '#fff', 800, 'left', W - 170);
+    if (genre === 'capture') {
+      boite(20, 186, 330, 92, 26, '#fff'); mot('On se voit samedi ?', 46, 232, 46, '#17191f', 700, 'left', 280);
+      const w = 310, X = W - w - 20 + (1 - k) * 60, y = 312; x.globalAlpha = k; boite(X, y, w, 560, 26, '#d8f5c8'); boite(X + 16, y + 16, w - 32, 458, 14, '#efe7dc', '#9fb8a0', 4); x.fillStyle = '#1d7a68'; x.fillRect(X + 18, y + 18, w - 36, 62); mot(nom, X + 44, y + 50, 36, '#fff', 800);
+      boite(X + 32, y + 104, 200, 58, 16, '#fff'); mot('On se voit samedi ?', X + 44, y + 133, 26, '#17191f', 700, 'left', 176); boite(X + 32, y + 178, 130, 52, 16, '#fff'); boite(X + 110, y + 252, 152, 52, 16, '#d8f5c8'); boite(X + 32, y + 326, 180, 52, 16, '#fff');
+      mot("Capture d'écran", X + 24, y + 512, 34, '#17191f', 700); x.globalAlpha = 1; if (t > 0.5) mot('Vu', W - 30, y + 596, 42, '#1f7fb0', 800, 'right'); return;
+    }
+    const l = plie(texte, 56, 700, W - 110), h = l.length * 70 + 44; boite(50, 210, W - 70, h, 28, '#d8f5c8'); l.forEach((q, i) => mot(q, 80, 210 + 58 + i * 70, 56, '#17191f', 700));
+    const n = Number(nb) || 4, y = 210 + h + 70; ['Léo', 'Sam', 'Malik', 'Inès'].slice(0, n).forEach((q, i) => { const u = doux((t - 0.15 - i * 0.22) / 0.25); if (u <= 0) return; x.globalAlpha = u; const Y = y + i * 118; boite(50, Y - 48, W - 70, 100, 50, '#ffffff'); mot(q, 90, Y + 2, 50, '#17191f', 700); x.save(); x.translate(W - 88, Y + 2); x.scale(0.6 + 0.4 * u, 0.6 + 0.4 * u); x.fillStyle = '#e5383b'; x.beginPath(); x.moveTo(0, 26); x.bezierCurveTo(-46, -4, -26, -36, 0, -14); x.bezierCurveTo(26, -36, 46, -4, 0, 26); x.fill(); x.restore(); x.globalAlpha = 1; }); return;
   }
   if (genre === 'pub') { // un grille-pain, un prix, un gros bouton
     const [quoi = '', prix = ''] = L; degrade('#ffcf6b', '#f0703a'); mot('Sponsorisé', 34, 62, 36, '#6b2a08', 700); const s = 1 + 0.02 * Math.sin(t * 5); x.save(); x.translate(W / 2, 400); x.scale(s, s); for (const d of [-70, 40]) { boite(d - 34, -186 - 14 * Math.abs(Math.sin(t * 3 + d)), 100, 150, 26, '#d89a55', '#8a5222', 8); } boite(-190, -80, 380, 230, 60, '#e9ecf1', '#8c929d', 6); boite(-130, -60, 260, 22, 11, '#3a3d45'); boite(196, -20, 28, 70, 10, '#3a3d45'); rond(120, 90, 24, '#e5383b'); boite(-150, 150, 60, 20, 8, '#3a3d45'); boite(90, 150, 60, 20, 8, '#3a3d45'); x.restore();

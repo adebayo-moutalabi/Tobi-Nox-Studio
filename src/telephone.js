@@ -25,7 +25,7 @@ export function createTelephone(scene, rendu) {
     x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.arc(W / 2, H - 96, 62, 0, 7); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(W / 2, H - 96, 47, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(W - 92, H - 96, 38, 0, 7); x.fill(); x.beginPath(); x.roundRect(54, H - 132, 72, 72, 16); x.fill(); tex.needsUpdate = true;
   }
   const coupe = (txt, max) => { const out = []; let l = ''; for (const m of txt.split(' ')) { if (l && x.measureText(`${l} ${m}`).width > max) { out.push(l); l = m; } else l = l ? `${l} ${m}` : m; } out.push(l); return out; };
-  const ANIME = { appel: 0.6, sms: 0.6, photo: 60, dictee: 60, pub: 60, banque: 1.5, groupe: 1.5, rappel: 0.6 }; // secondes pendant lesquelles l'écran bouge
+  const ANIME = { appel: 0.6, sms: 0.6, photo: 60, dictee: 60, pub: 60, banque: 1.5, groupe: 1.5, rappel: 0.6, capture: 1, aime: 1.6, verrou: 0.1 }; // secondes pendant lesquelles l'écran bouge
   function dessine() {
     if (S.ecran) { dessineEcranTel(x, W, H, S.ecran[0], S.ecran.slice(1), S.te); tex.needsUpdate = true; return; }
     x.textBaseline = 'middle'; x.textAlign = 'left';
@@ -37,8 +37,8 @@ export function createTelephone(scene, rendu) {
     }
     if (S.notif) { // écran verrouillé : l'heure, et une seule notification
       const d = x.createLinearGradient(0, 0, W, H); d.addColorStop(0, '#2b3a67'); d.addColorStop(1, '#7a4a78'); x.fillStyle = d; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 150px ${F}`; x.fillText(S.heure || '20:41', W / 2, 220);
-      x.fillStyle = 'rgba(255,255,255,.94)'; x.beginPath(); x.roundRect(22, 420, W - 44, 216, 34); x.fill(); x.fillStyle = '#1d7a68'; x.beginPath(); x.roundRect(50, 468, 104, 104, 24); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(70, 494, 64, 44, 14); x.fill(); x.beginPath(); x.moveTo(82, 534); x.lineTo(82, 556); x.lineTo(104, 536); x.fill();
-      x.textAlign = 'left'; x.fillStyle = '#17191f'; x.font = `800 62px ${F}`; x.fillText(S.nom, 176, 488); x.font = `500 37px ${F}`; x.fillStyle = '#4a4e58'; x.fillText(S.notif, 176, 560, 302); tex.needsUpdate = true; return;
+      x.fillStyle = 'rgba(255,255,255,.94)'; x.font = `500 37px ${F}`; const long = x.measureText(S.notif).width > 320, suite = long ? coupe((x.font = `600 42px ${F}`, S.notif), W - 104) : []; x.beginPath(); x.roundRect(22, 420, W - 44, long ? 186 + suite.length * 54 : 216, 34); x.fill(); x.fillStyle = '#1d7a68'; x.beginPath(); x.roundRect(50, 468, 104, 104, 24); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(70, 494, 64, 44, 14); x.fill(); x.beginPath(); x.moveTo(82, 534); x.lineTo(82, 556); x.lineTo(104, 536); x.fill();
+      x.textAlign = 'left'; x.fillStyle = '#17191f'; x.font = `800 62px ${F}`; x.fillText(S.nom, 176, long ? 520 : 488, 300); if (long) { x.font = `600 42px ${F}`; suite.forEach((q, i) => x.fillText(q, 50, 616 + i * 54)); } else { x.font = `500 37px ${F}`; x.fillStyle = '#4a4e58'; x.fillText(S.notif, 176, 560, 302); } tex.needsUpdate = true; return;
     }
     x.fillStyle = '#efe7dc'; x.fillRect(0, 0, W, H); x.fillStyle = '#1d7a68'; x.fillRect(0, 0, W, 150); x.fillStyle = '#d9a27e'; x.beginPath(); x.arc(80, 88, 40, 0, 7); x.fill();
     x.fillStyle = '#fff'; x.font = `800 52px ${F}`; x.fillText(S.nom, 144, 74); x.font = `500 28px ${F}`; x.fillText('en ligne', 144, 118); let y = 190;
