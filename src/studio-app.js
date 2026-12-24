@@ -394,6 +394,11 @@ import A392 from '../shorts/392_mes_ia_se_sont_mises_en_greve.txt';
 import A393 from '../shorts/393_j_ai_voulu_rendre_mon_ia_jalouse.txt';
 import A394 from '../shorts/394_j_ai_demande_a_mes_ia_de_me_noter.txt';
 import A395 from '../shorts/395_mon_ia_a_fait_mon_bilan_2026.txt';
+import A401 from '../shorts/401_mes_ia_en_mode_securite_a_2_h_du_matin.txt';
+import A400 from '../shorts/400_mon_ia_a_note_tout_ce_que_j_ai_dit_en_dormant.txt';
+import A399 from '../shorts/399_mon_ia_calcule_mes_chances_de_devenir_millionnaire.txt';
+import A398 from '../shorts/398_mon_ia_juge_ma_tenue_avant_de_voir_mon_crush.txt';
+import A397 from '../shorts/397_mes_ia_me_defendent_dans_une_embrouille.txt';
 import A396 from '../shorts/396_mes_ia_m_aident_a_tuer_un_moustique.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
@@ -697,6 +702,11 @@ startViewer({
     "393. J'ai voulu rendre mon IA jalouse": A393,
     "394. J'ai demandé à mes IA de me noter sur 10": A394,
     "395. Mon IA a fait mon bilan 2026 (c'est violent)": A395,
+    "401. Mes IA en mode sécurité face à un bruit à 2 h du matin": A401,
+    "400. Mon IA a noté tout ce que j'ai dit en dormant": A400,
+    "399. Mon IA calcule mes chances de devenir millionnaire": A399,
+    "398. Mon IA juge ma tenue avant de voir mon crush": A398,
+    "397. J'ai demandé à mes IA de me défendre dans une embrouille": A397,
     "396. Mes IA m'aident à tuer un moustique à 3 h du matin": A396,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
