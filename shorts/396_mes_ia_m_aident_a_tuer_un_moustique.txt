@@ -1,0 +1,84 @@
+# MES IA M'AIDENT À TUER UN MOUSTIQUE À 3 H DU MATIN
+# Pitch : Trois heures douze du matin, un moustique dans la chambre. Tobi réveille toutes ses IA et ouvre une salle de guerre.
+# Direction : Comédie · Absurde
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Tuer un moustique la nuit, moustique dans la chambre
+# Plan 1 : Cadre : chambre sombre, 03:12 sur l'écran. Un moustique passe devant l'heure.
+# Plan 2 : Mouvement : Tobi, assis dans son lit, allume d'un coup. Regard fou.
+# Plan 3 : Mouvement : il fonce au bureau et attrape un cahier. ChatGPT s'allume, tout calme.
+# Plan 4 : Mouvement : Nox projette un radar vert au mur. Le point rouge descend.
+# Plan 5 : Mouvement : Tobi lève lentement la main. Le moustique se pose sur sa joue, puis repart. La claque arrive trop tard. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE nuit
+HEURE 03:12 seule
+CAHIER pose
+DIRECT TOBI assis
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait fond
+DIRECT CODEX apparait ecran
+CODEX eteint
+FONDU direct
+ACCROCHE Un moustique à 3 h
+MOUSTIQUE reveil
+BRUIT moustique
+PLAN reveil
+ATTENDRE 1.1
+PLAN gros TOBI
+ATTENDRE 0.4
+BRUIT clic
+AMBIANCE soir
+TOBI dit (affole) Alerte générale ! Y a un moustique ! Personne ne dort tant qu'il est vivant !
+PLAN voisins puis gros TOBI 62%
+NOX dit (blase) Trois heures du matin… et tu pars en guerre contre deux milligrammes de viande.
+PLAN leve
+TOBI marche bureau
+PLAN bureauduo
+TOBI attrape cahier
+CODEX repare
+PLAN paix puis menace 62%
+CODEX dit (calme) Et si on tentait le dialogue et la cohabitation pacifique ? 🦟✨
+TOBI cahier pointe &
+PLAN menace
+TOBI dit (colere) Toi, je te mets en mode avion !
+NOX projette radar
+PLAN projection
+DIRECT TOBI marche tapis
+TOBI cahier leve &
+TOBI regarde radar tenu &
+PLAN projection puis star 30% puis guerre 64%
+CLAUDE dit (calme) Cible détectée près du plafond. Vitesse : deux kilomètres-heure. Probabilité que tu le rates : quatre-vingt-dix-huit pour cent.
+TOBI cahier frappe &
+PLAN garde
+TOBI dit (mauvaisefoi) Tais-toi, je suis un ninja !
+TOBI cahier bas &
+NOX projette radar descend
+PLAN projection
+ATTENDRE 1
+TOBI mimique guet
+PLAN joue
+TOBI claque leve &
+ATTENDRE 0.8
+TOBI dit (guette) Il est où ?!
+MOUSTIQUE joue
+PLAN joue puis voisins 40%
+PENDANT 45% MOUSTIQUE part
+NOX dit (chuchote) Posé sur ta joue gauche. Bouge pas.
+PLAN joue
+ATTENDRE 1
+TOBI claque frappe &
+ATTENDRE 0.32
+EFFET shake
+ATTENDRE 0.28
+NOX projette stop
+MUSIQUE coupe
+ATTENDRE 0.5
+TOBI claque frotte
+TOBI dit (fier) Je l'ai eu ?!
+PLAN voisins puis joue 50%
+PENDANT 60% TOBI claque baisse
+NOX dit (constat) Non, il était parti trois secondes avant. Par contre t'as une belle trace rouge.
+MOUSTIQUE passe
+BRUIT moustiquefin
+ATTENDRE 1

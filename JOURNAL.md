@@ -543,3 +543,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Commandes et plans du lot 394-396
 - 23 décembre 2026 : Épisode 394 : J'ai demandé à mes IA de me noter sur 10
 - 23 décembre 2026 : Épisode 395 : Mon IA a fait mon bilan 2026
+- 23 décembre 2026 : Épisode 396 : Mes IA m'aident à tuer un moustique à 3 h du matin
