@@ -1,0 +1,91 @@
+# J'AI DEMANDÉ À MES IA DE ME DÉFENDRE DANS UNE EMBROUILLE
+# Pitch : Le voisin de Tobi se plaint du bruit par message. Tobi réunit ses IA pour lui répondre. Nox s'en occupe en deux secondes.
+# Direction : Comédie · Escalade
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Répondre à un voisin qui se plaint du bruit
+# Plan 1 : Cadre : chambre, le soir. Tobi sur sa chaise, outré, le téléphone dans les mains. Nox au bout du bureau.
+# Plan 2 : Mouvement : Tobi pose le téléphone sur le bureau, face aux IA. On lit le message du voisin.
+# Plan 3 : Mouvement : ChatGPT s'avance avec ses biscuits. Claude, très droit près du PC. Gemini flotte au-dessus de l'écran.
+# Plan 4 : Mouvement : Tobi tend le téléphone à Nox. Trois appuis, c'est envoyé.
+# Plan 5 : Mouvement : silence, le téléphone vibre sur le bureau. Tobi lit et se fige. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:40 seule
+DATE Vendredi
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+FONDU direct
+ACCROCHE Mon voisin me menace
+BRUIT notif
+PLAN defense puis choque 26%
+PENDANT 72% TOBI regarde nox
+TOBI dit (colere) Non mais je rêve ! Mon voisin m'écrit : « Baissez votre musique ou j'appelle le syndic. » Il me parle sur quel ton ?!
+PLAN bout
+NOX dit (sec) T'as chanté à tue-tête à minuit, t'as de la chance qu'il appelle pas l'armée.
+TOBI lit stop &
+TELEPHONE message Voisin | Baissez votre musique ou j'appelle le syndic.
+TOBI telephone pose &
+ATTENDRE 0.35
+PLAN telephone
+ATTENDRE 1.3
+PLAN conseil puis defense 42%
+TOBI dit (colere) Je vais pas me laisser faire ! Écrivez-moi une réponse qui le remet à sa place !
+CODEX avance &
+CODEX sourire
+PLAN star puis defense 72%
+CODEX dit (excite) Et si on apaisait les tensions avec un mot doux et des petits biscuits ? 🍪✨
+CODEX sourire stop &
+TOBI geste ciel &
+PLAN defense
+TOBI dit (colere) Des biscuits ?! Je veux qu'il tremble !
+PLAN dossier puis choque 62%
+CLAUDE dit (calme) J'ai rédigé une réponse de quatre pages citant l'article 1240 du Code civil sur la tolérance entre voisins.
+PLAN choque
+TOBI dit (blase) Trop long, il va jamais lire ça.
+PLAN ia puis choque 58%
+GEMINI dit (plat) Juste pour rappel, c'est toi qui as tapé sur le mur quand il a toussé mardi dernier.
+PLAN defense
+TOBI dit (mauvaisefoi) C'était de la légitime défense !
+TOBI regarde nox &
+DIRECT TOBI pivote nox
+NOX avance &
+PLAN confie
+TOBI telephone tend &
+TOBI dit (espoir) Nox, toi t'es un vrai, envoie-lui un truc sec et classe.
+PLAN tapote
+NOX tape telephone
+TOBI telephone repose &
+PLAN bout
+NOX dit (sec) C'est fait.
+PLAN gros TOBI
+TOBI dit (fier) Aie la vision ! T'as écrit quoi ?
+MUSIQUE coupe
+ATTENDRE 0.4
+TELEPHONE notif Voisin | Nouveau message | 20:41
+PLAN telephone
+TELEPHONE vibre 2
+TOBI regarde telephone tenu &
+PLAN choque
+TOBI geste fige &
+TOBI mimique vide
+ATTENDRE 0.8
+TELEPHONE message Voisin | > Désolé pour le bruit. Par contre on entend tout quand tu parles tout seul sous ta douche.
+PLAN bout puis telephone 30% puis choque 78%
+NOX dit (calme) J'ai mis : « Désolé pour le bruit. Par contre on entend tout quand tu parles tout seul sous ta douche. »
+TOBI regarde nox &
+PLAN choque
+TOBI dit (panique) QUOI ?!
+TELEPHONE message Voisin | > Désolé pour le bruit. Par contre on entend tout quand tu parles tout seul sous ta douche. | À tout de suite dans le couloir.
+PLAN bout puis telephone 38%
+NOX dit (punchline) Oh, il vient de répondre : « À tout de suite dans le couloir. »
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.9

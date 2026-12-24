@@ -557,3 +557,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Bruits discrets : craquement et gargouillis
 - 24 décembre 2026 : Une IA filmée de dos regarde vraiment Tobi
 - 24 décembre 2026 : Commandes et plans du lot 397-401
+- 24 décembre 2026 : Épisode 397 : J'ai demandé à mes IA de me défendre dans une embrouille
