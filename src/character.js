@@ -524,6 +524,10 @@ export const EXPRESSIONS = {
   clin: { blinkR: 1, smileL: 0.9, smileR: 0.4, browUpL: 0.4 },
   degout: { frown: 0.8, sneer: 1, browAngry: 0.6, blinkL: 0.3, blinkR: 0.3 },
   dort: { blinkL: 1, blinkR: 1, press: 0.3 },
+  espoir: { browSad: 0.75, browUpL: 0.35, browUpR: 0.35, smileL: 0.35, smileR: 0.35, lookU: 0.15 }, // sourcils en pente, petit sourire
+  crispe: { blinkL: 1, blinkR: 1, wide: 0.75, press: 0.25, browAngry: 0.5, sneer: 0.5 }, // la grimace de la claque
+  fou: { browUpL: 1, browUpR: 1, browAngry: 0.75, wide: 0.9, sneer: 0.35, jawOpen: 0.3 }, // le regard de trois heures du matin
+  guet: { browUpL: 0.7, browUpR: 0.7, browAngry: 0.45, press: 0.5, wide: 0.25 }, // aux aguets, il retient son souffle
   vide: { browUpL: 0.3, browUpR: 0.3, frown: 0.25, wide: 0.1 }, // regard vide
   peur: { browSad: 0.9, browUpL: 0.5, browUpR: 0.5, wide: 0.5, jawOpen: 0.3, frown: 0.4 },
 };

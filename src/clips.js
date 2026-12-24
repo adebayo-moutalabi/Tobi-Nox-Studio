@@ -790,6 +790,18 @@ Object.assign(MORE, {
     add(P, 'head', 0.14 * w);
     return P;
   }],
+  torse: [3.2, (t) => { // il bombe le torse : la poitrine sort, les épaules reculent, le menton monte
+    const P = base(t), w = bell(t, 0, 0.12, 0.86, 1) + 0.12 * bell(t, 0.08, 0.15, 0.17, 0.28);
+    add(P, 'spine', -0.1 * w); add(P, 'chest', -0.2 * w); add(P, 'head', -0.02 * w, 0, 0.05 * w);
+    for (const [n, s] of SIDES) { add(P, `shoulder_${n}`, 0, -s * 0.2 * w, s * 0.07 * w); add(P, `arm_${n}`, 0.1 * w, 0, s * 0.2 * w); }
+    return P;
+  }],
+  choc: [0.8, (t) => { // la tête part sous la claque, puis revient
+    const P = base(0), k = t < 0.1 ? t / 0.1 : Math.exp(-(t - 0.1) * 5.5) * Math.cos((t - 0.1) * 9);
+    add(P, 'head', 0.03 * k, -0.24 * k, -0.2 * k); add(P, 'chest', 0, -0.06 * k, -0.03 * k);
+    return P;
+  }],
+  incline: [2.4, (t) => { const P = base(t), w = bell(t, 0, 0.2, 0.8, 1); add(P, 'head', 0.04 * w, 0.06 * w, 0.24 * w); return P; }], // penche la tête pour mieux regarder
   abattu: [2.6, (t) => { // les épaules tombent, il a perdu
     const P = base(t), w = bell(t, 0, 0.3, 0.85, 1);
     add(P, 'chest', 0.16 * w); add(P, 'spine', 0.08 * w); add(P, 'head', 0.3 * w);

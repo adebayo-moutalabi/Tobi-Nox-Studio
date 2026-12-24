@@ -21,6 +21,10 @@ export const TONS = {
   panique: { voix: 'panicking, breathless', visage: 'peur', ecoute: 'surprise' },
   plat: { voix: 'flat, monotone, emotionless', visage: 'vide', ecoute: 'surprise' }, // le sourire a disparu
   blase: { voix: 'bored, deadpan, slow', visage: 'blase', ecoute: 'doute' }, // yeux mi-clos
+  espoir: { voix: 'hopeful, softly pleading', visage: 'espoir', ecoute: 'neutre' }, // il attend un mot gentil
+  affole: { voix: 'frantic, wide awake, whisper-shouting', visage: 'fou', ecoute: 'surprise' }, // trois heures du matin, le regard fou
+  guette: { voix: 'whispering, tense, holding breath', visage: 'guet', ecoute: 'neutre' }, // il chuchote sans bouger
+  brise: { voix: 'voice breaking, almost crying, quiet', visage: 'tristesse', ecoute: 'neutre' }, // la voix brisée
   chuchote: { voix: 'whispers', visage: 'doute' },
 };
 

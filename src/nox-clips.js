@@ -193,6 +193,7 @@ const POSES = {
   carry: [4, (t) => base(t)],
 };
 const MORE = {
+  incline: [3.4, (t) => { const P = base(t), w = bell(t, 0, 0.16, 0.84, 1); add(P, 'head', 0.05 * w, 0.1 * w, 0.26 * w); return P; }], // il penche la tête et observe, comme un dossier
   thumb: [1.9, (t) => { const P = base(t), w = bell(t, 0, 0.16, 0.84, 1); armTo(P, 'L', 1, -1.1, 0.25, -0.9, w); add(P, 'head', 0, 0.08 * w, 0.1 * w); return P; }],
   scratch: [2.2, (t) => { const P = base(t), w = bell(t, 0, 0.18, 0.84, 1), f = Math.sin(t * TAU * 6); armTo(P, 'L', 1, -0.2, 1.72 + 0.08 * f, -0.9, w); add(P, 'head', 0, -0.1 * w, 0.14 * w); return P; }],
   stop: [1.8, (t) => { const P = base(t), w = bell(t, 0, 0.14, 0.82, 1); armTo(P, 'L', 1, -1.45, -0.1, -0.2, w); mix(P, 'hand_L', [-1.1, 0, 0], w); return P; }],
