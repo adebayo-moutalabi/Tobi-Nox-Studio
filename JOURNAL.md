@@ -533,3 +533,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Notes : retour de l'auteur sur la main du 393 et essai du pack de gestes filmés.
 - 23 décembre 2026 : Le visage de Tobi est ouvert vers nous dès la première lecture (382, 387 et 393 : il n'est plus filmé de dos).
 - 23 décembre 2026 : Coffre `gestes.chiffre` refait par l'auteur avec son mot de passe : les quatre gestes de conversation assise arrivent aussi sur le site, chiffrés.
+- 23 décembre 2026 : La tête est déjà posée quand le plan change, elle ne pivote plus après une coupe

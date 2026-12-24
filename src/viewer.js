@@ -415,7 +415,7 @@ export function startViewer(cfg) {
     const most = a.hero.motion.pose === 'type' ? 0.5 : a.id === 'tobi' ? (a.hero.seat ? 1.2 : 1.15) : 1; // quand il tape, il regarde surtout son écran
     y = Math.max(-most, Math.min(most, y));
     const p = Math.max((a.look || a.lastLook)?.baisse ? -0.42 : -0.3, Math.min(0.36, Math.asin(Math.max(-1, Math.min(1, lq.t.y)))));
-    if (a.lookW < 0.08) { N.y = 0; N.p = 0; N.vy = N.vp = 0; }
+    if (a.lookW < 0.08) { N.y = 0; N.p = 0; N.vy = N.vp = 0; } else if (coupe) { N.y = y; N.p = p; N.vy = N.vp = 0; } // le plan vient de changer : la tête est déjà posée, on ne la voit pas pivoter après la coupe
     const n = Math.ceil(dt / 0.012), h = dt / n; // pas fixes : même mouvement à 15 ou 60 images par seconde
     for (let i = 0; i < n; i++) for (const [k, v, to] of [['y', 'vy', y], ['p', 'vp', p]]) { // ressort amorti : il démarre, tourne, se pose
       N[v] += ((to - N[k]) * 95 - N[v] * 19) * h; N[v] = Math.max(-5.2, Math.min(5.2, N[v])); N[k] += N[v] * h;
@@ -763,10 +763,12 @@ export function startViewer(cfg) {
     key.position.set(p.x + 3.2, 3.4, p.z + 4.2); key.target.position.copy(p).setY(0.9);
     rim.position.set(p.x - 3, 3, p.z - 4); rim.target.position.copy(p).setY(1.1);
   }
+  let coupe = false; const camAvant = new THREE.Vector3();
   function frame(dt, skipRender) {
     tickTime(dt);
     room?.update(dt);
     api.onFrame?.(dt);
+    coupe = camAvant.distanceTo(camera.position) > 0.35; camAvant.copy(camera.position);
     ecarte(dt);
     for (const a of actors) { moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt); breathe(a); applyLook(a, dt); }
     if (camTween) {

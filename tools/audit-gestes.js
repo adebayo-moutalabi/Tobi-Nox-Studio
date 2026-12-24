@@ -29,8 +29,9 @@ window.auditGestes = async (names, suivi) => {
     const fT = new T.Vector3(0, 0, 1).applyQuaternion(b.head.getWorldQuaternion(q)), fC = new T.Vector3(0, 0, 1).applyQuaternion(b.chest.getWorldQuaternion(q));
     const torsion = fT.angleTo(fC) * 57.3; if (torsion > 75 && h.seat !== 'lie') hit('tete tordue (degres)', torsion);
     const rel = fT.clone().applyQuaternion(b.chest.getWorldQuaternion(q).invert()); // par rapport au buste : se tourner en entier n'est pas un défaut
-    if (avant && avant.l === l) { const vit = avant.f.angleTo(rel) * 57.3 * 15; if (vit > 420) hit('tete qui saute (degres/s)', vit); }
-    avant = { f: rel, l };
+    if (avant && avant.l === l && avant.c.distanceTo(p.camera.position) < 0.35) { // entre deux plans, la tête a le droit d'être déjà ailleurs
+      const vit = avant.f.angleTo(rel) * 57.3 * 15; if (vit > 420) hit('tete qui saute (degres/s)', vit); }
+    avant = { f: rel, l, c: p.camera.position.clone() };
   };
   p.beginOffline(225, 400); const report = {};
   for (const o of [...sel.options].filter((x) => !names || names.some((n) => x.textContent.startsWith(n)))) {
@@ -39,10 +40,11 @@ window.auditGestes = async (names, suivi) => {
     p.story.voices = []; p.story.play(document.getElementById('storyText').value, { offline: true });
     const bad = {}; avant = null;
     for (let k = 0; k < 9000; k++) {
-      if (!p.story.ffing) p.step(1 / 15, true); await tick();
+      if (!p.story.ffing) { // on mesure l'image telle qu'elle est dessinée, avant que l'histoire passe au plan suivant
+        p.step(1 / 15, true); if (k > 12) scan(bad, (/Ligne (\d+)/.exec(now.dataset.line || '') || [])[1] || '?');
+      } else avant = null;
+      await tick();
       if (k > 20 && !p.story.running) break;
-      if (p.story.ffing) { avant = null; continue; }
-      if (k > 12) scan(bad, (/Ligne (\d+)/.exec(now.dataset.line || '') || [])[1] || '?');
     }
     for (const k in bad) if (bad[k].images < 2) delete bad[k]; // une seule image : simple passage
     if (Object.keys(bad).length) report[o.textContent] = bad;
