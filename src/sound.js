@@ -66,6 +66,12 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'pose') { burst(ctx, dest, t, 0.34, 0.022, 'bandpass', 1150, 1.6); burst(ctx, dest, t + 0.07, 0.14, 0.018, 'bandpass', 1500, 1.6); } // un feutre posé sur le rebord
   if (type === 'feutre') for (let i = 0; i < 9; i++) { const d = i * 0.17 + 0.05 * Math.sin(i * 4.1), l = 0.07 + 0.05 * Math.abs(Math.sin(i * 2.7)); burst(ctx, dest, t + d, 0.32, l, 'bandpass', 2300 + 500 * Math.sin(i * 3.3), 2.2, 3100 + 400 * Math.cos(i * 1.9)); burst(ctx, dest, t + d, 0.22, 0.02, 'lowpass', 420); }
   if (type === 'clic') { burst(ctx, dest, t, 0.5, 0.018, 'bandpass', 1900, 1.2); burst(ctx, dest, t + 0.035, 0.32, 0.03, 'lowpass', 420); } // un interrupteur sec
+  if (type === 'moustique' || type === 'moustiquefin') { // un vrai petit vol : une note aiguë et fine qui s'approche, tremble et s'éloigne
+    const fin = type === 'moustiquefin', d = fin ? 0.75 : 1.25, f0 = fin ? 610 : 560, k = fin ? 0.035 : 0.06, g = ctx.createGain(), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.6; g.connect(dest); bp.connect(g);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(k, t + d * 0.45); g.gain.exponentialRampToValueAtTime(k * 0.55, t + d * 0.6); g.gain.exponentialRampToValueAtTime(k * 0.8, t + d * 0.72); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    for (const [m, p] of [[1, 1], [2.004, 0.5]]) { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'sawtooth'; a.gain.value = p; o.connect(a); a.connect(bp); for (let i = 0; i <= 24; i++) { const u = i / 24, f = f0 * m * (1 + 0.06 * Math.sin(u * 9) + 0.02 * Math.sin(u * 61) - 0.07 * u); i ? o.frequency.linearRampToValueAtTime(f, t + u * d) : o.frequency.setValueAtTime(f, t); } o.start(t); o.stop(t + d + 0.05); }
+  }
+  if (type === 'claque') { burst(ctx, dest, t, 0.95, 0.03, 'bandpass', 1250, 0.7); burst(ctx, dest, t, 0.5, 0.012, 'highpass', 3200); burst(ctx, dest, t + 0.004, 0.55, 0.055, 'lowpass', 520); } // une paume sur une joue : sec, sans écho
   if (type === 'bouchon') { burst(ctx, dest, t, 0.16, 0.05, 'bandpass', 3400, 1.4); burst(ctx, dest, t + 0.07, 0.6, 0.016, 'bandpass', 1500, 1.6); burst(ctx, dest, t + 0.075, 0.3, 0.035, 'lowpass', 600); } // le feutre qu'on débouche
   if (type === 'reconnexion') { tone(ctx, dest, t, 740, 0.09, 0.07); burst(ctx, dest, t, 0.2, 0.012, 'bandpass', 2600, 1.2); } // notification courte et sèche
   if (type === 'trait') burst(ctx, dest, t, 0.3, 0.2, 'bandpass', 2300, 2.2, 3400);
