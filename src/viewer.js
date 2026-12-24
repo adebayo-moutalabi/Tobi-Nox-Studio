@@ -338,7 +338,7 @@ export function startViewer(cfg) {
 
   // Un logo est plat : vu de profil, on ne le reconnaît plus. Il se tourne vers celui qui parle, sans jamais montrer sa tranche.
   function showLogo(a) {
-    if (a.goal) return;
+    if (a.goal || a.dos) return; // dos : vu par-dessus son épaule, il regarde vraiment celui qui lui parle
     const to = Math.atan2(camera.position.x - pos(a).x, camera.position.z - pos(a).z);
     const off = Math.atan2(Math.sin(a.hero.root.rotation.y - to), Math.cos(a.hero.root.rotation.y - to));
     a.hero.root.rotation.y = to + Math.max(-0.65, Math.min(0.65, off));
