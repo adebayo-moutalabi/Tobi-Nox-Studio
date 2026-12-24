@@ -209,6 +209,15 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 | `src/prises.js` | Téléphone tenu à une ou deux mains, pouces sur l'écran. Caresse du haut de l'écran (`caresseEcran`). |
 | `src/mains.js` | Le moteur commun : cible du poignet, doigts, et buste qui se penche si le bras est trop court. `aise` : part de la longueur du bras à partir de laquelle il se penche (0,9 sinon). |
 | `gardeMains` dans `src/talk.js` | Dernier garde-fou : une main libre s'arrête avant le bureau, le dossier de la chaise et Nox. Les zones sont dans `hero.avoid` (`src/story.js`). |
+| `src/bras.js` | Une main qui va d'une pose à une autre : `va(pose, durée, { allure, via, courbe, coude })`. Les poses sont données dans le repère du buste (`buste`) ou de la chambre (`monde`). |
+| `src/claque.js` | Main droite sur le visage : claque, joue frottée, yeux cachés. La trace rouge est une copie des triangles de la joue, elle suit donc la bouche. |
+| `src/cahier.js`, `src/moustique.js`, `src/linge.js` | Le cahier tenu de la main gauche, le moustique, le linge du dossier de la chaise. |
+
+**Une main sur le visage :** le regard tourne la tête et le buste après le calcul du bras. La main doit viser la tête de l'image précédente, vue depuis le buste (`vraie()` dans `src/claque.js`). Sinon elle tombe 7 cm à côté.
+
+**Coupe et regard :** quand la caméra saute de plus de 35 cm, la tête est tout de suite posée dans sa nouvelle direction (`coupe` dans `src/viewer.js`). On ne la voit plus pivoter juste après un changement de plan.
+
+**Mesurer la bonne image :** l'image est dessinée pendant `step`. L'histoire peut changer de plan juste après. Un contrôle doit donc lire les positions tout de suite après `step`, avant d'attendre, sinon il voit la nouvelle caméra avec l'ancienne tête.
 
 Contrôle : `tools/audit-contacts.js` suit la vraie surface du corps. Un ou deux centimètres sous les cuisses, c'est le poids du corps. Au-delà de 2,5 cm, regarder les images.
 

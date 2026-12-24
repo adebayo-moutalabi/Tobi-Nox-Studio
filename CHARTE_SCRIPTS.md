@@ -321,6 +321,21 @@ NOX dit (resigne) J'appelle ta mère.
 - Plans fixes : `poste` (Tobi au PC et Nox), `debout` (Tobi debout et Nox), `face`, `alibi` et `attable` (Tobi seul au bureau), `bout` et `souris` (Nox seul), `conseil` et `ia` (les IA sur le bureau), `greve` et `syndicat` (les IA alignées sur le lit).
 - Bruits : `envoi`, `clicsouris`, `glisse`.
 
+**Ajouts du 24 décembre 2026 (lot 394-396) :**
+
+- Téléphone à côté du PC, caméra avant : `TELEPHONE miroir`. Tobi s'y voit vraiment. Plan `selfie`.
+- Album photo sur le PC : `PC Photos | Paysages flous ; 4 | Animaux ; 1` (nom de l'album ; nombre de photos).
+- Projections : `NOX projette wrapped | 842 × | « Je commence | demain »` (une carte de couleur par statistique, une ligne par `|`, les nombres montent), `NOX projette radar`, puis `NOX projette radar descend` (le point rouge plonge).
+- Linge sur la chaise : `LINGE chaise` / `LINGE range`. `TOBI travaille lit` : il s'assoit et reste tourné vers le lit, sans passer par le clavier. `TOBI regarde chaise tenu` : il se retourne vers le linge.
+- Main devant les yeux : `TOBI cache yeux` / `TOBI cache stop`.
+- Moustique : `MOUSTIQUE reveil` (il passe devant l'heure), `joue` (il se pose sur la joue gauche), `part`, `passe`, `range`. Bruits `moustique` et `moustiquefin`.
+- Claque : `TOBI claque leve`, `frappe` (bruit et trace rouge compris), `frotte`, `baisse`.
+- Cahier : `CAHIER pose`, `TOBI attrape cahier`, puis `TOBI cahier leve`, `pointe`, `frappe`, `bas`, `lache`.
+- `CODEX saute fond` : un Aîné bondit du sol sur le meuble. Place `fond` : au fond du bureau, avec Nox au `bout` sans se toucher.
+- Gestes : `torse` (il bombe le torse), `incline` (un Aîné ou Tobi penche la tête pour observer).
+- Tons : `espoir`, `brise` (voix brisée), `affole` (regard fou de trois heures du matin), `guette` (chuchoté, tendu).
+- Plans : `entree`, `bilan`, `linge` (chaise et projection sur le lit), `guerre`, `garde`, `joue`, `menace`, `leve` (Tobi se lève du lit et vient vers le bureau), `voisins` (Nox au bout du bureau), `star` (un Aîné posé au `fond`), `paix` (un Aîné près du PC), `dossier` (Claude de près), `choque`, `selfie`.
+
 **Découper comme une scène de film (23 décembre 2026) :**
 
 - La ligne : Tobi et Nox se font face, et la caméra reste toujours du même côté d'eux (celui de la chambre).
