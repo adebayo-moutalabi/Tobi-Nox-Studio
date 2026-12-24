@@ -650,6 +650,8 @@ export function createCharacter() {
         for (const n of ['L', 'R']) { addRot(bones[`upleg_${n}`], 0.24 * k, 0, 0); addRot(bones[`leg_${n}`], -0.28 * k, 0, 0); }
       }
       assise.update(dt, { assis: motion.seat === 'chair' && (!motion.gesture || motion.gesture === 'sit_down' && motion.avancee > 0.5), pose: motion.pose, haut: state.lift });
+      state.sieste = (state.sieste || 0) + ((api.sieste || 0) - (state.sieste || 0)) * (1 - Math.exp(-dt * 6)); // le front sur ses bras croisés, au bureau (TOBI sieste)
+      if (state.sieste > 0.003) { const k = state.sieste; addRot(bones.spine, 0.26 * k, 0, 0); addRot(bones.chest, 0.2 * k, 0, 0); addRot(bones.neck, 0.3 * k, 0, 0); addRot(bones.head, 0.42 * k, 0.12 * k, 0.1 * k); }
       talkBody(state, dt, bones.head, bones.chest, api.energy || 1, motion.handsFree ? [bones.forearm_L, bones.forearm_R, bones.arm_L, bones.arm_R] : null, motion.seat);
       if (motion.handsFree) keepHandsApart(root, bones);
       if (motion.handsFree) handLife(state, bones);
@@ -699,7 +701,7 @@ export function createCharacter() {
         weights[m] += (target - weights[m]) * (state.talk ? kv : k);
       }
       const out = { ...weights };
-      const ferme = Math.max(state.blink, api.paupieres); out.blinkL = Math.max(out.blinkL, ferme); out.blinkR = Math.max(out.blinkR, ferme);
+      const ferme = Math.max(state.blink, api.paupieres, clamp((state.sieste || 0) * 1.6 - 0.4)); out.blinkL = Math.max(out.blinkL, ferme); out.blinkR = Math.max(out.blinkR, ferme);
       faceApply(out);
       // Inertie : cordons et mèches
       const sp = state.spring;

@@ -6,6 +6,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { hash } from './lowpoly.js';
 
+export { bloc, cyl };
 const M4 = () => new THREE.Matrix4();
 const std = (color, roughness = 0.6, o = {}) => Object.assign(new THREE.MeshStandardMaterial({ color, roughness, ...o }), { name: 'objet_soigne' });
 // Matières partagées. « reflet » : la matière reflète la pièce, même le soir (réglé dans refletObjets).

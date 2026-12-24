@@ -74,6 +74,10 @@ export function playSfx(ctx, dest, type, t) {
   if (type === 'claque') { burst(ctx, dest, t, 0.95, 0.03, 'bandpass', 1250, 0.7); burst(ctx, dest, t, 0.5, 0.012, 'highpass', 3200); burst(ctx, dest, t + 0.004, 0.55, 0.055, 'lowpass', 520); } // une paume sur une joue : sec, sans écho
   if (type === 'bouchon') { burst(ctx, dest, t, 0.16, 0.05, 'bandpass', 3400, 1.4); burst(ctx, dest, t + 0.07, 0.6, 0.016, 'bandpass', 1500, 1.6); burst(ctx, dest, t + 0.075, 0.3, 0.035, 'lowpass', 600); } // le feutre qu'on débouche
   if (type === 'reconnexion') { tone(ctx, dest, t, 740, 0.09, 0.07); burst(ctx, dest, t, 0.2, 0.012, 'bandpass', 2600, 1.2); } // notification courte et sèche
+  if (type === 'deconnexion') { cloche(ctx, dest, t, 880, 0.12, 0.2, 0.08); cloche(ctx, dest, t + 0.13, 587.3, 0.12, 0.34, 0.08); } // l'écouteur perd le téléphone : deux notes qui descendent
+  if (type === 'raccroche') for (const d of [0, 0.5, 1]) { tone(ctx, dest, t + d, 440, 0.11, 0.26); tone(ctx, dest, t + d, 480, 0.05, 0.26); } // la tonalité : la ligne est coupée
+  if (type === 'photo') { burst(ctx, dest, t, 0.42, 0.016, 'bandpass', 2300, 1.3); burst(ctx, dest, t + 0.07, 0.5, 0.03, 'bandpass', 1350, 1.1); burst(ctx, dest, t + 0.1, 0.16, 0.05, 'lowpass', 520); } // l'obturateur d'un téléphone
+  if (type === 'dictee') cloche(ctx, dest, t, 698.5, 0.1, 0.22, 0.06); // le micro écoute
   if (type === 'trait') burst(ctx, dest, t, 0.3, 0.2, 'bandpass', 2300, 2.2, 3400);
   if (type === 'clicsouris') { burst(ctx, dest, t, 0.46, 0.012, 'bandpass', 2700, 1.3); burst(ctx, dest, t + 0.06, 0.24, 0.01, 'bandpass', 3300, 1.3); } // un seul clic de souris
   if (type === 'envoi') { burst(ctx, dest, t, 0.3, 0.012, 'bandpass', 1700, 1.4); burst(ctx, dest, t + 0.03, 0.2, 0.11, 'bandpass', 900, 1.2, 2900); } // message envoyé : sec et court

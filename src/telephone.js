@@ -1,6 +1,7 @@
 // Le téléphone de Tobi posé sur le bureau : écran allumé, messages lisibles, appel entrant, vibration sur le bois.
 import * as THREE from 'three';
 import { plaque, MAT } from './objets.js';
+import { dessineEcranTel } from './ecrans-telephone.js';
 const W = 512, H = 1040, F = '"Inter", "Segoe UI", sans-serif';
 export function createTelephone(scene, rendu) {
   const g = new THREE.Group(); g.name = 'telephone_bureau'; g.visible = false; g.position.set(0.826, 0.7515, -0.4); scene.add(g); // le bas dépasse un peu du plateau, sans basculer : c'est par là qu'on le prend
@@ -13,7 +14,7 @@ export function createTelephone(scene, rendu) {
   const vue = rendu ? new THREE.WebGLRenderTarget(296, 600, { type: THREE.HalfFloatType, samples: 4 }) : null, cam = new THREE.PerspectiveCamera(50, 0.074 / 0.15, 0.02, 12);
   if (vue) { vue.texture.wrapS = THREE.RepeatWrapping; vue.texture.repeat.x = -1; vue.texture.offset.x = 1; } // comme un miroir
   const direct = new THREE.Mesh(ecran.geometry, new THREE.MeshBasicMaterial({ map: vue?.texture ?? null, toneMapped: false, color: new THREE.Color(1.9, 1.85, 1.8) })); direct.rotation.x = -Math.PI / 2; direct.position.y = 0.0063; direct.visible = false; bloc.add(direct);
-  const S = { nom: '', lignes: [], appel: false, notif: '', t: 9, tours: 0, miroir: null, tenu: null }, POSE = g.position.clone(), lieu = POSE.clone(), QX = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0))), ici = new THREE.Vector3(), iq = new THREE.Quaternion(), is = new THREE.Vector3(), vers = new THREE.Vector3(), devant = new THREE.Vector3(), mien = new THREE.Vector3();
+  const S = { nom: '', lignes: [], appel: false, notif: '', t: 9, tours: 0, miroir: null, tenu: null, ecran: null, te: 0, cache: null }, POSE = g.position.clone(), lieu = POSE.clone(), QX = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0))), ici = new THREE.Vector3(), iq = new THREE.Quaternion(), is = new THREE.Vector3(), vers = new THREE.Vector3(), devant = new THREE.Vector3(), mien = new THREE.Vector3();
   let cap = 0;
   function filme() {
     const r = rendu(), avant = r.getRenderTarget(), auto = r.shadowMap.autoUpdate; g.visible = false; g.getWorldPosition(mien); S.miroir(vers, devant, cam.up); mien.sub(vers).normalize().lerp(devant, 0.45).normalize(); cam.position.copy(vers).addScaledVector(mien, S.tenu ? 0.44 : 0.62); cam.fov = S.tenu ? 80 : 50; cam.updateProjectionMatrix(); cam.lookAt(vers); // entre le téléphone et son visage : cadré comme un selfie
@@ -24,7 +25,9 @@ export function createTelephone(scene, rendu) {
     x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.arc(W / 2, H - 96, 62, 0, 7); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.arc(W / 2, H - 96, 47, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.25)'; x.beginPath(); x.arc(W - 92, H - 96, 38, 0, 7); x.fill(); x.beginPath(); x.roundRect(54, H - 132, 72, 72, 16); x.fill(); tex.needsUpdate = true;
   }
   const coupe = (txt, max) => { const out = []; let l = ''; for (const m of txt.split(' ')) { if (l && x.measureText(`${l} ${m}`).width > max) { out.push(l); l = m; } else l = l ? `${l} ${m}` : m; } out.push(l); return out; };
+  const ANIME = { appel: 0.6, sms: 0.6, photo: 60, dictee: 60, pub: 60, banque: 1.5, groupe: 1.5, rappel: 0.6 }; // secondes pendant lesquelles l'écran bouge
   function dessine() {
+    if (S.ecran) { dessineEcranTel(x, W, H, S.ecran[0], S.ecran.slice(1), S.te); tex.needsUpdate = true; return; }
     x.textBaseline = 'middle'; x.textAlign = 'left';
     if (S.appel) { // appel entrant : le nom en grand, les deux boutons
       const d = x.createLinearGradient(0, 0, 0, H); d.addColorStop(0, '#33415f'); d.addColorStop(1, '#141a28'); x.fillStyle = d; x.fillRect(0, 0, W, H); x.textAlign = 'center'; x.fillStyle = '#fff';
@@ -51,16 +54,19 @@ export function createTelephone(scene, rendu) {
   return {
     get visible() { return g.visible; }, objet: g, lieu, get cap() { return cap; },
     place(p, a = cap) { lieu.copy(p || POSE); cap = a; g.position.copy(lieu); g.rotation.set(0, cap, 0); },
-    tenu(objet) { S.tenu = objet; if (objet) g.visible = true; }, // il le tient devant lui : l'écran suit le téléphone de sa main
+    tenu(objet) { if (S.cache && S.cache !== objet) S.cache.visible = true; S.cache = S.tenu = objet; if (objet) { objet.visible = false; g.visible = true; } },
+    ecran(genre, lignes) { Object.assign(S, { ecran: [genre, ...lignes], te: 0, appel: false, notif: '' }); g.visible = true; dessine(); }, // src/ecrans-telephone.js
+    axes(c, haut, nez) { g.updateWorldMatrix(true, false); g.getWorldPosition(c); haut.set(1, 0, 0).transformDirection(g.matrixWorld); nez.set(0, 1, 0).transformDirection(g.matrixWorld); }, // pour cadrer l'écran bien en face, où qu'il soit // il le tient devant lui : l'écran suit le téléphone de sa main
     regard: (o) => g.getWorldPosition(o),
     miroir(visage) { S.miroir = visage; ecran.material.transparent = true; ecran.material.needsUpdate = true; direct.visible = true; g.visible = true; appareil(); },
-    messages(nom, lignes) { Object.assign(S, { nom, lignes, appel: false, notif: '' }); g.visible = true; dessine(); },
-    appel(nom) { Object.assign(S, { nom, appel: true, notif: '' }); g.visible = true; dessine(); },
-    notif(nom, texte, heure) { Object.assign(S, { nom, appel: false, notif: texte || 'Nouveau message', heure }); g.visible = true; dessine(); }, // TELEPHONE notif Voisin | Nouveau message
+    messages(nom, lignes) { Object.assign(S, { nom, lignes, appel: false, notif: '', ecran: null }); g.visible = true; dessine(); },
+    appel(nom) { Object.assign(S, { nom, appel: true, notif: '', ecran: null }); g.visible = true; dessine(); },
+    notif(nom, texte, heure) { Object.assign(S, { nom, appel: false, notif: texte || 'Nouveau message', heure, ecran: null }); g.visible = true; dessine(); }, // TELEPHONE notif Voisin | Nouveau message
     vibre(tours) { g.visible = true; S.t = 0; S.tours = tours; },
-    range() { g.visible = false; S.tours = 0; S.miroir = null; direct.visible = false; S.tenu = null; cap = 0; lieu.copy(POSE); g.position.copy(POSE); g.rotation.set(0, 0, 0); g.scale.setScalar(1); if (g.parent !== scene) scene.add(g); ecran.material.transparent = false; ecran.material.needsUpdate = true; bloc.position.set(0, 0, 0); },
+    range() { g.visible = false; S.tours = 0; S.miroir = null; direct.visible = false; S.tenu = S.ecran = null; if (S.cache) { S.cache.visible = true; S.cache = null; } cap = 0; lieu.copy(POSE); g.position.copy(POSE); g.rotation.set(0, 0, 0); g.scale.setScalar(1); if (g.parent !== scene) scene.add(g); ecran.material.transparent = false; ecran.material.needsUpdate = true; bloc.position.set(0, 0, 0); },
     update(dt) { // il tremble et glisse un peu à chaque secousse
       if (S.tenu) { const o = S.tenu; o.updateWorldMatrix(true, false); o.matrixWorld.decompose(ici, iq, is); g.position.set(-0.03, 0.05, 0).applyMatrix4(o.matrixWorld); g.quaternion.copy(iq).multiply(QX); }
+      if (S.ecran && g.visible && S.te < (ANIME[S.ecran[0]] ?? 0)) { S.te += dt; dessine(); }
       if (!g.visible) return; if (S.miroir && vue && (!S.voit || S.voit())) filme(); S.t += dt; const k = Math.floor(S.t / 0.42), on = k < S.tours && S.t - k * 0.42 < 0.26;
       bloc.position.x = on ? Math.sin(S.t * 190) * 0.0016 : 0; bloc.rotation.y = -Math.PI / 2 + (on ? Math.sin(S.t * 151) * 0.03 : 0);
     },
