@@ -153,7 +153,7 @@ export const CODEX = {
     const mouth = bandMouth((b.max.x - b.min.x) / 2 * 0.62, (b.max.y - b.min.y) / 2 * 0.72, blanc, 0.74); mouth.position.set(0, BY, front); logo.add(mouth);
     const creux = bandMouth((b.max.x - b.min.x) / 2 * 0.62 - 0.012, 0.0001, ink('#232a7a'), 0.74); creux.position.set(0, BY - 0.001, front + 0.0015); logo.add(creux); // l'intérieur de la bouche, quand il parle
     // CODEX sourire : un grand sourire ouvert, arrondi, avec la langue. Il reste franc et un peu forcé, sans dents.
-    const rire = new THREE.Group(), demi = new THREE.Shape(), langue = new THREE.Shape(); let sourit = 0, veut = 0;
+    const rire = new THREE.Group(), demi = new THREE.Shape(), langue = new THREE.Shape(); let sourit = 0, veut = 0, parle = false;
     demi.moveTo(-0.118, 0.034); demi.quadraticCurveTo(0, 0.014, 0.118, 0.034); demi.bezierCurveTo(0.142, 0.036, 0.13, -0.004, 0.118, -0.022); demi.bezierCurveTo(0.078, -0.096, -0.078, -0.096, -0.118, -0.022); demi.bezierCurveTo(-0.13, -0.004, -0.142, 0.036, -0.118, 0.034);
     langue.moveTo(-0.066, -0.062); langue.bezierCurveTo(-0.045, -0.022, 0.045, -0.022, 0.066, -0.062); langue.bezierCurveTo(0.03, -0.083, -0.03, -0.083, -0.066, -0.062);
     const fond = new THREE.Mesh(new THREE.ShapeGeometry(demi, 24), ink('#232a7a')), lang = new THREE.Mesh(new THREE.ShapeGeometry(langue, 16), ink('#ff8fa3')); lang.position.z = 0.002; rire.add(fond, lang); rire.position.set(0, BY - 0.004, front); rire.visible = false; logo.add(rire);
@@ -178,11 +178,13 @@ export const CODEX = {
         }
         rire.visible = k > 0.02; mouth.visible = k < 0.5; rire.scale.set(0.6 + 0.4 * k, k * (1 + 0.22 * w.open), 1);
         Object.assign(trait, w); trait.smile = Math.max(w.smile, 0.55 * (1 - Math.min(1, w.frown + w.sad + w.angry))); // au repos, un air aimable
-        mouth.draw(trait); creux.visible = mouth.visible && w.open + w.round > 0.12; if (creux.visible) creux.draw(trait);
+        if (!parle) trait.open = trait.round = 0; // en silence, un simple trait : entrouverte, sa bouche blanche ressemblait à des dents
+        mouth.draw(trait); creux.visible = mouth.visible && trait.open + trait.round > 0.12; if (creux.visible) creux.draw(trait);
       },
       sourire(on) { veut = on ? 1 : 0; },
       update(dt, s) {
         sourit += (veut - sourit) * (1 - Math.exp(-dt * 16)); if (Math.abs(veut - sourit) < 0.004) sourit = veut;
+        parle = !!s.talking;
         const puff = 0.012 * Math.sin(s.time * 1.9) + 0.05 * s.level;
         logo.scale.set(1 + puff, 1 - puff * 0.8, 1 + puff * 0.5);
         logo.position.y = HOME + 0.008 * Math.sin(s.time * 1.3);
