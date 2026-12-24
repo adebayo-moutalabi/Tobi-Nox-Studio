@@ -7,7 +7,7 @@ export function createProjection(scene) {
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 768; const x = cv.getContext('2d');
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const light = (o) => { o.userData.lumiere = true; o.renderOrder = 5; g.add(o); return o; };
-  const panel = light(new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })));
+  const panel = light(new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }) /* une seule face : vue de dos, l'image se lisait à l'envers */));
   const beamGeo = new THREE.BufferGeometry();
   beamGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
   beamGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array([0.55, 0.95, 1, 0.05, 0.16, 0.2, 0.05, 0.16, 0.2]), 3));
@@ -43,13 +43,14 @@ export function createProjection(scene) {
       x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
     }
     if (S.mode === 'radar') { // NOX projette radar, puis NOX projette radar descend : un écran vert, un balayage, un point rouge qui bouge
-      const cx = w / 2, cy = h / 2, R = 340, a = S.t * 2.6; x.fillStyle = '#02120a'; x.fillRect(0, 0, w, h);
+      const menace = S.items[0]?.[0], cx = w / 2, cy = menace ? 300 : h / 2, R = menace ? 270 : 340, a = S.t * 2.6; x.fillStyle = '#02120a'; x.fillRect(0, 0, w, h);
       x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.clip(); x.fillStyle = '#052a17'; x.fillRect(0, 0, w, h);
       const g = x.createConicGradient(a - 1.25, cx, cy); g.addColorStop(0, 'rgba(70,255,140,0)'); g.addColorStop(0.198, 'rgba(70,255,140,.55)'); g.addColorStop(0.2, 'rgba(70,255,140,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.restore();
       x.strokeStyle = 'rgba(80,255,150,.75)'; x.lineWidth = 6; for (const r of [R, R * 0.66, R * 0.33]) { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); } x.lineWidth = 3; x.beginPath(); x.moveTo(cx - R, cy); x.lineTo(cx + R, cy); x.moveTo(cx, cy - R); x.lineTo(cx, cy + R); x.stroke();
       x.strokeStyle = '#7dffb0'; x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); x.stroke();
-      const d = S.descend < 0 ? 0 : Math.min(1, (S.t - S.descend) / 1.5), k = d * d * (3 - 2 * d), px = cx + (1 - k) * (120 * Math.sin(S.t * 1.7) + 40 * Math.sin(S.t * 4.3)) - 70 * k, py = cy - 235 + (1 - k) * 34 * Math.sin(S.t * 3.1) + 355 * k, p = (S.t * 1.6) % 1;
-      x.strokeStyle = `rgba(255,70,60,${0.9 * (1 - p)})`; x.lineWidth = 9; x.beginPath(); x.arc(px, py, 26 + 62 * p, 0, 7); x.stroke(); x.fillStyle = '#ff3b30'; x.beginPath(); x.arc(px, py, 27, 0, 7); x.fill(); x.fillStyle = '#ffd0cc'; x.beginPath(); x.arc(px - 7, py - 8, 8, 0, 7); x.fill(); tex.needsUpdate = true; return;
+      const d = S.descend < 0 ? 0 : Math.min(1, (S.t - S.descend) / 1.5), k = d * d * (3 - 2 * d), pres = menace ? 1 - (1 - Math.min(1, S.t / 1.3)) ** 3 : 0, px = menace ? cx + 215 * (1 - pres) + 34 * pres : cx + (1 - k) * (120 * Math.sin(S.t * 1.7) + 40 * Math.sin(S.t * 4.3)) - 70 * k, py = menace ? cy - 150 * (1 - pres) + 30 * pres : cy - 235 + (1 - k) * 34 * Math.sin(S.t * 3.1) + 355 * k, p = (S.t * 1.6) % 1; // avec une étiquette : la menace arrive tout près du centre, et y reste
+      x.strokeStyle = `rgba(255,70,60,${0.9 * (1 - p)})`; x.lineWidth = 9; x.beginPath(); x.arc(px, py, 26 + 62 * p, 0, 7); x.stroke(); x.fillStyle = '#ff3b30'; x.beginPath(); x.arc(px, py, 27, 0, 7); x.fill(); x.fillStyle = '#ffd0cc'; x.beginPath(); x.arc(px - 7, py - 8, 8, 0, 7); x.fill();
+      if (menace) { x.fillStyle = '#3a0705'; x.beginPath(); x.roundRect(60, 604, w - 120, 136, 26); x.fill(); x.strokeStyle = '#ff5a4d'; x.lineWidth = 7; x.stroke(); x.fillStyle = '#ffffff'; fit(menace, 100, 800, w - 190); x.fillText(menace, cx, 676); } tex.needsUpdate = true; return;
     }
     if (S.mode === 'wrapped') { // NOX projette wrapped | 14 projets | 0 € : une carte de couleur par statistique, un mot fort par ligne
       const PAL = [['#5a2be2', '#f2b92e', '#ff5d8f', '#ffffff'], ['#f2b92e', '#e4572e', '#ffffff', '#1b1430'], ['#0b7a5e', '#f2b92e', '#7ff0c4', '#ffffff'], ['#e23b76', '#5a2be2', '#ffd1df', '#ffffff']], [fond, c1, c2, encre] = PAL[S.carte % 4], avant = S.carte ? PAL[(S.carte - 1) % 4][0] : '#160b33', b = 1 - (1 - Math.min(1, S.t / 0.42)) ** 3, t = S.t;
@@ -59,6 +60,28 @@ export function createProjection(scene) {
       const L = S.items.map(([l]) => l), n = L.length, tailles = L.map((l) => { fit(l, n > 2 ? 218 : 270, 900, w - 150); return Math.min(n > 2 ? 218 : 270, parseFloat(/(\d+)px/.exec(x.font)[1])); }), tot = tailles.reduce((s, q) => s + q * 1.04, 0); let y = (h - tot) / 2; x.textAlign = 'left'; x.fillStyle = encre;
       L.forEach((l, i) => { const k = e(0.12 + i * 0.13), m = /^(\d+)(.*)$/.exec(l), txt = m && Number(m[1]) > 9 && !/^20\d\d$/.test(m[1]) ? `${Math.round(Number(m[1]) * (1 - (1 - Math.min(1, Math.max(0, S.t - 0.12 - i * 0.13) / 0.8)) ** 3))}${m[2]}` : l; y += tailles[i] * 1.04; x.globalAlpha = k; x.font = `900 ${tailles[i]}px Inter, "Segoe UI", Arial, sans-serif`; x.fillText(txt, 78 - 90 * (1 - k), y - tailles[i] * 0.5); });
       x.restore(); x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'dressing') { // NOX projette dressing | 1 ; sweat jaune | 0 ; plan B : une tringle, un vrai sweat, un cintre vide
+      x.fillStyle = '#ffffff'; fit(S.items[0][0], 84, 800, w - 120); x.fillText(S.items[0][0], w / 2, 92);
+      x.strokeStyle = '#8feaff'; x.lineWidth = 12; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(90, 176); x.lineTo(90 + (w - 180) * e(0.05), 176); x.stroke();
+      const cintre = (X, plein, k) => { x.save(); x.translate(X, 176); x.rotate(0.05 * Math.sin(S.t * 2.2 + X) * (plein ? 1 : 1.6)); x.globalAlpha = k; x.strokeStyle = plein ? '#cfe9f2' : '#8feaff'; x.lineWidth = 9; if (!plein) x.setLineDash([22, 18]); x.beginPath(); x.arc(0, 8, 20, Math.PI, 0.6); x.lineTo(0, 62); x.moveTo(0, 62); x.lineTo(-128, 138); x.lineTo(128, 138); x.closePath(); x.stroke(); x.setLineDash([]);
+        if (plein) { x.fillStyle = '#e09a2c'; x.beginPath(); x.moveTo(-52, 78); x.quadraticCurveTo(0, 112, 52, 78); x.lineTo(118, 112); x.lineTo(178, 296); x.lineTo(124, 318); x.lineTo(98, 232); x.lineTo(98, 378); x.lineTo(-98, 378); x.lineTo(-98, 232); x.lineTo(-124, 318); x.lineTo(-178, 296); x.lineTo(-118, 112); x.closePath(); x.fill(); x.fillStyle = '#bd7a20'; x.beginPath(); x.ellipse(0, 92, 62, 30, 0, 0, 7); x.fill(); x.fillStyle = '#8c5814'; x.beginPath(); x.ellipse(0, 98, 40, 17, 0, 0, 7); x.fill(); x.fillStyle = '#c58022'; x.beginPath(); x.roundRect(-62, 262, 124, 78, 16); x.fill(); x.strokeStyle = '#f4e7c8'; x.lineWidth = 6; x.beginPath(); x.moveTo(-18, 116); x.lineTo(-20, 196); x.moveTo(18, 116); x.lineTo(20, 188); x.stroke(); } x.restore(); };
+      cintre(280, true, e(0.25)); cintre(748, false, e(0.6));
+      S.items.slice(1).forEach(([nb = '', nom = ''], i) => { const X = i ? 748 : 280, k = e(0.35 + i * 0.35); x.globalAlpha = k; x.fillStyle = i ? '#ff8a78' : '#ffd24a'; x.textAlign = 'center'; x.font = '800 76px Inter, "Segoe UI", Arial, sans-serif'; if (x.measureText(`${nb} ${nom}`).width > 480) fit(`${nb} ${nom}`, 74, 800, 480); x.fillText(`${nb} ${nom}`, X - (i ? 0 : 6), 668); }); x.globalAlpha = 1; x.lineCap = 'butt'; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'futurs') { // NOX projette futurs | 9999 | 1 : dix mille futurs simulés à toute vitesse ; NOX projette futurs zero : le dernier bon futur disparaît
+      const n = Number(S.items[0][0].replace(/\s/g, '')), bon = Number(S.items[1]?.[0] || 0), u = Math.min(1, S.t / 1.7), d = S.descend < 0 ? 0 : Math.min(1, (S.t - S.descend) / 0.28), rate = Math.round(n * (1 - (1 - u) ** 2.2)) + (d >= 0.5 ? bon : 0), reste = d >= 0.5 ? 0 : bon, C = 40, L = 11, pas = (w - 100) / C;
+      for (let i = 0; i < C * L; i++) { const vu = i / (C * L) < u, vert = i === 271; x.fillStyle = !vu ? 'rgba(143,234,255,.13)' : vert && (reste || !bon) && bon ? '#3ddc6f' : '#c5352b'; const q = vert && reste && vu ? 8 + 5 * Math.sin(S.t * 6) : 0; x.beginPath(); x.roundRect(50 + (i % C) * pas - q / 2, 400 + Math.floor(i / C) * 29 - q / 2, pas - 6 + q, 23 + q, 5); x.fill(); }
+      const txt = rate >= 1000 ? `${Math.floor(rate / 1000)}\u202f${String(rate % 1000).padStart(3, '0')}` : String(rate), croix = (X, Y, k) => { x.strokeStyle = '#ff4a3d'; x.lineWidth = 24; x.lineCap = 'round'; x.beginPath(); x.moveTo(X - k, Y - k); x.lineTo(X + k, Y + k); x.moveTo(X + k, Y - k); x.lineTo(X - k, Y + k); x.stroke(); x.lineCap = 'butt'; }, coche = (X, Y, k, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(X - k * 1.35, Y - k * 1.35, k * 2.7, k * 2.7, 20); x.fill(); x.strokeStyle = '#ffffff'; x.lineWidth = 20; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(X - k * 0.7, Y + k * 0.05); x.lineTo(X - k * 0.15, Y + k * 0.6); x.lineTo(X + k * 0.8, Y - k * 0.6); x.stroke(); x.lineCap = 'butt'; };
+      x.textAlign = 'right'; x.fillStyle = '#ffffff'; x.font = '800 176px Inter, "Segoe UI", Arial, sans-serif'; if (x.measureText(txt).width > 470) x.font = '800 150px Inter, "Segoe UI", Arial, sans-serif'; x.fillText(txt, 520, 206); croix(604, 200, 44);
+      const saut = d > 0 && d < 1 ? 1 + 0.35 * Math.sin(d * Math.PI) : 1; x.save(); x.translate(790, 206); x.scale(saut, saut); x.textAlign = 'center'; x.fillStyle = reste ? '#7dffb0' : d ? '#ff8a78' : '#7dffb0'; x.globalAlpha = u >= 1 ? 1 : 0.25; x.font = '800 200px Inter, "Segoe UI", Arial, sans-serif'; x.fillText(String(u >= 1 ? reste : 0), 0, 0); x.restore(); x.globalAlpha = u >= 1 ? 1 : 0.35; coche(918, 200, 38, reste || !d ? '#2fae5b' : '#5b6b70'); x.globalAlpha = 1; x.textAlign = 'center'; tex.needsUpdate = true; return;
+    }
+    if (S.mode === 'nuit') { // NOX projette nuit | 02:14 | « Lâche ma frite » : un bloc sombre, l'heure, l'onde de sa voix, ce qu'il a dit
+      const [[heure], [mots = '']] = [S.items[0], S.items[1] || ['']], k = e(0.05); x.fillStyle = '#0a0f24'; x.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(200,215,255,${0.16 + 0.14 * Math.sin(S.t * 2 + i * 1.9)})`; x.beginPath(); x.arc((i * 397) % w, (i * 211) % 330, 2.5 + (i % 3), 0, 7); x.fill(); }
+      x.fillStyle = '#ffe6a3'; x.beginPath(); x.arc(150, 150, 62, 0, 7); x.fill(); x.fillStyle = '#0a0f24'; x.beginPath(); x.arc(182, 128, 56, 0, 7); x.fill();
+      x.textAlign = 'right'; x.fillStyle = '#ffd24a'; x.globalAlpha = k; x.font = '800 190px Inter, "Segoe UI", Arial, sans-serif'; x.fillText(heure, w - 70, 158); x.globalAlpha = 1;
+      for (let i = 0; i < 46; i++) { const a = Math.abs(Math.sin(i * 1.31) * Math.sin(i * 0.47 + 0.6)) * (0.55 + 0.45 * Math.sin(S.t * 7 + i * 0.9)), H1 = 12 + 104 * a * k; x.fillStyle = i / 46 < S.t / 1.2 ? '#7f9bff' : 'rgba(127,155,255,.25)'; x.beginPath(); x.roundRect(64 + i * 19.6, 352 - H1 / 2, 11, H1, 5); x.fill(); }
+      x.textAlign = 'center'; x.fillStyle = '#ffffff'; x.globalAlpha = e(0.2); fit(mots, 150, 800, w - 110); x.fillText(mots, w / 2, 578); x.globalAlpha = 1; x.strokeStyle = '#5f77d6'; x.lineWidth = 7; x.strokeRect(10, 10, w - 20, h - 20); tex.needsUpdate = true; return;
     }
     if (S.mode === 'affiche') { // NOX projette affiche | GRÈVE GÉNÉRALE : une pancarte rouge, un mot par ligne, énorme
       const mots = S.items[0][0].split(/\s+/), n = mots.length, k = e(0.05), c = 1 + 0.03 * Math.sin(S.t * 5) * Math.max(0, 1 - S.t / 1.4); x.fillStyle = '#b3120f'; x.fillRect(0, 0, w, h); x.fillStyle = '#e2231c'; x.fillRect(26, 26, w - 52, h - 52);
@@ -118,19 +141,20 @@ export function createProjection(scene) {
     get on() { return S.on; },
     vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
     show(who, [titre = '', gros = '', bas = '', ...suite]) {
-      const mode = /^(panier|liste|camembert|etapes|affiche|planning|wrapped|radar)$/i.exec(titre)?.[1].toLowerCase() || '';
+      const mode = /^(panier|liste|camembert|etapes|affiche|planning|wrapped|radar|dressing|futurs|nuit)$/i.exec(titre)?.[1].toLowerCase() || '';
       S.mode = mode; S.vise = 0; S.descend = -1; S.carte = mode === 'wrapped' ? S.carte + 1 : -1;
-      if (mode === 'radar') teinte([0.3, 1, 0.55, 0.03, 0.2, 0.09, 0.03, 0.2, 0.09], '#3dff8a'); else if (mode === 'wrapped') teinte([1, 0.92, 0.75, 0.2, 0.15, 0.14, 0.2, 0.15, 0.14], ['#8a5cff', '#ffc84a', '#3fd9a6', '#ff6a9c'][S.carte % 4]); else teinte(CYAN, '#6fe3ff'); S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
+      if (mode === 'nuit') teinte([0.6, 0.7, 1, 0.05, 0.07, 0.2, 0.05, 0.07, 0.2], '#8aa0ff'); else if (mode === 'radar') teinte([0.3, 1, 0.55, 0.03, 0.2, 0.09, 0.03, 0.2, 0.09], '#3dff8a'); else if (mode === 'wrapped') teinte([1, 0.92, 0.75, 0.2, 0.15, 0.14, 0.2, 0.15, 0.14], ['#8a5cff', '#ffc84a', '#3fd9a6', '#ff6a9c'][S.carte % 4]); else teinte(CYAN, '#6fe3ff'); S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
       Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.y > 0.5 ? (who.hero.root.position.x > 0.8 ? -1 : who.hero.root.position.x < -0.5 ? 1 : 0) : 0, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
       g.visible = true; pose(); this.update(0);
     },
     descend() { S.descend = S.t; }, // le point rouge du radar plonge
     stop() { S.on = false; S.carte = -1; g.visible = false; glow.intensity = 0; },
-    cadre() { // Nox en bas, son image au-dessus
+    cadre(pres = false) { // Nox en bas, son image au-dessus ; de près : l'image seule, avec la tête de Nox au bord
       if (!S.who) return null;
       pose(); const c = panel.position.clone(); c.y = (panel.position.y + H / 2 + head.y - 0.22) / 2;
       const side = new THREE.Vector3(dir.z, 0, -dir.x);
+      if (pres) c.y = panel.position.y - 0.05;
       const pos = c.clone().addScaledVector(dir, 1.18).addScaledVector(side, 0.12); pos.y += 0.03;
       return { pos, cible: c, who: S.who };
     },
@@ -139,9 +163,9 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || /^(radar|wrapped)$/.test(S.mode) || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || /^(radar|wrapped|dressing|futurs|nuit)$/.test(S.mode) || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
-      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning|wrapped)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
+      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning|wrapped|nuit|dressing|futurs)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);
       a.copy(head).addScaledVector(dir, 0.02); a.y += 0.235; // la boule de l'antenne sert de projecteur : son visage reste net
       p.setXYZ(0, a.x, a.y, a.z);
