@@ -1,6 +1,7 @@
 // Projection de Nox : un faisceau part de son antenne et une image flotte au-dessus de lui, dans la chambre.
 // Rien ne s'affiche en plein écran : on voit Nox, sa lumière et le texte dans le même plan, et il le lit à voix haute.
 import * as THREE from 'three';
+import { FICHES, alerte, dessineFiche } from './fiches.js';
 const W = 0.56, H = 0.42;
 export function createProjection(scene) {
   const g = new THREE.Group(); g.name = 'projection'; g.visible = false; scene.add(g);
@@ -36,6 +37,7 @@ export function createProjection(scene) {
       x.textAlign = 'left'; x.fillStyle = '#a8e6f5'; fit(S.bas, 62, 600, 560); x.fillText(S.bas, 90, 620); tex.needsUpdate = true; return;
     }
     const e = (d) => 1 - (1 - Math.max(0, Math.min(1, (S.t - d) / 0.3))) ** 3, net = (i) => (!S.vise || S.vise === i + 1 ? 1 : 0.28);
+    if (FICHES.test(S.mode)) { dessineFiche(x, w, h, S); tex.needsUpdate = true; return; } // bilan, fleche, jauge, cadenas, vitrine : src/fiches.js
     if (S.mode === 'panier') { // NOX projette panier | Lampe galaxie ; 25 € | … : une ligne par article, dessin, nom, prix
       const n = S.items.length, hh = (h - 70) / n;
       S.items.forEach(([nom = '', prix = ''], i) => { const y = 35 + i * hh, a = e(i * 0.16) * net(i), vu = S.vise === i + 1; x.globalAlpha = a; x.fillStyle = vu ? 'rgba(255,210,74,.2)' : 'rgba(143,234,255,.08)'; x.strokeStyle = vu ? '#ffd24a' : 'rgba(143,234,255,.5)'; x.lineWidth = vu ? 9 : 4; x.beginPath(); x.roundRect(46, y + 10, w - 92, hh - 20, 24); x.fill(); x.stroke();
@@ -141,9 +143,9 @@ export function createProjection(scene) {
     get on() { return S.on; },
     vise(n) { S.vise = n; S.vu = null; S.t = Math.max(S.t, 1); }, // NOX projette vise 2 : un seul article reste net
     show(who, [titre = '', gros = '', bas = '', ...suite]) {
-      const mode = /^(panier|liste|camembert|etapes|affiche|planning|wrapped|radar|dressing|futurs|nuit)$/i.exec(titre)?.[1].toLowerCase() || '';
+      const mode = /^(panier|liste|camembert|etapes|affiche|planning|wrapped|radar|dressing|futurs|nuit|bilan|fleche|jauge|cadenas|vitrine)$/i.exec(titre)?.[1].toLowerCase() || '';
       S.mode = mode; S.vise = 0; S.descend = -1; S.carte = mode === 'wrapped' ? S.carte + 1 : -1;
-      if (mode === 'nuit') teinte([0.6, 0.7, 1, 0.05, 0.07, 0.2, 0.05, 0.07, 0.2], '#8aa0ff'); else if (mode === 'radar') teinte([0.3, 1, 0.55, 0.03, 0.2, 0.09, 0.03, 0.2, 0.09], '#3dff8a'); else if (mode === 'wrapped') teinte([1, 0.92, 0.75, 0.2, 0.15, 0.14, 0.2, 0.15, 0.14], ['#8a5cff', '#ffc84a', '#3fd9a6', '#ff6a9c'][S.carte % 4]); else teinte(CYAN, '#6fe3ff'); S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = '';
+      if (mode === 'nuit') teinte([0.6, 0.7, 1, 0.05, 0.07, 0.2, 0.05, 0.07, 0.2], '#8aa0ff'); else if (mode === 'radar') teinte([0.3, 1, 0.55, 0.03, 0.2, 0.09, 0.03, 0.2, 0.09], '#3dff8a'); else if (mode === 'wrapped') teinte([1, 0.92, 0.75, 0.2, 0.15, 0.14, 0.2, 0.15, 0.14], ['#8a5cff', '#ffc84a', '#3fd9a6', '#ff6a9c'][S.carte % 4]); else teinte(CYAN, '#6fe3ff'); S.items = mode ? [gros, bas, ...suite].filter(Boolean).map((r) => r.split(';').map((q) => q.trim())) : []; if (mode) gros = bas = ''; if (FICHES.test(mode) && alerte(mode, S.items)) teinte([1, 0.42, 0.34, 0.2, 0.05, 0.04, 0.2, 0.05, 0.04], '#ff5a48');
       const m = /^([^\d]*)([\d\s]+)(.*)$/.exec(gros);
       Object.assign(S, { on: true, t: 0, who, titre, gros, bas, vu: null, courbe: /^courbe$/i.test(titre), mur: who.hero.root.position.y > 0.5 ? (who.hero.root.position.x > 0.8 ? -1 : who.hero.root.position.x < -0.5 ? 1 : 0) : 0, num: m ? { a: m[1], n: Number(m[2].replace(/\s/g, '')), b: m[3] } : null });
       g.visible = true; pose(); this.update(0);
@@ -163,9 +165,9 @@ export function createProjection(scene) {
       S.t += dt; pose();
       const e = 1 - (1 - Math.min(1, S.t / 0.35)) ** 3, k = S.num ? Math.round(S.num.n * (1 - (1 - Math.min(1, S.t / 0.9)) ** 3)) : 0;
       const gros = S.num ? `${S.num.a}${k >= 1000 ? `${Math.floor(k / 1000)} ${String(k % 1000).padStart(3, '0')}` : k}${S.num.b}` : S.gros;
-      if (gros !== S.vu || /^(radar|wrapped|dressing|futurs|nuit)$/.test(S.mode) || ((S.courbe || S.mode) && S.t < (S.mode === 'etapes' ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
+      if (gros !== S.vu || /^(radar|wrapped|dressing|futurs|nuit|jauge)$/.test(S.mode) || ((S.courbe || S.mode) && S.t < (/^(etapes|bilan|fleche)$/.test(S.mode) ? 2.8 : 1.5))) { S.vu = gros; draw(gros); }
       const f = 0.94 + 0.05 * Math.sin(S.t * 31) * Math.sin(S.t * 7.3); // la lumière tremble un peu
-      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning|wrapped|nuit|dressing|futurs)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
+      panel.scale.set(1, Math.max(0.02, e), 1); panel.material.opacity = (/^(affiche|planning|wrapped|nuit|dressing|futurs|bilan|fleche|jauge|cadenas|vitrine)$/.test(S.mode) ? 1 : f) * Math.min(1, e * 1.3); beam.material.opacity = 0.5 * f * e; glow.intensity = 0.7 * f * e;
       const p = beamGeo.attributes.position, half = W / 2, r = new THREE.Vector3(dir.z, 0, -dir.x);
       a.copy(head).addScaledVector(dir, 0.02); a.y += 0.235; // la boule de l'antenne sert de projecteur : son visage reste net
       p.setXYZ(0, a.x, a.y, a.z);
