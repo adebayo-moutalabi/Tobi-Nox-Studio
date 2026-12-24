@@ -9,7 +9,7 @@ const from = Number(process.argv[2] || 101), to = Number(process.argv[3] || 140)
 let bad = 0;
 for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); return n >= from && n <= to; }).sort((a, b) => parseInt(a) - parseInt(b))) {
   const lines = readFileSync('shorts/' + f, 'utf8').split(/\r?\n/), pb = [];
-  let words = 0, pcs = 0, last = null, prev = '';
+  let words = 0, pcs = 0, last = null, plan = false;
   // Places connues du Studio (LIEUX et PERCHOIRS de src/story.js) : une faute ne passe plus en silence.
   const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'pc', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau', 'chevet'];
   const PERCH = ['lit1', 'lit2', 'lit3', 'flotte', 'bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran', 'voisin', 'fond'];
@@ -51,13 +51,13 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
     if (m) {
       if (!['TOBI', 'CLONE', 'NOX', 'CLAUDE', 'CODEX', 'GEMINI', 'CENTI'].includes(m[1])) pb.push('personnage ' + m[1]);
       if (!TONS[plain(m[2])]) pb.push('ton ' + m[2]);
-      if (m[1] !== last && !prev.startsWith('PLAN')) pb.push('PLAN manquant avant ' + m[3].slice(0, 30));
-      last = m[1]; words += m[3].split(/\s+/).length;
+      if (m[1] !== last && !plan) pb.push('PLAN manquant avant ' + m[3].slice(0, 30));
+      last = m[1]; plan = false; words += m[3].split(/\s+/).length;
       if (/m[ée]moire\b/i.test(m[3]) && !/ma m[ée]moire/i.test(m[3])) pb.push('mémoire');
       if (/Puis-je|je vais être honnête/i.test(m[3])) pb.push('formule interdite');
     } else if (/^(PC |TEMPS|TOBI message|PLAN pc)/.test(l)) last = null;
     if (/^PLAN pc/.test(l)) pcs++;
-    if (l.trim() && !/^EFFET /.test(l)) prev = l;
+    if (/^PLAN /.test(l)) plan = true;
   }
   const vit = Number((/^VITESSE\s+([\d.,]+)/m.exec(lines.join('\n'))?.[1] || '1').replace(',', '.')) || 1; // VITESSE 1.1 : voix plus rapides
   const s = Math.round(words / 3 / vit + pcs * 1.8);
