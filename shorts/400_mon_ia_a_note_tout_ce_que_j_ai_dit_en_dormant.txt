@@ -1,0 +1,61 @@
+# MON IA A NOTÉ TOUT CE QUE J'AI DIT EN DORMANT
+# Pitch : Tobi a trop bien dormi, pas un bruit. Nox a pourtant quarante minutes de transcription.
+# Direction : Comédie · Duo
+# Étiquettes : Comédie, Duo
+# Recherche : Parler en dormant, somniloquie
+# Plan 1 : Cadre : chambre, tôt le matin. Tobi assis au bord du lit, lunettes relevées, se frotte les yeux. Nox l'observe depuis le bureau.
+# Plan 2 : Mouvement : Nox projette au mur un bloc sombre : l'heure, puis les mots de Tobi.
+# Plan 3 : Mouvement : à la deuxième ligne, Tobi se lève d'un coup et fonce vers le bureau.
+# Plan 4 : Mouvement : la troisième ligne le calme. Sourire timide.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence, regard glacé. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 08:10 seule
+DIRECT TOBI assis
+DIRECT NOX apparait bout
+TOBI frotte yeux
+FONDU direct
+ACCROCHE Il a tout noté
+BRUIT drap
+PLAN reveille
+PENDANT 42% TOBI frotte stop
+TOBI dit (content) Oh j'ai trop bien dormi… calme plat, pas un bruit.
+PLAN bout puis reveille 66%
+NOX dit (sec) T'as parlé pendant quarante minutes. J'ai tout retranscrit.
+NOX projette nuit | 02:14 | « Lâche ma frite »
+PLAN projection puis reveille 74%
+NOX dit (plat) Deux heures quatorze : « Lâche ma frite, monsieur le pigeon, c'est moi le président. »
+PLAN reveille
+TOBI dit (mauvaisefoi) C'était un rêve géopolitique, ça compte pas !
+NOX projette nuit | 03:08 | « Inès… »
+PLAN projection puis reveille 70%
+NOX dit (plat) Trois heures huit : « Inès, si tu m'entends, c'est mon pouce qui a glissé sur ta photo de 2019… »
+PLAN leve
+TOBI marche bureau
+TOBI regarde nox &
+PLAN bureauduo
+TOBI dit (colere) SUPPRIME ÇA ! Tu fais de l'espionnage !
+NOX projette nuit | 04:22 | « Nox… »
+NOX geste incline &
+PLAN projection puis debout 64%
+NOX dit (calme) Quatre heures vingt-deux : « Nox, t'es quand même mon meilleur pote… »
+TOBI mimique sourire
+PLAN debout puis gros TOBI 34%
+PENDANT 6% TOBI mimique sourire
+PENDANT 45% TOBI mimique sourire
+TOBI dit (gene) Ah… bah tu vois, même quand je dors je t'aime bien.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN bout
+ATTENDRE 0.6
+TOBI regarde nox tenu &
+PLAN bout puis debout 58%
+NOX dit (sec) Juste après t'as rajouté : « …mais si quelqu'un me propose vingt euros, je te revends direct. »
+TOBI mimique vide
+ATTENDRE 0.7
+PLAN gros TOBI
+TOBI dit (plat) …Trente euros, quand même.
+ATTENDRE 0.4
