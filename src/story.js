@@ -99,7 +99,7 @@ const PLANS = {
   cote: [[-0.9, 1.35, 0.5], [0.69, 0.96, -0.77], 39], // les deux de profil, le bureau entre eux
   main: [[0.58, 1.16, -0.3], [0.92, 0.8, -0.85], 31], // la main sur la souris, l'écran au-dessus
   clicnox: [[0.4, 1.2, -0.66], [0.94, 0.895, -0.5], 33], // la main de Nox sur la souris, devant lui (NOX apparait voisin)
-  lecture: [[0.6, 0.99, -1.05], [1.08, 0.9, -1.05], 36], // le message affiché sur le PC, assez gros pour un téléphone
+  lecture: [[0.6, 0.99, -1.05], [1.08, 0.9, -1.05], 44], // le message affiché sur le PC, assez gros pour un téléphone
   attable: [[1.32, 1.27, -0.62], [0.55, 1.1, -0.9], 56], // Tobi assis face au bureau, redressé, qui répond aux IA
   ia: [[0.98, 1.34, -0.56], [1.02, 0.97, -1.34], 46], // Claude à gauche du PC, Gemini qui flotte au-dessus
   alibi: [[1.32, 1.36, -0.62], [0.66, 1.07, -1.03], 53], // Tobi face au bureau, téléphone en main

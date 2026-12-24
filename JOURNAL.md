@@ -574,3 +574,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Contrôle des épisodes : un PENDANT entre le plan et la réplique ne compte plus comme un plan manquant
 - 25 décembre 2026 : Petites pompes paumes à plat, plans du sol, de l'horloge, du bouton et de l'étagère, IA figées, Nox qui cligne lentement, écran du téléphone plein cadre dès la première image
 - 25 décembre 2026 : Neuf comédies, épisodes 402 à 406 et 412 à 415, montées mot pour mot
+- 25 décembre 2026 : Plan lecture : l'écran du PC tient en entier dans l'image, plus rien n'est coupé sur les bords
