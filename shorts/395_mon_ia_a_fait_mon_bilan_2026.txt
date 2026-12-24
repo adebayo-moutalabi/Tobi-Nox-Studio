@@ -1,0 +1,64 @@
+# MON IA A FAIT MON BILAN 2026 (C'EST VIOLENT)
+# Pitch : Tobi demande à Nox son bilan de l'année, façon Wrapped. Il voulait ses exploits, il a ses statistiques.
+# Direction : Comédie · Duo
+# Étiquettes : Comédie, Duo
+# Recherche : Wrapped 2026, mon bilan de l'année par une IA
+# Plan 1 : Cadre : chambre, le soir du 30 décembre. Tobi se laisse tomber sur sa chaise couverte de vêtements, surexcité.
+# Plan 2 : Mouvement : Nox projette au mur des cartes colorées, une par statistique.
+# Plan 3 : Mouvement : à chaque carte, Tobi perd un peu de son sourire. Ses épaules tombent, puis il se cache les yeux.
+# Plan 4 : Mouvement : Nox coupe la projection. Silence net.
+# Plan 5 : Mouvement : Tobi tourne la tête vers le linge sur sa chaise. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+DATE Mercredi 30 décembre
+HEURE 21:10
+LINGE chaise
+DIRECT TOBI marche bureau
+DIRECT NOX apparait lit2
+FONDU direct
+ACCROCHE Mon bilan 2026
+PLAN entree
+TOBI mimique joie
+TOBI travaille lit &
+ATTENDRE 1.3
+PLAN entree puis gros TOBI 12% puis bilan 55%
+PENDANT 34% NOX projette wrapped | TOBI | WRAPPED | 2026
+TOBI dit (excite) Nox, lance mon bilan 2026 ! Je veux voir mes exploits de l'année !
+PLAN projection
+NOX dit (sec) Accroche-toi à ta chaise, c'est violent.
+NOX projette wrapped | 842 × | « Je commence | demain »
+PLAN projection puis bilan 62%
+NOX dit (constat) Phrase la plus répétée en 2026 : « Je commence demain », huit cent quarante-deux fois.
+PLAN gros TOBI
+TOBI dit (mauvaisefoi) C'est de l'organisation stratégique !
+NOX projette wrapped | 14 projets | 0 €
+PLAN projection puis gros TOBI 64%
+PENDANT 30% TOBI mimique tristesse
+PENDANT 72% TOBI geste abattu
+NOX dit (ironique) Tu fais partie du top un pour cent mondial des gens qui lancent quatorze projets… pour zéro euro gagné.
+PLAN gros TOBI puis bilan 56%
+TOBI dit (mauvaisefoi) Ça va décoller en 2027, aie la vision !
+NOX projette wrapped | Inès : | 47 pavés | 3 « Haha »
+PLAN projection puis gros TOBI 60%
+PENDANT 30% TOBI mimique peur
+PENDANT 66% TOBI cache yeux
+NOX dit (sec) Statistique amour : quarante-sept pavés envoyés à Inès… pour trois « haha » reçus.
+PLAN gros TOBI
+TOBI dit (panique) Stop ! Passe directement à la fin !
+PLAN bilan
+BRUIT clic
+NOX projette stop
+MUSIQUE coupe
+TOBI cache stop &
+ATTENDRE 0.8
+PLAN gros NOX puis linge 58%
+PENDANT 66% TOBI regarde chaise tenu
+NOX dit (punchline) Conclusion : t'as mangé quatre-vingt-douze kilos de pâtes et t'as toujours pas plié le linge sur cette chaise.
+PLAN linge
+ATTENDRE 0.5
+TOBI regarde nox
+PLAN gros TOBI
+TOBI dit (gene) …Rendez-vous en 2027.
+ATTENDRE 0.3
