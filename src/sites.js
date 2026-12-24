@@ -1,9 +1,11 @@
 // Pages web crédibles pour l'écran du PC : une mise en page par situation (commande, petites annonces, encyclopédie…).
 // Aucun logo réel : on reconnaît le type de site à sa mise en page. Le modèle est choisi tout seul d'après l'adresse et les lignes.
+import { PAGES, REGLES_PAGES } from './pages-pc.js';
+
 const plat = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const PANNE = /erreur \d{3}|aucune connexion|impossible d.ouvrir|indisponible/;
 const REGLES = [ // l'adresse d'abord, puis le contenu ; la première qui correspond gagne
-  ['camera', /^camera/], ['prive', /navigation privee/], ['panier', /^mon panier|mon-panier/], ['cagnotte', /cagnotte/], ['photo', /photo de profil/], ['encyclo', /wikipedia|encyclopedie/], ['pro', /linkedin|reseau-pro/],
+  ...REGLES_PAGES, ['camera', /^camera/], ['prive', /navigation privee/], ['panier', /^mon panier|mon-panier/], ['cagnotte', /cagnotte/], ['photo', /photo de profil/], ['encyclo', /wikipedia|encyclopedie/], ['pro', /linkedin|reseau-pro/],
   ['visio', /^visio|visio-|visio\./], ['mail', /^mail\.|webmail/], ['compte', /resilier|mon compte|abonnement/], ['ia', /gpt|detecteur|analyse/], ['quiz', /question \d|test de|calculateur/],
   ['ventes', /petites-ventes|vinted|annonces|seconde-main|mes-ventes/], ['emploi', /stages?\.|offre de stage|emploi|recrut|candidat/], ['facture', /facture|cloud/], ['trajet', /taxi|trajet|covoit|train/],
   ['commande', /kebab|livraison|drive|pizza|commande|restaurant|courses/], ['logement', /location|loyer|colocation|appartement/], ['reservation', /reserv/], ['aide', /crous|caf\b|aides?\.|impots|demarche/],
@@ -76,7 +78,7 @@ export function dessineSite(ctx, W, H, nom, rows, show, t) {
   const entete = (c, titre, liens, tx = '#fff') => { fond(c, 0, Y, W, 66); mot(titre, 32, Y + 34, 32, tx, 800, { m: 460 }); mot(liens, W - 32, Y + 34, 22, tx, 500, { a: 'right', m: 460 }); };
   const paie = rows.findIndex(estBtn), corps = rows.filter((_, i) => i !== paie);
 
-  if (genre === 'erreur') {
+  if (PAGES[genre]) PAGES[genre](ctx, W, H, Y, o, rows, t); else if (genre === 'erreur') {
     const sans = /connexion|ouvrir/.test(plat([nom, ...rows].join(' '))); fond('#f7f8fa', 0, Y, W, B);
     if (sans) {
       ctx.strokeStyle = '#8c919c'; ctx.lineWidth = 12; ctx.lineCap = 'round'; for (const r of [28, 58, 88]) { ctx.beginPath(); ctx.arc(W / 2, 270, r, -2.35, -0.79); ctx.stroke(); }

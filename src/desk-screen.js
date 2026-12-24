@@ -247,6 +247,7 @@ export function createLaptop() {
       ctx.fillStyle = '#f7f7f8'; ctx.fillRect(0, top, W, 44); ctx.fillStyle = '#b9bac0'; for (let i = 0; i < 9; i++) ctx.fillRect(28 + i * 52, top + 13, 32, 18);
       const x = 70, w = W - 140, y = top + 62; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, H - y);
       rows.forEach((r, i) => { const p = show(i); if (!p) return; ctx.globalAlpha = p; ctx.fillStyle = '#17191f'; ctx.font = `${i ? 500 : 800} ${i ? 40 : 48}px ${F}`; ctx.fillText(r, x + 46, y + 56 + i * 72, w - 92); ctx.globalAlpha = 1; });
+      if (!rows.length && S.caret < 0.5) { ctx.fillStyle = '#17191f'; ctx.fillRect(x + 48, y + 44, 7, 62); } // page blanche : seul le curseur clignote
     } else if (app === 'powerpoint') {
       ctx.fillStyle = '#dcdce0'; ctx.fillRect(0, top, 170, H - top);
       for (let i = 0; i < 3; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(24, top + 22 + i * 112, 122, 86); if (!i) { ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.strokeRect(24, top + 22, 122, 86); } }

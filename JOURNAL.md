@@ -567,3 +567,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Studio reconstruit avec les épisodes 397 à 401
 - 25 décembre 2026 : Guides VIDEO, VOCAL et CHECK, et les trois textes prêts à envoyer
 - 25 décembre 2026 : Nox peut projeter cinq nouvelles fiches : bilan, flèche, jauge, cadenas et avant/après d'un site
+- 25 décembre 2026 : Six pages du navigateur faites pour une histoire, et la page Word vraiment blanche avec son curseur
