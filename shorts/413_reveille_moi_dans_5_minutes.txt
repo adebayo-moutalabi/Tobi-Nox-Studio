@@ -1,0 +1,63 @@
+# « RÉVEILLE-MOI DANS 5 MINUTES » (MAUVAISE IDÉE)
+# Pitch : Tobi ferme les yeux cinq minutes. Nox a promis de le réveiller. Quand il relève la tête, il fait nuit.
+# Direction : Comédie · Ellipse
+# Étiquettes : Comédie, Duo
+# Recherche : Combien de temps doit durer une sieste
+# Plan 1 : Cadre : chambre en plein jour, 14:00. Tobi pose le front sur ses bras croisés, au bureau. Nox juste à côté.
+# Plan 2 : Mouvement : coupe nette, même angle. Il fait nuit, 22:45.
+# Plan 3 : Mouvement : Tobi se redresse d'un coup et regarde la fenêtre, puis l'heure.
+# Plan 4 : Plan 1 : Nox projette le stress avant et pendant la sieste.
+# Plan 5 : Mouvement : Nox coupe la projection. Tobi prend son téléphone et se fige. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+DATE Lundi
+HEURE 14:00 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT TOBI regarde nox
+FONDU direct
+ACCROCHE Juste 5 minutes de sieste
+PLAN poste puis choque 30% puis poste 72%
+PENDANT 74% TOBI sieste
+TOBI dit (blase) Nox, grosse après-midi de travail qui m'attend. Je ferme les yeux juste cinq minutes, réveille-moi à quatorze heures zéro cinq.
+PLAN horloge
+ATTENDRE 0.5
+NOX dit (calme) Promis.
+MUSIQUE coupe
+AMBIANCE nuit
+DATE Mardi
+HEURE 22:45 seule
+PLAN horloge
+ATTENDRE 1
+TOBI sieste stop &
+BRUIT chaise
+PLAN choque
+TOBI regarde fenetre tenu &
+ATTENDRE 0.9
+PLAN choque puis poste 52%
+PENDANT 40% TOBI regarde nox
+TOBI dit (panique) QUOI ?! Il est vingt-deux heures quarante-cinq ?! Je t'avais dit cinq minutes !
+PLAN bout
+NOX dit (calme) Je sais.
+NOX projette fleche | Stress à 14 h : 98 % ; rouge | Pendant la sieste : 0 % ; vert
+PLAN projection
+TOBI regarde radar tenu &
+ATTENDRE 0.5
+PLAN projection puis choque 40% puis poste 66%
+NOX dit (constat) T'avais l'air tellement paisible pour quelqu'un qui a trois retards de loyer et zéro plan de vie… j'ai pas eu le cœur de te réveiller.
+BRUIT clic
+NOX projette stop
+TOBI prend telephone
+TOBI lit telephone &
+TELEPHONE ecran verrou | 22:45 | Mardi
+PLAN alibi
+ATTENDRE 0.6
+PLAN enmain puis choque 44%
+TOBI dit (blanche) Attends… pourquoi mon téléphone affiche mardi ?! On était pas lundi ?!
+TOBI regarde nox &
+PLAN bout
+NOX dit (punchline) Si. T'as pris une toute petite marge.
+ATTENDRE 0.4

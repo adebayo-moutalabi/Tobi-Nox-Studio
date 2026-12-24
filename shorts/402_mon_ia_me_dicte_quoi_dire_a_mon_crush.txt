@@ -1,0 +1,61 @@
+# MON IA ME DICTE QUOI DIRE À MON CRUSH AU TÉLÉPHONE
+# Pitch : Tobi est en appel avec Inès, un écouteur dans l'oreille. Nox lui souffle ses phrases. Tout va bien, jusqu'à ce que le Bluetooth se coupe.
+# Direction : Comédie · Quiproquo
+# Étiquettes : Comédie, Duo
+# Recherche : Quoi dire à son crush au téléphone avec une IA
+# Plan 1 : Cadre : chambre, le soir. Tobi assis à son bureau, téléphone en main, un écouteur dans l'oreille. Nox au bout du bureau.
+# Plan 2 : Mouvement : Nox souffle, Tobi répète de sa voix la plus grave.
+# Plan 3 : Plan 1 : l'écran du téléphone. Bluetooth déconnecté, haut-parleur allumé. Tobi ne l'a pas vu.
+# Plan 4 : Mouvement : Nox continue, toute la pièce l'entend.
+# Plan 5 : Mouvement : Tobi baisse les yeux. Silence, l'appel est coupé. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:05 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+ECOUTEUR met
+DIRECT NOX apparait bout
+TELEPHONE ecran appel | Inès | 02:14 | ecouteur
+DIRECT TOBI regarde nox
+FONDU direct
+ACCROCHE Mon IA me souffle quoi dire
+PLAN poste puis choque 40%
+TOBI dit (guette) Nox, je suis en appel avec Inès ! Dicte-moi des phrases mystérieuses dans l'oreillette !
+PLAN bout
+NOX dit (sec) Mission impossible, mais j'accepte.
+PLAN poste puis bout 45%
+NOX dit (calme) Dis-lui que t'adores les gens authentiques qui sortent du lot.
+PLAN enmain puis choque 26%
+TOBI dit (suave) Tu sais Inès, moi j'adore les gens authentiques qui sortent du lot…
+TOBI regarde nox &
+PLAN alibi
+TOBI dit (guette) Oh elle adore ! Balance une autre phrase profonde !
+PLAN bout puis choque 62%
+PENDANT 60% TOBI mimique sourire
+NOX dit (blase) Dis-lui que tu lis de la philosophie le soir… au lieu de regarder des gens laver des tapis sur TikTok.
+TELEPHONE ecran appel | Inès | 02:41 | hautparleur
+ECOUTEUR coupe
+BRUIT deconnexion
+PLAN enmain
+ATTENDRE 1.1
+PLAN bout puis choque 55%
+PENDANT 55% TOBI mimique vide
+NOX dit (fort) Et rappelle-moi surtout de ne pas mentionner que t'as mis deux heures à choisir cette phrase en transpirant.
+MUSIQUE coupe
+TOBI lit telephone &
+PLAN choque
+ATTENDRE 0.7
+TELEPHONE ecran appel | Inès | 02:48 | termine
+BRUIT raccroche
+PLAN enmain
+ATTENDRE 0.9
+TOBI regarde nox &
+PLAN choque
+TOBI dit (blanche) Nox… le Bluetooth s'est coupé.
+PLAN bout
+NOX dit (punchline) Ah. Bon ben t'as gagné du temps, elle a raccroché.
+ATTENDRE 0.4

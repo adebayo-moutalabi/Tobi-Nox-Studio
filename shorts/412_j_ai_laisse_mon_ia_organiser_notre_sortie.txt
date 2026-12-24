@@ -1,0 +1,69 @@
+# J'AI LAISSÉ MON IA ORGANISER NOTRE SORTIE SUR WHATSAPP
+# Pitch : Cent quatre-vingt-sept messages pour choisir un resto. Tobi confie le groupe à Nox, qui règle ça en six secondes.
+# Direction : Comédie · Miroir
+# Étiquettes : Comédie, Duo
+# Recherche : Organiser une sortie entre amis sur WhatsApp
+# Plan 1 : Cadre : chambre, le soir. Tobi fixe son téléphone, épuisé. Nox au bout du bureau.
+# Plan 2 : Plan 1 : le groupe, 187 messages non lus.
+# Plan 3 : Mouvement : Nox projette son analyse, puis tape sur le téléphone que Tobi lui tend.
+# Plan 4 : Plan 1 : Nox, très calme. Tobi perd son sourire.
+# Plan 5 : Mouvement : Nox coupe la projection. Le téléphone vibre sur le bureau, tout le monde aime le message. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:20 seule
+DATE Jeudi
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+TELEPHONE ecran groupe | Resto samedi | 187 | Léo : comme vous voulez | Sam : ah non pas ça | Malik : comme vous voulez | Inès : on dit 20 h ?
+FONDU direct
+ACCROCHE 187 messages pour un resto
+BRUIT vibre
+PLAN poste puis enmain 22% puis choque 58%
+PENDANT 72% TOBI regarde nox
+TOBI dit (blase) Cent quatre-vingt-sept messages dans le groupe… juste pour choisir un resto samedi ! Nox, règle ça !
+PLAN bout
+NOX dit (ironique) Tu me confies la diplomatie internationale, j'adore.
+NOX projette bilan | 187 messages | 0 décision ; rouge | 42 « comme vous voulez » ; petit
+PLAN projection
+TOBI regarde radar tenu &
+PLAN projection puis choque 72%
+NOX dit (constat) J'ai analysé votre conversation. Quarante-deux « comme vous voulez » suivis de douze « ah non pas ça ».
+TELEPHONE range
+TOBI telephone pose &
+TOBI regarde nox &
+DIRECT TOBI pivote nox
+DIRECT NOX tourne fenetre
+NOX avance &
+PLAN confie
+TOBI telephone tend &
+ATTENDRE 0.5
+PLAN tapote
+NOX tape telephone
+TOBI telephone repose &
+PLAN bout
+NOX dit (sec) C'est réglé. Problème résolu en six secondes.
+PLAN alibi
+TOBI dit (content) Incroyable ! T'as trouvé un resto qui plaît à tout le monde ?
+PLAN bout puis choque 38% puis bout 68%
+PENDANT 44% TOBI mimique vide
+NOX dit (calme) Non, c'est mathématiquement impossible. J'ai viré celui qui répond jamais, bloqué celui qui arrive avec une heure de retard, et annulé la sortie.
+PLAN choque
+TOBI dit (panique) Tu viens de dissoudre mon groupe d'amis ?!
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.5
+TELEPHONE ecran aime | Resto samedi | Sortie annulée. | 4
+TOBI regarde telephone tenu &
+TELEPHONE vibre 2
+PLAN telephone puis bout 46%
+NOX dit (punchline) Regarde : ils viennent tous de liker mon message. En vrai, personne voulait sortir.
+PLAN choque
+TOBI mimique surprise
+ATTENDRE 1

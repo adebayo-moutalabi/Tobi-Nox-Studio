@@ -1,0 +1,57 @@
+# MON IA CALCULE MON VRAI ÂGE MENTAL
+# Pitch : Tobi se sent enfin mature et demande une preuve chiffrée. Nox a passé sa semaine au scanner.
+# Direction : Comédie · Miroir
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Calculer son âge mental avec une IA
+# Plan 1 : Cadre : chambre, le soir. Tobi assis bien droit à son bureau, les bras croisés, face aux IA.
+# Plan 2 : Mouvement : Nox projette le verdict.
+# Plan 3 : Plan 1 : Claude, puis Gemini au-dessus du PC.
+# Plan 4 : Mouvement : Tobi se redresse, vexé, et cherche un argument.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 19:30 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+DIRECT TOBI bras croises
+FONDU direct
+ACCROCHE Mon vrai âge mental
+PLAN poste puis attable 32%
+PENDANT 60% TOBI regarde nox
+TOBI dit (fier) Soyez sérieux deux secondes : je sens que j'ai pris en maturité. Nox, calcule mon âge mental !
+PLAN bout
+NOX dit (calme) Je scanne ta semaine.
+NOX projette fleche | Âge réel : 24 ans | Âge mental : 11 ans et demi ; rouge | Bonus -2 ans pour les blagues nulles ; petit
+PLAN projection
+TOBI regarde radar tenu &
+ATTENDRE 0.6
+NOX dit (constat) Verdict : onze ans et demi.
+TOBI bras normal &
+PLAN choque
+TOBI dit (colere) Quoi ?! Je suis un adulte responsable, je paye des factures !
+PLAN dossier puis choque 60%
+CLAUDE dit (calme) Tu payes tes factures après le troisième mail écrit en rouge.
+PLAN ia puis choque 60%
+PENDANT 66% TOBI mimique peur
+GEMINI dit (plat) Et hier à minuit, t'as dîné des céréales devant un dessin animé en refusant de répondre à un appel inconnu.
+TOBI geste col &
+PLAN attable puis poste 46%
+PENDANT 50% TOBI regarde nox
+TOBI dit (mauvaisefoi) Répondre aux numéros inconnus c'est un piège ! Au moins en société je gère comme un vrai adulte !
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN bout
+ATTENDRE 0.6
+PLAN bout puis choque 58%
+PENDANT 62% TOBI mimique vide
+NOX dit (sec) Ce matin, tu t'es caché trois minutes derrière ta porte en attendant que ton voisin descende l'escalier pour pas dire bonjour.
+PLAN choque
+ATTENDRE 0.7
+TOBI dit (gene) …J'étais pas coiffé.
+ATTENDRE 0.5

@@ -1,0 +1,66 @@
+# « J'AI RIEN ACHETÉ CE MOIS-CI » (MON IA VÉRIFIE)
+# Pitch : Il manque deux cents euros sur le compte de Tobi. Il est sûr d'avoir été piraté. Nox fait les comptes.
+# Direction : Comédie · Miroir
+# Étiquettes : Comédie, Duo
+# Recherche : Où passe mon argent, petites dépenses du mois
+# Plan 1 : Cadre : chambre, le soir. Tobi à son bureau, son appli de banque ouverte. Nox au bout du bureau.
+# Plan 2 : Mouvement : Nox projette le bilan, en rouge.
+# Plan 3 : Plan 1 : trois lignes, trois excuses.
+# Plan 4 : Mouvement : Nox coupe la projection, Tobi pose son téléphone, résolu.
+# Plan 5 : Mouvement : silence. Le téléphone vibre sur le bureau. Les deux baissent les yeux. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:11 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+TELEPHONE ecran banque | 37,20 € | Café ; -4,00 € | Livraison ; -5,90 € | Café ; -4,00 € | Appli ? ; -19,00 € | Café ; -4,00 €
+FONDU direct
+ACCROCHE Où est passé mon argent ?
+PLAN poste puis enmain 24% puis choque 62%
+PENDANT 60% TOBI regarde nox
+TOBI dit (panique) Nox, je me suis fait pirater ! Il manque deux cents euros sur mon compte et j'ai RIEN acheté ce mois-ci !
+PLAN bout
+NOX dit (sec) T'es sûr que c'est un pirate ?
+NOX projette bilan | Gros achats : 0 | 42 « petits trucs à 4 € » | = 214 € ; rouge
+PLAN projection
+TOBI regarde radar tenu &
+PLAN panneau puis choque 74%
+NOX dit (constat) Zéro gros achat. Par contre, quarante-deux fois « c'est juste quatre euros, ça compte pas ». Total : deux cent quatorze euros.
+NOX projette bilan | Cafés : 58 € | Frais de livraison : 46 € | Abonnement inconnu : 19 € ; rouge
+PLAN choque
+TOBI dit (mauvaisefoi) Les cafés c'était pour bosser !
+PLAN panneau puis bout 62%
+NOX dit (ironique) Et les quarante-six euros de frais de livraison alors que le resto est à trois cents mètres ?
+TOBI regarde nox &
+PLAN choque
+TOBI dit (mauvaisefoi) Il y avait du vent !
+BRUIT clic
+NOX projette stop
+TELEPHONE range
+TOBI telephone pose &
+PLAN attable
+ATTENDRE 0.6
+PLAN attable puis poste 48%
+PENDANT 10% TOBI geste poing
+TOBI dit (fier) C'est fini ! À partir de cette seconde, mode moine : zéro dépense inutile !
+MUSIQUE coupe
+PLAN poste
+ATTENDRE 0.5
+TELEPHONE notif Livraison | Votre livreur arrive dans 2 minutes | 20:12
+TOBI regarde telephone tenu &
+NOX regarde telephone tenu &
+TELEPHONE vibre 2
+ATTENDRE 0.3
+PLAN telephone puis bout 60%
+NOX dit (sec) Notif à l'instant : « Votre livreur arrive dans deux minutes. »
+TOBI regarde nox &
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.4
+TOBI dit (mauvaisefoi) …Ça c'est le Tobi d'il y a vingt minutes, il compte pas.
+ATTENDRE 0.4

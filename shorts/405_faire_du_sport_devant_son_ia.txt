@@ -1,0 +1,55 @@
+# FAIRE DU SPORT DEVANT SON IA QUAND T'AS 0 CARDIO
+# Pitch : Tobi se lance dans cent pompes par jour. Nox compte, Claude mesure. Ils ne comptent pas longtemps.
+# Direction : Comédie · Miroir
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Commencer les pompes quand on n'a pas de cardio
+# Plan 1 : Cadre : chambre, le matin. Tobi debout sur le tapis, il s'étire. Nox et Claude le regardent depuis le bureau.
+# Plan 2 : Mouvement : Tobi descend au sol et commence ses pompes.
+# Plan 3 : Mouvement : il se relève et s'appuie au bureau, à bout de souffle.
+# Plan 4 : Plan 1 : Nox projette le compteur et la date de livraison des abdos.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Chute de Claude.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 10:20 seule
+DIRECT TOBI marche tapis
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait fond
+FONDU direct
+ACCROCHE 100 pompes par jour
+TOBI geste etirer &
+PLAN large puis garde 38%
+TOBI dit (excite) Nouvel homme ! Cent pompes par jour à partir d'aujourd'hui ! Compte-moi ça Nox !
+PLAN voisins
+NOX dit (sec) Je prépare déjà le numéro des urgences.
+DIRECT TOBI tourne porte
+TOBI pompes &
+PLAN sol
+TOBI dit (panique) Un ! …Deux ! …Trois !
+PLAN star puis sol 36% puis star 68%
+CLAUDE dit (calme) Précision biomécanique : tu descends de quatre centimètres. C'est pas des pompes, c'est des hochements de tête.
+DIRECT TOBI pompes stop
+DIRECT TOBI marche pc
+DIRECT TOBI appuie bureau
+PLAN penche
+TOBI dit (panique) C'est… la chauffe ! Ça brûle de fou !
+PLAN voisins puis penche 58%
+NOX dit (blase) T'as tenu onze secondes. Même mon ventilateur a plus de cardio que toi.
+NOX projette bilan | Progression : 3 / 100 | Abdos prévus : 2048
+PLAN projection
+TOBI regarde radar tenu &
+NOX dit (constat) À ce rythme exact, tes abdos seront livrés en octobre deux mille quarante-huit.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+TOBI appuie stop &
+PLAN debout
+ATTENDRE 0.5
+TOBI regarde claude &
+PLAN debout puis gros TOBI 40%
+TOBI dit (espoir) Ok… mais monter les escaliers avec mes courses tout à l'heure, ça compte comme une séance jambes non ?
+PLAN star
+ATTENDRE 0.3
+CLAUDE dit (sec) T'habites au premier étage.
+ATTENDRE 0.5

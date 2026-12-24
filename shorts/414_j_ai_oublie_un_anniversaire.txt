@@ -1,0 +1,71 @@
+# J'AI OUBLIÉ UN ANNIVERSAIRE ET IL ME RESTE 10 €
+# Pitch : L'anniversaire commence dans vingt minutes. Tobi n'a ni cadeau ni argent. Nox a déjà emballé quelque chose.
+# Direction : Comédie · Escalade
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Idée de cadeau d'anniversaire de dernière minute à moins de 10 €
+# Plan 1 : Cadre : chambre, le soir. Tobi à son bureau lit le rappel sur son téléphone, paniqué. Nox au bout du bureau.
+# Plan 2 : Mouvement : ChatGPT s'avance, tout sourire. Claude secoue la tête.
+# Plan 3 : Plan 1 : le paquet, sur l'étagère au-dessus du bureau.
+# Plan 4 : Mouvement : Tobi retrouve le sourire, puis hausse les épaules.
+# Plan 5 : Mouvement : silence. Gemini parle. Tobi se fige. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 19:40 seule
+MUG pose
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+TELEPHONE ecran rappel | Anniversaire de Léo | dans 20 minutes | 19:40
+FONDU direct
+ACCROCHE 0 cadeau, 20 minutes
+BRUIT notif
+PLAN enmain puis conseil 25% puis choque 62%
+PENDANT 25% TOBI regarde nox
+TOBI dit (panique) Catastrophe ! L'anniversaire de mon pote c'est dans vingt minutes ! J'ai zéro cadeau et dix euros en poche !
+PLAN bout
+NOX dit (ironique) Dis-lui que ta présence est le vrai cadeau. Ça marche jamais, mais c'est drôle.
+CODEX avance &
+CODEX sourire
+PLAN star
+CODEX dit (content) Écris-lui un poème sincère sur votre amitié, ça vaut plus que l'or ! ✨
+CODEX sourire stop &
+CLAUDE geste non &
+PLAN dossier puis choque 56%
+PENDANT 56% TOBI mimique doute
+CLAUDE dit (calme) Si tu lui offres un poème à vingt-quatre ans, il te bloque avant le gâteau.
+TOBI lit stop &
+TELEPHONE range
+TOBI telephone pose &
+TOBI regarde nox &
+PLAN conseil
+TOBI dit (espoir) Nox, sauve-moi ! Un truc classe à zéro euro !
+PLAN bout puis etagere 48%
+PENDANT 44% TOBI regarde mug
+NOX dit (calme) J'ai déjà emballé un mug tout neuf sur ton étagère. Propre, élégant, zéro dépense.
+PLAN attable
+TOBI dit (excite) Aie la vision ! Il vient d'où ce mug ?!
+TOBI regarde nox &
+PLAN bout puis choque 58%
+PENDANT 70% TOBI mimique doute
+NOX dit (sec) C'est celui qu'il t'a offert à ton anniversaire l'an dernier. T'as même pas enlevé le carton.
+PLAN choque
+ATTENDRE 0.3
+TOBI geste epaules &
+TOBI dit (mauvaisefoi) Franchement… il s'en rappellera jamais !
+MUSIQUE coupe
+TOBI regarde gemini &
+PLAN ia
+ATTENDRE 0.7
+PLAN ia puis etagere 52%
+GEMINI dit (plat) Mauvaise nouvelle : il avait fait imprimer « Joyeux anniversaire Tobi » en gros dessus.
+TOBI geste fige &
+TOBI mimique vide
+PLAN choque
+ATTENDRE 1

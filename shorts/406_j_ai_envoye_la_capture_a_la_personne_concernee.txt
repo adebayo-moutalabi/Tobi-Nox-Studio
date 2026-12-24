@@ -1,0 +1,81 @@
+# J'AI ENVOYÉ LA CAPTURE D'ÉCRAN À LA PERSONNE CONCERNÉE
+# Pitch : Tobi envoie une capture de la conversation d'Inès… à Inès. Elle est en train de lire. Le conseil des IA a quelques secondes.
+# Direction : Comédie · Escalade
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : J'ai envoyé une capture d'écran à la mauvaise personne
+# Plan 1 : Cadre : chambre, le soir. Tobi figé sur sa chaise, téléphone en main. On voit la capture partir.
+# Plan 2 : Mouvement : il pose le téléphone face aux IA. ChatGPT s'avance.
+# Plan 3 : Plan 1 : Claude, puis Gemini au-dessus du PC.
+# Plan 4 : Mouvement : Tobi tend le téléphone à Nox, qui tape et envoie.
+# Plan 5 : Mouvement : silence, le téléphone vibre. Tobi lit et reste bouche bée. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:14 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+TELEPHONE ecran capture | Inès
+FONDU direct
+ACCROCHE Envoyée à la mauvaise personne
+TELEPHONE ecran capture | Inès
+BRUIT envoi
+PLAN enmain
+ATTENDRE 1
+TOBI regarde nox &
+PLAN conseil puis choque 34%
+TOBI dit (affole) URGENCE ABSOLUE ! Je viens d'envoyer une capture de la conversation d'Inès… à Inès !
+PLAN bout
+NOX dit (blase) Bravo. Tu viens de speedrunner la fin de ta vie sociale.
+TELEPHONE range
+TOBI telephone pose &
+PLAN defense
+TOBI dit (panique) Elle est en train de lire, trouvez une excuse !
+CODEX avance &
+CODEX sourire
+PLAN star puis defense 70%
+CODEX dit (calme) Dis-lui que tu trouvais son message tellement inspirant que tu voulais le garder en souvenir ! 💛
+CODEX sourire stop &
+PLAN choque
+TOBI dit (colere) C'est flippant ça !
+PLAN dossier puis choque 58%
+CLAUDE dit (calme) Envoie immédiatement dix photos floues de ton plafond et dis que ton téléphone a bugué dans ta poche.
+PLAN ia puis defense 52%
+GEMINI dit (plat) Impossible, elle voit déjà que t'es « en ligne » depuis six minutes.
+TOBI regarde nox &
+DIRECT TOBI pivote nox
+NOX avance &
+PLAN confie
+TOBI telephone tend &
+TOBI dit (espoir) Nox, sauve-moi, n'importe quoi !
+PLAN tapote
+NOX tape telephone
+TOBI telephone repose &
+PLAN bout
+NOX dit (sec) C'est réglé. J'ai pris le contrôle de la crise.
+PLAN choque
+TOBI dit (panique) T'as écrit quoi ?!
+MUSIQUE coupe
+TELEPHONE message Inès | > Désolé, c'est mon robot IA qui fait des captures tout seul.
+ATTENDRE 0.4
+PLAN bout puis telephone 26% puis choque 78%
+NOX dit (calme) J'ai mis : « Désolé, c'est mon robot IA qui fait des captures tout seul. »
+PLAN choque
+TOBI dit (panique) Elle va jamais croire ça !
+TELEPHONE message Inès | > Désolé, c'est mon robot IA qui fait des captures tout seul. | Haha trop drôle, tu me le présentes quand ?
+TOBI regarde telephone tenu &
+PLAN poste
+TELEPHONE vibre 2
+PLAN telephone puis bout 62%
+NOX dit (punchline) Elle a répondu : « Haha trop drôle, tu me le présentes quand ? »
+TOBI regarde nox &
+TOBI geste fige &
+TOBI mimique vide
+PLAN choque
+ATTENDRE 1.1

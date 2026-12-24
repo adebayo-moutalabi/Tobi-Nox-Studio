@@ -394,6 +394,15 @@ import A392 from '../shorts/392_mes_ia_se_sont_mises_en_greve.txt';
 import A393 from '../shorts/393_j_ai_voulu_rendre_mon_ia_jalouse.txt';
 import A394 from '../shorts/394_j_ai_demande_a_mes_ia_de_me_noter.txt';
 import A395 from '../shorts/395_mon_ia_a_fait_mon_bilan_2026.txt';
+import A415 from '../shorts/415_mon_ia_calcule_mon_vrai_age_mental.txt';
+import A414 from '../shorts/414_j_ai_oublie_un_anniversaire.txt';
+import A413 from '../shorts/413_reveille_moi_dans_5_minutes.txt';
+import A412 from '../shorts/412_j_ai_laisse_mon_ia_organiser_notre_sortie.txt';
+import A406 from '../shorts/406_j_ai_envoye_la_capture_a_la_personne_concernee.txt';
+import A405 from '../shorts/405_faire_du_sport_devant_son_ia.txt';
+import A404 from '../shorts/404_j_ai_rien_achete_ce_mois_ci.txt';
+import A403 from '../shorts/403_j_ai_rappele_a_mes_ia_qui_etait_le_patron.txt';
+import A402 from '../shorts/402_mon_ia_me_dicte_quoi_dire_a_mon_crush.txt';
 import A401 from '../shorts/401_mes_ia_en_mode_securite_a_2_h_du_matin.txt';
 import A400 from '../shorts/400_mon_ia_a_note_tout_ce_que_j_ai_dit_en_dormant.txt';
 import A399 from '../shorts/399_mon_ia_calcule_mes_chances_de_devenir_millionnaire.txt';
@@ -702,6 +711,15 @@ startViewer({
     "393. J'ai voulu rendre mon IA jalouse": A393,
     "394. J'ai demandé à mes IA de me noter sur 10": A394,
     "395. Mon IA a fait mon bilan 2026 (c'est violent)": A395,
+    "415. Mon IA calcule mon vrai âge mental": A415,
+    "414. J'ai oublié un anniversaire et il me reste 10 €": A414,
+    "413. « Réveille-moi dans 5 minutes » (mauvaise idée)": A413,
+    "412. J'ai laissé mon IA organiser notre sortie sur WhatsApp": A412,
+    "406. J'ai envoyé la capture d'écran à la personne concernée": A406,
+    "405. Faire du sport devant son IA quand t'as 0 cardio": A405,
+    "404. « J'ai rien acheté ce mois-ci » (mon IA vérifie)": A404,
+    "403. J'ai rappelé à mes IA qui était le patron": A403,
+    "402. Mon IA me dicte quoi dire à mon crush au téléphone": A402,
     "401. Mes IA en mode sécurité face à un bruit à 2 h du matin": A401,
     "400. Mon IA a noté tout ce que j'ai dit en dormant": A400,
     "399. Mon IA calcule mes chances de devenir millionnaire": A399,
