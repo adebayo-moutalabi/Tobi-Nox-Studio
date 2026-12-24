@@ -563,3 +563,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Épisode 400 : Mon IA a noté tout ce que j'ai dit en dormant
 - 24 décembre 2026 : Épisode 401 : Mes IA en mode sécurité face à un bruit à 2 h du matin
 - 24 décembre 2026 : Les épisodes 397 à 401 dans la liste, avec titres, descriptions, tags et questions épinglées
+- 24 décembre 2026 : Notes : charte, guide technique et retours de l'auteur pour le lot 397-401

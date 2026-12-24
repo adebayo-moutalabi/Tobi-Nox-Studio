@@ -336,6 +336,20 @@ NOX dit (resigne) J'appelle ta mère.
 - Tons : `espoir`, `brise` (voix brisée), `affole` (regard fou de trois heures du matin), `guette` (chuchoté, tendu).
 - Plans : `entree`, `bilan`, `linge` (chaise et projection sur le lit), `guerre`, `garde`, `joue`, `menace`, `leve` (Tobi se lève du lit et vient vers le bureau), `voisins` (Nox au bout du bureau), `star` (un Aîné posé au `fond`), `paix` (un Aîné près du PC), `dossier` (Claude de près), `choque`, `selfie`.
 
+**Ajouts du 24 décembre 2026 (lot 397-401) :**
+
+- Capuche : `TOBI capuche mise` / `TOBI capuche enlevee`. `TOBI main capuche` : il ajuste le bord de la main gauche (`TOBI main stop` pour finir).
+- Selfie : `TOBI selfie` / `TOBI selfie stop`. Il tient le téléphone devant lui et on voit son vrai visage dedans. Plan `reflet` (par-dessus son épaule). Poser la pose avant `FONDU direct`, avec un `ATTENDRE`.
+- Téléphone : `TOBI telephone pose` (posé sur le bureau), `tend` (vers Nox), `repose`, puis `NOX tape telephone`. Plans `telephone` (l'écran posé, de près) et `tapote`. Message reçu : `TELEPHONE notif Voisin | Nouveau message | 20:41`.
+- Mains : `TOBI frotte yeux` / `frotte stop` (au réveil, lunettes relevées, yeux fermés), `TOBI appuie bureau` / `appuie stop` (penché, les deux mains à plat), `TOBI main ventre`.
+- Stylo : `STYLO pose`, `TOBI attrape stylo`, puis `TOBI stylo serre`, `brandit`, `baisse`, `lache`.
+- Gestes filmés d'un autre ton : `TOBI mains content` juste avant sa réplique. La voix garde le ton écrit, seules les mains changent. Utile quand un grand geste toucherait Nox.
+- Lumière : `LAMPE bureau` (seule la lampe éclaire), `CODEX luit` / `CODEX luit stop`. Pour l'allumer d'un coup : `CODEX eteint` au départ, puis `CODEX repare`.
+- Projections : `NOX projette dressing | Titre | 1 ; sweat jaune | 0 ; plan B`, `NOX projette futurs | 9999 | 1` puis `NOX projette futurs zero`, `NOX projette nuit | 02:14 | « Lâche ma frite »`, et un texte sous le radar : `NOX projette radar | Menace : 0,5 m`.
+- Bruits : `craquement`, `gargouillis`.
+- Regards : `TOBI regarde porte tenu`. Orientation : `TOBI pivote nox`.
+- Plans : `defense` et `confie` (Tobi assis et Nox), `penche` (Tobi appuyé au bureau), `reveille` (Tobi au bord du lit), `panneau` (la projection de près).
+
 **Découper comme une scène de film (23 décembre 2026) :**
 
 - La ligne : Tobi et Nox se font face, et la caméra reste toujours du même côté d'eux (celui de la chambre).

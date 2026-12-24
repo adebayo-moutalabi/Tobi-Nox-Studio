@@ -68,6 +68,7 @@ Le sprint 1 est fait (fin nette, durée des écrans, règles d'écriture, script
 18. **Tobi :** améliorer le visage, le tissu du sweat et la peau.
 19. **Chambre :** améliorer les textures et faire ouvrir les placards.
 20. **Autres lieux :** voir `REPRISE.md`.
+    - **Croisements très courts :** au 389 (ligne 38), la main de Tobi passe dans un objet du bureau pendant une image ; au 390 (lignes 41 à 43), elle touche Nox pendant deux images.
 
 ## Épisodes et voix
 

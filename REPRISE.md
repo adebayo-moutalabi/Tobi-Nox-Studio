@@ -64,6 +64,7 @@ Pour tester, ouvrir `studio.html` en local ou via un petit serveur. L'export vid
 | `src/objets.js`, `src/relief.js` | Objets du bureau en volume, matières et relief de la chambre. |
 | `src/souplesse.js`, `src/mains.js` | Mouvements façon dessin animé, et mains posées sur les objets. |
 | `src/bras.js`, `src/claque.js`, `src/cahier.js`, `src/moustique.js`, `src/linge.js` | Gestes et objets du lot 394-396 (voir le guide technique). |
+| `src/capuche.js`, `src/mains-visage.js`, `src/stylo.js`, `src/porte-telephone.js`, `src/lueurs.js` | Gestes, objets et lumières du lot 397-401 (voir le guide technique). |
 | `src/assise.js`, `src/frappe.js`, `src/prises.js` | Tobi assis, qui tape, qui tient son téléphone (voir le guide technique). |
 | `src/souris.js`, `src/ecrans-pc.js`, `src/paleur.js` | Souris du PC, écrans animés (captcha, Tobi-GPT), Tobi qui pâlit. |
 | `src/config.js` | Interrupteurs du projet. |

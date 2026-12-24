@@ -213,6 +213,21 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 | `src/claque.js` | Main droite sur le visage : claque, joue frottée, yeux cachés. La trace rouge est une copie des triangles de la joue, elle suit donc la bouche. |
 | `src/cahier.js`, `src/moustique.js`, `src/linge.js` | Le cahier tenu de la main gauche, le moustique, le linge du dossier de la chaise. |
 
+**Lot 397-401 (24 décembre 2026) :**
+
+| Fichier | Rôle |
+|---|---|
+| `src/capuche.js` | La capuche relevée ou baissée. |
+| `src/mains-visage.js` | Mains sur les yeux, à plat sur le bureau, sur le ventre, au bord de la capuche. |
+| `src/stylo.js` | Le stylo pris, serré, brandi, baissé, reposé. |
+| `src/porte-telephone.js` | Le téléphone posé, tendu à Nox, reposé ; Nox touche l'écran. |
+| `src/lueurs.js` | La lampe de bureau seule, et la lueur de Codex dans le noir. |
+
+- **Deux mains :** les faire partir avant la coupe ou dans le noir. Une seconde main qui part décale le buste de 10 cm en une image.
+- **Un Aîné vu de dos :** `dos` le laisse regarder Tobi quand la caméra est derrière lui (plan `menace`). Sinon il se tourne vers la caméra et tourne le dos à Tobi.
+- **Plan `reflet` :** la caméra suit le téléphone à chaque image (`vueReflet`).
+- **Paupières :** `hero.paupieres` de 0 à 1 ferme les yeux de force.
+
 **Une main sur le visage :** le regard tourne la tête et le buste après le calcul du bras. La main doit viser la tête de l'image précédente, vue depuis le buste (`vraie()` dans `src/claque.js`). Sinon elle tombe 7 cm à côté.
 
 **Coupe et regard :** quand la caméra saute de plus de 35 cm, la tête est tout de suite posée dans sa nouvelle direction (`coupe` dans `src/viewer.js`). On ne la voit plus pivoter juste après un changement de plan.
