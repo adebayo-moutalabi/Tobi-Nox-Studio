@@ -556,3 +556,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Nox projette le dressing, les futurs et les paroles de la nuit
 - 24 décembre 2026 : Bruits discrets : craquement et gargouillis
 - 24 décembre 2026 : Une IA filmée de dos regarde vraiment Tobi
+- 24 décembre 2026 : Commandes et plans du lot 397-401

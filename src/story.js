@@ -26,6 +26,11 @@ import { createPaleur } from './paleur.js';
 import { createClaque } from './claque.js';
 import { createMoustique } from './moustique.js';
 import { createCahier } from './cahier.js';
+import { createCapuche } from './capuche.js';
+import { createStylo } from './stylo.js';
+import { createMainsVisage } from './mains-visage.js';
+import { createPorteTelephone } from './porte-telephone.js';
+import { createLueurs } from './lueurs.js';
 import { createLinge } from './linge.js';
 import { devant } from './mains.js';
 import { GUIDES } from './guides.js';
@@ -70,11 +75,12 @@ const PLANS = {
   hublot: [[-0.05, 0.78, 1.1], [0.77, 0.5, 1.06], 52], // laverie : le hublot de la machine du bas, arrêtée, le linge oublié dedans
   projection: [[0.6, 1.2, 0.7], [-0.7, 1.1, 0.7], 42], // Nox et ce qu'il projette, cadrés selon sa place
   bureauduo: [[0.2, 1.5, -1.74], [0.66, 1.08, -0.5], 64], // Tobi debout au bureau, penché vers l'Aîné posé dessus
-  telephone: [[0.56, 1.08, -0.4], [0.785, 0.754, -0.4], 32], // le téléphone posé sur le bureau, lu d'au-dessus (TELEPHONE)
+  telephone: [[0.6, 1.08, -0.4], [0.822, 0.754, -0.4], 32], // le téléphone posé sur le bureau, lu d'au-dessus (TELEPHONE)
   reveil: [[0.8, 1.17, -1.6], [1.31, 1.015, -1.71], 34], // l'heure sur le second ordinateur
   souris: [[0.6, 1.16, -0.76], [0.95, 0.88, -0.36], 48], // la souris poussée devant Nox
   face: [[1.36, 1.24, -1.36], [0.5, 1.02, -1.0], 50], // Tobi à son bureau, vu de face par-dessus le PC
   poste: [[1.3, 1.46, -1.8], [0.65, 0.95, -0.7], 66], // depuis la fenêtre : Tobi au PC à droite, Nox au bout du bureau à gauche
+  panneau: [[0.6, 1.4, 0.7], [-0.7, 1.4, 0.7], 42], // l'image projetée, de plus près, pour lire un détail
   conseil: [[0.1, 1.5, -0.2], [0.98, 0.98, -0.88], 58], // Tobi face aux IA réunies sur le bureau
   bout: [[0.6, 1.17, -0.75], [0.965, 0.905, -0.32], 47], // Nox au bout du bureau, de près ; assez loin de Tobi assis, sinon la caméra entre dans sa joue
   // Le face-à-face au bureau (NOX apparait voisin, TOBI pivote) : la caméra reste toujours du même côté de leur ligne de regard, celui de la chambre.
@@ -96,6 +102,12 @@ const PLANS = {
   greve: [[0.5, 1.42, -0.62], [-0.86, 1.08, 0.3], 52], // les trois IA alignées sur le lit, la pancarte derrière elles
   selfie: [[0.655, 1.03, -0.74], [0.862, 0.754, -0.793], 38], // le téléphone à côté du PC : Tobi se voit dedans (TELEPHONE miroir)
   guerre: [[-0.3, 1.52, -1.75], [0.62, 1.22, -0.28], 60], // depuis la fenêtre : Tobi de dos, le radar au mur, Nox et Claude dessous
+  confie: [[0.1, 1.4, 0.4], [0.68, 1.03, -0.62], 57], // Tobi tend son téléphone à Nox, les deux de profil (TOBI telephone tend)
+  tapote: [[0.6, 1.14, -0.04], [0.87, 0.9, -0.44], 38], // la main de Nox sur l'écran tendu
+  reflet: [[-0.24, 1.66, -0.72], [0.42, 1.42, -0.12], 40], // par-dessus l'épaule de Tobi : il se voit dans son téléphone (TOBI selfie) ; la place suit le téléphone
+  defense: [[1.34, 1.33, -0.93], [0.6, 1.09, -1.0], 47], // Tobi assis face au bureau, vu par-dessus son PC
+  penche: [[1.27, 1.13, -0.98], [0.46, 1.2, -0.48], 62], // Tobi penché sur le bureau, vu d'en bas (TOBI appuie bureau)
+  reveille: [[0.76, 1.36, -0.36], [-0.42, 1.2, -0.13], 47], // Tobi assis au bord du lit, de face
   voisins: [[0.3, 1.2, -0.16], [0.98, 0.94, -0.29], 38], // Nox au bout du bureau, un Aîné posé à côté de lui (apparait fond)
   dossier: [[1.0, 1.3, -0.7], [0.95, 0.9, -1.36], 38], // Claude à gauche du PC, de près (apparait ecran)
   choque: [[1.24, 1.28, -0.7], [0.7, 1.17, -1.0], 48], // Tobi assis face au bureau, en gros plan, dans l'axe d'attable
@@ -583,9 +595,11 @@ export function createPlayer(v, ui) {
   }
   const projo = createProjection(v.scene);
   const couette = createCouette(v.scene), telephone = createTelephone(v.scene, () => v.renderer), souris = createSouris(v), frappe = createFrappe(v), prises = createPrises(v), paleur = createPaleur(actor('tobi').hero);
+  const visageDeTobi = (o, f, h) => { const t = actor('tobi').hero.bones.head; t.updateWorldMatrix(true, false); t.localToWorld(o.set(0, 0.17, 0.02)); f.set(0, 0, 1).transformDirection(t.matrixWorld); h.set(0, 1, 0).transformDirection(t.matrixWorld); };
   const claque = createClaque(v, { sfx }), moustique = createMoustique(v, claque.joue), cahier = createCahier(v), linge = createLinge(room);
+  const capuche = createCapuche(actor('tobi').hero), stylo = createStylo(v), mainsVisage = createMainsVisage(v), porte = createPorteTelephone(v, telephone, sfx), lueurs = createLueurs(v);
   const point = (nom, lieu) => { const o = new THREE.Object3D(); o.name = nom; return { id: nom, name: nom, eyeUp: 0, baisse: 1, place: () => { lieu(o.position); o.updateMatrixWorld(true); }, hero: { root: o, bones: { head: o }, talking: false } }; }; // un objet que l'on regarde comme quelqu'un
-  const REGARDS = { telephone: point('telephone', (o) => telephone.regard(o)), chaise: point('chaise', (o) => linge.regard(o)), plafond: point('plafond', (o) => o.set(0.55, 2.15, -0.5)), radar: point('radar', (o) => o.set(1.25, 1.62, -0.45)) };
+  const REGARDS = { telephone: point('telephone', (o) => telephone.regard(o)), chaise: point('chaise', (o) => linge.regard(o)), plafond: point('plafond', (o) => o.set(0.55, 2.15, -0.5)), radar: point('radar', (o) => o.set(1.25, 1.62, -0.45)), porte: point('porte', (o) => o.set(0.02, 1.5, 2.7)), sweat: point('sweat', (o) => { const t = actor('tobi').hero; t.bones.chest.getWorldPosition(o); o.addScaledVector(new THREE.Vector3(0, 0, 1).transformDirection(t.root.matrixWorld), 0.3); o.y -= 0.12; }) };
   let baskets = null; // couleurs d'origine des chaussures, gardées pendant qu'il est en chaussettes
   function chausse(oui) {
     const g = actor('tobi').hero.meshes.body.geometry, P = g.attributes.position, C = g.attributes.color;
@@ -597,7 +611,8 @@ export function createPlayer(v, ui) {
   }
   v.onFrame = (dt) => {
     ui.tick?.(dt);
-    foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt); telephone.update(dt); souris.update(dt); frappe.update(dt); prises.update(dt); paleur.update(dt); claque.update(dt); cahier.update(dt); moustique.update(dt); for (const r of Object.values(REGARDS)) r.place();
+    foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt); telephone.update(dt); souris.update(dt); frappe.update(dt); prises.update(dt); porte.update(dt); mainsVisage.update(dt); stylo.update(dt); lueurs.update(dt); paleur.update(dt); claque.update(dt); cahier.update(dt); moustique.update(dt); for (const r of Object.values(REGARDS)) r.place();
+    if (reflet) vueReflet();
     fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
@@ -616,6 +631,12 @@ export function createPlayer(v, ui) {
     if (trackT > 0.7) { trackT = 0; if (!clear(eyes(track), v.camera.position)) follow(track); } // obstacle : changement d'angle
   };
 
+  // Le plan reflet suit le téléphone que Tobi tient : la caméra est derrière son épaule et regarde l'écran.
+  let reflet = false, pasAvant = null, mainsNext = '';
+  function vueReflet() {
+    const T = actor('tobi').hero, t = telephone.regard(new THREE.Vector3()), h = T.bones.head.getWorldPosition(new THREE.Vector3()), y = T.root.rotation.y, f = new THREE.Vector3(Math.sin(y), 0, Math.cos(y)), d = new THREE.Vector3(-f.z, 0, f.x); // devant lui, à sa droite
+    aim(h.addScaledVector(f, -0.34).addScaledVector(d, 0.37).setY(t.y + 0.1), t.addScaledVector(d, -0.03), 31);
+  }
   function cut(name) {
     const p = PLANS[name] || PLANS.large;
     room.chair.visible = !room.chairGone;
@@ -651,7 +672,7 @@ export function createPlayer(v, ui) {
     for (const a of v.actors) if (a.extra) { a.hero.root.visible = false; place(a, [0, 2.4]); }
     alarm.visible = false; cold.visible = false; foule.set(0);
     room.group.children.forEach((o) => { if (o.name === 'mobilier_objets') o.visible = true; }); room.chairGone = false; room.chair.visible = true;
-    v.tidy('pen'); v.tidy('baskets'); couette.range(); telephone.range(); souris.range(); prises.range(); if (v.room.chair && !v.actors.some((a) => a.hero.seat)) { v.room.chair.rotation.y = Math.PI / 2; v.room.chair.position.x = 0.42; } for (const a of v.actors) { a.fixe = null; a.hero.mains?.range(); a.hero.sourire?.(false); } paleur.range(); claque.range(); cahier.range(); moustique.range(); linge.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
+    v.tidy('pen'); v.tidy('baskets'); couette.range(); porte.range(); telephone.range(); capuche.met(false); { const tel = v.item('phone')?.obj; if (tel) tel.visible = true; } reflet = false; pasAvant = null; mainsNext = ''; stylo.range(); mainsVisage.range(); lueurs.range(); souris.range(); prises.range(); if (v.room.chair && !v.actors.some((a) => a.hero.seat)) { v.room.chair.rotation.y = Math.PI / 2; v.room.chair.position.x = 0.42; } for (const a of v.actors) { a.fixe = null; a.hero.mains?.range(); a.hero.sourire?.(false); } paleur.range(); claque.range(); cahier.range(); moustique.range(); linge.range(); chausse(true); smoker = null; projo.stop(); seulAvec = null; room.board.efface(); discret = false; for (const p of puffs.splice(0)) p.removeFromParent();
     for (const a of v.actors) { a.ralenti = 0; a.cheat = a.id === 'tobi' ? 0.5 : 0; a.ecrit = false; if (a.hero.off) { a.hero.off = a.hero.peek = a.hero.veille = false; a.hero.grey = false; a.hero.setExpression('neutre'); } if (a.glitch) { a.glitch = false; a.hero.grey = false; a.hero.root.rotation.z = 0; } }
     lastTalk = null; v.navOn = true; drama = false; otsOf = null; lensNext = false; ensuite = null; pendant = []; plan2 = null; fx.punch = 0; fx.punchK = 0; fx.shake = 0; fx.whip = 0; fx.whipNext = false; fx.tilt = 0;
     for (const a of v.actors) a.lens = false;
@@ -720,7 +741,7 @@ export function createPlayer(v, ui) {
     switch (c.verb) {
       case 'plan': {
         const k = { wide_room: 'large', desk_pc: 'pc', hallway_door: 'porte' }[plain(c.args[0] || 'large')] || plain(c.args[0] || 'large'); auto = k === 'auto'; track = null; otsOf = null; drama = false; fx.tilt = 0;
-        look.hideInsert(); fx.zoom = 0; plan2 = null;
+        look.hideInsert(); fx.zoom = 0; plan2 = null; reflet = false; for (const x of v.actors) x.dos = false;
         const suite = c.args.findIndex((x) => plain(x) === 'puis'); // PLAN duo TOBI puis gros TOBI 1.4 puis reaction NOX 60% : les coupes tombent pendant la réplique
         if (!c.coupe) ensuite = null;
         if (suite > 0) ensuite = c.args.slice(suite + 1).join(' ').split(/\s+puis\s+/i).map((s) => {
@@ -741,12 +762,15 @@ export function createPlayer(v, ui) {
         if (k === 'contre' || k === 'low_drama') { auto = false; grosOf = actor(plain(c.args[1] || 'tobi')); drama = true; lowShot = true; closeUp(grosOf); lowShot = false; fx.tilt = 0.07; return undefined; } // contre-plongée, inclinée de 4°
         if (k === 'ots' || k === 'ots_tobi_to_nox' || k === 'ots_nox_to_tobi') { auto = false; const who = actor(k === 'ots_tobi_to_nox' ? 'nox' : k === 'ots_nox_to_tobi' ? 'tobi' : plain(c.args[1] || 'nox')); otsOf = who; if (!aDeux(who, c.avec || (c.avecId !== who.id && actor(c.avecId)) || partner(who), true)) { otsOf = null; grosOf = who; closeUp(who); } return undefined; }
         if (!auto) cut(k);
+        for (const x of v.actors) if (k === 'menace' && x.extra && v.pos(x).distanceTo(v.camera.position) < 0.8) x.dos = true; // l'Aîné au premier plan regarde Tobi, pas la caméra
+        if (k === 'star' && pasAvant) { const d = pasAvant.clone(); d.y = 0; aim(v.camera.position.clone().add(d), v.controls.target.clone().add(d), PLANS.star[2]); }
         if (k === 'chevet') { const n = actor('nox'), c = v.camera.position; n.faceYaw = Math.atan2(c.x - v.pos(n).x, c.z - v.pos(n).z); }
         if (k === 'pc' || k === 'ecran' || k === 'clavier' || k === 'reveil' || k === 'lecture') { // la caméra ne doit jamais se retrouver dans un personnage
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).distanceTo(v.camera.position.clone().setY(v.pos(x).y)) < 0.5);
           for (const x of hiddenForShot) x.hero.root.visible = false;
         }
-        if (k === 'projection') { const p = projo.cadre(); if (p) { p.who.look = null; p.who.faceYaw = Math.atan2(p.pos.x - v.pos(p.who).x, p.pos.z - v.pos(p.who).z); /* il présente son image face à nous */ aim(p.pos, p.cible, 56); seulAvec = p.who; isole(); } return undefined; } // Nox seul avec son image : personne devant
+        if (k === 'reflet' && telephone.visible) { reflet = true; vueReflet(); return undefined; }
+        if (k === 'projection' || k === 'panneau') { const p = projo.cadre(k === 'panneau'); if (p) { p.who.look = null; p.who.faceYaw = Math.atan2(p.pos.x - v.pos(p.who).x, p.pos.z - v.pos(p.who).z); /* il présente son image face à nous */ aim(p.pos, p.cible, k === 'panneau' ? 45 : 56); seulAvec = p.who; isole(); } return undefined; } // Nox seul avec son image : personne devant
         if (k === 'hublot') { // personne devant la machine : on voit le linge dans le hublot
           hiddenForShot = v.actors.filter((x) => x.hero.root.visible && v.pos(x).x > -0.1 && Math.abs(v.pos(x).z - 1.06) < 0.8);
           for (const x of hiddenForShot) x.hero.root.visible = false;
@@ -782,6 +806,17 @@ export function createPlayer(v, ui) {
         if (a?.held?.name === 'phone') { a.hero.motion.clearPose(); await v.wait(0.25); v.stash(a); }
         return undefined;
       }
+      case 'selfie': { // TOBI selfie | stop : le téléphone droit devant lui, d'une main, et son vrai visage dedans
+        if (plain(c.args[0] || '') === 'stop') { telephone.range(); prises.selfie(false); if (a.held?.obj) a.held.obj.visible = true; v.stash(a); return v.wait(0.3); }
+        a.look = null; a.hero.motion.clearPose(); v.attach(a, v.item('phone')); a.hero.motion.setHold(false); a.held.obj.visible = false; prises.selfie(true); telephone.tenu(a.held.obj); telephone.miroir(visageDeTobi); return undefined;
+      }
+      case 'capuche': capuche.met(!/^enlev/.test(plain(c.args[0] || 'mise'))); return undefined; // TOBI capuche mise | enlevee
+      case 'mains': mainsNext = plain(c.args[0] || ''); return undefined; // TOBI mains content : à sa prochaine réplique, les gestes filmés d'un autre ton (la voix garde le sien)
+      case 'frotte': return mainsVisage.frotte(plain(c.args[0] || 'yeux')); // TOBI frotte yeux | stop : au réveil, lunettes relevées
+      case 'appuie': return mainsVisage.appuie(plain(c.args[0] || 'bureau')); // TOBI appuie bureau | stop : penché, les deux mains à plat
+      case 'main': return mainsVisage.ventre(plain(c.args[1] || c.args[0] || 'ventre')); // TOBI main ventre ; TOBI main stop
+      case 'stylo': { const k = plain(c.args[0] || 'pose'); if (!a) { if (k === 'range') stylo.range(); else stylo.pose(); return undefined; } return stylo.fait(k); } // STYLO pose ; TOBI stylo serre | brandit | baisse | lache
+      case 'luit': lueurs.luit(plain(c.args[0] || '') === 'stop' ? null : a); return undefined; // CODEX luit : il s'allume doucement dans le noir
       case 'compteur': hookText = ''; ui.counter(c.text); return undefined;
       case 'vitesse': return undefined; // VITESSE 1.1 : lue par src/voices.js au moment de créer les voix
       case 'serie': ui.serie?.(plain(c.args[0] || '') || null); return undefined; // SERIE astuce | actu : la pastille « Nox t'explique » reste à l'écran
@@ -837,8 +872,9 @@ export function createPlayer(v, ui) {
       }
       case 'telephone': { // TELEPHONE message Maman | reçu | > envoyé ; TELEPHONE appel Maman ; TELEPHONE vibre [2] ; TELEPHONE range
         const k = plain(c.args[0] || ''), reste = c.text.replace(/^\S+\s*/, '').split('|').map((x) => x.trim());
-        if (k === 'message') telephone.messages(reste[0], reste.slice(1).filter(Boolean)); else if (k === 'appel') telephone.appel(reste[0]);
-        else if (k === 'miroir') { telephone.place(new THREE.Vector3(0.862, 0.754, -0.8)); telephone.miroir((o, f, h) => { const t = actor('tobi').hero.bones.head; t.updateWorldMatrix(true, false); t.localToWorld(o.set(0, 0.17, 0.02)); f.set(0, 0, 1).transformDirection(t.matrixWorld); h.set(0, 1, 0).transformDirection(t.matrixWorld); }); } // la caméra avant, à côté du PC : il se voit dedans
+        if (a) return porte.fait(k); // TOBI telephone pose | tend | repose : de sa main au bureau, vers Nox, puis sur le bureau
+        if (k === 'message') telephone.messages(reste[0], reste.slice(1).filter(Boolean)); else if (k === 'appel') telephone.appel(reste[0]); else if (k === 'notif') telephone.notif(reste[0], reste[1], reste[2]);
+        else if (k === 'miroir') { telephone.place(new THREE.Vector3(0.862, 0.754, -0.8)); telephone.miroir(visageDeTobi); } // la caméra avant, à côté du PC : il se voit dedans
         else if (k === 'vibre') { const n = Number(c.args[1]) || 1; telephone.vibre(n); sfx(n > 1 ? 'vibre' : 'vibrecourt'); return v.wait(0.42 * n); } else if (k === 'range') telephone.range(); else throw new Error(`téléphone : ${c.args[0]} inconnu`);
         return undefined;
       }
@@ -872,7 +908,7 @@ export function createPlayer(v, ui) {
       }
       case 'titre': ui.card(c.text); await v.wait(2.2); ui.card(''); return undefined;
       case 'volet': return room.setShutter(plain(c.args[0] || '') === 'ouvert');
-      case 'lampe': { const on = plain(c.args[0] || '') === 'allumee'; room.lamp.intensity = on ? 2.2 : 0; room.lampe?.(on); return undefined; }
+      case 'lampe': { const k = plain(c.args[0] || ''), on = k === 'allumee'; if (k === 'bureau') { lueurs.bureau(plain(c.args[1] || '') !== 'eteinte'); return undefined; } /* LAMPE bureau : elle seule, la nuit */ room.lamp.intensity = on ? 2.2 : 0; room.lampe?.(on); return undefined; }
       case 'porte': return v.swing(room.entryDoor, plain(c.args[0] || '') === 'ouverte' ? -1.5 : 0, 0.8);
       case 'dit': {
         if (c.ecran) return ditEcran(c);
@@ -907,7 +943,8 @@ export function createPlayer(v, ui) {
         const talkClip = clipFor(a, !a.hero.seat ? 'mx_parle' : a.held || Math.sin(a.hero.root.rotation.y) > 0.8 && a.hero.root.position.x > 0.1 ? 'mx_parle_assis' : PARLE_ASSIS[lineIdx % PARLE_ASSIS.length]); // gestuelle enregistrée, si elle est activée ; un objet en main ou le bureau juste devant : il garde ses mains basses
         const ground = /^(prone_flat|pushups_fast)$/.test(a.hero.motion.loco) || /^(pushups|collapse)$/.test(a.hero.motion.gesture || ''); // au sol : les bras restent posés
         const geste = !a.ecrit && !a.hero.seat && !ground && tone?.geste && lineIdx % 3 === 0 ? VARIANTES[tone.geste]?.[lineIdx % VARIANTES[tone.geste].length] || tone.geste : null; // de temps en temps, un geste voulu
-        const emotion = clipFor(a, EMOTIONS[c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && a.hero.seat !== 'lie' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
+        const emotion = clipFor(a, EMOTIONS[a.id === 'tobi' && mainsNext || c.tone]), assisOk = !a.hero.seat, talkPose = a.id === 'tobi' && a.hero.seat !== 'lie' && !a.ecrit && !ground && !a.hero.motion.pose ? (emotion && assisOk && a.hero.motion.has(emotion) ? emotion : a.hero.motion.has(talkClip) ? talkClip : null) : null;
+        if (a.id === 'tobi') mainsNext = '';
         if (talkPose) a.hero.motion.togglePose(talkPose);
         if (geste && !emotion && !a.hero.motion.pose) a.hero.play(GESTES[geste]); // le geste part avec la voix
         if (voice) {
@@ -944,7 +981,7 @@ export function createPlayer(v, ui) {
       case 'claque': return claque.fait(plain(c.args[0] || 'frappe')); // TOBI claque leve | frappe | frotte | baisse
       case 'cache': return claque.fait(plain(c.args[0] || 'yeux') === 'stop' ? 'baisse' : 'yeux'); // TOBI cache yeux : la main droite devant les yeux ; TOBI cache stop
       case 'linge': if (plain(c.args[0] || 'chaise') === 'range') linge.range(); else linge.met(); return undefined; // LINGE chaise : ses vêtements entassés sur le dossier
-      case 'attrape': if (plain(c.args[0] || '') !== 'cahier') throw new Error(`attrape : ${c.args[0]} inconnu`); a.look = null; return cahier.attrape(); // TOBI attrape cahier : sur le bureau, de la main gauche
+      case 'attrape': if (plain(c.args[0] || '') === 'stylo') return stylo.attrape(); if (plain(c.args[0] || '') !== 'cahier') throw new Error(`attrape : ${c.args[0]} inconnu`); a.look = null; return cahier.attrape(); // TOBI attrape cahier : sur le bureau, de la main gauche
       case 'cahier': { const k = plain(c.args[0] || 'pose'); if (!a) { if (k === 'range') cahier.range(); else cahier.pose(); return undefined; } return cahier.fait(k); } // CAHIER pose ; TOBI cahier leve | pointe | frappe | bas | lache
       case 'saute': { // CODEX saute bureau : il bondit du sol sur le meuble
         const p = PERCHOIRS[plain(c.args[0] || '')], t = actor('tobi'); if (!p) throw new Error(`place inconnue pour saute : ${c.args[0]}`);
@@ -958,6 +995,7 @@ export function createPlayer(v, ui) {
         return v.wait(0.5);
       }
       case 'tape': { // les lettres apparaissent à l'écran, au rythme des doigts
+        if (a?.id === 'nox' && /^telephone$/.test(plain(c.args[0] || ''))) return porte.tape(); // NOX tape telephone : trois appuis sur l'écran que Tobi lui tend
         for (const ch of c.text.replace(/\\n/g, '\n')) {
           if (stopped) break;
           { const cote = room.laptop.type(ch); if (a?.id === 'tobi' && frappe.actif) frappe.touche(room.laptop.derniere); else a?.hero.tap?.(cote); } sfx('key');
@@ -976,6 +1014,7 @@ export function createPlayer(v, ui) {
       case 'projette': { // NOX projette Titre | +50 | légende : l'image sort de lui et flotte au-dessus ; NOX projette stop
         if (plain(c.args[0] || '') === 'stop') { projo.stop(); return undefined; }
         if (plain(c.args[0] || '') === 'radar' && plain(c.args[1] || '') === 'descend') { projo.descend(); return undefined; }
+        if (/^(futurs)$/.test(plain(c.args[0] || '')) && plain(c.args[1] || '') === 'zero') { projo.descend(); return undefined; }
         if (plain(c.args[0] || '') === 'vise') { projo.vise(parseInt(c.args[1], 10) || 0); return undefined; }
         const deja = projo.on; if (!deja) sfx('projecteur');
         a.look = null; projo.show(a, c.text.split('|').map((x) => x.trim()));
@@ -1008,7 +1047,7 @@ export function createPlayer(v, ui) {
       case 'sourire': a.hero.sourire?.(plain(c.args[0] || '') !== 'stop'); return undefined; // CODEX sourire : son énorme sourire commercial, jusqu'à CODEX sourire stop
       case 'lit': { const m = a.hero.motion, on = m.pose === 'phone', stop = plain(c.args[0] || '') === 'stop'; if (stop ? on : !on) stop ? m.clearPose() : m.togglePose('phone'); return v.wait(0.35); } // TOBI lit telephone : il le garde devant lui, à deux mains, même en parlant
       case 'chaussettes': chausse(false); return undefined; // il a retiré ses baskets
-      case 'avance': { const d = new THREE.Vector3(0, 0, 0.1).applyQuaternion(a.hero.root.quaternion); return v.glide(a, a.hero.root.position.clone().add(d), a.hero.root.rotation.y, 0.45); } // un petit pas, même perché
+      case 'avance': { const d = new THREE.Vector3(0, 0, 0.1).applyQuaternion(a.hero.root.quaternion); if (a.id === 'codex') pasAvant = d.clone(); return v.glide(a, a.hero.root.position.clone().add(d), a.hero.root.rotation.y, 0.45); } // un petit pas, même perché
       case 'fume': smoker = plain(c.args[0] || '') === 'stop' ? null : a; puffT = 0; return undefined;
       case 'jette': a.look = null; return v.toss(a);
       case 'pendant': { const m = /^(\d+(?:[.,]\d+)?)\s*(%|s)?\s+(.+)$/.exec(c.text), suite = m && parseStory(m[3])[0]; if (!suite || suite.verb === 'dit') throw new Error(`PENDANT incomplet : ${c.raw}`); const n = parseFloat(m[1].replace(',', '.')); pendant.push({ d: m[2] === '%' ? null : n, part: m[2] === '%' ? n / 100 : null, c: { ...suite, n: c.n, free: true } }); return undefined; }
@@ -1078,7 +1117,7 @@ export function createPlayer(v, ui) {
         await v.glide(a, new THREE.Vector3(0.05, 0, 3.6), 0, 1.0);
         return undefined;
       }
-      case 'pivote': return v.turn(a, { bureau: false, lit: -0.72, face: Math.PI / 2 }[plain(c.args[0] || 'chambre')] ?? true); // TOBI pivote [lit] : vers la chambre, vers ceux qui sont alignés sur le lit, ou face au bureau sans taper
+      case 'pivote': return v.turn(a, { bureau: false, lit: -0.72, face: Math.PI / 2, nox: 1.0 }[plain(c.args[0] || 'chambre')] ?? true); // TOBI pivote [lit] : vers la chambre, vers ceux qui sont alignés sur le lit, ou face au bureau sans taper
       case 'travaille': a.look = null; if (auto || !c.free) follow(a); await v.acts.desk(a, { lit: -0.72, chambre: true }[plain(c.args[0] || '')]); track = null; return undefined;
       case 'assis': a.look = null; if (auto || !c.free) follow(a); await v.acts.edge(a); track = null; if (auto) talkShot(a); return undefined;
       case 'dort': return v.acts.sleep(a);
