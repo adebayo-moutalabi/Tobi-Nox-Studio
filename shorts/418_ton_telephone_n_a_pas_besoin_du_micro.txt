@@ -1,0 +1,58 @@
+# NON, TON TÉLÉPHONE N'A MÊME PAS BESOIN DU MICRO POUR TE DEVINER
+# Pitch : Tobi dit « grille-pain » et reçoit une pub de grille-pain. Son micro n'y est pour rien : il est juste très prévisible.
+# Direction : Fait réel · Débat
+# Étiquettes : Hybride
+# Recherche : Est-ce que mon téléphone m'écoute ? Pub ciblée sans micro
+# Plan 1 : Cadre : chambre, le soir. Tobi tient son téléphone à bout de bras et chuchote. Nox au bout du bureau, blasé.
+# Plan 2 : Mouvement : Nox projette ce qui sert vraiment : Wi-Fi commun, GPS, temps d'arrêt.
+# Plan 3 : Mouvement : Claude ajoute la comparaison des profils. Tobi est vexé.
+# Plan 4 : Mouvement : Nox coupe la projection et annonce la semaine de Tobi.
+# Plan 5 : Mouvement : silence, Tobi baisse les yeux sur son téléphone. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+DATE Jeudi
+HEURE 22:10 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+TELEPHONE ecran pub | Grille-pain | 29,90 €
+FONDU direct
+ACCROCHE Mon micro m'espionne
+TOBI mimique guet
+PLAN poste puis enmain 28% puis choque 66%
+PENDANT 70% TOBI regarde nox
+TOBI dit (suave) J'ai dit le mot « grille-pain » à voix haute il y a dix minutes, et BOOM, pub de grille-pain ! Mon micro m'espionne !
+PLAN bout
+NOX dit (blase) T'es pas assez intéressant pour qu'on t'écoute en direct.
+NOX projette fleche | Micro ; non | Wi-Fi commun + GPS + Temps d'arrêt ; oui
+TOBI regarde radar tenu &
+PLAN projection puis ia 30% puis projection 66%
+GEMINI dit (plat) Pas besoin d'allumer le micro. Les pubs croisent trois trucs : ce que cherchent les gens sur le même Wi-Fi que toi, les endroits où tu passes, et la seconde en trop où ton pouce s'arrête sur une vidéo.
+TOBI regarde claude &
+PLAN dossier puis choque 48% puis dossier 72%
+CLAUDE dit (calme) Les algorithmes te comparent à des millions de profils identiques. Ils savent ce que tu vas acheter avant même que tu y penses.
+PLAN choque
+PENDANT 40% TOBI regarde nox
+TOBI dit (gene) Attends… je suis même pas espionné, je suis juste ultra-prévisible ?!
+BRUIT clic
+NOX projette stop
+PLAN bout puis poste 34% puis bout 62%
+NOX dit (calme) Totalement. D'ailleurs d'ici dimanche, tu vas acheter un nouveau chargeur et abandonner ta résolution de te coucher tôt.
+MUSIQUE coupe
+TOBI regarde telephone tenu &
+PLAN alibi
+ATTENDRE 0.6
+PLAN choque
+PENDANT 30% TOBI regarde nox
+TOBI dit (panique) Comment tu sais que mon chargeur vient de lâcher ?!
+PLAN bout
+NOX dit (sec) Tu bouges le fil depuis vingt minutes pour qu'il charge, génie.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.7

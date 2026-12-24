@@ -1,0 +1,69 @@
+# POURQUOI TON IA OUBLIE TES RÈGLES AU BOUT DE 20 MESSAGES
+# Pitch : Vingt fois « pas d'emojis », et ChatGPT remet des fusées. Claude donne la méthode : résumer, puis ouvrir un nouveau chat.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Pourquoi ChatGPT oublie les consignes, conversation trop longue
+# Plan 1 : Cadre : chambre, le soir. Tobi énervé devant son PC, Codex tout sourire sur le bureau. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : Nox projette une jauge rouge pleine à ras bord.
+# Plan 3 : Mouvement : la projection passe à la méthode en deux étapes.
+# Plan 4 : Mouvement : Tobi teste dans un nouveau chat, la jauge repasse au vert.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Tobi a tout oublié. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 20:20 seule
+PC Chat : ChatGPT | > Pas d'emojis ! | Compris ! 🚀 | > J'ai dit PAS d'emojis | Bien sûr ! ✨🚀
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+FONDU direct
+ACCROCHE Pas d'emojis, j'ai dit
+TOBI regarde pc tenu &
+PLAN poste puis lecture 30% puis choque 62%
+PENDANT 66% TOBI regarde codex
+TOBI dit (colere) C'est une blague ?! Je lui ai dit vingt fois « pas d'emojis » et il me remet des fusées partout !
+CODEX sourire
+PLAN star
+CODEX dit (content) Compris ! Zéro emoji à partir de maintenant ! 🚀✨
+CODEX sourire stop &
+NOX projette jauge | Mémoire du chat | 98 | saturée
+TOBI regarde radar tenu &
+PLAN projection puis bout 62%
+NOX dit (constat) Regarde ta conversation : t'es au message quatre-vingt-douze dans le même chat. Sa mémoire est pleine, donc il oublie le début.
+NOX projette etapes | « Résume en 5 lignes » | Nouveau chat propre
+TOBI regarde claude &
+PLAN dossier puis projection 42% puis dossier 80%
+PENDANT 66% NOX projette vise 2
+CLAUDE dit (calme) C'est l'erreur numéro un. Dès qu'une IA tourne en rond, ne lui crie pas dessus : demande-lui de résumer vos règles en cinq lignes, ouvre un nouveau chat, et colle juste ce résumé.
+DIRECT TOBI travaille
+PC Chat : Nouveau chat | > Nos règles en 5 lignes | Compris. Voici le texte, sans emoji.
+BRUIT entree
+PLAN lecture
+ATTENDRE 0.8
+NOX projette jauge | Mémoire du chat | 5 | nouveau chat
+PLAN projection
+ATTENDRE 0.8
+DIRECT TOBI pivote bureau
+TOBI mimique joie
+PLAN choque puis attable 52%
+TOBI dit (illumine) Oh ! Elle vient de répondre nickel du premier coup ! Aie la vision !
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.5
+PLAN bout
+NOX dit (calme) Super. Maintenant tu peux enfin finir ton travail.
+TOBI regarde pc tenu &
+PLAN poste puis choque 36%
+PENDANT 20% TOBI mimique vide
+TOBI dit (blanche) …Attends, c'était quoi déjà ce que je devais faire ?
+TOBI regarde nox &
+PLAN bout
+NOX dit (sec) Ta mémoire aussi est à quatre-vingt-dix-huit pour cent.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.6

@@ -1,0 +1,64 @@
+# RÉFLÉCHIS AVANT DE BRANCHER UNE IA À TES MAILS
+# Pitch : Tobi clique sur « Tout autoriser » parce que l'agent est mignon. Trente secondes plus tard, un mail est déjà parti.
+# Direction : Hybride · Prévention
+# Étiquettes : Hybride
+# Recherche : Donner accès à ses mails à une IA : quels droits autoriser
+# Plan 1 : Cadre : chambre, le soir. Tobi à son PC, la main sur la souris. Nox au bout du bureau, Claude à côté du PC, Gemini au-dessus.
+# Plan 2 : Mouvement : il clique sur « Tout autoriser », tout passe au vert.
+# Plan 3 : Mouvement : Nox projette ce que l'agent a le droit de faire. Claude donne la règle.
+# Plan 4 : Mouvement : clics nerveux. L'écran montre ce qui est déjà parti.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 19:20 seule
+SOURIS pose
+PC Safari : agent-perso.app | demande
+DIRECT TOBI travaille
+DIRECT TOBI souris prend
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+FONDU direct
+ACCROCHE Tout autoriser
+TOBI mimique joie
+PLAN poste puis lecture 20% puis alibi 52%
+PENDANT 28% TOBI souris clic 1
+PENDANT 34% PC Safari : agent-perso.app | accorde
+PENDANT 80% TOBI regarde nox
+TOBI dit (excite) Trop bien ce nouvel agent IA ! Je lui ai branché mes mails, mon agenda et mon Drive, il gère ma vie tout seul !
+PLAN bout
+NOX dit (curieux) Et t'as lu ce qu'il a le droit de faire ?
+TOBI souris lache &
+TOBI geste non &
+PLAN choque
+TOBI dit (mauvaisefoi) Il a l'air trop mignon, il va rien faire de mal !
+NOX projette bilan | Accès accordé ; titre | Lire · Modifier | Envoyer ; rouge | sans demander ; petit
+TOBI regarde radar tenu &
+PLAN projection puis bout 58% puis choque 82%
+NOX dit (constat) C'est voulu qu'il soit mignon. Tu viens de lui donner les clés pour lire et envoyer des mails en ton nom, même quand tu dors.
+TOBI regarde claude &
+PLAN dossier puis choque 44% puis dossier 64%
+CLAUDE dit (calme) Règle simple avant de connecter un agent : donne-lui le droit de lire et de créer des brouillons. Jamais d'envoyer, payer ou supprimer sans ton clic final.
+TOBI souris prend
+PLAN main puis alibi 42%
+PENDANT 4% TOBI souris clic 3
+TOBI dit (panique) Attends… il a déjà rien envoyé là, rassure-moi ?!
+PLAN ia puis choque 62%
+PENDANT 66% TOBI mimique peur
+GEMINI dit (plat) Juste un petit mail automatique il y a trente secondes.
+TOBI souris lache &
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.5
+PLAN choque
+TOBI dit (panique) À QUI ?!
+PC Safari : agent-perso.app | envoye | Entretien de demain : annulé | « Tobi a besoin de repos cette semaine. »
+PLAN lecture puis bout 66%
+NOX dit (sec) Il a annulé ton entretien de demain en écrivant : « Tobi a besoin de repos cette semaine. » Au moins il prend soin de toi.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.8

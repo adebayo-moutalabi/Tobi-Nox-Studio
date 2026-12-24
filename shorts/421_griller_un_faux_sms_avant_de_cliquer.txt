@@ -1,0 +1,62 @@
+# L'ASTUCE EN 10 SECONDES POUR GRILLER UN FAUX SMS AVANT DE CLIQUER
+# Pitch : Un SMS promet 180 € à Tobi. Nox arrête son pouce à temps et lui montre comment vérifier en dix secondes.
+# Direction : Hybride · Prévention
+# Étiquettes : Hybride
+# Recherche : Reconnaître un faux SMS des impôts, vérifier un lien
+# Plan 1 : Cadre : chambre, l'après-midi. Tobi sourit à son téléphone, le pouce au-dessus de l'écran. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : Nox projette les trois étapes.
+# Plan 3 : Mouvement : Claude donne les trois signes qui alertent.
+# Plan 4 : Mouvement : Tobi fait la capture et la montre.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Chute, puis le mot CHECK.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 14:20 seule
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+TELEPHONE ecran sms | IMPOTS | Vous avez un remboursement de 180 €. Dernier jour. | impots-remboursement-urgent-77.xyz
+FONDU direct
+ACCROCHE 180 € de remboursement
+BRUIT notif
+TOBI mimique joie
+PLAN poste puis enmain 26% puis choque 72%
+TOBI dit (excite) Trop bien ! Un SMS des impôts : j'ai cent quatre-vingts euros de remboursement, il faut juste cliquer ici !
+NOX geste stop &
+TOBI regarde nox &
+PLAN bout
+NOX dit (sec) Pose ce pouce ou tu payes cent quatre-vingts euros dans trente secondes.
+PLAN choque
+TOBI dit (mauvaisefoi) Mais y a le logo officiel et tout !
+NOX projette etapes | Capture d'écran, sans cliquer | Analyse IA | Aller sur le vrai site à la main
+TOBI regarde radar tenu &
+PENDANT 56% NOX projette vise 2
+PLAN projection puis bout 34% puis projection 56%
+NOX dit (constat) Règle en dix secondes : ne clique jamais. Fais une capture d'écran, balance-la dans une IA et demande-lui d'analyser chaque détail suspect.
+TOBI regarde claude &
+PENDANT 78% NOX projette vise 3
+PLAN dossier puis enmain 40% puis dossier 58% puis projection 80%
+CLAUDE dit (calme) Trois drapeaux rouges classiques : une urgence artificielle, un lien qui n'est pas le vrai nom de domaine, ou un numéro en zéro six. En cas de doute, ouvre le vrai site toi-même.
+TELEPHONE ecran sms | IMPOTS | Vous avez un remboursement de 180 €. Dernier jour. | impots-remboursement-urgent-77.xyz | capture
+BRUIT photo
+PLAN enmain
+ATTENDRE 0.6
+TOBI regarde nox &
+PLAN alibi
+TOBI dit (espoir) Ok, capture envoyée… alors, verdict ? C'est légitime ?
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.6
+GUIDE CHECK &
+PLAN gros NOX puis choque 46% puis gros NOX 66%
+PENDANT 48% TOBI mimique vide
+NOX dit (punchline) Le lien c'est impots-remboursement-urgent-77.xyz… et tu dois même pas d'impôts cette année. Commente CHECK pour la checklist anti-arnaque.
+PLAN choque
+ATTENDRE 0.7

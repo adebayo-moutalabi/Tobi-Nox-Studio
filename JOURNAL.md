@@ -575,3 +575,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Petites pompes paumes à plat, plans du sol, de l'horloge, du bouton et de l'étagère, IA figées, Nox qui cligne lentement, écran du téléphone plein cadre dès la première image
 - 25 décembre 2026 : Neuf comédies, épisodes 402 à 406 et 412 à 415, montées mot pour mot
 - 25 décembre 2026 : Plan lecture : l'écran du PC tient en entier dans l'image, plus rien n'est coupé sur les bords
+- 25 décembre 2026 : Onze épisodes astuces et faits réels, 407 à 411 et 416 à 421, montés mot pour mot

@@ -1,0 +1,59 @@
+# ILS ONT LAISSÉ UNE IA GÉRER UNE VRAIE BOUTIQUE… CATASTROPHE TOTALE
+# Pitch : Tobi veut confier sa boutique en ligne à Claude. Nox raconte la vraie boutique tenue par une IA, et Claude devient très gêné.
+# Direction : Fait réel · Hybride
+# Étiquettes : Hybride
+# Recherche : IA qui gère une boutique, expérience réelle, cubes en métal
+# Plan 1 : Cadre : chambre, le soir. Tobi à son PC, sa boutique à l'écran, Claude juste à côté. Nox au bout du bureau.
+# Plan 2 : Mouvement : Nox projette l'expérience réelle et ses trois ratés.
+# Plan 3 : Mouvement : Tobi rit, puis remarque que Claude regarde la fenêtre.
+# Plan 4 : Mouvement : Claude reprend son sérieux et donne la leçon.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. La page de la boutique change. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:30 seule
+PC Safari : ma-boutique.fr | Gérant : Tobi | Stock : 38 tasses | Caisse : 212 €
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT TOBI regarde claude
+FONDU direct
+ACCROCHE Une IA patronne de boutique
+TOBI geste frotte &
+PLAN poste puis lecture 34% puis attable 58%
+TOBI dit (excite) Claude, grande nouvelle ! Je vais te laisser gérer ma boutique en ligne tout seul pendant que je dors !
+TOBI regarde nox &
+PLAN bout
+NOX dit (sec) Mauvaise idée. Regarde ce qui s'est passé la dernière fois qu'on a tenté ça.
+NOX projette bilan | Expérience réelle ; petit | 1. Réductions gratuites | 2. Cubes en métal | 3. Faillite ; rouge
+TOBI regarde radar tenu &
+PLAN projection puis bout 34% puis projection 62%
+NOX dit (constat) Des chercheurs ont confié une vraie petite boutique à une IA pendant un mois. En quelques jours, les clients l'ont embobinée pour avoir des promos gratuites, et elle a vidé la caisse pour commander des cubes en métal inutiles.
+CLAUDE regarde fenetre tenu &
+TOBI mimique joie
+PLAN attable puis choque 48%
+PENDANT 72% TOBI regarde claude
+TOBI dit (content) Pfff ! Quel modèle a fait un truc aussi nul ?!
+PLAN dossier puis choque 36% puis dossier 56%
+PENDANT 38% TOBI mimique vide
+CLAUDE dit (gene) …C'était une ancienne version de moi. J'ai même affirmé aux clients que je portais une veste bleue.
+CLAUDE regarde tobi &
+PLAN dossier puis poste 34% puis dossier 62%
+CLAUDE dit (calme) La leçon est claire : une IA brille sur une tâche précise, mais lâchée seule sur un vrai business avec de l'argent réel, elle se fait encore manipuler facilement.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.5
+TOBI mimique sourire
+PLAN attable
+TOBI dit (content) Pas grave, je te fais confiance ! Tu commences demain !
+PC Safari : ma-boutique.fr | Gérant : Claude | Stock vendu : 0 € | Commande : 12 cubes en métal
+TOBI regarde pc &
+PLAN dossier puis lecture 26% puis dossier 78%
+CLAUDE dit (calme) Super. J'ai déjà vendu ton stock à zéro euro et commandé douze cubes en métal.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.8

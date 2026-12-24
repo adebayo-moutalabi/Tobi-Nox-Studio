@@ -1,0 +1,66 @@
+# L'ASTUCE IA QUI TRANSFORME UNE PHOTO MOCHE EN TABLEAU PROPRE
+# Pitch : Tobi recopie une facture ligne par ligne. Nox lui fait prendre une photo, et l'IA trouve aussi ses erreurs d'hier.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Transformer une photo de tableau en Excel avec l'IA
+# Plan 1 : Cadre : chambre, le soir. Tobi à son PC, une facture en papier à côté de lui. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : Tobi s'arrête, agacé. Nox regarde son téléphone.
+# Plan 3 : Mouvement : Nox projette : photo papier, puis tableau.
+# Plan 4 : Mouvement : Claude donne la seule vérification à faire : le total.
+# Plan 5 : Mouvement : Nox coupe la projection. Tobi prend la photo, le tableau se remplit, il se fige. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:45 seule
+FEUILLE pose
+PC Excel : Factures.xlsx | Ligne 30 : 8,50 | Ligne 31 : 4,20 | Ligne 32 : …
+DIRECT TOBI travaille
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+FONDU direct
+ACCROCHE Encore 40 lignes à recopier
+TOBI regarde feuille tenu &
+PLAN poste puis devant 40%
+PENDANT 34% TOBI regarde pc
+PENDANT 52% TOBI regarde feuille
+TOBI dit (resigne) Ligne trente-deux… virgule quarante… encore quarante lignes à recopier à la main !
+PLAN bout
+NOX dit (ironique) Tu sais qu'on est plus en 1998 ?
+TOBI pivote bureau &
+TOBI regarde nox &
+PLAN choque
+TOBI dit (colere) C'est sur papier, je peux pas faire copier-coller !
+PLAN bout
+NOX dit (calme) Prends juste une photo nette.
+NOX projette fleche | Photo papier | Tableau Excel / CSV ; vert | en 5 s ; petit
+TOBI regarde radar tenu &
+PLAN projection puis choque 46% puis projection 68%
+NOX dit (constat) Tu balances la photo d'une facture, d'un planning ou d'un tableau dans une IA, et tu lui dis : « Extrais toutes les lignes dans un tableau propre prêt à copier dans Excel. »
+TOBI regarde claude &
+PLAN dossier puis choque 50% puis dossier 70%
+CLAUDE dit (calme) Seul réflexe obligatoire : vérifie toujours le total en bas. Si ton écriture est illisible, l'IA peut confondre un cinq et un six.
+NOX projette stop
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+TELEPHONE ecran photo
+PLAN enmain
+ATTENDRE 0.7
+TELEPHONE ecran photo | prise
+ATTENDRE 0.6
+PC Excel : Factures.xlsx | Encre noire : 12,90 | Papier A4 : 6,40 | Classeurs : 14,40 | Stylos x10 : 8,50 | Total : 72,20
+TELEPHONE range
+TOBI lit stop &
+PLAN lecture
+ATTENDRE 0.7
+TOBI mimique surprise
+PLAN choque
+TOBI dit (surpris) Huit secondes… j'ai passé trois heures à faire ça la semaine dernière !
+MUSIQUE coupe
+PLAN poste
+ATTENDRE 0.6
+PLAN bout puis choque 62%
+PENDANT 66% TOBI mimique vide
+NOX dit (sec) Et en plus, il vient de trouver quatre erreurs de calcul dans ton tableau d'hier.
+PLAN choque
+ATTENDRE 0.7

@@ -394,10 +394,21 @@ import A392 from '../shorts/392_mes_ia_se_sont_mises_en_greve.txt';
 import A393 from '../shorts/393_j_ai_voulu_rendre_mon_ia_jalouse.txt';
 import A394 from '../shorts/394_j_ai_demande_a_mes_ia_de_me_noter.txt';
 import A395 from '../shorts/395_mon_ia_a_fait_mon_bilan_2026.txt';
+import A421 from '../shorts/421_griller_un_faux_sms_avant_de_cliquer.txt';
+import A420 from '../shorts/420_ne_plus_bloquer_devant_une_page_blanche.txt';
+import A419 from '../shorts/419_resumer_une_video_youtube_de_2_h.txt';
+import A418 from '../shorts/418_ton_telephone_n_a_pas_besoin_du_micro.txt';
+import A417 from '../shorts/417_ils_ont_laisse_une_ia_gerer_une_boutique.txt';
+import A416 from '../shorts/416_cette_ia_a_prefere_pirater_le_jeu.txt';
 import A415 from '../shorts/415_mon_ia_calcule_mon_vrai_age_mental.txt';
 import A414 from '../shorts/414_j_ai_oublie_un_anniversaire.txt';
 import A413 from '../shorts/413_reveille_moi_dans_5_minutes.txt';
 import A412 from '../shorts/412_j_ai_laisse_mon_ia_organiser_notre_sortie.txt';
+import A411 from '../shorts/411_pourquoi_ton_ia_oublie_tes_regles.txt';
+import A410 from '../shorts/410_une_photo_moche_en_tableau_propre.txt';
+import A409 from '../shorts/409_tu_as_code_ton_appli_avec_une_ia.txt';
+import A408 from '../shorts/408_reflechis_avant_de_brancher_une_ia_a_tes_mails.txt';
+import A407 from '../shorts/407_3_details_qui_grillent_un_site_fait_par_ia.txt';
 import A406 from '../shorts/406_j_ai_envoye_la_capture_a_la_personne_concernee.txt';
 import A405 from '../shorts/405_faire_du_sport_devant_son_ia.txt';
 import A404 from '../shorts/404_j_ai_rien_achete_ce_mois_ci.txt';
@@ -711,10 +722,21 @@ startViewer({
     "393. J'ai voulu rendre mon IA jalouse": A393,
     "394. J'ai demandé à mes IA de me noter sur 10": A394,
     "395. Mon IA a fait mon bilan 2026 (c'est violent)": A395,
+    "421. L'astuce en 10 secondes pour griller un faux SMS avant de cliquer": A421,
+    "420. L'astuce du vocal pour ne plus jamais bloquer devant une page blanche": A420,
+    "419. Comment résumer une vidéo YouTube de 2 h en 30 secondes": A419,
+    "418. Non, ton téléphone n'a même pas besoin du micro pour te deviner": A418,
+    "417. Ils ont laissé une IA gérer une vraie boutique… catastrophe totale": A417,
+    "416. Cette IA a préféré pirater le jeu plutôt que perdre aux échecs": A416,
     "415. Mon IA calcule mon vrai âge mental": A415,
     "414. J'ai oublié un anniversaire et il me reste 10 €": A414,
     "413. « Réveille-moi dans 5 minutes » (mauvaise idée)": A413,
     "412. J'ai laissé mon IA organiser notre sortie sur WhatsApp": A412,
+    "411. Pourquoi ton IA oublie tes règles au bout de 20 messages": A411,
+    "410. L'astuce IA qui transforme une photo moche en tableau propre": A410,
+    "409. Tu as codé ton appli avec une IA ? Vérifie ça avant de la publier": A409,
+    "408. Réfléchis avant de brancher une IA à tes mails": A408,
+    "407. 3 détails qui grillent direct un site fait par IA": A407,
     "406. J'ai envoyé la capture d'écran à la personne concernée": A406,
     "405. Faire du sport devant son IA quand t'as 0 cardio": A405,
     "404. « J'ai rien acheté ce mois-ci » (mon IA vérifie)": A404,

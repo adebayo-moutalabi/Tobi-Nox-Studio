@@ -1,0 +1,74 @@
+# TU AS CODÉ TON APPLI AVEC UNE IA ? VÉRIFIE ÇA AVANT DE LA PUBLIER
+# Pitch : Cinq cents inscrits en une nuit sur l'appli de Tobi. Le cinq cent unième télécharge les cinq cents autres.
+# Direction : Hybride · Prévention
+# Étiquettes : Hybride
+# Recherche : Sécurité d'une appli codée avec l'IA : clés secrètes, droits d'accès, audit
+# Plan 1 : Cadre : chambre, le matin. Tobi lève les bras devant son PC, cinq cents inscrits à l'écran. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : le compteur passe à 501. Tobi baisse les bras. Nox projette un cadenas ouvert.
+# Plan 3 : Mouvement : la projection passe aux trois contrôles, un par un.
+# Plan 4 : Mouvement : Tobi lance la vérification. Un chiffre rouge tombe au mur.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Tobi tourne la tête vers Claude. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 09:15 seule
+PC Stats : Mon appli | Inscrits | 500 | en une nuit
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+FONDU direct
+ACCROCHE 500 inscrits en une nuit
+TOBI geste victoire &
+PLAN poste puis lecture 32% puis attable 62%
+PENDANT 64% PC Stats : Mon appli | Inscrits | 501 | en une nuit
+PENDANT 84% TOBI regarde nox
+TOBI dit (excite) Cinq cents inscrits sur mon appli codée en une nuit avec l'IA ! On lève un million !
+NOX regarde pc &
+PLAN lecture puis bout 30% puis choque 78%
+PENDANT 80% TOBI mimique vide
+NOX dit (sec) Cinq cent un. Le dernier est en train de télécharger les cinq cents autres.
+PLAN choque
+PENDANT 42% TOBI regarde claude
+TOBI dit (panique) Quoi ?! C'est Claude qui l'a codée !
+NOX projette cadenas | Clé API visible | Base de données ouverte
+PLAN projection
+ATTENDRE 0.8
+PLAN dossier puis projection 46% puis dossier 74%
+CLAUDE dit (calme) Justement. Ce que je rate en écrivant le code, je le rate aussi si tu me demandes juste « c'est bon ? ».
+TOBI regarde nox &
+PLAN choque
+TOBI dit (panique) Alors qui voit mes trous ?!
+NOX projette etapes | Clés secrètes hors code | Droits d'accès | Audit par un autre modèle
+TOBI regarde radar tenu &
+PENDANT 48% NOX projette vise 2
+PENDANT 66% NOX projette vise 3
+PLAN projection puis bout 82%
+NOX dit (constat) Avant de publier, fais trois contrôles : zéro clé secrète dans le code public, vérifie qui peut lire la base, et demande à une deuxième IA d'attaquer ton code comme un pirate.
+DIRECT TOBI travaille
+ECRAN Chat
+PLAN pc
+TOBI tape Attaque mon code
+BRUIT entree
+DIRECT TOBI pivote bureau
+TOBI regarde nox &
+PLAN choque
+TOBI dit (panique) Il a trouvé combien de failles ?!
+NOX projette bilan | 7 failles critiques ; rouge | en 12 secondes ; petit
+PLAN projection
+NOX dit (sec) Sept. En douze secondes.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.5
+TOBI regarde claude tenu &
+PLAN attable
+TOBI dit (colere) Sept ?! Et toi t'avais rien vu hier ?!
+PLAN dossier
+NOX regarde claude &
+CLAUDE dit (gene) Ben… c'est moi qui les ai écrites.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.9

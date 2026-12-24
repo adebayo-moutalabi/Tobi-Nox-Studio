@@ -1,0 +1,64 @@
+# COMMENT RÉSUMER UNE VIDÉO YOUTUBE DE 2 H EN 30 SECONDES
+# Pitch : Deux heures dix-huit de conférence pour demain. Gemini en sort cinq idées avec les minutes exactes, et Tobi teste sur sa propre vidéo.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Résumer une vidéo YouTube avec Gemini, minutes exactes
+# Plan 1 : Cadre : chambre, le soir. Tobi devant son PC, la main sur les yeux, une conférence de deux heures à l'écran. Nox au bout du bureau.
+# Plan 2 : Mouvement : Nox projette : lien YouTube, puis cinq idées et leurs minutes.
+# Plan 3 : Mouvement : Claude donne le seul piège.
+# Plan 4 : Mouvement : Tobi teste sur son PC et sourit d'un coup.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Chute, puis le mot VIDEO.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:40 seule
+PC Safari : video-conference.fr | L'avenir du travail | 0:04:12 | 2:18:40
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+DIRECT TOBI cache yeux
+FONDU direct
+ACCROCHE 2 h 18 de conférence
+PLAN poste puis lecture 26% puis choque 62%
+PENDANT 56% TOBI cache stop
+PENDANT 80% TOBI regarde nox
+TOBI dit (resigne) Deux heures dix-huit de conférence à regarder pour demain… je vais m'endormir à la minute quatre !
+PLAN bout
+NOX dit (sec) Arrête de subir, colle juste le lien dans Gemini.
+NOX projette fleche | Lien YouTube | 5 idées clés + Minutes exactes ; vert
+TOBI regarde gemini &
+PLAN choque
+TOBI dit (mauvaisefoi) Encore un résumé tout mou où je rate le plus important ?
+PLAN ia puis projection 40%
+GEMINI dit (fier) Pas si tu demandes les cinq idées concrètes… avec les minutes exactes de chaque passage.
+TOBI regarde claude &
+PLAN dossier puis choque 44% puis dossier 64%
+CLAUDE dit (calme) Seul piège : ne te contente pas du texte. Clique ensuite sur les deux passages clés indiqués pour vérifier le vrai ton de l'auteur en trois minutes chrono.
+DIRECT TOBI travaille
+ECRAN Chat
+PLAN pc
+TOBI tape 5 idées + minutes exactes
+PC Chat : Gemini | > 5 idées + minutes exactes | 1. Écrire avant de parler · 12:40 | 2. Une réunion = une décision · 47:05 | 3. Couper les alertes · 1:18:30
+BRUIT entree
+PLAN lecture
+ATTENDRE 0.8
+DIRECT TOBI pivote bureau
+TOBI mimique joie
+PLAN attable puis choque 54%
+PENDANT 74% TOBI regarde nox
+TOBI dit (illumine) Oh ! Il vient de m'extraire tout le plan avec les timestamps en dix secondes ! Je teste sur ma propre vidéo !
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.6
+GUIDE VIDEO &
+PLAN gros NOX
+PENDANT 34% TOBI mimique vide
+NOX dit (punchline) Ta vidéo fait vingt-huit secondes, Tobi. Commente VIDEO si tu veux le prompt exact pour résumer sans rien rater.
+PLAN choque
+ATTENDRE 0.7

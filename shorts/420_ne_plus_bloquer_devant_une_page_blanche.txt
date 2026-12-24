@@ -1,0 +1,56 @@
+# L'ASTUCE DU VOCAL POUR NE PLUS JAMAIS BLOQUER DEVANT UNE PAGE BLANCHE
+# Pitch : Quarante minutes devant une page vide. Nox fait dicter Tobi en vrac, et la version nettoyée est très honnête.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Page blanche : dicter ses idées et nettoyer le texte avec l'IA
+# Plan 1 : Cadre : chambre, le soir. Tobi fixe un document vide, le curseur clignote. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : Nox projette les trois étapes : dicter, nettoyer, relire.
+# Plan 3 : Mouvement : Claude donne la phrase à ajouter au prompt.
+# Plan 4 : Mouvement : Tobi attrape son téléphone et dicte à toute vitesse.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Il lit la version propre. Chute, puis le mot VOCAL.
+
+SERIE astuce
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:40 seule
+PC Word : Document sans titre
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT TOBI regarde pc tenu
+FONDU direct
+ACCROCHE 40 minutes devant une page blanche
+PLAN poste puis lecture 30% puis choque 58%
+PENDANT 82% TOBI regarde nox
+TOBI dit (resigne) Quarante minutes que je fixe cette page blanche… j'arrive pas à écrire une seule phrase !
+PLAN bout
+NOX dit (sec) Normal, tu réfléchis avec un clavier au lieu de parler.
+NOX projette etapes | Dicter en vrac ( 40 s ) | Prompt nettoyage | Texte propre, ton humain
+TOBI regarde radar tenu &
+PENDANT 70% NOX projette vise 2
+PENDANT 90% NOX projette vise 3
+PLAN projection puis bout 34% puis projection 60%
+NOX dit (constat) L'astuce qui change tout : appuie sur le micro de ton téléphone, balance tes idées en vrac avec tes « euh » et tes hésitations, puis colle ce texte dans une IA pour le nettoyer.
+TOBI regarde claude &
+PLAN dossier puis choque 34% puis dossier 52%
+CLAUDE dit (calme) Le détail qui fait la différence : précise toujours « garde mon vocabulaire simple, supprime juste les répétitions et n'ajoute aucun mot corporate ».
+DIRECT TOBI prend telephone
+DIRECT TOBI lit telephone
+TELEPHONE ecran dictee | Euh du coup voilà je pense que mon projet est génial mais j'ai un peu faim et je sais pas par où commencer…
+PLAN alibi puis enmain 26% puis choque 72%
+TOBI dit (excite) Ok je teste ! « Euh du coup voilà je pense que mon projet est génial mais j'ai un peu faim et je sais pas par où commencer… »
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PC Word : Version propre | Je n'ai aucun plan, je veux manger.
+TOBI regarde pc tenu &
+PLAN poste
+ATTENDRE 0.5
+GUIDE VOCAL &
+PLAN lecture puis gros NOX 34%
+PENDANT 40% TOBI mimique vide
+NOX dit (punchline) Version propre : « Je n'ai aucun plan, je veux manger. » Simple et honnête. Commente VOCAL pour avoir le prompt de nettoyage exact.
+PLAN choque
+ATTENDRE 0.7

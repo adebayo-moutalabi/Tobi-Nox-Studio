@@ -1,0 +1,71 @@
+# 3 DÉTAILS QUI GRILLENT DIRECT UN SITE FAIT PAR IA
+# Pitch : Tobi est fier de son site fait en deux minutes. Nox en montre les trois tics, et Claude les corrige avec trois phrases.
+# Direction : Hybride · Astuce
+# Étiquettes : Hybride
+# Recherche : Rendre propre un site fait par IA : couleurs, emojis et texte concret
+# Plan 1 : Cadre : chambre, l'après-midi. Tobi assis à son bureau, son site violet plein écran. Nox au bout du bureau, Claude à côté du PC.
+# Plan 2 : Mouvement : Nox projette les trois tics en rouge, l'écran du PC les montre pendant qu'il les dit.
+# Plan 3 : Mouvement : la projection passe à l'avant/après. Claude donne ses trois règles.
+# Plan 4 : Mouvement : Tobi tape sa consigne, le site devient sobre.
+# Plan 5 : Mouvement : Nox coupe la projection. Silence. Les deux IA répondent ensemble.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE jour
+HEURE 15:10 seule
+PC Safari : propulse-ton-futur.fr
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+FONDU direct
+ACCROCHE Fait en deux minutes
+TOBI mimique joie
+PLAN poste puis lecture 34% puis attable 70%
+PENDANT 72% TOBI regarde nox
+TOBI dit (fier) Nox, admire mon nouveau site pro ! Fait en deux minutes !
+NOX regarde pc &
+PLAN bout
+NOX dit (sec) On dirait un site fait par IA en deux minutes.
+PLAN choque
+TOBI dit (surpris) Ça se voit tant que ça ?!
+NOX projette bilan | 1. Dégradé violet ; rouge | 2. 3 cartes identiques ; rouge | 3. « Propulsez votre futur » ; rouge
+TOBI regarde radar tenu &
+PLAN projection puis lecture 32% puis projection 70%
+NOX dit (constat) Trois tics qui te grillent en une seconde : fond dégradé violet, trois cartes copiées-collées, et des slogans vides genre « Propulsez votre futur ».
+TOBI regarde claude &
+PLAN choque
+TOBI dit (panique) Je corrige comment sans payer un designer ?!
+NOX projette vitrine
+PLAN dossier puis panneau 36% puis dossier 76%
+CLAUDE dit (calme) Trois règles dans ton prompt : fond clair et une seule couleur d'accent, aucun emoji décoratif, et des faits concrets au lieu du blabla marketing.
+DIRECT TOBI travaille
+ECRAN Chat
+PLAN pc
+TOBI tape Fond clair, 1 couleur, 0 emoji
+PC Safari : studio-tobi.fr
+BRUIT entree
+PLAN lecture
+ATTENDRE 0.5
+DIRECT TOBI pivote bureau
+TOBI mimique surprise
+PLAN lecture puis attable 36%
+PENDANT 60% TOBI regarde claude
+TOBI dit (surpris) Oh… là on dirait vraiment une vraie boîte ! Combien ça coûte ?
+PLAN dossier puis poste 52%
+CLAUDE dit (calme) Zéro euro. Juste trois phrases de consigne.
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN poste
+ATTENDRE 0.6
+PLAN attable
+PENDANT 70% TOBI mimique sourire
+TOBI dit (espoir) Et je peux quand même laisser une petite fusée sur le bouton ?
+TOBI mimique sourire
+PLAN conseil
+CLAUDE dit (sec) Non. &
+NOX dit (sec) Non.
+PLAN choque
+TOBI mimique vide
+ATTENDRE 0.6
