@@ -536,3 +536,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : La tête est déjà posée quand le plan change, elle ne pivote plus après une coupe
 - 23 décembre 2026 : Trois bruits discrets : moustique, moustique de fin et claque
 - 23 décembre 2026 : Nox projette un bilan de l'année en cartes et un radar
+- 23 décembre 2026 : Album photo sur le PC et téléphone en miroir

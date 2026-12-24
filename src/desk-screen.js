@@ -1,5 +1,5 @@
 // Ordinateur vivant : touches qui s'enfoncent, écran qui affiche ce qui est tapé. Tableau blanc lisible.
-import { createCaptcha, createClone } from './ecrans-pc.js';
+import { createCaptcha, createClone, createPhotos } from './ecrans-pc.js';
 import * as THREE from 'three';
 import { Part } from './lowpoly.js';
 import { box, mesh } from './props.js';
@@ -81,8 +81,8 @@ export function createLaptop() {
   scr.name = 'ecran_pc'; scr.position.set(0, 0.115, 0.0056);
   hinge.add(scr); group.add(hinge);
   const S = { title: 'Notes de cours.docx', text: '', caret: 0, board: null, boardT: 0 };
-  const captcha = createCaptcha(), clone = createClone(); let pas = 0; // écrans vivants (src/ecrans-pc.js)
-  const VIVANT = /^(captcha|tobi-gpt)/i;
+  const captcha = createCaptcha(), clone = createClone(), photos = createPhotos(); let pas = 0; // écrans vivants (src/ecrans-pc.js)
+  const VIVANT = /^(captcha|tobi-gpt|photos)/i;
   // Fenêtres d'applications, sans logo : on les reconnaît à leur couleur et à leur mise en page.
   const APPS = { word: ['#2b579a', 'Accueil   Insertion   Mise en page   Révision'], powerpoint: ['#c43e1c', 'Accueil   Insertion   Création   Diaporama'], excel: ['#217346', 'Accueil   Insertion   Formules   Données'], canva: ['#7d2ae8', 'Modèles   Éléments   Texte   Photos'],
     safari: ['#e6e7ea', ''], banque: ['#12355b', 'Comptes   Virements   Cartes'], terminal: ['#2b2d31', ''], code: ['#1f2228', ''], notes: ['#e9b949', ''], finder: ['#e6e7ea', ''], stats: ['#14161d', ''], discord: ['#2b2d36', ''], camera: ['#000000', ''], agenda: ['#d8483e', ''], chat: ['#ffffff', ''], jeu: ['#5c94fc', ''], alerte: ['#c4201c', ''], claude: ['#16161a', ''] };
@@ -271,7 +271,7 @@ export function createLaptop() {
     tex.needsUpdate = true;
   }
   function drawBoard(W, H) { // écran lisible à l'image : un titre et quelques lignes en grand
-    if (VIVANT.test(S.board[0])) { const dt = Math.min(0.1, pas); pas = 0; ctx.save(); (/^captcha/i.test(S.board[0]) ? captcha : clone).dessine(ctx, W, H, S.board.slice(1), S.boardT, dt); ctx.restore(); tex.needsUpdate = true; return; }
+    if (VIVANT.test(S.board[0])) { const dt = Math.min(0.1, pas); pas = 0; ctx.save(); (/^captcha/i.test(S.board[0]) ? captcha : /^photos/i.test(S.board[0]) ? photos : clone).dessine(ctx, W, H, S.board.slice(1), S.boardT, dt); ctx.restore(); tex.needsUpdate = true; return; }
     const app = /^([\p{L}]+)\s*:\s*(.*)$/iu.exec(S.board[0]), kind = app && (ALIAS[app[1].toLowerCase()] || app[1].toLowerCase());
     if (app && APPS[kind]) { drawApp(W, H, kind, app[2], S.board.slice(1)); return; }
     if (/^(cagnotte|photo de profil|navigation priv|mon panier)/i.test(S.board[0])) { dessineSite(ctx, W, H, S.board[0], S.board.slice(1), (i) => Math.max(0, Math.min(1, (S.boardT - 0.15 - i * 0.24) / 0.28)), S.boardT); tex.needsUpdate = true; return; }

@@ -95,6 +95,25 @@ function visage(x, cx, cy, r, { bouche = 0, rond = 0.5, oeil = 1, bas = 0, sourc
   x.restore();
 }
 
+// PC Photos | Paysages flous ; 4 | Animaux ; 1 : l'application Photos et ses albums. Les selfies de Tobi y sont rangés avec beaucoup de logique.
+export function createPhotos() {
+  const selfie = (x, X, Y, L, H2, i, flou) => { // un selfie raté : trop près, penché, bougé
+    x.save(); x.beginPath(); x.roundRect(X, Y, L, H2, 14); x.clip(); const g = x.createLinearGradient(X, Y, X + L, Y + H2), F2 = [['#7fa8c9', '#d9c7a2'], ['#6f8a5a', '#c9d3a0'], ['#b98a6a', '#46507a'], ['#8f7fae', '#e2b58c'], ['#5f8a57', '#a9c98a']][i % 5]; g.addColorStop(0, F2[0]); g.addColorStop(1, F2[1]); x.fillStyle = g; x.fillRect(X, Y, L, H2);
+    if (flou) x.filter = `blur(${flou}px)`; const r = L * [0.3, 0.42, 0.34, 0.27, 0.34][i % 5], cx = X + L * [0.36, 0.62, 0.45, 0.6, 0.5][i % 5], cy = Y + H2 * [0.56, 0.62, 0.7, 0.5, 0.56][i % 5]; x.translate(cx, cy); x.rotate([-0.3, 0.22, 0.42, -0.12, -0.1][i % 5]);
+    x.fillStyle = '#e8932a'; x.beginPath(); x.ellipse(0, r * 1.75, r * 1.5, r * 0.95, 0, 0, 7); x.fill(); visage(x, 0, 0, r, { bouche: i === 4 ? 0.55 : 0.1, rond: 0.6, oeil: [0.08, 0.6, 0.3, 0.7, 0.75][i % 5], bas: 0, sourcil: i === 4 ? 1 : 0 }); x.restore();
+  };
+  return {
+    dessine(x, W, H, rows, t) {
+      const BORD = 0.17; // tout tient au milieu : le film est vertical, les bords de l'écran sortent du cadre
+      x.fillStyle = '#16181d'; x.fillRect(0, 0, W, H); x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.085}px ${F}`; x.fillText('Photos', W * BORD, H * 0.085); x.fillStyle = '#9aa0ab'; x.font = `600 ${H * 0.05}px ${F}`; x.fillText('Albums', W * BORD + H * 0.36, H * 0.092);
+      const n = rows.length, M2 = W * 0.03, l = (W * (1 - 2 * BORD) - M2 * (n - 1)) / n, y = H * 0.17, h = H * 0.6;
+      rows.forEach((r, i) => { const [nom, nb = '1'] = r.split(';').map((q) => q.trim()), k = doux((t - 0.05 - i * 0.18) / 0.35), X = W * BORD + i * (l + M2); x.save(); x.globalAlpha = k; x.translate(0, 26 * (1 - k)); const q = Number(nb);
+        if (q > 1) for (let j = 0; j < 4; j++) selfie(x, X + (j % 2) * (l / 2 + 4), y + Math.floor(j / 2) * (h / 2 + 4), l / 2 - 4, h / 2 - 4, j, W * 0.009); else selfie(x, X, y, l, h, 4, W * 0.0022);
+        x.fillStyle = '#ffffff'; let c = H * 0.088; do { x.font = `800 ${c}px ${F}`; c -= 2; } while (x.measureText(nom).width > l && c > 20); x.fillText(nom, X, y + h + H * 0.075); x.fillStyle = '#9aa0ab'; x.font = `600 ${H * 0.055}px ${F}`; x.fillText(`${nb} photo${q > 1 ? 's' : ''}`, X, y + h + H * 0.155); x.restore(); });
+    },
+  };
+}
+
 export function createClone() {
   const S = { t: 0, voix: null, b: 0, allume: 0, cligne: 2.4 };
   return {
