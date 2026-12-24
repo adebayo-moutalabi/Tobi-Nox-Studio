@@ -537,3 +537,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Trois bruits discrets : moustique, moustique de fin et claque
 - 23 décembre 2026 : Nox projette un bilan de l'année en cartes et un radar
 - 23 décembre 2026 : Album photo sur le PC et téléphone en miroir
+- 23 décembre 2026 : Une main qui va vraiment au visage : claque, joue frottée, yeux cachés
