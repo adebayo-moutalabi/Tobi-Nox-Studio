@@ -33,7 +33,7 @@ export function roomActions(v, room) {
     const c = room.chair, d = Math.atan2(Math.sin(y - c.rotation.y), Math.cos(y - c.rotation.y)), y0 = y - d; if (Math.abs(d) < 0.02) { c.rotation.y = y; return; }
     for (let k = 1; k <= 12; k++) { const u = k / 12; c.rotation.y = y0 + d * u * u * (3 - 2 * u); await v.wait(1 / 30); }
   }
-  async function desk(a) {
+  async function desk(a, vers) { // vers : il reste tourné vers la chambre (true) ou vers un angle donné, sans passer par le clavier
     if (big(a)) {
       // Il arrive devant la chaise tournée vers lui, s'assoit, puis pivote vers le bureau : il ne traverse rien.
       tourneChaise(ROOM);
@@ -45,6 +45,7 @@ export function roomActions(v, room) {
         room.chair.position.x = 0.42; // la chaise reste comme il l'a laissée : elle se retournait toute seule
       } };
       await v.sit(a, 'chair', true);
+      if (vers) { if (typeof vers === 'number') await swivel(a, vers); return; }
       await swivel(a, EAST);
       a.hero.motion.togglePose('type');
     } else {

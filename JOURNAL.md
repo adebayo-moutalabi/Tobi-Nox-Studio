@@ -540,3 +540,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Une main qui va vraiment au visage : claque, joue frottée, yeux cachés
 - 23 décembre 2026 : Nouveaux objets : le cahier, le moustique et le linge sur la chaise
 - 23 décembre 2026 : Nouveaux tons, visages et gestes : espoir, voix brisée, regard fou, guet, torse bombé, tête penchée
+- 23 décembre 2026 : Commandes et plans du lot 394-396

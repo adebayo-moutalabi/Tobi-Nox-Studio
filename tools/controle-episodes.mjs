@@ -12,7 +12,7 @@ for (const f of readdirSync('shorts').filter((f) => { const n = parseInt(f); ret
   let words = 0, pcs = 0, last = null, prev = '';
   // Places connues du Studio (LIEUX et PERCHOIRS de src/story.js) : une faute ne passe plus en silence.
   const LIEUX = ['gauche', 'milieu', 'droite', 'centre', 'tapis', 'fenetre', 'lit', 'bureau', 'pc', 'armoire', 'frigo', 'miroir', 'couloir', 'porte', 'tableau', 'chevet'];
-  const PERCH = ['lit1', 'lit2', 'lit3', 'flotte', 'bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran'];
+  const PERCH = ['lit1', 'lit2', 'lit3', 'flotte', 'bureau', 'chaise', 'lit', 'rebord', 'bout', 'ecran', 'voisin', 'fond'];
   let suit = false;
   for (const l of lines) {
     const p = /^(?:DIRECT )?(\w+) (apparait|marche|court|entre) (\S+)/.exec(l);
