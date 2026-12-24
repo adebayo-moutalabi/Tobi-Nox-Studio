@@ -334,7 +334,7 @@ export function startViewer(cfg) {
     if (a.rest > (a.restAt || 7)) { a.rest = 0; a.restAt = 7 + Math.random() * 8; const n = RESTS.filter((x) => a.hero.motion.has(x)); if (n.length) a.hero.play(n[Math.floor(Math.random() * n.length)]); }
   }
   const yawTo = (a, b) => Math.atan2(pos(b).x - pos(a).x, pos(b).z - pos(a).z);
-  function face(a, b, exact) { a.faceYaw = yawTo(a, b) * (exact ? 1 : 0.68); } // légèrement ouverts vers la caméra, comme au théâtre
+  function face(a, b, exact) { if (a.sens) return; /* TOBI tourne : il garde le sens demandé */ a.faceYaw = yawTo(a, b) * (exact ? 1 : 0.68); } // légèrement ouverts vers la caméra, comme au théâtre
 
   // Un logo est plat : vu de profil, on ne le reconnaît plus. Il se tourne vers celui qui parle, sans jamais montrer sa tranche.
   function showLogo(a) {
@@ -770,7 +770,7 @@ export function startViewer(cfg) {
     api.onFrame?.(dt);
     coupe = camAvant.distanceTo(camera.position) > 0.35; camAvant.copy(camera.position);
     ecarte(dt);
-    for (const a of actors) { moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt); breathe(a); applyLook(a, dt); }
+    for (const a of actors) { if (a.gel) continue; moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt); breathe(a); applyLook(a, dt); }
     if (camTween) {
       camTween.t = Math.min(1, camTween.t + dt / 0.7);
       const e = 1 - (1 - camTween.t) ** 3;

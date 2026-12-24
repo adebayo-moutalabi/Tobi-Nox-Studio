@@ -572,3 +572,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Trois tons de voix en plus : suave, voix blanche et voix forte
 - 25 décembre 2026 : Téléphone : écran verrouillé avec l'heure, capture envoyée à la mauvaise personne et message aimé par tout le groupe
 - 25 décembre 2026 : Contrôle des épisodes : un PENDANT entre le plan et la réplique ne compte plus comme un plan manquant
+- 25 décembre 2026 : Petites pompes paumes à plat, plans du sol, de l'horloge, du bouton et de l'étagère, IA figées, Nox qui cligne lentement, écran du téléphone plein cadre dès la première image

@@ -365,6 +365,7 @@ export function createNox({ scale = 1, form = null } = {}) {
     get expression() { return state.exprName; },
     get talking() { return !!state.talk; },
     blink() { if (!state.blinkDir) state.blinkDir = 1; }, // on cligne en changeant de regard, comme tout le monde
+    cligne() { state.lent = true; state.blinkDir = 1; }, // NOX cligne : une fois, très lentement
     eyes(x, y) { state.glance = { lookL: Math.max(0, x), lookR: Math.max(0, -x), lookU: Math.max(0, y), lookD: Math.max(0, -y) }; state.glanceT = 0.5; }, // les yeux partent avant la tête
     setLocomotion: motion.setLocomotion, mains,
     play: motion.play,
@@ -399,9 +400,9 @@ export function createNox({ scale = 1, form = null } = {}) {
       state.blinkT -= dt;
       if (state.blinkT <= 0 && !state.blinkDir) { state.blinkDir = 1; state.blinkT = 2.4 + Math.random() * 3.4; }
       if (state.blinkDir) {
-        state.blink += state.blinkDir * dt / 0.055;
+        state.blink += state.blinkDir * dt / (state.lent ? 0.3 : 0.055);
         if (state.blink >= 1) { state.blink = 1; state.blinkDir = -1; }
-        if (state.blink <= 0) { state.blink = 0; state.blinkDir = 0; }
+        if (state.blink <= 0) { state.blink = 0; state.blinkDir = 0; state.lent = false; }
       }
       state.glanceT -= dt;
       if (state.glanceT <= 0) {

@@ -618,6 +618,7 @@ Object.assign(gestures, {
 });
 Object.assign(loops, {
   prone_flat: [3, (t) => { const P = base(t); prone(P, 1.5708, 1); add(P, 'chest', 0.02 * Math.sin(t * TAU)); return P; }], // à plat ventre, il respire
+  pushups_petit: [1.05, (t) => { const P = base(t), r = rep(t); prone(P, 1.2 + 0.045 * r, 0.12 + 0.4 * r); add(P, 'head', -0.3); return P; }], // quatre centimètres, la tête qui hoche
   pushups_fast: [0.9, (t) => { const P = base(t); prone(P, 1.2 + 0.08 * rep(t * 2), rep(t * 2) * 0.8); return P; }], // mode turbo paniqué
 });
 const seatedPose = (t = 0) => { const P = base(t); seat(P, 1); return P; };
