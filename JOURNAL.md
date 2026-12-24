@@ -569,3 +569,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Nox peut projeter cinq nouvelles fiches : bilan, flèche, jauge, cadenas et avant/après d'un site
 - 25 décembre 2026 : Six pages du navigateur faites pour une histoire, et la page Word vraiment blanche avec son curseur
 - 25 décembre 2026 : Écrans du téléphone lisibles en plein cadre, écouteur, multiprise, mug emballé, facture, sieste au bureau, poings sur les hanches et quatre sons
+- 25 décembre 2026 : Trois tons de voix en plus : suave, voix blanche et voix forte

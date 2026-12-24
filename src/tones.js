@@ -26,6 +26,9 @@ export const TONS = {
   guette: { voix: 'whispering, tense, holding breath', visage: 'guet', ecoute: 'neutre' }, // il chuchote sans bouger
   brise: { voix: 'voice breaking, almost crying, quiet', visage: 'tristesse', ecoute: 'neutre' }, // la voix brisée
   chuchote: { voix: 'whispers', visage: 'doute' },
+  suave: { voix: 'low, smooth, seductive', visage: 'sourire', ecoute: 'doute' }, // il se croit irrésistible
+  blanche: { voix: 'voice drained, barely audible, shocked', visage: 'peur', ecoute: 'neutre' }, // la voix blanche : il vient de comprendre
+  fort: { voix: 'loud and clear', visage: 'neutre', ecoute: 'neutre' }, // toute la pièce l'entend
 };
 
 // Consigne envoyée à ElevenLabs. Un ton inconnu du tableau est transmis tel quel.
