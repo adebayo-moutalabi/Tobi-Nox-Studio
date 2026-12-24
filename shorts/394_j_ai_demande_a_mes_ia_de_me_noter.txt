@@ -1,0 +1,67 @@
+# J'AI DEMANDÉ À MES IA DE ME NOTER SUR 10
+# Pitch : Tobi demande à ses IA de le noter sur dix, physiquement. Chacune a sa façon d'être franche, et aucune ne l'aide.
+# Direction : Comédie · Escalade
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Demander à une IA de noter son physique sur 10
+# Plan 1 : Cadre : chambre, le soir. Tobi à son bureau se regarde dans son téléphone posé devant lui, puis remet son hoodie droit.
+# Plan 2 : Mouvement : ChatGPT saute sur le bureau, ravi. Tobi bombe le torse.
+# Plan 3 : Plan 1 : Claude penche la tête et l'observe comme un dossier technique.
+# Plan 4 : Mouvement : Gemini s'avance au-dessus du PC. Ses albums photo s'affichent à l'écran.
+# Plan 5 : Mouvement : la musique s'arrête. Tobi se tourne vers Nox, dernier regard d'espoir. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 22:10 seule
+TELEPHONE miroir
+DIRECT TOBI travaille
+DIRECT TOBI pivote bureau
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT GEMINI apparait flotte
+DIRECT CODEX apparait pc
+DIRECT TOBI regarde telephone tenu
+FONDU direct
+ACCROCHE Notez-moi sur 10
+PLAN selfie puis attable 27%
+TOBI geste penche &
+PENDANT 24% TOBI geste col
+PENDANT 34% TOBI regarde nox
+TOBI dit (curieux) Soyez francs les gars : physiquement, je suis un combien sur dix ?
+PLAN bout
+NOX regarde tobi tenu &
+NOX dit (ironique) Tu veux la note qui te laisse dormir, ou la vraie ?
+PLAN conseil
+CODEX saute fond &
+ATTENDRE 0.6
+CODEX sourire
+PLAN conseil puis star 24% puis attable 68%
+PENDANT 60% TOBI geste torse
+CODEX dit (excite) Douze sur dix ! Un charisme magnétique, une aura de star hollywoodienne ! ✨
+CODEX sourire stop &
+PLAN attable
+TOBI dit (fier) Merci, enfin quelqu'un qui a des yeux.
+CLAUDE geste incline &
+PLAN ia puis dossier 24% puis attable 66%
+PENDANT 20% TOBI mimique doute
+CLAUDE dit (calme) Un cinq virgule cinq honnête. Mais tu peux monter à six si tu dors plus de quatre heures et que tu repasses ce hoodie.
+PLAN attable
+TOBI dit (surpris) Cinq virgule cinq ?! C'est même pas la moyenne !
+PC Photos | Paysages flous ; 4 | Animaux ; 1
+GEMINI avance &
+PLAN ia puis lecture 40% puis attable 74%
+GEMINI dit (plat) Si ça peut t'aider, Google Photos a rangé quatre de tes selfies dans l'album « Paysages flous »… et un dans « Animaux ».
+PLAN choque
+TOBI dit (surpris) Animaux ?!
+MUSIQUE coupe
+PLAN conseil
+TOBI pivote &
+ATTENDRE 0.7
+TOBI regarde nox &
+PLAN gros TOBI
+TOBI dit (espoir) Nox, dis-moi au moins que je suis un sept…
+PLAN bout puis gros TOBI 60%
+NOX dit (calme) T'as une très belle personnalité, Tobi.
+PLAN gros TOBI
+TOBI dit (brise) …C'est pire qu'un zéro.
+ATTENDRE 0.3

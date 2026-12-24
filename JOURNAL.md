@@ -541,3 +541,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Nouveaux objets : le cahier, le moustique et le linge sur la chaise
 - 23 décembre 2026 : Nouveaux tons, visages et gestes : espoir, voix brisée, regard fou, guet, torse bombé, tête penchée
 - 23 décembre 2026 : Commandes et plans du lot 394-396
+- 23 décembre 2026 : Épisode 394 : J'ai demandé à mes IA de me noter sur 10
