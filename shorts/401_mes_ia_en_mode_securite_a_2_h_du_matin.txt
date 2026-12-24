@@ -1,0 +1,76 @@
+# MES IA EN MODE SÉCURITÉ FACE À UN BRUIT À 2 H DU MATIN
+# Pitch : Deux heures du matin, un craquement. Tobi active le mode défense de ses IA. La menace est plus proche que prévu.
+# Direction : Comédie · Retournement
+# Étiquettes : Comédie, Conseil des IA
+# Recherche : Bruit bizarre la nuit
+# Plan 1 : Cadre : chambre noire, seule la lampe du bureau est allumée. Tobi tape sur son PC. Un craquement. Il se fige.
+# Plan 2 : Mouvement : ChatGPT s'illumine doucement, bien trop zen.
+# Plan 3 : Mouvement : Claude parle droit et calme. Tobi attrape un stylo et le brandit.
+# Plan 4 : Mouvement : Nox projette un radar au mur. Le point rouge arrive tout près du centre.
+# Plan 5 : Mouvement : Nox coupe le radar. Silence, puis un gargouillement. Tobi baisse lentement son stylo. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE nuit
+LAMPE bureau
+HEURE 02:00 seule
+STYLO pose
+DIRECT TOBI travaille
+DIRECT NOX apparait bout
+DIRECT CODEX apparait fond
+DIRECT CLAUDE apparait ecran
+CODEX eteint
+FONDU direct
+ACCROCHE Un bruit à 2 h du matin
+PLAN poste
+ATTENDRE 0.5
+BRUIT craquement
+ATTENDRE 0.5
+TOBI pivote face &
+TOBI regarde porte tenu &
+TOBI mimique guet
+PLAN choque
+ATTENDRE 0.8
+PLAN choque puis conseil 62%
+PENDANT 55% TOBI regarde codex
+TOBI dit (guette) Chut ! T'as entendu ?! Y a quelqu'un dehors ! Les IA, mode défense maximale !
+PLAN bout puis defense 60%
+NOX dit (blase) On est des logiciels dans neuf mètres carrés, tu veux qu'on lui fasse quoi, un PowerPoint ?
+CODEX repare
+CODEX luit
+PLAN star
+CODEX dit (calme) Et si ce cambrioleur avait juste besoin d'écoute et d'un peu de bienveillance ? 💛
+PLAN choque
+TOBI dit (panique) Tais-toi, tu vas lui donner mon code de carte !
+TOBI attrape stylo &
+PLAN defense puis dossier 24% puis defense 74%
+CLAUDE dit (calme) En cas d'intrusion, la riposte doit rester proportionnée. Je te prépare déjà une lettre de plainte propre.
+PLAN choque
+TOBI dit (panique) Je vais mourir avant de la signer !
+NOX projette radar | Menace : 0,5 m
+PLAN projection puis choque 70%
+TOBI regarde radar tenu &
+TOBI stylo serre &
+NOX dit (guette) Attends… mon capteur sonore localise la menace à moins d'un mètre de toi.
+TOBI stylo brandit &
+PLAN choque
+TOBI dit (panique) IL EST DANS LA CHAMBRE ?!
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+PLAN conseil
+ATTENDRE 0.9
+PLAN choque
+BRUIT gargouillis
+ATTENDRE 0.5
+TOBI regarde sweat &
+ATTENDRE 0.8
+TOBI stylo baisse &
+TOBI main ventre &
+PLAN choque puis bout 24% puis defense 66%
+NOX dit (constat) C'est ton ventre, Tobi. T'as rien mangé depuis quatorze heures.
+TOBI regarde nox &
+ATTENDRE 0.4
+PLAN choque
+TOBI dit (gene) …Avoue quand même, il faisait peur.
+ATTENDRE 0.4

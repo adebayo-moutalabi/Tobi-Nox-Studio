@@ -561,3 +561,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Épisode 398 : Mon IA juge ma tenue avant de voir mon crush
 - 24 décembre 2026 : Épisode 399 : Mon IA calcule mes chances de devenir millionnaire
 - 24 décembre 2026 : Épisode 400 : Mon IA a noté tout ce que j'ai dit en dormant
+- 24 décembre 2026 : Épisode 401 : Mes IA en mode sécurité face à un bruit à 2 h du matin
