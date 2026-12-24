@@ -1,0 +1,62 @@
+# MON IA CALCULE MES CHANCES DE DEVENIR MILLIONNAIRE
+# Pitch : Tobi demande à Nox ses chances de devenir riche. Dix mille futurs simulés, un seul où il est millionnaire. Il s'y accroche.
+# Direction : Comédie · Retournement
+# Étiquettes : Comédie, Duo
+# Recherche : Devenir millionnaire avant 30 ans
+# Plan 1 : Cadre : chambre, le soir. Tobi debout, penché sur le bureau, les deux mains à plat, les yeux qui brillent. Nox tranquille.
+# Plan 2 : Mouvement : Nox projette un compteur au mur. Dix mille futurs défilent. Tobi se redresse et serre le poing.
+# Plan 3 : Mouvement : Tobi se tourne vers Claude, plein d'espoir. Il hoche la tête, totalement partant.
+# Plan 4 : Mouvement : le 1 devient 0. Nox coupe la projection. Silence.
+# Plan 5 : Plan 1 : Tobi fixe le vide. Chute.
+
+VITESSE 1.1
+SONS discrets
+AMBIANCE soir
+HEURE 21:15 seule
+DIRECT TOBI marche pc
+DIRECT NOX apparait bout
+DIRECT CLAUDE apparait ecran
+DIRECT TOBI appuie bureau
+DIRECT TOBI regarde nox
+TOBI mimique joie
+FONDU direct
+ACCROCHE Millionnaire avant 30 ans ?
+PLAN penche puis debout 40%
+TOBI dit (illumine) Nox, fais un calcul sérieux : quelles sont mes chances de devenir millionnaire avant trente ans ?
+PLAN bout
+NOX dit (calme) Je lance dix mille simulations de ton futur.
+NOX projette futurs | 9999 | 1
+PLAN projection
+TOBI regarde radar tenu &
+ATTENDRE 1.7
+PLAN projection puis debout 66%
+NOX dit (constat) Résultat : sur dix mille futurs possibles… t'es fauché dans neuf mille neuf cent quatre-vingt-dix-neuf.
+TOBI appuie stop &
+TOBI geste poing &
+TOBI mains content
+PLAN debout puis gros TOBI 36%
+TOBI dit (excite) ATTENDS ! Y en a UN où je suis millionnaire ! Aie la vision !
+TOBI regarde claude &
+PLAN menace
+TOBI dit (espoir) Claude, vite ! Je fais quoi dans ce futur-là ?! Une startup ? De la crypto ?!
+PLAN dossier puis menace 66%
+CLAUDE dit (calme) Aucun des deux. Tu fermes ton ordinateur, tu arrêtes tes projets… et tu épouses une héritière.
+ATTENDRE 0.4
+TOBI geste oui &
+PLAN menace
+TOBI dit (content) Franchement ? Je prends. Elle s'appelle comment ?
+PLAN panneau
+ATTENDRE 0.5
+NOX projette futurs zero
+ATTENDRE 1.1
+MUSIQUE coupe
+BRUIT clic
+NOX projette stop
+ATTENDRE 0.6
+TOBI regarde nox &
+PLAN bout puis debout 46%
+NOX dit (constat) Oups, mise à jour en direct : tu viens de lui demander quinze euros pour un kebab. Elle a annulé le mariage. Zéro sur dix mille.
+TOBI mimique vide
+TOBI geste fige &
+PLAN gros TOBI
+ATTENDRE 1.3

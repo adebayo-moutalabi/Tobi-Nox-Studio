@@ -559,3 +559,4 @@ Voir `TACHES.md`.
 - 24 décembre 2026 : Commandes et plans du lot 397-401
 - 24 décembre 2026 : Épisode 397 : J'ai demandé à mes IA de me défendre dans une embrouille
 - 24 décembre 2026 : Épisode 398 : Mon IA juge ma tenue avant de voir mon crush
+- 24 décembre 2026 : Épisode 399 : Mon IA calcule mes chances de devenir millionnaire
