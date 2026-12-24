@@ -392,6 +392,9 @@ import A390 from '../shorts/390_j_ai_cree_mon_clone_ia.txt';
 import A391 from '../shorts/391_l_alibi_niveau_cia.txt';
 import A392 from '../shorts/392_mes_ia_se_sont_mises_en_greve.txt';
 import A393 from '../shorts/393_j_ai_voulu_rendre_mon_ia_jalouse.txt';
+import A394 from '../shorts/394_j_ai_demande_a_mes_ia_de_me_noter.txt';
+import A395 from '../shorts/395_mon_ia_a_fait_mon_bilan_2026.txt';
+import A396 from '../shorts/396_mes_ia_m_aident_a_tuer_un_moustique.txt';
 import A100 from '../shorts/100_mon_ia_a_demissionne.txt';
 import A99 from '../shorts/99_tout_doit_etre_etiquete.txt';
 import E62 from '../shorts/62_j_ai_20_euros_pour_tenir_10_jours.txt';
@@ -692,6 +695,9 @@ startViewer({
     "391. Mes IA m'inventent une excuse pour esquiver un déménagement": A391,
     "392. Mes IA se sont mises en grève": A392,
     "393. J'ai voulu rendre mon IA jalouse": A393,
+    "394. J'ai demandé à mes IA de me noter sur 10": A394,
+    "395. Mon IA a fait mon bilan 2026 (c'est violent)": A395,
+    "396. Mes IA m'aident à tuer un moustique à 3 h du matin": A396,
     "127. Mon IA fait grève pour un merci": A127,
     "126. Mon IA a vendu mes affaires pour payer mon loyer": A126,
     "125. Mon IA me souffle tout pendant mon rencard": A125,
