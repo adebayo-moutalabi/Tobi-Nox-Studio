@@ -548,3 +548,4 @@ Voir `TACHES.md`.
 - 23 décembre 2026 : Notes : charte, guide technique et retours de l'auteur pour le lot 394-396
 - 23 décembre 2026 : Studio reconstruit avec les épisodes 394 à 396
 - 24 décembre 2026 : La capuche de Tobi se met et s'enlève
+- 24 décembre 2026 : Le stylo : pris, serré, brandi, reposé
