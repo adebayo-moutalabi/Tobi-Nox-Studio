@@ -724,7 +724,7 @@ export function createPlayer(v, ui) {
     return v.wait(2.3);
   }
   const limits = []; // bulles de limite encore affichées
-  const clearLimits = () => { for (const sp of limits.splice(0)) sp.removeFromParent(); for (const a of v.actors) a.hero.root.traverse((m) => { if (m.material?.userData?.base) m.material.color.copy(m.material.userData.base); }); };
+  const clearLimits = () => { for (const sp of limits.splice(0)) sp.removeFromParent(); for (const a of v.actors) a.hero.root.traverse((o) => { for (const m of [o.material].flat()) if (m?.userData?.base) m.color.copy(m.userData.base); }); };
   let pendant = []; // PENDANT 45% TOBI pivote bureau : un mouvement qui tombe au milieu de la prochaine réplique
   let ouverture = false, ensuite = null; // ouverture : rideau fermé au tout début ; ensuite : coupe prévue pendant la prochaine réplique
   let drama = false, otsOf = null, lensNext = false; // contre-plongée tenue, plan par-dessus l'épaule tenu, regard caméra à la prochaine réplique
@@ -1152,7 +1152,7 @@ export function createPlayer(v, ui) {
         const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, toneMapped: false })); sp.renderOrder = 900;
         sp.scale.set(0.5, 0.17, 1); v.scene.add(sp); limits.push(sp);
-        const skin = []; a.hero.root.traverse((m) => { if (m.material?.color && !skin.includes(m.material)) skin.push(m.material); });
+        const skin = []; a.hero.root.traverse((o) => { for (const m of [o.material].flat()) if (m?.color && m.name !== 'vitre' && !skin.includes(m)) skin.push(m); }); // la vitre de Nox ne porte que des reflets
         for (const m of skin) if (!m.userData.base) m.userData.base = m.color.clone();
         const grey = new THREE.Color('#8d8d93'), draw = (k, t) => {
           g.clearRect(0, 0, 512, 176); const red = k >= 1;

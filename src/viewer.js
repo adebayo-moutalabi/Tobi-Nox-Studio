@@ -84,7 +84,7 @@ export function startViewer(cfg) {
   // ---- Distribution ---------------------------------------------------------
   const actors = cfg.cast.map((c) => ({ ...c, goal: null, run: false, arrive: null, held: null, bag: null, faceYaw: null, follow: null, carried: false, seatObj: null, carrying: null }));
   let A = actors[0];
-  actors.forEach((a) => { lisere(a.hero.root); scene.add(a.hero.root); if (a.extra) a.hero.root.visible = false; });
+  actors.forEach((a) => { lisere(a.hero.root); a.hero.refletPiece?.(scene.environment); scene.add(a.hero.root); if (a.extra) a.hero.root.visible = false; });
   if (actors.length > 1) { actors[0].hero.root.position.set(-0.2, 0, 0.1); actors[1].hero.root.position.set(0.32, 0, 0.3); actors[0].hero.root.rotation.y = 0.35; actors[1].hero.root.rotation.y = -0.35; }
   const pos = (a) => a.hero.root.position;
   const other = (a) => actors.find((b) => b !== a);

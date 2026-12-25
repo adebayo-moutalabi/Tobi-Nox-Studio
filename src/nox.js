@@ -1,42 +1,27 @@
-// Nox, la mascotte : robot low-poly à visage écran. Modèle déterministe.
+// Nox, la mascotte : petit robot à visage écran. Modèle déterministe ; son corps est moulé dans nox-corps.js.
 // Construit sur une base de 1 unité, puis ramené à sa taille réelle : 45 cm, celle d'un chat ou d'un petit chien.
 import * as THREE from 'three';
-import { V, clamp, lerp, Part, jit, ring, ringOn, blendSkin } from './lowpoly.js';
+import { V, clamp } from './lowpoly.js';
+import { Moule, mouleNox, dalle, vitre, voyant } from './nox-corps.js';
 import { buildNoxClips } from './nox-clips.js';
 import { createRessorts, createEcrase } from './souplesse.js';
 import { createMains } from './mains.js';
 import { createMotion } from './motion.js';
 import { createTalk, stepTalk, talkShape, talkBody, lifeBody, addRot, clearRot } from './talk.js';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const NOX_HEIGHT = 0.45;
 
 export const NOX_PALETTE = {
-  body: '#c8992a', bezel: '#94701a', metal: '#9b9994', panel: '#8f8d8b', dark: '#6d625b',
-  screen: '#07090d', ball: '#3f9fd0', light: '#8feaff', halo: '#39d0f2',
+  body: '#c9981f', bezel: '#846414', metal: '#97989a', panel: '#929498', dark: '#3f434b', joint: '#14161b',
+  screen: '#03050a', dalle: '#0a1830', ball: '#3f9fd0', light: '#46d8ff', lightHaut: '#93edff', halo: '#39d0f2',
 };
 
 // Repères relevés sur l'image (1 m = 590 px)
-const HEAD_Y = 0.59, HEAD_PIVOT = 0.4, SCREEN_Y = 0.576, SCREEN_Z = 0.148;
+const HEAD_Y = 0.59, HEAD_PIVOT = 0.4, SCREEN_Y = 0.576, SCREEN_Z = 0.148, CHEST_Y = 0.29;
 const ARM_ANGLE = 0.476, ARM_LEN = 0.19;
 const SHOULDER = (s) => V(s * 0.15, 0.347, 0);
 const ARM_DIR = (s) => V(s * Math.sin(ARM_ANGLE), -Math.cos(ARM_ANGLE), 0);
 const WRIST = (s) => SHOULDER(s).addScaledVector(ARM_DIR(s), ARM_LEN);
-
-function ringZ(z, w, h, cy, pow, n = 16) { // anneau dans le plan XY
-  const out = [];
-  for (let j = 0; j < n; j++) {
-    const a = ((j + 0.5) / n) * Math.PI * 2;
-    const c = Math.cos(a), s = Math.sin(a);
-    out.push(V(w * Math.sign(c) * Math.abs(c) ** pow, cy + h * Math.sign(s) * Math.abs(s) ** pow, z));
-  }
-  return out;
-}
-const ringX = (x, cy, r, n = 10) => {
-  const out = [];
-  for (let j = 0; j < n; j++) { const a = (j / n) * Math.PI * 2; out.push(V(x, cy + Math.sin(a) * r, Math.cos(a) * r)); }
-  return out;
-};
 
 // Une forme (les logos des Aînés, voir logos.js) garde ce squelette et donc tous les gestes de Nox, avec ses propres repères.
 function makeBones(f) {
@@ -55,110 +40,20 @@ function makeBones(f) {
   return defs;
 }
 
-const BODY = [ // y, rx, rz
-  [0.092, 0.06, 0.05], [0.118, 0.13, 0.1], [0.165, 0.168, 0.128], [0.235, 0.17, 0.13],
-  [0.305, 0.152, 0.118], [0.365, 0.118, 0.094], [0.402, 0.07, 0.06],
-];
-const PANEL_Z = 0.134;
-const bodyZ = (x, y) => {
-  let i = 0; while (i < BODY.length - 2 && y > BODY[i + 1][0]) i++;
-  const [y0, rx0, rz0] = BODY[i], [y1, rx1, rz1] = BODY[i + 1];
-  const t = (y - y0) / (y1 - y0), rx = lerp(rx0, rx1, t), rz = lerp(rz0, rz1, t);
-  return rz * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
-};
-
-function buildNox(p, ball) {
-  // Tête : anneaux d'arrière en avant, puis retour vers l'écran
-  const headRings = [
-    [-0.203, 0.05, 0.044, HEAD_Y, 0.7], [-0.19, 0.11, 0.095, HEAD_Y, 0.7], [-0.13, 0.19, 0.168, HEAD_Y, 0.68], [-0.05, 0.22, 0.195, HEAD_Y, 0.66],
-    [0.05, 0.222, 0.197, HEAD_Y, 0.64], [0.112, 0.206, 0.186, HEAD_Y, 0.62], [0.15, 0.2, 0.167, 0.586, 0.56],
-    [0.166, 0.197, 0.138, 0.578, 0.5], [0.164, 0.19, 0.129, 0.576, 0.46], [SCREEN_Z, 0.184, 0.122, SCREEN_Y, 0.46],
-  ];
-  p.loft(headRings.map(([z, w, h, cy, pow]) => ringZ(z, w, h, cy, pow).map((q) => jit(q, 0.0015))), {
-    colorAt: (i) => (i >= 7 ? 'bezel' : 'body'), skin: 'head', capStart: 'body', vary: 0.11, perQuad: true, ref: () => V(0, HEAD_Y, 0),
-  });
-
-  // Oreillettes
-  for (const s of [1, -1]) {
-    p.loft([ringX(s * 0.205, 0.576, 0.075), ringX(s * 0.232, 0.576, 0.074), ringX(s * 0.25, 0.576, 0.062), ringX(s * 0.258, 0.576, 0.04)], {
-      color: 'metal', skin: 'head', capEnd: true, vary: 0.05,
-    });
-  }
-
-  // Antenne
-  const yb = 0.782;
-  p.loft([ring(V(0, yb, 0), 0.06, 0.06, 12), ring(V(0, yb + 0.012, 0), 0.058, 0.058, 12), ring(V(0, yb + 0.022, 0), 0.05, 0.05, 12)], {
-    color: 'metal', skin: 'head', capEnd: true, vary: 0.04,
-  });
-  p.loft([ring(V(0, yb + 0.02, 0), 0.0115, 0.0115, 8), ring(V(0, 0.9, 0), 0.0105, 0.0105, 8)], { color: 'metal', skin: 'antenna', vary: 0.03 });
-  const b = new THREE.IcosahedronGeometry(0.058, 4);
-  b.translate(0, 0.944, 0);
-  ball.geo(b, { color: 'ball', skin: 'antenna', vary: 0 });
-
-  // Cou et corps
-  p.loft([ring(V(0, 0.385, 0), 0.05, 0.05, 10), ring(V(0, 0.43, 0), 0.05, 0.05, 10)], { color: 'dark', skin: (q) => (q.y > 0.405 ? [['head', 1]] : [['chest', 1]]), vary: 0.03 });
-  const bodySkin = (q) => blendSkin(['hips', 'chest'], [0.235], q.y, 0.06);
-  p.loft(BODY.map(([y, rx, rz]) => ring(V(0, y, 0), rx, rz, 12, 0.92, 0.2618, 0.002)), {
-    color: 'body', skin: bodySkin, capStart: true, capEnd: true, vary: 0.13, perQuad: true,
-  });
-
-  // Plaque de poitrine
-  const hw = 0.068, y0 = 0.254, y1 = 0.327;
-  const outline = (m, off) => {
-    const pts = [];
-    for (let i = 0; i <= 4; i++) pts.push([lerp(-hw + m, hw - m, i / 4), y1 - m]);
-    for (let i = 1; i <= 3; i++) pts.push([hw - m, lerp(y1 - m, y0 + m, i / 4)]);
-    for (let i = 0; i <= 4; i++) pts.push([lerp(hw - m, -hw + m, i / 4), y0 + m]);
-    for (let i = 1; i <= 3; i++) pts.push([-hw + m, lerp(y0 + m, y1 - m, i / 4)]);
-    return pts.map(([x, y]) => V(x, y, off === null ? bodyZ(x, y) - 0.002 : PANEL_Z + off));
-  };
-  p.loft([outline(0, null), outline(0, 0), outline(0.003, 0.003)], { color: 'panel', skin: 'chest', capEnd: true, vary: 0.035, ref: () => V(0, 0.29, 0) });
-
-  // Bras et mains
-  for (const [n, s] of [['L', 1], ['R', -1]]) {
-    const d = ARM_DIR(s), S = SHOULDER(s);
-    const armSkin = (q) => blendSkin([`arm_${n}`, `forearm_${n}`], [ARM_LEN * 0.5], q.clone().sub(S).dot(d), 0.03);
-    const secs = [[-0.03, 0.012, 0.016], [-0.016, 0.026, 0.032], [0.02, 0.034, 0.042], [0.09, 0.043, 0.046], [0.145, 0.04, 0.042], [0.183, 0.03, 0.034], [0.19, 0.022, 0.024]];
-    p.loft(secs.map(([t, r1, r2]) => ringOn(S.clone().addScaledVector(d, t), d, r1, r2, 8, 0.0015, 0.39)), {
-      color: 'body', skin: armSkin, capStart: true, capEnd: 'dark', vary: 0.08,
-    });
-    const W = WRIST(s);
-    const hand = [[0.0, 0.018, 0.02], [0.012, 0.026, 0.03], [0.04, 0.026, 0.03], [0.054, 0.018, 0.024]];
-    p.loft(hand.map(([t, r1, r2]) => ringOn(W.clone().addScaledVector(d, t), d, r1, r2, 7, 0.001, 0.2)), {
-      color: 'dark', skin: `hand_${n}`, capEnd: true, vary: 0.07,
-    });
-    for (const [z, l, r] of [[0.018, 0.02, 0.0115], [-0.003, 0.024, 0.012], [-0.023, 0.019, 0.011]]) { // doigts
-      const a = W.clone().addScaledVector(d, 0.045).add(V(0, 0, z)), c = a.clone().addScaledVector(d, l);
-      p.loft([ringOn(a, d, r, r, 5), ringOn(c, d, r * 0.72, r * 0.72, 5)], { color: 'dark', skin: `hand_${n}`, capEnd: true, vary: 0.06 });
-    }
-    const t0 = W.clone().addScaledVector(d, 0.02).add(V(0, 0, 0.026)), t1 = t0.clone().addScaledVector(d, 0.03).add(V(0, 0, 0.02));
-    const td = t1.clone().sub(t0).normalize();
-    p.loft([ringOn(t0, td, 0.0105, 0.0105, 5), ringOn(t1, td, 0.0078, 0.0078, 5)], { color: 'dark', skin: `hand_${n}`, capEnd: true, vary: 0.06 });
-
-    // Jambe et pied
-    p.loft([ring(V(s * 0.09, 0.15, 0), 0.044, 0.052, 8, 0.9, 0.39, 0.001), ring(V(s * 0.086, 0.1, 0), 0.044, 0.05, 8, 0.9, 0.39, 0.001), ring(V(s * 0.082, 0.056, 0), 0.04, 0.046, 8, 0.9, 0.39, 0.001)], {
-      color: 'body', skin: `leg_${n}`, capEnd: 'dark', vary: 0.07,
-    });
-    const fx = s * 0.082, foot = [[-0.05, 0.03, 0.05], [-0.042, 0.036, 0.064], [0.02, 0.038, 0.066], [0.06, 0.037, 0.052], [0.078, 0.03, 0.034]];
-    const sec = ([z, w, h]) => [V(fx - w, 0, z), V(fx - w, h * 0.72, z), V(fx - w * 0.7, h, z), V(fx + w * 0.7, h, z), V(fx + w, h * 0.72, z), V(fx + w, 0, z)];
-    p.loft(foot.map(sec), { color: 'dark', skin: `foot_${n}`, capStart: true, capEnd: true, vary: 0.06, ref: () => V(fx, 0.02, 0.01) });
-  }
-}
-
 // ---- Visage écran : chaque trait est une bande (bord haut / bord bas) -------
 export const NOX_MORPHS = ['blinkL', 'blinkR', 'happy', 'sad', 'angry', 'wide', 'heart', 'lookL', 'lookR', 'lookU', 'lookD', 'smile', 'frown', 'open', 'round', 'flat', 'smirk'];
 
 function eyeShape(u, side, m) {
-  const r = 0.0272, c = Math.sqrt(Math.max(0, 1 - u * u));
-  let x = u * r, t = c * r, b = -c * r;
+  const r = 0.0305, H = r * 1.12, c = Math.sqrt(Math.max(0, 1 - u * u)); // un peu plus hauts que larges : plus doux, et lisibles sur un téléphone
+  let x = u * r, t = c * H, b = -c * H;
   const a = Math.abs(u);
   switch (m) {
     case 'blinkL': case 'blinkR':
       if ((m === 'blinkL') === (side > 0)) { x *= 1.14; t = 0.0042 * Math.sqrt(c); b = -t; }
       break;
     case 'happy': { x *= 1.16; t = r * 0.95 * (1 - u * u) - r * 0.1; b = t - 0.0135 * Math.sqrt(c); break; }
-    case 'sad': { const k = 0.5 + 0.5 * side * u; t = c * r - r * 1.0 * k * c; break; }
-    case 'angry': { const k = 0.5 - 0.5 * side * u; t = c * r - r * 1.0 * k * c; break; }
+    case 'sad': { const k = 0.5 + 0.5 * side * u; t = c * H - H * k * c; break; }
+    case 'angry': { const k = 0.5 - 0.5 * side * u; t = c * H - H * k * c; break; }
     case 'wide': x *= 1.26; t *= 1.26; b *= 1.26; break;
     case 'heart': {
       x = u * r * 1.28;
@@ -188,35 +83,39 @@ function mouthShape(u, m) {
   }
   return [x, t, b];
 }
+const TRAITS = [
+  { n: 28, cx: 0.085, cy: 0.592, fn: (u, m) => eyeShape(u, 1, m), eye: true },
+  { n: 28, cx: -0.085, cy: 0.592, fn: (u, m) => eyeShape(u, -1, m), eye: true },
+  { n: 24, cx: 0, cy: 0.537, fn: mouthShape, eye: false },
+];
+const DES_YEUX = ['blinkL', 'blinkR', 'happy', 'sad', 'angry', 'wide', 'heart', 'lookL', 'lookR', 'lookU', 'lookD'];
+// Contour de chaque trait, à « pad » du bord. Sans pad : le trait plein. Avec pad : un halo qui s'éteint en douceur, du bord vers l'extérieur.
 function faceGeometry(pad, z) {
-  const parts = [
-    { n: 18, cx: 0.085, cy: 0.592, fn: (u, m) => eyeShape(u, 1, m), eye: true },
-    { n: 18, cx: -0.085, cy: 0.592, fn: (u, m) => eyeShape(u, -1, m), eye: true },
-    { n: 14, cx: 0, cy: 0.537, fn: mouthShape, eye: false },
-  ];
-  const y0 = HEAD_PIVOT;
+  const K = pad ? [0, 0.16, 0.36, 0.62, 1] : [0], F = [1, 0.5, 0.2, 0.055, 0];
   const build = (m) => {
     const pos = [];
-    for (const f of parts) {
-      for (let i = 0; i <= f.n; i++) {
-        const u = -Math.cos((Math.PI * i) / f.n), c = Math.sqrt(Math.max(0, 1 - u * u));
-        const skip = m && (f.eye ? !['blinkL', 'blinkR', 'happy', 'sad', 'angry', 'wide', 'heart', 'lookL', 'lookR', 'lookU', 'lookD'].includes(m) : !['smile', 'frown', 'open', 'round', 'flat', 'smirk'].includes(m));
-        const [x, t, b] = f.fn(u, skip ? null : m);
-        const px = f.cx + x + pad * u;
-        pos.push(px, f.cy - y0 + t + pad * c, z, px, f.cy - y0 + b - pad * c, z);
-      }
+    for (const f of TRAITS) for (let i = 0; i <= f.n; i++) {
+      const u = -Math.cos((Math.PI * i) / f.n), c = Math.sqrt(Math.max(0, 1 - u * u)), skip = m && f.eye !== DES_YEUX.includes(m);
+      const [x, t, b] = f.fn(u, skip ? null : m);
+      for (const k of K) { const e = pad * k, px = f.cx + x + e * u, y = f.cy - HEAD_PIVOT; pos.push(px, y + t + e * c, z, px, y + b - e * c, z); }
     }
     return pos;
   };
-  const neutral = build(null);
-  const idx = [];
+  const neutral = build(null), idx = [], col = [], k = K.length, L = k * 2;
+  const haut = new THREE.Color(NOX_PALETTE.lightHaut), bas = new THREE.Color(NOX_PALETTE.light);
   let base = 0;
-  for (const f of parts) {
-    for (let i = 0; i < f.n; i++) { const a = base + i * 2; idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
-    base += (f.n + 1) * 2;
+  for (const f of TRAITS) {
+    for (let i = 0; i <= f.n; i++) for (let q = 0; q < k; q++) for (const c of [haut, bas]) { if (pad) col.push(F[q], F[q], F[q]); else col.push(c.r, c.g, c.b); }
+    for (let i = 0; i < f.n; i++) {
+      const a = base + i * L, d = a + L;
+      if (!pad) idx.push(a, a + 1, d, d, a + 1, d + 1);
+      else for (let q = 0; q < k - 1; q++) for (const o of [q * 2, q * 2 + 1]) idx.push(a + o, a + o + 2, d + o, d + o, a + o + 2, d + o + 2);
+    }
+    base += (f.n + 1) * L;
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(neutral, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
   g.morphTargetsRelative = true;
@@ -284,65 +183,47 @@ export function createNox({ scale = 1, form = null } = {}) {
   const mixer = motion.mixer;
   const rig = form?.build({ bones, dir: ARM_DIR });
 
-  let bodyMesh = null, face = null, led = null, ledHalo = null, halos = [], faceMeshes = [];
+  let bodyMesh = null, face = null, led = null, ledHalo = null, halos = [], faceMeshes = [], reflets = [];
   if (!form) {
-  const bodyPart = new Part(P), ballPart = new Part(P);
-  buildNox(bodyPart, ballPart);
-  const toGeo = (part) => {
-    const g = new THREE.BufferGeometry(), n = part.p.length / 3;
-    g.setAttribute('position', new THREE.Float32BufferAttribute(part.p, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(part.c, 3));
-    const si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
-    part.si.forEach((w, i) => w.slice(0, 4).forEach(([b, v], k) => { si[i * 4 + k] = index[b]; sw[i * 4 + k] = v; }));
-    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
-    g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
-    g.computeVertexNormals();
-    return g;
-  };
-  const skinned = (part, name, mat) => {
-    const m = new THREE.SkinnedMesh(toCreasedNormals(toGeo(part), 0.85), mat);
+  const skinned = (geo, name, mat) => {
+    const m = new THREE.SkinnedMesh(geo, mat);
     m.name = name; m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true;
     root.add(m); m.bind(skeleton); return m;
   };
-  const matte = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, side: THREE.DoubleSide });
-  matte.name = 'nox';
-  bodyMesh = skinned(bodyPart, 'corps', matte);
-  const ballMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, emissive: P.ball, emissiveIntensity: 0.12 });
-  ballMat.name = 'antenne';
-  const ballMesh = skinned(ballPart, 'balle', ballMat);
-  { // boule lisse : normales radiales
-    const P = ballMesh.geometry.attributes.position, N = ballMesh.geometry.attributes.normal, v = V(0, 0, 0);
-    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); v.y -= 0.944; v.normalize(); N.setXYZ(i, v.x, v.y, v.z); }
+  // Trois matières : la coque vernie, le métal clair, le caoutchouc
+  const matiere = (name, o) => Object.assign(new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: 0, side: THREE.DoubleSide, ...o }), { name });
+  const coque = matiere('nox', { roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.34 }), metal = matiere('nox_metal', { roughness: 0.38, metalness: 0.25 }), gomme = matiere('nox_gomme', { roughness: 0.62 });
+  const M = new Moule(P); mouleNox(M, { HEAD_Y, SCREEN_Y, ARM_LEN, SHOULDER, ARM_DIR, WRIST });
+  bodyMesh = skinned(M.geometrie(['coque', 'metal', 'gomme'], index), 'corps', [coque, metal, gomme]);
+  const ballMat = matiere('antenne', { roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, emissive: P.ball, emissiveIntensity: 0.12 });
+  { // boule de l'antenne, un peu plus claire en haut
+    const g = new THREE.SphereGeometry(0.058, 40, 28), A = g.attributes.position, n = A.count, c = new THREE.Color(P.ball), col = [], si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { const e = 0.92 + 0.2 * clamp(A.getY(i) / 0.058 * 0.5 + 0.5); col.push(c.r * e, c.g * e, c.b * e); si[i * 4] = index.antenna; sw[i * 4] = 1; }
+    g.translate(0, 0.944, 0); g.deleteAttribute('uv'); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
+    skinned(g, 'balle', ballMat);
   }
 
-  // Écran
-  const outline = ringZ(0, 0.186, 0.124, SCREEN_Y - HEAD_PIVOT, 0.46, 48);
-  const shape = new THREE.Shape(outline.map((p) => new THREE.Vector2(p.x, p.y)));
-  const screen = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshStandardMaterial({ color: P.screen, roughness: 0.3, metalness: 0.1 }));
-  screen.name = 'ecran'; screen.material.name = 'ecran';
-  screen.position.z = SCREEN_Z + 0.001; screen.receiveShadow = false;
-  bones.head.add(screen);
-
-  const lightMat = new THREE.MeshBasicMaterial({ color: P.light, toneMapped: false, side: THREE.DoubleSide });
+  // Écran : la dalle, le visage, le halo, puis la vitre bombée par-dessus
+  const surTete = (geo, mat, name, ordre = 0) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.renderOrder = ordre; bones.head.add(m); return m; };
+  const screen = surTete(dalle(SCREEN_Z + 0.001, SCREEN_Y - HEAD_PIVOT, 0.186, 0.124, P.dalle, P.screen), new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'ecran');
+  screen.material.name = 'ecran';
+  const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.25, 1.25), vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
   lightMat.name = 'lumiere';
-  face = new THREE.Mesh(faceGeometry(0, SCREEN_Z + 0.0045), lightMat);
-  face.name = 'visage'; face.updateMorphTargets();
+  face = surTete(faceGeometry(0, SCREEN_Z + 0.0045), lightMat, 'visage'); face.updateMorphTargets();
   face.morphTargetDictionary = Object.fromEntries(NOX_MORPHS.map((k, i) => [k, i]));
-  bones.head.add(face);
-  const haloMat = (o) => new THREE.MeshBasicMaterial({ color: P.halo, toneMapped: false, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  halos = [[0.0022, 0.34, 0.0036], [0.0062, 0.15, 0.003], [0.0125, 0.06, 0.0024]].map(([pad, o, dz]) => {
-    const h = new THREE.Mesh(faceGeometry(pad, SCREEN_Z + dz), haloMat(o));
-    h.name = 'halo'; h.updateMorphTargets(); bones.head.add(h); return h;
-  });
+  const haloMat = (o) => new THREE.MeshBasicMaterial({ color: P.halo, vertexColors: true, toneMapped: false, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  halos = [surTete(faceGeometry(0.02, SCREEN_Z + 0.003), haloMat(0.6), 'halo', 1)]; halos[0].updateMorphTargets();
+  const verre = surTete(vitre(SCREEN_Z + 0.0055, SCREEN_Y - HEAD_PIVOT, 0.1825, 0.1205, 0.0095), new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: 0.2, metalness: 0, specularIntensity: 0.22, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 'vitre', 2);
+  verre.material.name = 'vitre'; halos.push(verre);
 
-  // Voyant de poitrine
-  led = new THREE.Mesh(new THREE.PlaneGeometry(0.034, 0.0095), lightMat.clone());
-  led.name = 'voyant'; led.position.set(0.032, 0.314 - 0.29, PANEL_Z + 0.0045);
-  bones.chest.add(led);
-  ledHalo = new THREE.Mesh(new THREE.PlaneGeometry(0.046, 0.021), haloMat(0.24));
-  ledHalo.name = 'halo'; ledHalo.position.copy(led.position); ledHalo.position.z -= 0.0006;
-  bones.chest.add(ledHalo);
-  faceMeshes = [face, ...halos];
+  // Voyant de poitrine : il suit la plaque
+  led = new THREE.Mesh(voyant(0.017, 0.0048, 0.0013, CHEST_Y), new THREE.MeshBasicMaterial({ color: P.light, toneMapped: false, side: THREE.DoubleSide }));
+  led.name = 'voyant'; bones.chest.add(led);
+  ledHalo = new THREE.Mesh(voyant(0.03, 0.0165, 0.0018, CHEST_Y, true), haloMat(0.3));
+  ledHalo.name = 'halo'; bones.chest.add(ledHalo);
+  // La pièce se reflète un peu dans la coque et la vitre, même le soir
+  reflets = [[coque, 0.26], [metal, 0.4], [ballMat, 0.4], [verre.material, 3]];
+  faceMeshes = [face, halos[0]];
   }
 
   const weights = Object.fromEntries(NOX_MORPHS.map((m) => [m, 0]));
@@ -359,6 +240,7 @@ export function createNox({ scale = 1, form = null } = {}) {
   const api = {
     root, bones, skeleton, clips, mixer, morphCount: NOX_MORPHS.length, meshes: { body: bodyMesh, face },
     motion,
+    refletPiece(env) { for (const [m, k] of reflets) { m.envMap = env; m.envMapIntensity = k; m.needsUpdate = true; } },
     sourire(on) { rig?.sourire?.(on); }, // seul Codex en a un
     get seat() { return motion.seat; },
     get gesture() { return motion.gesture; },
@@ -436,8 +318,8 @@ export function createNox({ scale = 1, form = null } = {}) {
       if (rig) { rig.update(dt, { talking: !!state.talk, level: state.beat || 0, time: state.time }); return; }
       // Voyant : respiration lente, vif quand il parle
       const pulse = state.talk ? 0.72 + 0.28 * Math.sin(state.time * 24) : 0.82 + 0.18 * Math.sin(state.time * 2.2);
-      led.material.color.set(P.light).multiplyScalar(pulse);
-      ledHalo.material.opacity = 0.24 * pulse;
+      led.material.color.set(P.light).multiplyScalar(pulse * 1.4);
+      ledHalo.material.opacity = 0.3 * pulse;
       // Antenne souple
       const sp = state.spring;
       bones.antenna.getWorldPosition(tip);
@@ -476,6 +358,6 @@ export function createNox({ scale = 1, form = null } = {}) {
   };
   api.bagOptions = { straps: false };
   api.seatProp = { name: 'stool', z: 0 };
-  api.hideForExport = () => { [...halos, ledHalo].forEach((h) => { h.visible = false; }); };
+  api.hideForExport = () => { [...halos, ledHalo].forEach((h) => { h.visible = false; }); face.material.color.set('#ffffff'); }; // un fichier 3D n'accepte pas une couleur plus lumineuse que le blanc
   return api;
 }
