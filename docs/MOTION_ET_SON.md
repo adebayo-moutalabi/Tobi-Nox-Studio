@@ -1,6 +1,6 @@
 # Motion design et son : les règles retenues
 
-Tirées de l'étude du 25 décembre 2026 (une vingtaine de vidéos regardées image par image). Le détail des références reste privé, dans `lancement/`.
+Tirées de l'étude du 25 décembre 2026 (une vingtaine de vidéos regardées en planches d’images). Le détail des références reste privé, dans `lancement/`.
 
 ## Les quatre formats
 
@@ -34,7 +34,7 @@ Les durées sont des repères maison, à ajuster après essai.
 ## Le son
 
 - **Le son tombe sur l'arrivée**, pas sur le départ : le choc, la pose, le clic.
-- **Vrais objets d'abord.** Clavier, souris, chaise, porte et feutre viennent aujourd'hui de sons calculés ; un son appris d'un vrai enregistrement sera plus naturel.
+- **Vrais objets d'abord.** Clavier, souris, chaise, porte et feutre viennent aujourd'hui de sons calculés ; un son appris d’un vrai enregistrement devrait être plus naturel, à vérifier à l’oreille.
 - **Le silence compte.** Pas deux gros sons à moins d'une seconde.
 - **La voix passe devant.** Aucun son fort pendant un mot important ni juste avant la chute.
 - **Familles pour un film produit :** souffle court (passage), basse (arrivée forte), éclat (logo), montée (attente), page (changement d'écran). Pas dans la sitcom.
