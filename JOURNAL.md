@@ -588,3 +588,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Bras croisés et téléphone à deux mains : les avant-bras passent devant le sweat, ils ne rentrent plus dans le buste
 - 25 décembre 2026 : Téléphone filmé de près : la caméra ne tremble plus et l'écran reste collé au téléphone
 - 25 décembre 2026 : Mains : elles passent d'une prise à l'autre sans sauter, se posent après le regard, et la main libre va sur la cuisse
+- 25 décembre 2026 : Téléphone pris, tendu ou reposé : il glisse dans la main et Tobi se penche vers lui au lieu de tendre le bras
