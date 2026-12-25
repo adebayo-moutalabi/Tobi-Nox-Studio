@@ -17,7 +17,7 @@ export function createMainsVisage(v) {
   const POING = { L: poing(1), R: poing(-1) };
   const branche = (s) => B[s > 0 ? 'L' : 'R'].monde((o) => { o.set(s * 0.2, 0.05 + 0.1 * S.haut, 0.16).applyMatrix4(vraie()); return o; }, (o) => dirT(o, -s * 0.35, 0.75, 0.2), (o) => dirT(o, -s, 0, -0.2)); // les doigts sur les branches, pour redescendre les lunettes
   const BRANCHE = { L: branche(1), R: branche(-1) };
-  const plat = (s) => B[s > 0 ? 'L' : 'R'].monde((o) => o.set(0.835, 0.79, tobi.hero.root.position.z - s * 0.17 - 0.02), (o) => o.set(0.95, -0.2, s * 0.14), (o) => o.set(-0.2, -0.95, 0)); // face au bureau, sa gauche est vers la fenêtre
+  const plat = (s) => B[s > 0 ? 'L' : 'R'].monde((o) => o.set(0.835, 0.79, tobi.hero.root.position.z - (s > 0 ? 0.19 : -0.08)), (o) => o.set(0.95, -0.2, s > 0 ? 0.14 : -0.42), (o) => o.set(-0.2, -0.95, 0)); // face au bureau, sa gauche est vers la fenêtre ; la droite reste à côté de Nox, posé au bout du bureau
   const PLAT = { L: plat(1), R: plat(-1) };
   const ventre = B.L.buste([0.12, -0.3, 0.232], [-0.86, -0.26, 0.24], [-0.1, 0, -1]);
   const capuche = B.L.monde((o) => { o.set(0.226, 1.545 + 0.007 * Math.sin(S.t * 5.2), 0.112).applyMatrix4(inv).applyMatrix4(vraie()); return o.addScaledVector(dirT(V(), -0.12, 0.93, 0.1), -0.075); }, (o) => dirT(o, -0.12, 0.93, 0.1), (o) => dirT(o, -0.9, -0.1, -0.35)); // il pince le bord de sa capuche et l'ajuste
