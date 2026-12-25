@@ -585,3 +585,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Note corrigée : le total du 404 est juste une fois la livraison comptée
 - 25 décembre 2026 : Motion design et son : règles, formats et outils retenus après l'étude des inspirations de l'auteur
 - 25 décembre 2026 : Motion design et son : méthode d'étude et gain attendu des sons formulés plus justement
+- 25 décembre 2026 : Bras croisés et téléphone à deux mains : les avant-bras passent devant le sweat, ils ne rentrent plus dans le buste
