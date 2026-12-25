@@ -582,3 +582,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Notes : retours de l'auteur sur les épisodes 402 à 421 et points à lui proposer
 - 25 décembre 2026 : Mode d'emploi des fiches, écrans, pages et objets du lot 402-421
 - 25 décembre 2026 : Studio reconstruit avec les fiches de publication et les derniers réglages
+- 25 décembre 2026 : Note corrigée : le total du 404 est juste une fois la livraison comptée
