@@ -56,7 +56,7 @@ Pour tester, ouvrir `studio.html` en local ou via un petit serveur. L'export vid
 | `src/tones.js` | Les tons : voix, visage, geste et réaction d'un seul mot. |
 | `src/talk.js` | Bouche calée sur le son, mouvements du corps qui parle et qui respire. |
 | `src/character.js`, `src/clips.js` | Tobi : modèle et animations écrites en code. |
-| `src/nox.js`, `src/nox-clips.js` | Nox : modèle, visage écran, animations. |
+| `src/nox.js`, `src/nox-corps.js`, `src/nox-clips.js` | Nox : visage écran et vie, corps moulé, animations. |
 | `src/motion.js` | Mélange des animations (corps entier, couches du haut du corps). `PACE` règle la vitesse des gestes. |
 | `src/room.js`, `src/room-actions.js` | La chambre, et ce qu'on y fait (bureau, lit, frigo, miroir). |
 | `src/desk-screen.js` | Ordinateur, clavier, tableau. |

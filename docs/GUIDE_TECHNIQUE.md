@@ -28,6 +28,7 @@ Ce guide explique comment modifier le Studio sans le casser. Il s'adresse à une
 | La marche | `src/viewer.js` | `walkTo`, `aroundChair` |
 | Le regard | `src/viewer.js` | bloc `most`, `a.cheat` |
 | La chambre | `src/room.js` | `buildStatic`, `buildDeskItems` |
+| Le corps de Nox | `src/nox-corps.js` | `mouleNox`, et les couleurs dans `NOX_PALETTE` (`src/nox.js`) |
 
 ## Recettes
 
@@ -247,6 +248,15 @@ Les plans du bureau sont dans `PLANS` (`src/story.js`) : position de la caméra,
 - **Devant le buste :** le sweat arrive à 20 ou 22 cm des épaules et une manche fait 5 cm de rayon. Un poignet à moins de 27 cm devant les épaules s'enfonce. Les bras croisés sont `XR` et `XL` dans `src/prises.js`.
 - **Un objet dans la main droite :** la gauche se pose seule sur la cuisse quand il est assis (`oisive` dans `src/character.js`).
 - **Caméra qui suit un objet :** passer par `suit()` dans `src/story.js`. Appeler `aim()` à chaque image change le plan 30 fois par seconde, et l'image tremble. Les suivis se font dans `afterCamera`, après `telephone.colle()`.
+
+## Le corps de Nox (25 décembre 2026)
+
+- **Principe :** chaque pièce est une suite d'anneaux reliés par `Moule.peau`. Les normales sont calculées sur la grille, donc aucune facette ne se voit. `courbe` passe par toutes les cotes données.
+- **À ne pas bouger :** les os, le bout des doigts, le dessous des pieds et la largeur de la tête. Les gestes et les cadrages en dépendent.
+- **Trois matières dans un seul maillage :** la coque, le métal clair et le caoutchouc. `m.material` est donc une liste : passer par `[o.material].flat()` pour changer une couleur.
+- **Écran :** la dalle ne reçoit pas la lumière de la pièce, le visage se lit toujours. La vitre bombée par-dessus n'ajoute que des reflets.
+- **Une surface ajoutée a besoin de normales** (`computeVertexNormals`), même en matière simple. Sans elles, l'ombre de contact l'éteint.
+- **Après un changement :** relancer `node export-glb.mjs nox` pour garder `nox.glb` à jour.
 
 ## Fiches, pages et petits objets (25 décembre 2026)
 
