@@ -578,3 +578,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Onze épisodes astuces et faits réels, 407 à 411 et 416 à 421, montés mot pour mot
 - 25 décembre 2026 : Tobi penché sur le bureau : sa main droite reste à côté de Nox au lieu de le toucher
 - 25 décembre 2026 : Épisodes 410, 418 et 419 : première coupe plus tôt et plan long coupé, texte inchangé
+- 25 décembre 2026 : Titres, descriptions, tags et commentaires épinglés des épisodes 402 à 421, tags hors sujet corrigés
