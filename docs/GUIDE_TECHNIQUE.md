@@ -71,6 +71,7 @@ Après un changement, relancer `tools/audit-cadrage.js` et regarder de vraies im
 | Heure et date | `node tools/audit-temps.mjs` | Les contradictions entre le script et l'écran |
 | Cadrage | Coller `tools/audit-cadrage.js` dans la console, puis `await auditCadrage()` | Le personnage qui parle est visible |
 | Meubles | Coller `tools/audit-meubles.js` dans la console, puis `await auditMeubles()` | Rien n'entre dans un meuble |
+| Corps et téléphone | Coller `tools/audit-corps.js` dans la console, puis `await auditCorps(['406.'])` | Les bras n'entrent pas dans le buste, la main et le téléphone ne sautent pas, l'image du téléphone ne tremble pas |
 
 Dans la console, garder l'onglet au premier plan. Ne pas lancer deux contrôles en même temps : ils pilotent la même lecture.
 
@@ -237,6 +238,15 @@ Les cartes (`INSERT`, `TEMPS`, messages) sont animées dans `src/look.js`. L'ent
 Contrôle : `tools/audit-contacts.js` suit la vraie surface du corps. Un ou deux centimètres sous les cuisses, c'est le poids du corps. Au-delà de 2,5 cm, regarder les images.
 
 Les plans du bureau sont dans `PLANS` (`src/story.js`) : position de la caméra, point visé, angle.
+
+## Bras, téléphone et caméra qui suit (25 décembre 2026)
+
+- **Ordre d'une image :** l'histoire bouge les objets, puis `hero.update` anime le corps, puis le regard et la respiration tournent le buste, et `hero.finit` pose les bras en dernier. Une main ajoutée avant `finit` quitte son objet de plusieurs centimètres.
+- **Changer de prise :** `mains.pose(n, c)` part de la place réelle de la main et rejoint la nouvelle prise en 0,3 s. `mains.pose(n, c, true)` la pose tout de suite, à réserver aux coupes.
+- **Se pencher vers un objet de côté :** `vers: true` dans la prise penche le buste vers l'objet et pas droit devant.
+- **Devant le buste :** le sweat arrive à 20 ou 22 cm des épaules et une manche fait 5 cm de rayon. Un poignet à moins de 27 cm devant les épaules s'enfonce. Les bras croisés sont `XR` et `XL` dans `src/prises.js`.
+- **Un objet dans la main droite :** la gauche se pose seule sur la cuisse quand il est assis (`oisive` dans `src/character.js`).
+- **Caméra qui suit un objet :** passer par `suit()` dans `src/story.js`. Appeler `aim()` à chaque image change le plan 30 fois par seconde, et l'image tremble. Les suivis se font dans `afterCamera`, après `telephone.colle()`.
 
 ## Fiches, pages et petits objets (25 décembre 2026)
 

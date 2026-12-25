@@ -20,7 +20,7 @@ Le sprint 1 est fait (fin nette, durée des écrans, règles d'écriture, script
 
 Règles et outils : `docs/MOTION_ET_SON.md`. À faire dans cet ordre, chaque étape validée par l'auteur :
 
-1. **Sons plus vrais :** essayer EarShot (accord de l'auteur avant l'installation) sur un seul épisode, avec un avant et un après à écouter.
+1. **Sons plus vrais :** EarShot est installé (25 décembre 2026), hors du projet. Neuf bruits du quotidien sont prêts à écouter, avant et après, au même volume. L'auteur choisit ceux qu'il garde, puis on les met dans `src/sound.js` et on les essaie sur un épisode. Aucun son du Studio n'a changé pour l'instant.
 2. **Format « Tableau » :** un épisode hybride avec le tableau animé en haut et le personnage en bas, un petit Nox qui agit sur le tableau.
 3. **Raccords et flou :** un objet qui passe d'un plan à l'autre, et un léger flou sur les mouvements de caméra très rapides.
 4. **Films de présentation de sites :** plus tard, avec les logos et les vraies captures fournis par l'auteur.
