@@ -397,6 +397,20 @@ NOX dit (resigne) J'appelle ta mère.
 
 **Changer de lieu :** `DECOR laverie`, `kebab`, `bu`, `amphi`, `couloir` ou `dehors` juste après `AMBIANCE`. Sans cette ligne, on est dans la chambre. Dans ces lieux, Tobi reste debout (`DIRECT TOBI marche tapis`), Nox s'assoit sur le banc (`DIRECT NOX assis`) et une IA peut se poser sur le comptoir (`apparait bureau`). Pas d'écran `PC`, pas de `travaille`, `dort` ni `frigo` : utiliser les messages de téléphone.
 
+**Fiches projetées par Nox (25 décembre 2026), lisibles sur un téléphone :** une ligne = `texte ; style` (`rouge`, `vert`, `jaune`, `petit`, `titre`). Trois lignes courtes au plus.
+
+- `NOX projette bilan | Gros achats : 0 | = 214 € ; rouge` : un résultat.
+- `NOX projette fleche | Micro ; non | Wi-Fi commun + GPS ; oui` : d'une idée à l'autre.
+- `NOX projette jauge | Mémoire du chat | 98 | saturée` : une jauge, rouge à partir de 80.
+- `NOX projette cadenas | Clé API visible | Base de données ouverte` : un cadenas qui s'ouvre.
+- `NOX projette vitrine` : le site d'une IA, puis le même corrigé.
+
+**Écrans du téléphone de Tobi :** `TELEPHONE ecran` suivi de `appel`, `banque`, `sms`, `dictee`, `photo`, `groupe`, `rappel`, `pub`, `verrou`, `capture` ou `aime`, puis `PLAN enmain`. Les détails sont en tête de `src/ecrans-telephone.js`.
+
+**Pages du PC faites pour une histoire :** voir la tête de `src/pages-pc.js` (droits demandés par une IA, échecs, boutique, vidéo de conférence). `PLAN lecture` montre l'écran en entier.
+
+**Gestes et objets du lot 402-421 :** `TOBI pompes`, `TOBI sieste`, `TOBI bras hanches`, `TOBI tourne porte` (aussi `fenetre`, `bureau`, `lit`), `NOX tourne fenetre`, `NOX cligne`, `ECOUTEUR met`, `MULTIPRISE pose`, `MUG pose`, `IA figees` puis `IA bougent`. **Plans :** `sol`, `horloge`, `etagere`, `bouton`.
+
 **Téléphone :** `TOBI appelle`, puis `TOBI raccroche`.
 
 **Actions :** `marche <lieu>`, `court <lieu>`, `assis` (sur le lit), `leve`, `dort`, `travaille`, `pivote`, `pivote bureau`, `frigo`, `miroir`, `fenetre`, `tape <texte>`, `geste <nom>`, `mimique <nom>`.

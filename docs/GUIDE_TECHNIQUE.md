@@ -238,6 +238,20 @@ Contrôle : `tools/audit-contacts.js` suit la vraie surface du corps. Un ou deux
 
 Les plans du bureau sont dans `PLANS` (`src/story.js`) : position de la caméra, point visé, angle.
 
+## Fiches, pages et petits objets (25 décembre 2026)
+
+| Fichier | Rôle |
+|---|---|
+| `src/fiches.js` | Les fiches projetées par Nox : bilan, flèche, jauge, cadenas, vitrine. |
+| `src/ecrans-telephone.js` | Les écrans du téléphone de Tobi, dessinés pour le gros plan. |
+| `src/pages-pc.js` | Les pages du navigateur propres à une histoire (`REGLES_PAGES` choisit la page d'après l'adresse). |
+| `src/accessoires.js` | Écouteur, multiprise, mug emballé, petites pompes, sieste, et la main de Tobi dessus. |
+| `guides/textes-a-envoyer.md` | Les réponses à coller quand quelqu'un commente VIDEO, VOCAL ou CHECK. |
+
+- Chaque fichier explique ses commandes dans ses premières lignes.
+- Dans `NOX projette`, un espace insécable garde deux mots ensemble (« 3 / 100 »).
+- Les tags viennent de `THEMES` (`src/publications.js`). Attention aux morceaux de mots : « révis » se trouvait dans « prévisible ». Mettre `\b` devant, puis relire les tags de tous les épisodes.
+
 ## Pièges connus
 
 - **Places de `apparait` :** les perchoirs (en hauteur) sont `bureau`, `chaise`, `lit` et `rebord`. Les autres noms (`frigo`, `fenetre`, `porte`…) posent le personnage **au sol**. Une place inconnue arrête l'épisode avec une erreur.
