@@ -583,3 +583,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Mode d'emploi des fiches, écrans, pages et objets du lot 402-421
 - 25 décembre 2026 : Studio reconstruit avec les fiches de publication et les derniers réglages
 - 25 décembre 2026 : Note corrigée : le total du 404 est juste une fois la livraison comptée
+- 25 décembre 2026 : Motion design et son : règles, formats et outils retenus après l'étude des inspirations de l'auteur

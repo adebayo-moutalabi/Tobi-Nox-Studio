@@ -8,6 +8,7 @@ Tobi et Nox est une mini-sitcom 3D pour YouTube Shorts, fabriquée dans un Studi
 |---|---|
 | Un épisode | `PREFERENCES_AUTEUR.md`, puis `CHARTE_SCRIPTS.md` |
 | Le code | `docs/GUIDE_TECHNIQUE.md`, puis `REPRISE.md` |
+| Le motion design ou les sons | `docs/MOTION_ET_SON.md` |
 | Ce qu'il reste à faire | `TACHES.md` |
 | L'historique | `JOURNAL.md` |
 

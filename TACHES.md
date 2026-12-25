@@ -16,6 +16,15 @@ Le sprint 1 est fait (fin nette, durée des écrans, règles d'écriture, script
 - Nox caché dans le sac pendant le partiel (279) : il est assis à côté de Tobi.
 - Recentrer automatiquement les visages dans la zone sûre.
 
+## Motion design et son (25 décembre 2026)
+
+Règles et outils : `docs/MOTION_ET_SON.md`. À faire dans cet ordre, chaque étape validée par l'auteur :
+
+1. **Sons plus vrais :** essayer EarShot (accord de l'auteur avant l'installation) sur un seul épisode, avec un avant et un après à écouter.
+2. **Format « Tableau » :** un épisode hybride avec le tableau animé en haut et le personnage en bas, un petit Nox qui agit sur le tableau.
+3. **Raccords et flou :** un objet qui passe d'un plan à l'autre, et un léger flou sur les mouvements de caméra très rapides.
+4. **Films de présentation de sites :** plus tard, avec les logos et les vraies captures fournis par l'auteur.
+
 ## Priorité haute
 
 1. **Regarder les nouveaux épisodes 10, 68 à 78 et 79 à 99,** puis choisir ceux à garder. Les faits d'actualité des épisodes 79 à 99 sont à revérifier avant publication.
