@@ -589,3 +589,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Téléphone filmé de près : la caméra ne tremble plus et l'écran reste collé au téléphone
 - 25 décembre 2026 : Mains : elles passent d'une prise à l'autre sans sauter, se posent après le regard, et la main libre va sur la cuisse
 - 25 décembre 2026 : Téléphone pris, tendu ou reposé : il glisse dans la main et Tobi se penche vers lui au lieu de tendre le bras
+- 25 décembre 2026 : Contrôle public tools/audit-corps.js : bras dans le buste, main ou téléphone qui saute, écran qui tremble
