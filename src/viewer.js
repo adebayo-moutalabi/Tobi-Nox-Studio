@@ -770,7 +770,7 @@ export function startViewer(cfg) {
     api.onFrame?.(dt);
     coupe = camAvant.distanceTo(camera.position) > 0.35; camAvant.copy(camera.position);
     ecarte(dt);
-    for (const a of actors) { if (a.gel) continue; moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt); breathe(a); applyLook(a, dt); }
+    for (const a of actors) { if (a.gel) continue; moveActor(a, dt); lean(a, dt); restless(a, dt); if (a.extra && !a.glitch) showLogo(a); if (a.glitch) glitch(a, dt); a.hero.update(dt, true); breathe(a); applyLook(a, dt); a.hero.finit?.(dt); }
     if (camTween) {
       camTween.t = Math.min(1, camTween.t + dt / 0.7);
       const e = 1 - (1 - camTween.t) ** 3;

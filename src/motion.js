@@ -122,6 +122,7 @@ export function createMotion(root, bones, clips) {
     get sitting() { return !!s.seat && !s.full; },
     get gesture() { return s.full; }, get avancee() { const a = s.full && actions[s.full]; return a ? a.time / a.getClip().duration : 0; },
     get pose() { return s.poseName; }, get brasClip() { const c = layers.gesture.clip; return c && layers.gesture.t < c.duration * 0.68 ? c : null; }, get bras() { return this.brasClip?.name || null; }, // le geste du haut du corps en cours ; un peu avant sa fin, les mains peuvent repartir vers le clavier sans redescendre le long du corps
+    get gaucheLibre() { return !!layers.hold.clip && !s.full && !layers.gesture.clip && (!s.poseName || s.poseName.startsWith('talk')); }, // un objet dans la main droite : la gauche n'a rien à faire
     get handsFree() { return !s.full && !layers.gesture.clip && !layers.hold.clip && (!s.poseName || s.poseName.startsWith('talk')); }, // aucun geste voulu où les mains se touchent
     auRepos(n) { const l = layers.pose, r = l.target > 0 && !layers.hold.clip && !layers.gesture.clip && l.clip?.userData.repos?.[n]; return !!r && r.some(([a, b]) => l.t >= a && l.t <= b); }, // pendant un geste filmé, cette main ne fait rien : elle peut se poser
     has: (name) => !!byName[name],

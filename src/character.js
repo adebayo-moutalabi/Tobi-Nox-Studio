@@ -591,7 +591,8 @@ export function createCharacter() {
   const ecrase = createEcrase(root, { force: 0.2, max: 0.03 }); // un corps, pas un ballon : à peine 3 %
   const mains = createMains(root, bones, { angle: ARM_ANGLE }); // une main posée sur un vrai objet (src/mains.js)
   const assise = createAssise(root, bones); // les cuisses sur le siège, les pieds au sol (src/assise.js)
-  const posees = mainsPosees(root, bones, (n) => motion.seat === 'chair' && assise.poids > 0.5 && (motion.auRepos(n) || motion.handsFree && !motion.pose && !state.talk));
+  const oisive = (n) => (motion.handsFree || n === 'L' && (api.mainLibre === 'L' || motion.gaucheLibre)) && !motion.pose && !state.talk; // téléphone ou objet dans la main droite : la gauche se pose aussi sur la cuisse
+  const posees = mainsPosees(root, bones, (n) => motion.seat === 'chair' && assise.poids > 0.5 && (motion.auRepos(n) || oisive(n)));
   const mixer = motion.mixer;
 
   // État animé
@@ -635,7 +636,8 @@ export function createCharacter() {
     setMorphs(obj) { Object.assign(weights, obj); faceApply(weights); },
     setLift(h, flat) { state.liftTo = h; state.liftFlat = !!flat; },
     tap(side) { state.taps[side] = 1; state.tapF[side] = (state.tapF[side] + 1 + (side === 'L' ? 0 : 1)) % 4; },
-    update(dt) {
+    // ensuite : la vue tourne encore le buste (regard, respiration), puis appelle finit(dt) ; les bras viennent en dernier
+    update(dt, ensuite) {
       clearRot(tapBones); clearRot([bones.hips]);
       motion.update(dt);
       if (state.placeX !== undefined && Math.hypot(root.position.x - state.placeX, root.position.z - state.placeZ) > 0.35) ressorts.pose(); // changé de place d'un coup (coupe au montage)
@@ -657,17 +659,9 @@ export function createCharacter() {
       if (motion.handsFree) handLife(state, bones);
       keepHandsOut(root, bones, api.avoid);
       ressorts.update(dt); // en dernier : gestes, parole et garde-fous passent tous par la même souplesse
-      const repos = motion.seat === 'chair' && assise.poids > 0.8, inactif = motion.handsFree && !motion.pose && !state.talk; // assis sans rien faire : les mains se posent sur les cuisses
-      for (const n of ['L', 'R']) if (repos && (inactif || motion.auRepos(n)) && !mains.tient(n)) mains.pose(n, posees[n]);
-      mains.update(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
-      gardeMains(root, bones, api.avoid, (n) => !mains.tient(n) && motion.seat !== 'lie');
-      for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
-        const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);
-        if (p > 0) {
-          addRot(bones[`forearm_${n}`], 0.1 * p, 0, 0); addRot(bones[`hand_${n}`], 0.34 * p, 0, 0);
-          for (let i = 0; i < 4; i++) addRot(bones[`f${i}a_${n}`], 0.5 * p * (i === state.tapF[n] ? 1 : 0.2), 0, 0);
-        }
-      }
+      const repos = motion.seat === 'chair' && assise.poids > 0.8; // assis sans rien faire : les mains se posent sur les cuisses
+      for (const n of ['L', 'R']) if (repos && (oisive(n) || motion.auRepos(n)) && !mains.tient(n)) mains.pose(n, posees[n]);
+      mains.corps(dt); if (!ensuite) api.finit(dt);
       // Clignement automatique
       state.blinkT -= dt;
       if (state.blinkT <= 0 && !state.blinkDir) { state.blinkDir = 1; state.blinkT = 2.2 + Math.random() * 3.2; }
@@ -717,6 +711,17 @@ export function createCharacter() {
       const a = clamp(sp.x, -0.5, 0.5);
       for (const n of ['L', 'R']) bones[`string_${n}`].rotation.set(-Math.abs(a) * 0.7 - 0.02, 0, (n === 'L' ? 1 : -1) * a * 0.3);
       for (const t of tails) bones[t.name].rotation.set(a * 0.6, 0, t.side * a * 0.4);
+    },
+    finit(dt) {
+      mains.bras(dt); // après les ressorts : la main reste collée à l'objet qu'elle tient
+      gardeMains(root, bones, api.avoid, (n) => !mains.tient(n) && motion.seat !== 'lie');
+      for (const n of ['L', 'R']) { // chaque frappe se voit dans la main
+        const p = state.taps[n] = Math.max(0, state.taps[n] - dt * 11);
+        if (p > 0) {
+          addRot(bones[`forearm_${n}`], 0.1 * p, 0, 0); addRot(bones[`hand_${n}`], 0.34 * p, 0, 0);
+          for (let i = 0; i < 4; i++) addRot(bones[`f${i}a_${n}`], 0.5 * p * (i === state.tapF[n] ? 1 : 0.2), 0, 0);
+        }
+      }
     },
   };
   function faceApply(w) {

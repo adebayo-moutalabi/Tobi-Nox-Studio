@@ -45,27 +45,38 @@ export function devant(hero, x, y, z) {
 }
 
 export function createMains(root, bones, { angle, hz = 7 }) {
-  const M = { L: { w: 0, but: null, c: null }, R: { w: 0, but: null, c: null } }; let penche = 0;
+  const M = { L: { w: 0, but: null, c: null }, R: { w: 0, but: null, c: null } }; let penche = 0, cote = 0;
+  // D'une prise à une autre (téléphone, puis cuisse), la main sautait de 40 cm en une image. Elle part maintenant de là où elle est et rejoint la suivante en 0,3 s.
+  const DUREE = 0.3, doigtsDe = (n) => ['0', '1', '2', '3'].flatMap((i) => ['a', 'b', 'c'].map((j) => bones[`f${i}${j}_${n}`])).concat(bones[`th_a_${n}`], bones[`th_b_${n}`]).filter(Boolean);
+  function pont(n) {
+    const hand = bones[`hand_${n}`], ch = bones.chest; hand.updateWorldMatrix(true, false); ch.updateWorldMatrix(true, false);
+    return { t: 0, p: ch.worldToLocal(hand.getWorldPosition(V())), q: ch.getWorldQuaternion(Q()).invert().multiply(hand.getWorldQuaternion(Q())), d: doigtsDe(n).map((o) => [o, o.quaternion.clone()]) };
+  }
   return {
     // c : { p: (out) => poignet voulu dans la chambre, doigts: [x, y, z], pouce: [x, y, z], courbe } ; null : le bras reprend sa pose
     // bouts(i, out) : le point que touche le doigt i (0 index … 3 auriculaire) ; pouceBout(out) ; coude: [dehors, haut, avant] : où part le coude
-    pose(n, c, vite) { M[n].but = c; if (c) M[n].c = c; if (vite) M[n].w = c ? 1 : 0; },
+    pose(n, c, vite) { if (vite || !c) { if (vite) M[n].pont = null; } else if (M[n].c && M[n].c !== c && M[n].w > 0.05) M[n].pont = M[n].fin ? { ...M[n].fin, t: 0 } : null; M[n].but = c; if (c) M[n].c = c; if (vite) M[n].w = c ? 1 : 0; },
     tient(n) { return !!M[n].but; }, prise(n) { return M[n].but; },
-    range() { for (const m of Object.values(M)) { m.but = m.c = null; m.w = 0; } penche = 0; },
-    update(dt) {
+    range() { for (const m of Object.values(M)) { m.but = m.c = m.pont = m.fin = null; m.w = 0; } penche = cote = 0; },
+    update(dt) { this.corps(dt); this.bras(dt); },
+    corps(dt) { // d'abord le buste : il se penche si l'objet est trop loin
       for (const m of Object.values(M)) if (m.but?.tant && !m.but.tant()) m.but = null; // la posture est finie : le bras redescend
       if (!M.L.c && !M.R.c && penche < 0.002) return;
-      let loin = 0; // trop loin pour son bras : il se penche, comme tout le monde
-      for (const n of ['L', 'R']) { const m = M[n]; if (!m.but) continue; root.updateMatrixWorld(true); bones[`arm_${n}`].getWorldPosition(S); bones[`forearm_${n}`].getWorldPosition(E); bones[`hand_${n}`].getWorldPosition(W); m.c.p(T); const bras = S.distanceTo(E) + E.distanceTo(W); loin = Math.max(loin, (S.distanceTo(T) / bras - (m.c.aise ?? 0.9)) * (m.c.penche ?? 1.1)); }
-      penche += (Math.min(0.62, loin) - penche) * (1 - Math.exp(-dt * hz * 0.7));
+      let loin = 0, versLui = 0; // trop loin pour son bras : il se penche, comme tout le monde
+      for (const n of ['L', 'R']) { const m = M[n]; if (!m.but) continue; root.updateMatrixWorld(true); bones[`arm_${n}`].getWorldPosition(S); bones[`forearm_${n}`].getWorldPosition(E); bones[`hand_${n}`].getWorldPosition(W); m.c.p(T); const bras = S.distanceTo(E) + E.distanceTo(W); const besoin = (S.distanceTo(T) / bras - (m.c.aise ?? 0.9)) * (m.c.penche ?? 1.1); if (besoin > loin) { loin = besoin; if (m.c.vers) { X.subVectors(T, S).applyQuaternion(q.copy(root.quaternion).invert()); versLui = Math.max(-1.1, Math.min(1.1, Math.atan2(X.x, X.z))); } else versLui = 0; } }
+      penche += (Math.min(0.62, loin) - penche) * (1 - Math.exp(-dt * hz * 0.7)); cote += (versLui - cote) * (1 - Math.exp(-dt * hz));
       if (penche > 0.002 && !bones.spine) { addRot(bones.chest, penche, 0, 0); addRot(bones.head, -penche * 0.55, 0, 0); } // Nox : un seul os pour le buste, il se plie d'un bloc et garde la tête levée
-      else if (penche > 0.002) { addRot(bones.spine, penche * 0.6, 0, 0); addRot(bones.chest, penche * 0.4, 0, 0); if (bones.neck) addRot(bones.neck, -penche * 0.45, 0, 0); }
+      else if (penche > 0.002) { const cx = Math.cos(cote), cz = -Math.sin(cote); addRot(bones.spine, penche * 0.6 * cx, 0, penche * 0.6 * cz); addRot(bones.chest, penche * 0.4 * cx, 0, penche * 0.4 * cz); /* vers : il se penche du côté de l'objet, pas droit devant lui */ if (bones.neck) addRot(bones.neck, -penche * 0.45, 0, 0); }
+    },
+    bras(dt) { // puis les bras, une fois que le regard et la respiration ont fini de tourner le buste : avant, la main quittait l'objet de plusieurs centimètres
+      if (!M.L.c && !M.R.c) return;
       for (const [n, s] of [['L', 1], ['R', -1]]) {
-        const m = M[n]; m.w += ((m.but ? 1 : 0) - m.w) * (1 - Math.exp(-dt * hz));
-        if (!m.c) continue; if (!m.but && m.w < 0.01) { m.c = null; m.w = 0; continue; }
+        const m = M[n]; if (m.but) m.w += (1 - m.w) * (1 - Math.exp(-dt * hz)); else m.w = Math.max(0, m.w - (dt * hz) / 2.9); // il lâche : le bras redescend en 0,4 s, sans à-coup
+        if (!m.c) continue; if (!m.but && m.w < 0.01) { m.c = m.pont = m.fin = null; m.w = 0; continue; }
         const k = m.w > 0.995 ? 1 : m.w * m.w * (3 - 2 * m.w), arm = bones[`arm_${n}`], fore = bones[`forearm_${n}`], hand = bones[`hand_${n}`];
         root.updateMatrixWorld(true); arm.getWorldPosition(S); fore.getWorldPosition(E); hand.getWorldPosition(W);
         const L1 = S.distanceTo(E), L2 = E.distanceTo(W); m.c.p(T); const fy = T.y, fx = T.x; T.lerpVectors(W, T, k);
+        const pt = m.pont; let kp = 1; if (pt) { pt.t += dt / DUREE; const u = Math.min(1, pt.t); kp = u * u * (3 - 2 * u); bones.chest.updateWorldMatrix(true, false); T.lerpVectors(X.copy(pt.p).applyMatrix4(bones.chest.matrixWorld), T, kp); }
         if (fx > 0.68 && fy > 0.74 && fy < 1 && T.y < fy) T.y += (Math.min(fy, 0.83) - Math.min(fy, T.y)) * THREE.MathUtils.smoothstep(T.x, 0.58, 0.7); // vers le bureau, la main passe au-dessus du bord, jamais à travers
         dir.subVectors(T, S); const d = Math.max(Math.abs(L1 - L2) * 1.05, Math.min((L1 + L2) * 0.992, dir.length())); dir.normalize();
         if (m.c.coude) pole.set(s * m.c.coude[0], m.c.coude[1], m.c.coude[2]).applyQuaternion(root.quaternion); else { pole.subVectors(E, S).addScaledVector(X.set(s, 0, 0).applyQuaternion(root.quaternion), L1 * 0.25); pole.y -= L1 * 0.3; } pole.addScaledVector(dir, -pole.dot(dir)).normalize(); // le coude reste vers le bas et vers l'extérieur
@@ -85,6 +96,8 @@ export function createMains(root, bones, { angle, hz = 7 }) {
           if (m.c.bouts) for (let i = 0; i < 4; i++) if (m.c.bouts(i, bout)) doigtVers(bones, n, s, angle, i, bout, k);
           if (m.c.pouceBout && m.c.pouceBout(bout)) pouceVers(bones, n, s, angle, bout, k, m.c.poucePole);
         }
+        if (pt) { fore.updateWorldMatrix(true, false); cur.copy(pt.q).premultiply(bones.chest.getWorldQuaternion(par)).premultiply(fore.getWorldQuaternion(par).invert()); hand.quaternion.slerpQuaternions(cur, q.copy(hand.quaternion), kp); for (const [o, d] of pt.d) o.quaternion.slerpQuaternions(d, q.copy(o.quaternion), kp); if (kp >= 1) m.pont = null; }
+        m.fin = pont(n); // où est vraiment la main, pour partir de là au prochain changement
       }
     },
   };

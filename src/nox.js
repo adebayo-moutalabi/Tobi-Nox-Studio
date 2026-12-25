@@ -381,7 +381,8 @@ export function createNox({ scale = 1, form = null } = {}) {
       state.talk = createTalk(seq, onEnd, duration, env);
     },
     setMorphs(obj) { Object.assign(weights, obj); apply(weights); },
-    update(dt) {
+    finit(dt) { if (!rig) mains.bras(dt); }, // les bras en dernier, après le regard
+    update(dt, ensuite) {
       clearRot([bones.head, bones.chest, bones.spine, bones.arm_L, bones.arm_R, bones.forearm_L, bones.forearm_R]);
       motion.update(dt);
       if (state.placeX !== undefined && Math.hypot(root.position.x - state.placeX, root.position.z - state.placeZ) > 0.35) ressorts.pose(); // changé de place d'un coup (coupe au montage)
@@ -395,7 +396,7 @@ export function createNox({ scale = 1, form = null } = {}) {
       state.off = (state.off || 0) + ((api.off ? (api.veille ? 0.5 : api.peek ? 0.45 : 1) : 0) - (state.off || 0)) * (1 - Math.exp(-dt * 3.2));
       if (state.off > 0.004) { addRot(bones.chest, 0.22 * state.off, 0, 0.1 * state.off); addRot(bones.head, 0.3 * state.off, 0, 0.2 * state.off); }
       ressorts.update(dt); // en dernier : gestes et parole passent par la même souplesse
-      if (!rig) mains.update(dt);
+      if (!rig) { mains.corps(dt); if (!ensuite) mains.bras(dt); }
       state.time += dt;
       state.blinkT -= dt;
       if (state.blinkT <= 0 && !state.blinkDir) { state.blinkDir = 1; state.blinkT = 2.4 + Math.random() * 3.4; }
