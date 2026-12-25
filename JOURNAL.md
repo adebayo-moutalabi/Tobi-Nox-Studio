@@ -593,3 +593,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Notes : bras et téléphone, ordre de calcul d'une image, retours de l'auteur, essai de sons en attente
 - 25 décembre 2026 : Pages reconstruites avec les corrections des bras et du téléphone
 - 25 décembre 2026 : Nox : corps moulé lisse, écran à vitre bombée, halo doux des yeux, articulations, gants, bottes et plaque qui suit le ventre
+- 25 décembre 2026 : Export 3D réparé (assemblé comme le Studio, sans gestes privés) et nox.glb refait avec le nouveau corps

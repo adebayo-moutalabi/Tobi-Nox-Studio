@@ -1,18 +1,29 @@
 // Exporte un personnage riggé et animé en GLB (Blender, Unity, Unreal, Godot, three.js…)
 // Usage : node export-glb.mjs [tobi|nox|objets|chambre]
-import { writeFileSync, readFileSync } from 'node:fs';
+// Le code est d'abord assemblé comme pour le Studio (build.mjs), sans les gestes Mixamo : ils ne doivent jamais partir dans un fichier public.
+import { writeFileSync, readFileSync, unlinkSync } from 'node:fs';
+import { build } from 'esbuild';
+
+const sansMixamo = { name: 'sans-mixamo', setup(b) {
+  b.onResolve({ filter: /mocap-mixamo\.json$/ }, (a) => ({ path: a.path, namespace: 'sans-mixamo' }));
+  b.onLoad({ filter: /.*/, namespace: 'sans-mixamo' }, () => ({ contents: '{"clips":{}}', loader: 'json' }));
+} };
+const entree = `export { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'; export * as THREE from 'three';
+export { createRoom } from './src/room.js'; export { createProp } from './src/props.js'; export { createNox } from './src/nox.js'; export { createCharacter } from './src/character.js';`;
 
 class FR {
   readAsArrayBuffer(b) { b.arrayBuffer().then((a) => { this.result = a; this.onloadend?.(); this.onload?.(); }); }
   readAsDataURL(b) { b.arrayBuffer().then((a) => { this.result = 'data:application/octet-stream;base64,' + Buffer.from(a).toString('base64'); this.onloadend?.(); this.onload?.(); }); }
 }
 globalThis.FileReader = FR;
-const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+const paquet = new URL('./.export-glb.bundle.mjs', import.meta.url);
+await build({ stdin: { contents: entree, resolveDir: process.cwd() }, bundle: true, format: 'esm', platform: 'node', outfile: '.export-glb.bundle.mjs', loader: { '.txt': 'text', '.md': 'text' }, plugins: [sansMixamo], logLevel: 'error' });
+let M; try { M = await import(paquet); } finally { unlinkSync(paquet); }
+const { GLTFExporter, THREE, createRoom, createProp, createNox, createCharacter } = M;
 
 const which = process.argv[2] || 'tobi';
 let hero;
 if (which === 'chambre') {
-  const { createRoom } = await import('./src/room.js');
   const room = createRoom();
   room.lamp.removeFromParent();
   const b = await new GLTFExporter().parseAsync(room.group, { binary: true });
@@ -21,8 +32,6 @@ if (which === 'chambre') {
   process.exit(0);
 }
 if (which === 'objets') {
-  const THREE = await import('three');
-  const { createProp } = await import('./src/props.js');
   const root = new THREE.Group(); root.name = 'objets';
   ['paper', 'book', 'bottle', 'mug', 'phone', 'bag', 'chair', 'stool'].forEach((n, i) => { const o = createProp(n, { straps: false }); o.position.x = i * 0.5; root.add(o); });
   const b = await new GLTFExporter().parseAsync(root, { binary: true });
@@ -31,11 +40,9 @@ if (which === 'objets') {
   process.exit(0);
 }
 if (which === 'nox') {
-  const { createNox } = await import('./src/nox.js');
   hero = createNox();
   hero.hideForExport(); // les halos additifs n'existent pas en glTF
 } else {
-  const { createCharacter } = await import('./src/character.js');
   hero = createCharacter();
 }
 hero.root.updateMatrixWorld(true);
