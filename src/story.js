@@ -34,7 +34,6 @@ import { createMainsVisage } from './mains-visage.js';
 import { createPorteTelephone } from './porte-telephone.js';
 import { createLueurs } from './lueurs.js';
 import { createLinge } from './linge.js';
-import { devant } from './mains.js';
 import { GUIDES } from './guides.js';
 import { dessinePastille, dessineFin } from './serie.js';
 import { gestures } from './mocap.js';
@@ -266,12 +265,18 @@ export function createPlayer(v, ui) {
     shotSide = -shotSide; shot = { pos: pos.clone(), target: target.clone(), t: 0, side: shotSide };
     if (fx.whipNext) { fx.whipNext = false; fx.whip = 1; } // panoramique filé : le nouveau plan arrive en balayant
   };
+  // Une caméra qui suit un objet garde le même plan : on déplace seulement sa place et sa cible.
+  // Relancer « aim » à chaque image changeait l'arc de côté à chaque fois : l'écran du téléphone sautait de 3° et devenait illisible.
+  function suit(nom, pos, target, fov) {
+    if (shot?.suit === nom) { shot.pos.copy(pos); shot.target.copy(target); return; }
+    aim(pos, target, fov); shot.suit = nom; shot.calme = true;
+  }
   const camVec = new THREE.Vector3(), camUp = new THREE.Vector3(0, 1, 0);
   function moveShot(dt) {
     shot.t += dt;
     const t = shot.t, land = 1 - (1 - Math.min(1, t / 0.32)) ** 3, slow = 1 - Math.exp(-t / 2.2), arc = shot.calme ? 0.35 : 1; // à deux, un grand arc ferait sortir l'épaule du cadre
     camVec.copy(shot.pos).sub(shot.target).multiplyScalar(1 + 0.055 * (1 - land) - (shot.calme ? 0.045 : 0.07) * slow).applyAxisAngle(camUp, arc * shot.side * (0.035 * (1 - land) + 0.05 * slow));
-    const n = v.simTime, sway = (a, b) => Math.sin(n * a) + 0.5 * Math.sin(n * b + 0.7);
+    const n = v.simTime, pres = Math.min(1, camVec.length() / 0.8), sway = (a, b) => pres * (Math.sin(n * a) + 0.5 * Math.sin(n * b + 0.7)); // très près d'un écran, le même souffle ferait bouger tout le texte
     v.camera.position.copy(shot.target).add(camVec);
     v.camera.position.x += 0.0035 * sway(1.3, 2.9); v.camera.position.y += 0.003 * sway(1.1, 2.3); v.camera.position.z += 0.0035 * sway(0.9, 2.1);
     v.controls.target.copy(shot.target); v.controls.target.x += 0.0022 * sway(0.8, 1.9); v.controls.target.y += 0.0022 * sway(1.2, 2.7);
@@ -291,7 +296,10 @@ export function createPlayer(v, ui) {
     }
     v.controls.update();
   }
-  v.afterCamera = () => { couette.bras(); if (fx.tilt && shot && running && !track) v.camera.rotateZ(fx.tilt); }; // contre-plongée dramatique, penchée de 4°
+  let dtImage = 0;
+  v.afterCamera = () => { couette.bras(); telephone.colle();
+    if (reflet || enMain) { if (reflet) vueReflet(); else vueMain(enMain++ < 5 ? 1 : 1 - Math.exp(-dtImage * 40)); if (shot && running && !track) moveShot(0); } // la caméra qui suit l'écran part de sa vraie place
+    if (fx.tilt && shot && running && !track) v.camera.rotateZ(fx.tilt); }; // contre-plongée dramatique, penchée de 4°
   // Comme sur un tournage : un meuble qui passe devant l'objectif est retiré le temps du plan.
   // On ne touche ni aux murs ni au sol (trop grands), ni à ce qui est près du personnage (le lit ou le bureau où il est assis).
   let propsHidden = [];
@@ -574,15 +582,6 @@ export function createPlayer(v, ui) {
   const foule = createFoule(v.scene);
   // TOBI fume : il réfléchit trop fort, de petits nuages sortent de son front.
   const puffs = [], puffGeo = new THREE.IcosahedronGeometry(1, 1); let smoker = null, puffT = 0, puffN = 0;
-  // Assis, la posture enregistrée debout tombait sur les genoux : les poignets sont placés devant le buste, où qu'il soit.
-  function devantSoi(a, pose) {
-    const M = a.hero.mains; if (!M || a.id !== 'tobi') return;
-    const tant = () => a.hero.motion.pose === pose, q = a.hero.root.quaternion, sens = (...d) => new THREE.Vector3(...d).normalize().applyQuaternion(q).toArray();
-    const [R, L] = pose === 'crossed'
-      ? [{ p: devant(a.hero, 0.1, -0.13, 0.235), doigts: sens(1, 0.25, -0.35), pouce: sens(0, 1, 0.2), courbe: 0.35 }, { p: devant(a.hero, -0.1, -0.2, 0.175), doigts: sens(-1, 0.1, -0.3), pouce: sens(0, 1, 0.1), courbe: 0.6 }]
-      : [{ p: devant(a.hero, -0.055, -0.2, 0.27), doigts: sens(0.25, 0.8, 0.55), pouce: sens(1, 0, -0.1) }, { p: devant(a.hero, 0.075, -0.225, 0.25), doigts: sens(-0.35, 0.8, 0.5), pouce: sens(-1, 0, -0.1), courbe: 0.45 }];
-    M.pose('R', { ...R, tant, penche: 0 }); M.pose('L', { ...L, tant, penche: 0 });
-  }
   function fumer(dt) { // des boules low-poly opaques : les images transparentes laissaient des carrés noirs dans l'ombrage
     if (smoker && !ffing) {
       puffT -= dt;
@@ -618,8 +617,7 @@ export function createPlayer(v, ui) {
   v.onFrame = (dt) => {
     ui.tick?.(dt);
     foule.update(dt); fumer(dt); projo.update(dt); couette.update(dt); telephone.update(dt); souris.update(dt); frappe.update(dt); prises.update(dt); porte.update(dt); mainsVisage.update(dt); accessoires.update(dt); stylo.update(dt); lueurs.update(dt); paleur.update(dt); claque.update(dt); cahier.update(dt); moustique.update(dt); for (const r of Object.values(REGARDS)) r.place();
-    if (reflet) vueReflet(); if (enMain) { vueMain(enMain++ < 5 ? 1 : 1 - Math.exp(-dt * 40)); }
-    fadeStep(dt);
+    dtImage = dt; fadeStep(dt);
     if (alarm.visible) alarm.intensity = Math.sin(v.simTime * TAU_ALARM) > 0 ? 9 : 0.4;
     look.update(dt);
     if (cap) { // sous-titres : une ligne courte, le mot prononcé surligné
@@ -641,13 +639,13 @@ export function createPlayer(v, ui) {
   let reflet = false, pasAvant = null, mainsNext = '';
   function vueReflet() {
     const T = actor('tobi').hero, t = telephone.regard(new THREE.Vector3()), h = T.bones.head.getWorldPosition(new THREE.Vector3()), y = T.root.rotation.y, f = new THREE.Vector3(Math.sin(y), 0, Math.cos(y)), d = new THREE.Vector3(-f.z, 0, f.x); // devant lui, à sa droite
-    aim(h.addScaledVector(f, -0.34).addScaledVector(d, 0.37).setY(t.y + 0.1), t.addScaledVector(d, -0.03), 31);
+    suit('reflet', h.addScaledVector(f, -0.34).addScaledVector(d, 0.37).setY(t.y + 0.1), t.addScaledVector(d, -0.03), 31);
   }
   // L'écran que Tobi tient, plein cadre : la caméra est à la place de ses yeux et suit le téléphone. Lui n'est pas filmé : si près, ses doigts cachaient le texte.
   let enMain = 0; const vueC = new THREE.Vector3(), vueU = new THREE.Vector3(), vueN = new THREE.Vector3();
   function vueMain(k = 1) {
     const c = new THREE.Vector3(), u = new THREE.Vector3(), n = new THREE.Vector3(); telephone.axes(c, u, n); vueC.lerp(c, k); vueU.lerp(u, k).normalize(); vueN.lerp(n, k).normalize();
-    actor('tobi').hero.root.visible = false; aim(vueC.clone().addScaledVector(vueN, 0.27).addScaledVector(vueU, -0.012), vueC.clone().addScaledVector(vueU, 0.004), 24);
+    actor('tobi').hero.root.visible = false; suit('enmain', vueC.clone().addScaledVector(vueN, 0.27).addScaledVector(vueU, -0.012), vueC.clone().addScaledVector(vueU, 0.004), 24);
   }
   function cut(name) {
     const p = PLANS[name] || PLANS.large;
@@ -1079,7 +1077,7 @@ export function createPlayer(v, ui) {
         if (k === 'hanches') { if (m.pose !== 'hips') m.togglePose('hips'); return v.wait(0.35); } // les poings sur les hanches, tant qu'on ne dit rien d'autre
         if (k === 'normal' && m.pose === 'hips') { m.clearPose(); return v.wait(0.3); }
         if (k !== 'croises' && k !== 'normal') throw new Error(`bras : ${c.args[0]} inconnu`);
-        if (k === 'croises' && !on) m.togglePose('crossed'); if (k === 'croises' && a.hero.seat) devantSoi(a, 'crossed'); if (k === 'normal' && on) m.clearPose();
+        if (k === 'croises' && !on) m.togglePose('crossed'); if (k === 'normal' && on) m.clearPose();
         return v.wait(0.3);
       }
       case 'geste': {

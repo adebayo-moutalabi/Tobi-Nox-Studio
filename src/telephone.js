@@ -64,8 +64,11 @@ export function createTelephone(scene, rendu) {
     notif(nom, texte, heure) { Object.assign(S, { nom, appel: false, notif: texte || 'Nouveau message', heure, ecran: null }); g.visible = true; dessine(); }, // TELEPHONE notif Voisin | Nouveau message
     vibre(tours) { g.visible = true; S.t = 0; S.tours = tours; },
     range() { g.visible = false; S.tours = 0; S.miroir = null; direct.visible = false; S.tenu = S.ecran = null; if (S.cache) { S.cache.visible = true; S.cache = null; } cap = 0; lieu.copy(POSE); g.position.copy(POSE); g.rotation.set(0, 0, 0); g.scale.setScalar(1); if (g.parent !== scene) scene.add(g); ecran.material.transparent = false; ecran.material.needsUpdate = true; bloc.position.set(0, 0, 0); },
+    colle() { // l'écran allumé reste dans sa main. À refaire après le mouvement du corps : calculé avant, il avait une image de retard et se décollait à chaque changement de plan
+      if (!S.tenu) return; const o = S.tenu; o.updateWorldMatrix(true, false); o.matrixWorld.decompose(ici, iq, is); g.position.set(-0.03, 0.05, 0).applyMatrix4(o.matrixWorld); g.quaternion.copy(iq).multiply(QX);
+    },
     update(dt) { // il tremble et glisse un peu à chaque secousse
-      if (S.tenu) { const o = S.tenu; o.updateWorldMatrix(true, false); o.matrixWorld.decompose(ici, iq, is); g.position.set(-0.03, 0.05, 0).applyMatrix4(o.matrixWorld); g.quaternion.copy(iq).multiply(QX); }
+      this.colle();
       if (S.ecran && g.visible && S.te < (ANIME[S.ecran[0]] ?? 0)) { S.te += dt; dessine(); }
       if (!g.visible) return; if (S.miroir && vue && (!S.voit || S.voit())) filme(); S.t += dt; const k = Math.floor(S.t / 0.42), on = k < S.tours && S.t - k * 0.42 < 0.26;
       bloc.position.x = on ? Math.sin(S.t * 190) * 0.0016 : 0; bloc.rotation.y = -Math.PI / 2 + (on ? Math.sin(S.t * 151) * 0.03 : 0);
