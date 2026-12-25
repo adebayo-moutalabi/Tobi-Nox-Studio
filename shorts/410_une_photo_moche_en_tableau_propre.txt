@@ -21,7 +21,7 @@ DIRECT CLAUDE apparait ecran
 FONDU direct
 ACCROCHE Encore 40 lignes à recopier
 TOBI regarde feuille tenu &
-PLAN poste puis devant 40%
+PLAN poste puis lecture 24% puis choque 60%
 PENDANT 34% TOBI regarde pc
 PENDANT 52% TOBI regarde feuille
 TOBI dit (resigne) Ligne trente-deux… virgule quarante… encore quarante lignes à recopier à la main !

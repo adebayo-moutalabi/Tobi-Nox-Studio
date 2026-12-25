@@ -48,7 +48,7 @@ PLAN lecture
 ATTENDRE 0.8
 DIRECT TOBI pivote bureau
 TOBI mimique joie
-PLAN attable puis choque 54%
+PLAN attable puis lecture 32% puis choque 60%
 PENDANT 74% TOBI regarde nox
 TOBI dit (illumine) Oh ! Il vient de m'extraire tout le plan avec les timestamps en dix secondes ! Je teste sur ma propre vidéo !
 MUSIQUE coupe

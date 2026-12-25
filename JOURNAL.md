@@ -577,3 +577,4 @@ Voir `TACHES.md`.
 - 25 décembre 2026 : Plan lecture : l'écran du PC tient en entier dans l'image, plus rien n'est coupé sur les bords
 - 25 décembre 2026 : Onze épisodes astuces et faits réels, 407 à 411 et 416 à 421, montés mot pour mot
 - 25 décembre 2026 : Tobi penché sur le bureau : sa main droite reste à côté de Nox au lieu de le toucher
+- 25 décembre 2026 : Épisodes 410, 418 et 419 : première coupe plus tôt et plan long coupé, texte inchangé

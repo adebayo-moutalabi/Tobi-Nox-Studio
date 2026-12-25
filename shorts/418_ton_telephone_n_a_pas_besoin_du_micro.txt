@@ -25,7 +25,7 @@ TELEPHONE ecran pub | Grille-pain | 29,90 €
 FONDU direct
 ACCROCHE Mon micro m'espionne
 TOBI mimique guet
-PLAN poste puis enmain 28% puis choque 66%
+PLAN poste puis enmain 24% puis choque 66%
 PENDANT 70% TOBI regarde nox
 TOBI dit (suave) J'ai dit le mot « grille-pain » à voix haute il y a dix minutes, et BOOM, pub de grille-pain ! Mon micro m'espionne !
 PLAN bout
